@@ -5,7 +5,7 @@ const client=window.supabase.createClient('https://dodueoapkduhgwtuanrq.supabase
 const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
 const root=make('span');root.id='lp-shared-notice';root.hidden=true;
 const bell=make('button',null,'portal-account-bell');bell.type='button';bell.setAttribute('aria-label','SunPoints notifications');bell.setAttribute('aria-haspopup','dialog');bell.setAttribute('aria-controls','lp-shared-dialog');const glyph=make('span','🔔');glyph.setAttribute('aria-hidden','true');const count=make('span',null,'portal-unread');count.hidden=true;bell.append(glyph,count);
-const roles=make('span',null,'portal-roles');roles.hidden=true;root.append(bell,roles);title.append(root);
+const roles=make('span',null,'portal-roles');roles.hidden=true;roles.id='portal-title-roles';root.append(bell);title.prepend(roles);title.append(root);
 const chat=make('a','💬','portal-compact-action');chat.id='portal-chat-entry';chat.href='https://oleksandryurevych.github.io/sunlight-points/chat.html?from=light-of-the-sun';chat.hidden=true;chat.title='Open Sun Chat';chat.setAttribute('aria-label','Open Sun Chat');title.insertBefore(chat,root);
 const auth=make('button','', 'portal-compact-action');auth.id='portal-auth-button';auth.type='button';auth.disabled=true;title.append(auth);
 const iconIn='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></svg>',iconOut='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 17l5-5-5-5M20 12H9M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/></svg>';
@@ -24,6 +24,10 @@ const style=make('style');style.textContent=`
 .portal-unread{position:absolute;top:-6px;right:-6px;font:700 10px/1.2 system-ui;background:#a62d42;color:white;border:1px solid #ff9aa8;border-radius:999px;padding:2px 4px;min-width:16px}
 .portal-account-bell .sl-weather-badge,.portal-account-bell .sl-central-badge{display:none!important}
 .portal-roles{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+#portal-title-roles[hidden]{display:none!important}
+#portal-title-roles{flex:0 0 auto;max-width:100%;justify-content:center;align-self:center;letter-spacing:0;margin-inline-end:5px}
+#portal-title-roles .portal-role{white-space:nowrap;text-shadow:none}
+@media(max-width:480px){#portal-title-roles{margin-inline-end:0;flex-wrap:wrap;max-width:100%}}
 #lp-shared-dialog,#portal-role-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(92vw,500px);max-width:calc(100vw - 24px);max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #d5ad55;border-radius:16px;padding:16px;background:#211a29;color:#f8efd9;font:14px/1.5 system-ui;text-align:start;box-shadow:0 12px 60px #000a;letter-spacing:0}
 #lp-shared-dialog::backdrop,#portal-role-dialog::backdrop{background:#000a}
 #lp-shared-dialog h2,#portal-role-dialog h2{font-size:19px;color:#ffdf88;margin:0 0 12px}
