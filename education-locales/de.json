@@ -2,7 +2,7 @@
   "locale": "de",
   "nativeName": "Deutsch",
   "flag": "DE",
-  "status": "draft",
+  "status": "ready",
   "titles": {
     "math": "Mathematik",
     "physics": "Physik",
@@ -393,7 +393,7 @@
     "Cetaceans": "Wale (Cetacea)",
     "Which mammalian order includes bats?": "Zu welcher Säugetierordnung gehören Fledermäuse?",
     "Chiroptera": "Fledertiere",
-    "Which group includes jellyfish and sea anemones with stinging cells?": "Welche Gruppe umfasst Quallen und Seeanemonen mit Nesseltieren typischen Nesselzellen?",
+    "Which group includes jellyfish and sea anemones with stinging cells?": "Welche Tiergruppe umfasst Quallen und Seeanemonen, die Nesselzellen besitzen?",
     "Cnidarians": "Nesseltiere",
     "Which group includes starfish and sea urchins?": "Welche Gruppe umfasst Seesterne und Seeigel?",
     "Echinoderms": "Stachelhäuter",
@@ -1167,7 +1167,7 @@
     "Lightness or darkness of a tone": "Helligkeit oder Dunkelheit eines Farbtons",
     "Emphasis": "Akzent",
     "Visual center of attention": "Visueller Mittelpunkt der Aufmerksamkeit",
-    "Which technique paints with pigments in water on fresh wet plaster?": "Welche Technik verwendet in Wasser gelöste Pigmente auf frischem, feuchtem Putz?",
+    "Which technique paints with pigments in water on fresh wet plaster?": "Welche Technik verwendet in Wasser angerührte Pigmente auf frischem, feuchtem Putz?",
     "Fresco": "Fresko",
     "Which technique assembles small pieces of glass or stone into an image?": "Welche Technik setzt ein Bild aus kleinen Glas- oder Steinstücken zusammen?",
     "Mosaic": "Mosaik",
@@ -2759,7 +2759,7 @@
       "Cetaceans": "Wale (Cetacea)",
       "Which mammalian order includes bats?": "Zu welcher Säugetierordnung gehören Fledermäuse?",
       "Chiroptera": "Fledertiere",
-      "Which group includes jellyfish and sea anemones with stinging cells?": "Welche Gruppe umfasst Quallen und Seeanemonen mit Nesseltieren typischen Nesselzellen?",
+      "Which group includes jellyfish and sea anemones with stinging cells?": "Welche Tiergruppe umfasst Quallen und Seeanemonen, die Nesselzellen besitzen?",
       "Cnidarians": "Nesseltiere",
       "Which group includes starfish and sea urchins?": "Welche Gruppe umfasst Seesterne und Seeigel?",
       "Echinoderms": "Stachelhäuter",
@@ -3568,7 +3568,7 @@
       "Lightness or darkness of a tone": "Helligkeit oder Dunkelheit eines Farbtons",
       "Emphasis": "Akzent",
       "Visual center of attention": "Visueller Mittelpunkt der Aufmerksamkeit",
-      "Which technique paints with pigments in water on fresh wet plaster?": "Welche Technik verwendet in Wasser gelöste Pigmente auf frischem, feuchtem Putz?",
+      "Which technique paints with pigments in water on fresh wet plaster?": "Welche Technik verwendet in Wasser angerührte Pigmente auf frischem, feuchtem Putz?",
       "Fresco": "Fresko",
       "Which technique assembles small pieces of glass or stone into an image?": "Welche Technik setzt ein Bild aus kleinen Glas- oder Steinstücken zusammen?",
       "Mosaic": "Mosaik",
@@ -5170,5 +5170,5 @@
     "safety",
     "psychology"
   ],
-  "note": "German localized array text for all 40 subjects, shared UI and common formula labels. Verification and integration pending."
+  "note": "All 40 banks' localized text, shared interface and common formula labels translated. Coverage and simulated menu checks passed; independent linguistic review and real browser verification pending."
 }
