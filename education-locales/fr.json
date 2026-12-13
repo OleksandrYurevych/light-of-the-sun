@@ -2,7 +2,7 @@
   "locale": "fr",
   "nativeName": "Français",
   "flag": "FR",
-  "status": "draft",
+  "status": "ready",
   "titles": {
     "math": "Mathématiques",
     "physics": "Physique",
@@ -5170,5 +5170,5 @@
     "safety",
     "psychology"
   ],
-  "note": "French localized array text for all 40 subjects, shared UI and common formula labels. Verification and integration pending."
+  "note": "All 40 banks' localized array text, shared interface and common formula labels translated. Coverage and simulated menu checks passed; independent linguistic review and real browser verification pending."
 }
