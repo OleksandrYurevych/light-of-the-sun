@@ -2,7 +2,7 @@
   "locale": "es",
   "nativeName": "Español",
   "flag": "ES",
-  "status": "draft",
+  "status": "ready",
   "titles": {
     "math": "Matemáticas",
     "physics": "Física",
@@ -5170,5 +5170,5 @@
     "safety",
     "psychology"
   ],
-  "note": "Spanish localized array text for all 40 subjects, shared UI and common formula labels. Verification and integration pending."
+  "note": "All 40 banks' localized array text, shared interface and common formula labels translated. Coverage and simulated menu checks passed; independent linguistic review and real browser verification pending."
 }
