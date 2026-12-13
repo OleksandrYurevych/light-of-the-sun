@@ -2,7 +2,7 @@
   "locale": "pl",
   "nativeName": "Polski",
   "flag": "PL",
-  "status": "ready-for-integration",
+  "status": "ready",
   "titles": {
     "math": "Matematyka",
     "physics": "Fizyka",
@@ -2680,7 +2680,7 @@
     "literature",
     "art"
   ],
-  "note": "All 40 banks' localized array texts checked. Shared UI and formula labels prepared. Publication and browser verification pending.",
+  "note": "All 40 subject bank localized strings and shared UI translated. Common formula labels localized. Integration tested using simulated DOM; deployed browser rendering and independent linguistic review not yet verified.",
   "terms": {
     "excess / надлишок / избыток": "nadmiar",
     "light travel in": "czas przelotu światła",
