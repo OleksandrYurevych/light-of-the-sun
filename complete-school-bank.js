@@ -100,3 +100,5 @@ const expand=ls=>ls.map(ts=>Array.from({length:100},(_,j)=>ts[j%4](1+Math.floor(
 const banks={sociology:concepts(sociology),statistics:expand(S),architecture:concepts(architecture),safety:concepts(safety)};
 window.SunlightCompleteBank=Object.fromEntries(Object.entries(banks).map(([s,ls])=>[s,ls.map((b,l)=>b.map((r,j)=>{if(r.options){const shift=(j*7+l)%r.options.length;r={...r,options:r.options.slice(shift).concat(r.options.slice(0,shift)),answer:(r.answer-shift+r.options.length)%r.options.length}}return {...r,id:l*100+j+1}}))]));
 })();
+/* Quality pass: retain one task per tested fact per level. Original variants remain above for future deliberate revision mode. */
+(function(){const bank=window.SunlightCompleteBank;for(const subject of ["sociology","architecture","safety"])bank[subject]=bank[subject].map(level=>{const map=new Map();for(const row of level){const key=JSON.stringify(row.explain);if(map.has(key)){map.get(key).aliases.push(row.id)}else{map.set(key,{...row,aliases:[row.id]})}}return Array.from(map.values())})})();
