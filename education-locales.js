@@ -1,5 +1,5 @@
 /* Shared Education localization loader. Locale JSON files are the editable source of truth. */
-const supported=['pl','de','fr','es','it','pt','nl','ro','cs','sk','hu','bg','sr','hr','sl','el','tr','sv','no','da','fi','et','lv','lt','ka','hy','az','kk','zh'];
+const supported=['pl','de','fr','es','it','pt','nl','ro','cs','sk','hu','bg','sr','hr','sl','el','tr','sv','no','da','fi','et','lv','lt','ka','hy','az','kk','zh','ja'];
 export async function load(){
  const result={};
  await Promise.all(supported.map(async code=>{try{const response=await fetch(new URL('education-locales/'+code+'.json',import.meta.url));if(!response.ok)return;const p=await response.json();if(!p.ui||!p.titles||!p.strings||p.completedSubjects?.length!==40||!['ready','ready-for-integration'].includes(p.status))return;result[code]=p}catch(e){console.warn('Education language unavailable',code)}}));
