@@ -6,15 +6,15 @@
     [
       [
         "α + β = 180°",
-        "α, β ↔ ∠"
+        "α, β: @supplementary"
       ],
       [
         "α + β = 90°",
-        "α, β"
+        "α, β: @complementary"
       ],
       [
         "Σ αᵢ = 360°",
-        "∠ around a point"
+        "@point"
       ],
       [
         "θ = α·π/180",
@@ -23,10 +23,6 @@
       [
         "α = θ·180/π",
         "θ: rad; α: °"
-      ],
-      [
-        "|α − β| = 180° − 2·min(α,β)",
-        "α + β = 180°"
       ]
     ]
   ],
@@ -97,7 +93,7 @@
       ],
       [
         "c² = a²+b²−2ab·cos γ",
-        ""
+        "α ↔ a; β ↔ b; γ ↔ c"
       ],
       [
         "a² = b²+c²−2bc·cos α",
@@ -105,15 +101,11 @@
       ],
       [
         "OI² = R(R−2r)",
-        "O: ⊙R; I: ⊙r"
+        "O: @circumcenter; I: @incenter"
       ],
       [
         "AG = ⅔mₐ",
-        "G: centroid"
-      ],
-      [
-        "c² = a²+b²−2ab·cos γ",
-        "γ = ∠(a,b)"
+        "G: @centroid"
       ]
     ]
   ],
@@ -144,11 +136,11 @@
       ],
       [
         "a² = cp; b² = cq",
-        "p+q=c"
+        "p+q=c; p,q: @projections"
       ],
       [
         "h² = pq",
-        "p+q=c"
+        "p+q=c; p,q: @projections"
       ],
       [
         "sin α = a/c",
@@ -353,47 +345,47 @@
     [
       [
         "Σ αᵢ = (n−2)·180°",
-        "n ≥ 3"
+        "n≥3; @simple"
       ],
       [
         "N = n(n−3)/2",
-        ""
+        "n≥3"
       ],
       [
         "α = (n−2)·180°/n",
-        "a₁=…=aₙ; α₁=…=αₙ"
+        "@regular"
       ],
       [
         "β = 360°/n",
-        ""
+        "@regular"
       ],
       [
         "P = na",
-        ""
+        "@regular"
       ],
       [
         "A = na²/(4tan(π/n))",
-        ""
+        "@regular"
       ],
       [
         "A = Pr/2",
-        ""
+        "@regular"
       ],
       [
         "R = a/(2sin(π/n))",
-        ""
+        "@regular"
       ],
       [
         "r = a/(2tan(π/n))",
-        ""
+        "@regular"
       ],
       [
         "A = ½|Σ(xᵢyᵢ₊₁−xᵢ₊₁yᵢ)|",
-        "(xₙ₊₁,yₙ₊₁)=(x₁,y₁)"
+        "@simple; (xₙ₊₁,yₙ₊₁)=(x₁,y₁)"
       ],
       [
         "A = √((s−a)(s−b)(s−c)(s−d))",
-        "α+γ=180°; s=P/2"
+        "@cyclic; α+γ=180°; s=P/2"
       ]
     ]
   ],
@@ -440,19 +432,19 @@
       ],
       [
         "A = πab",
-        "a,b: ellipse semiaxes"
+        "@ellipse; a,b: @semiaxes"
       ],
       [
         "PA·PB = PC·PD",
-        "A,B,C,D ∈ ⊙; P outside"
+        "P,A,B @collinear; P,C,D @collinear; P∉⊙; A,B,C,D∈⊙"
       ],
       [
         "PT² = PA·PB",
-        "PT ⟂ OT"
+        "P,A,B @collinear; A,B,T∈⊙; PT ⟂ OT"
       ],
       [
         "α = θ/2",
-        "∠ inscribed; same arc"
+        "@inscribed; @samearc"
       ]
     ]
   ],
@@ -518,7 +510,7 @@
       ],
       [
         "m₁m₂ = −1",
-        "m₁,m₂ finite; perpendicular"
+        "m₁,m₂∈ℝ; @perpendicular"
       ],
       [
         "tan θ = |(m₂−m₁)/(1+m₁m₂)|",
@@ -643,35 +635,35 @@
     [
       [
         "V = Bh",
-        ""
+        "B: @basearea"
       ],
       [
         "S = 2B+Ph",
-        "lateral edges ⟂ base"
+        "@rightprism; B: @basearea; P: @baseperimeter"
       ],
       [
         "V = abc",
-        "rectangular box"
+        "@box"
       ],
       [
         "S = 2(ab+bc+ca)",
-        ""
+        "@box"
       ],
       [
         "d = √(a²+b²+c²)",
-        ""
+        "@box"
       ],
       [
         "V = a³",
-        "cube"
+        "@cube"
       ],
       [
         "S = 6a²",
-        ""
+        "@cube"
       ],
       [
         "d = a√3",
-        ""
+        "@cube"
       ]
     ]
   ],
@@ -682,39 +674,39 @@
     [
       [
         "V = Bh/3",
-        ""
+        "B: @basearea"
       ],
       [
         "S = B+Pℓ/2",
-        "regular pyramid"
+        "@regular; B: @basearea; P: @baseperimeter"
       ],
       [
         "ℓ = √(h²+r²)",
-        "r: base apothem"
+        "@regular; r: @apothem"
       ],
       [
         "V = h(B₁+B₂+√(B₁B₂))/3",
-        "parallel similar bases"
+        "@frustum; B₁∥B₂"
       ],
       [
         "S = B₁+B₂+(P₁+P₂)ℓ/2",
-        "regular frustum"
+        "@regular; @frustum"
       ],
       [
         "V = a³/(6√2)",
-        "regular tetrahedron"
+        "@tetrahedron"
       ],
       [
         "S = √3a²",
-        ""
+        "@tetrahedron"
       ],
       [
         "h = a√(2/3)",
-        ""
+        "@tetrahedron"
       ],
       [
         "R = √6a/4; r = √6a/12",
-        ""
+        "@tetrahedron"
       ]
     ]
   ],
@@ -729,15 +721,15 @@
       ],
       [
         "Sₗ = 2πrh",
-        "right cylinder"
+        "@rightcylinder"
       ],
       [
         "S = 2πr(r+h)",
-        ""
+        "@rightcylinder"
       ],
       [
         "A = 2rh",
-        "axial section"
+        "@axial"
       ],
       [
         "V = π(R²−r²)h",
@@ -752,35 +744,35 @@
     [
       [
         "ℓ = √(r²+h²)",
-        "right cone"
+        "@rightcone"
       ],
       [
         "V = πr²h/3",
-        ""
+        "@rightcone"
       ],
       [
         "Sₗ = πrℓ",
-        ""
+        "@rightcone"
       ],
       [
         "S = πr(r+ℓ)",
-        ""
+        "@rightcone"
       ],
       [
         "V = πh(R²+Rr+r²)/3",
-        "frustum"
+        "@frustum"
       ],
       [
         "ℓ = √(h²+(R−r)²)",
-        ""
+        "@frustum"
       ],
       [
         "Sₗ = π(R+r)ℓ",
-        ""
+        "@frustum"
       ],
       [
         "S = π(R+r)ℓ+π(R²+r²)",
-        ""
+        "@frustum"
       ]
     ]
   ],
@@ -799,11 +791,11 @@
       ],
       [
         "S = 2πrh",
-        "spherical zone"
+        "@zone"
       ],
       [
         "V = πh²(r−h/3)",
-        "0≤h≤2r; cap"
+        "0≤h≤2r; @cap"
       ],
       [
         "A = π(r²−d²)",
@@ -811,11 +803,11 @@
       ],
       [
         "V = 4πabc/3",
-        "ellipsoid"
+        "@ellipsoid; a,b,c: @semiaxes"
       ],
       [
         "V = 2π²Rr²; S = 4π²Rr",
-        "torus; R>r>0"
+        "@torus; R>r>0"
       ]
     ]
   ],
@@ -826,35 +818,35 @@
     [
       [
         "x²/a² + y²/b² = 1",
-        "a≥b>0"
+        "@ellipse; a≥b>0"
       ],
       [
         "c = √(a²−b²); e=c/a",
-        "ellipse"
+        "@ellipse"
       ],
       [
         "A = πab",
-        ""
+        "@ellipse"
       ],
       [
         "y² = 4px",
-        "p≠0"
+        "@parabola; p≠0"
       ],
       [
         "F=(p,0); x=−p",
-        "parabola"
+        "@parabola"
       ],
       [
         "x²/a² − y²/b² = 1",
-        "a,b>0"
+        "@hyperbola; a,b>0"
       ],
       [
         "c = √(a²+b²); e=c/a",
-        "hyperbola"
+        "@hyperbola"
       ],
       [
         "y = ±(b/a)x",
-        "asymptotes"
+        "@asymptotes"
       ],
       [
         "Ax²+Bxy+Cy²+Dx+Ey+F=0",
@@ -862,15 +854,15 @@
       ],
       [
         "B²−4AC < 0",
-        "nondegenerate real ellipse"
+        "@nondegenerate; @ellipse"
       ],
       [
         "B²−4AC = 0",
-        "nondegenerate parabola"
+        "@nondegenerate; @parabola"
       ],
       [
         "B²−4AC > 0",
-        "nondegenerate hyperbola"
+        "@nondegenerate; @hyperbola"
       ]
     ]
   ],
@@ -912,8 +904,8 @@
         ""
       ],
       [
-        "v = V−E+F",
-        "v=2 for convex polyhedron"
+        "Nᵥ − Nₑ + N𝒻 = 2",
+        "@convexpolyhedron; Nᵥ: @vertices; Nₑ: @edges; N𝒻: @faces"
       ],
       [
         "d = |(b−a)·(u×v)|/‖u×v‖",
@@ -936,7 +928,7 @@
       ],
       [
         "A = ½∫ₐᵇρ(θ)² dθ",
-        "ρ≥0; non-overlap"
+        "ρ≥0; @nonoverlap"
       ],
       [
         "L = ∫ₐᵇ√(ρ²+(ρ′)²) dθ",
@@ -960,15 +952,15 @@
       ],
       [
         "A = ½∮(x dy−y dx)",
-        "positive orientation"
+        "@positiveorientation"
       ],
       [
         "V = π∫ₐᵇf(x)² dx",
-        "rotation about x"
+        "@rotation x"
       ],
       [
         "S = 2π∫ₐᵇ|f(x)|√(1+f′²) dx",
-        "rotation about x"
+        "@rotation x"
       ]
     ]
   ],
@@ -1011,7 +1003,7 @@
       ],
       [
         "∫ₘ K dS = 2πχ(M)",
-        "closed oriented surface"
+        "@closedsurface"
       ]
     ]
   ],
@@ -1112,15 +1104,15 @@
       ],
       [
         "Vₙ = |det(v₁,…,vₙ)|/n!",
-        "n-simplex"
+        "@simplex"
       ],
       [
         "(A,B;C,D) = ((c−a)(d−b))/((c−b)(d−a))",
-        "distinct collinear points"
+        "a,b,c,d∈ℝ; @collinear; a≠d; b≠c"
       ],
       [
         "p′ ∼ Hp",
-        "det H≠0; homogeneous coordinates"
+        "det H≠0; @homogeneous"
       ],
       [
         "ds² = Σgᵢⱼ dxⁱ dxʲ",
@@ -1128,7 +1120,7 @@
       ],
       [
         "dV = √det(g) dx¹…dxⁿ",
-        "positive definite g"
+        "g=gᵀ>0"
       ]
     ]
   ]
