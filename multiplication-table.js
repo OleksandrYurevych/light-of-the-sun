@@ -204,4 +204,5 @@ export function mountMultiplicationTable(select){
  function open(){opened=true;cards.hidden=true;view.hidden=false;layout();render();back.focus({preventScroll:true});requestAnimationFrame(()=>view.scrollIntoView({block:'start',behavior:'instant'}))}
  function close(){opened=false;view.hidden=true;cards.hidden=false;layout();card.focus({preventScroll:true})}
  card.addEventListener('click',open);back.addEventListener('click',close);select.addEventListener('change',render);document.getElementById('mode-science').addEventListener('click',layout);document.getElementById('mode-tables').addEventListener('click',layout);build();render();if(location.hash==='#multiplication-table')open();else layout();
+ import('./mental-arithmetic.js?v=20261214-1').then(m=>m.mountMentalArithmetic(select,view)).catch(e=>console.warn('Mental arithmetic unavailable',e));
 }
