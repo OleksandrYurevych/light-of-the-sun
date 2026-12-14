@@ -127,7 +127,7 @@
       "fish",
       "meat",
       "dairy",
-      "fortified"
+      "fortifiedb12"
     ]
   ],
   [
@@ -151,14 +151,15 @@
     "D",
     "",
     [
+      "calciumabs",
       "bones",
       "muscles",
       "immunity"
     ],
     [
-      "fish",
+      "fattyfish",
       "eggs",
-      "fortified"
+      "fortifiedd"
     ]
   ],
   [
@@ -281,6 +282,7 @@
     "iron",
     "Fe",
     [
+      "oxygen",
       "bloodcells",
       "energy"
     ],
@@ -380,7 +382,7 @@
     "fluoride",
     "F⁻",
     [
-      "teeth"
+      "fluoridenote"
     ],
     [
       "water"
