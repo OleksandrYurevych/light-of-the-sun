@@ -34,7 +34,7 @@
           "PV>0"
         ],
         [
-          "p = p₂−p₁",
+          "Δp = p₂−p₁",
           "@points"
         ]
       ]
@@ -45,24 +45,24 @@
       "I",
       [
         [
-          "I = PV·r·t",
+          "I = PV·j·t",
           "@simple"
         ],
         [
-          "FV = PV(1+r·t)",
+          "FV = PV(1+j·t)",
           "@simple"
         ],
         [
-          "PV = FV/(1+r·t)",
+          "PV = FV/(1+j·t)",
           "1+r·t>0"
         ],
         [
-          "r = (FV/PV−1)/t",
+          "j = (FV/PV−1)/t",
           "PV,t>0"
         ],
         [
-          "t = (FV/PV−1)/r",
-          "PV,r>0"
+          "t = (FV/PV−1)/j",
+          "PV,j>0"
         ]
       ]
     ],
@@ -104,11 +104,11 @@
           "EAR>−1"
         ],
         [
-          "FV = PV·e^(r·t)",
+          "FV = PV·e^(j·t)",
           "@continuous"
         ],
         [
-          "PV = FV·e^(−r·t)",
+          "PV = FV·e^(−j·t)",
           "@continuous"
         ],
         [
@@ -170,7 +170,7 @@
           "@begin; r>0"
         ],
         [
-          "FV = PV = nA",
+          "FV_annuity = PV_annuity = nA",
           "r=0"
         ],
         [
@@ -261,7 +261,7 @@
         ],
         [
           "CAGR = (FV/PV)^(1/n)−1",
-          "PV,FV,n>0; @noflows"
+          "PV,FV,n>0; @noflows; n: @time"
         ],
         [
           "R̄ = ΣR_k/n",
@@ -277,7 +277,7 @@
         ],
         [
           "R_net = R_gross−f",
-          "@samebase"
+          "@samebase; f≥0"
         ]
       ]
     ],
@@ -287,7 +287,7 @@
       "NPV",
       [
         [
-          "PV = Σ CF_k/(1+r)^k",
+          "PV = Σ_(k=1)^n CF_k/(1+r)^k",
           "r>−1"
         ],
         [
@@ -303,7 +303,7 @@
           "PV>0; CF₀=−PV"
         ],
         [
-          "MIRR = (FV_positive/|PV_negative|)^(1/n)−1",
+          "MIRR = (FV₊/|PV₋|)^(1/n)−1",
           "n>0"
         ],
         [
@@ -330,7 +330,7 @@
           "m≥1"
         ],
         [
-          "Current yield = mC/P",
+          "CY = mC/P",
           "P>0"
         ],
         [
@@ -373,7 +373,7 @@
           "r>−1"
         ],
         [
-          "Dividend yield = D_year/P₀",
+          "DY = D_year/P₀",
           "P₀>0"
         ],
         [
@@ -467,7 +467,7 @@
           "0≤τ≤1"
         ],
         [
-          "EV = Σ FCFF_k/(1+WACC)^k",
+          "EV = Σ_(k=1)^∞ FCFF_k/(1+WACC)^k",
           "@allflows; WACC>−1"
         ],
         [
