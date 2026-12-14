@@ -22,23 +22,23 @@
       ],
       [
         "x = x₀+vt",
-        "@uniform"
+        "@uniform; t₀=0"
       ],
       [
         "v = v₀+at",
-        "@constantacc"
+        "@constantacc; t₀=0"
       ],
       [
         "x = x₀+v₀t+at²/2",
-        "@constantacc"
+        "@constantacc; t₀=0"
       ],
       [
         "v² = v₀²+2a(x−x₀)",
-        "@constantacc"
+        "@constantacc; t₀=0"
       ],
       [
         "Δx = (v₀+v)t/2",
-        "@constantacc"
+        "@constantacc; t₀=0"
       ],
       [
         "vₓ = v₀ cos θ",
@@ -108,11 +108,11 @@
         ""
       ],
       [
-        "Σp⃗₁ = Σp⃗₂",
+        "J⃗ = ∫F⃗ dt = Δp⃗",
         ""
       ],
       [
-        "Σp⃗_initial = Σp⃗_final",
+        "Σp⃗₁ = Σp⃗₂",
         "@isolated"
       ],
       [
@@ -262,15 +262,15 @@
       ],
       [
         "F₁/A₁ = F₂/A₂",
-        "@ideal"
+        "@ideal; Δh=0"
       ],
       [
         "Q = Av",
-        ""
+        "@uniform; v⊥A"
       ],
       [
         "A₁v₁ = A₂v₂",
-        "@incompressible"
+        "@incompressible; @steady"
       ],
       [
         "p+ρv²/2+ρgh = const",
@@ -278,7 +278,7 @@
       ],
       [
         "v = √(2gh)",
-        "@ideal"
+        "@ideal; p₁=p₂; A₁≫A₂"
       ],
       [
         "γ = F/L",
@@ -329,15 +329,15 @@
       ],
       [
         "P = εσAT⁴",
-        ""
+        "T: K"
       ],
       [
         "P_net = εσA(T⁴−T_env⁴)",
-        ""
+        "T,T_env: K; @blackbody"
       ],
       [
         "λ_max T = b",
-        "@blackbody"
+        "@blackbody; T: K"
       ],
       [
         "ΔU = Q−W",
@@ -368,19 +368,19 @@
       ],
       [
         "p₁V₁ = p₂V₂",
-        "T,n = const"
+        "T,n = const; @idealgas"
       ],
       [
         "V₁/T₁ = V₂/T₂",
-        "p,n = const"
+        "p,n = const; @idealgas"
       ],
       [
         "p₁/T₁ = p₂/T₂",
-        "V,n = const"
+        "V,n = const; @idealgas"
       ],
       [
         "p₁V₁/T₁ = p₂V₂/T₂",
-        "n = const"
+        "n = const; @idealgas"
       ],
       [
         "p = ρRT/M",
@@ -392,7 +392,7 @@
       ],
       [
         "Ē_trans = 3k_BT/2",
-        ""
+        "@idealgas"
       ],
       [
         "v_rms = √(3RT/M)",
@@ -513,8 +513,8 @@
         ""
       ],
       [
-        "f_beat = ",
-        "f₁−f₂|"
+        "f_beat = |f₁−f₂|",
+        ""
       ],
       [
         "v = √(F_T/μ)",
@@ -573,11 +573,11 @@
       ],
       [
         "d sin θ = mλ",
-        "@grating"
+        "@grating; θ_i=0"
       ],
       [
         "y_m ≈ mλL/d",
-        "@smallangle"
+        "@smallangle; @doubleslit"
       ],
       [
         "a sin θ = mλ",
@@ -608,11 +608,11 @@
       ],
       [
         "v_orb = √(GM/r)",
-        "@circular"
+        "@circular; m≪M"
       ],
       [
         "v_esc = √(2GM/r)",
-        ""
+        "m≪M; U(∞)=0"
       ],
       [
         "T² = 4π²a³/[G(M+m)]",
@@ -813,7 +813,7 @@
       ],
       [
         "η_C = 1−T_C/T_H",
-        "@reversible"
+        "@reversible; T_H>T_C>0"
       ],
       [
         "COP_R = Q_C/W",
@@ -847,8 +847,8 @@
     "±",
     [
       [
-        "F = k_e",
-        "q₁q₂|/r²"
+        "F = k_e|q₁q₂|/r²",
+        ""
       ],
       [
         "k_e = 1/(4πε₀)",
@@ -859,16 +859,16 @@
         ""
       ],
       [
-        "E = k_e",
-        "q|/r²"
+        "E = k_e|q|/r²",
+        ""
       ],
       [
         "V = k_eq/r",
-        ""
+        "V(∞)=0"
       ],
       [
         "U = k_eq₁q₂/r",
-        ""
+        "U(∞)=0"
       ],
       [
         "V_B−V_A = −∫ₐᵇE⃗·dr⃗",
@@ -887,11 +887,11 @@
         ""
       ],
       [
-        "E = σ/(2ε₀)",
+        "|E| = |σ|/(2ε₀)",
         "@infiniteplane"
       ],
       [
-        "E = λ/(2πε₀r)",
+        "|E| = |λ|/(2πε₀r)",
         "@infiniteline"
       ],
       [
@@ -922,7 +922,7 @@
         ""
       ],
       [
-        "U_E = CU²/2 = Q²/(2C) = QU/2",
+        "E_C = CU²/2 = Q²/(2C) = QU/2",
         ""
       ],
       [
@@ -961,32 +961,32 @@
         ""
       ],
       [
-        "F = ",
-        "q|vB sin θ"
+        "F = |q|vB sin θ",
+        ""
       ],
       [
         "F⃗ = I l⃗×B⃗",
         "@uniformfield"
       ],
       [
-        "r = mv/(",
-        "q|B)|v⊥B; v≪c"
+        "r = mv/(|q|B)",
+        "v⊥B; v≪c"
       ],
       [
-        "ω_c = ",
-        "q|B/m|v≪c"
+        "ω_c = |q|B/m",
+        "v≪c"
       ],
       [
         "B = μ₀I/(2πr)",
-        "@infinitewire"
+        "@infinitewire; μ=μ₀"
       ],
       [
         "B = μ₀nI",
-        "@longsolenoid"
+        "@longsolenoid; μ=μ₀"
       ],
       [
         "B = μ₀NI/(2R)",
-        "@loopcenter"
+        "@loopcenter; μ=μ₀"
       ],
       [
         "dB⃗ = μ₀I(d l⃗×r̂)/(4πr²)",
@@ -1024,7 +1024,7 @@
         ""
       ],
       [
-        "ℰ = Blv",
+        "|ℰ| = Blv",
         "B⃗⊥v⃗; l⃗∥(v⃗×B⃗)"
       ],
       [
@@ -1036,7 +1036,7 @@
         "L = const"
       ],
       [
-        "U_B = LI²/2",
+        "E_L = LI²/2",
         ""
       ],
       [
@@ -1143,11 +1143,11 @@
       ],
       [
         "Δ = mλ",
-        "@constructive"
+        "@constructive; m∈ℤ"
       ],
       [
         "Δ = (m+½)λ",
-        "@destructive"
+        "@destructive; m∈ℤ"
       ],
       [
         "I = I₁+I₂+2√(I₁I₂) cos φ",
@@ -1159,7 +1159,7 @@
       ],
       [
         "I = I_max (sin β/β)²",
-        "β = πa sin θ/λ"
+        "β = πa sin θ/λ; lim(β→0) sin β/β=1"
       ],
       [
         "θ_min ≈ 1.22λ/D",
@@ -1179,7 +1179,7 @@
       ],
       [
         "Δλ/λ ≈ v_r/c",
-        "v_r≪c"
+        "|v_r|≪c"
       ],
       [
         "f_obs = f(v+v_o)/(v−v_s)",
@@ -1253,23 +1253,23 @@
     [
       [
         "γ = 1/√(1−v²/c²)",
-        ""
+        "|v|<c"
       ],
       [
         "Δt = γΔτ",
-        ""
+        "Δx′=0"
       ],
       [
         "L = L₀/γ",
-        ""
+        "Δt=0"
       ],
       [
         "x′ = γ(x−vt)",
-        ""
+        "|v|<c"
       ],
       [
         "t′ = γ(t−vx/c²)",
-        ""
+        "|v|<c"
       ],
       [
         "u′ = (u−v)/(1−uv/c²)",
@@ -1316,19 +1316,19 @@
     [
       [
         "E = hf",
-        ""
+        "@photon"
       ],
       [
         "p = h/λ",
-        ""
+        "@photon"
       ],
       [
         "λ = h/p",
-        ""
+        "p>0"
       ],
       [
         "E_k,max = hf−Φ",
-        ""
+        "hf≥Φ"
       ],
       [
         "hf₀ = Φ",
@@ -1348,15 +1348,15 @@
       ],
       [
         "−ℏ²∇²ψ/(2m)+Vψ = Eψ",
-        "@stationary"
+        "@stationary; @nonrelativistic"
       ],
       [
-        "∫",
-        "ψ|² dV = 1"
+        "∫|ψ|² dV = 1",
+        ""
       ],
       [
-        "P = ∫_Ω",
-        "ψ|² dV"
+        "P = ∫_Ω|ψ|² dV",
+        ""
       ],
       [
         "⟨A⟩ = ∫ψ*Âψ dV",
@@ -1465,7 +1465,7 @@
         ""
       ],
       [
-        "E_b/A",
+        "ε_b = E_b/A",
         ""
       ],
       [
@@ -1482,7 +1482,7 @@
       ],
       [
         "H = w_R D",
-        ""
+        "@radiation"
       ],
       [
         "A_specific = λN/m",
@@ -1497,7 +1497,7 @@
     [
       [
         "S = k_B ln Ω",
-        ""
+        "@microcanonical"
       ],
       [
         "S = −k_BΣpᵢ ln pᵢ",
@@ -1505,19 +1505,19 @@
       ],
       [
         "Z = Σe^(−βEᵢ)",
-        "β=1/(k_BT)"
+        "@canonical; β=1/(k_BT)"
       ],
       [
         "pᵢ = e^(−βEᵢ)/Z",
-        ""
+        "@canonical; β=1/(k_BT)"
       ],
       [
         "F = −k_BT ln Z",
-        ""
+        "@canonical; β=1/(k_BT)"
       ],
       [
         "U = −∂ln Z/∂β",
-        ""
+        "@canonical; β=1/(k_BT)"
       ],
       [
         "C_V = (∂U/∂T)_V",
@@ -1567,7 +1567,7 @@
         ""
       ],
       [
-        "σ = neμ_e+peμ_h",
+        "σ = e(nμ_e+pμ_h)",
         "@semiconductor"
       ],
       [
@@ -1596,11 +1596,11 @@
       ],
       [
         "k_F = (3π²n)^(1/3)",
-        "@freeelectron"
+        "@freeelectron; ℝ³"
       ],
       [
         "E_F = ℏ²k_F²/(2m)",
-        "@freeelectron"
+        "@freeelectron; ℝ³"
       ]
     ]
   ],
@@ -1682,11 +1682,11 @@
       ],
       [
         "ρ_c = 3H²/(8πG)",
-        ""
+        "@cosmology"
       ],
       [
         "H² = 8πGρ/3−kc²/a²+Λc²/3",
-        ""
+        "@cosmology"
       ],
       [
         "d = 1/p",
@@ -1713,7 +1713,7 @@
       ],
       [
         "e = 1.602176634×10⁻¹⁹ C",
-        ""
+        "@chargeabs"
       ],
       [
         "k_B = 1.380649×10⁻²³ J/K",
