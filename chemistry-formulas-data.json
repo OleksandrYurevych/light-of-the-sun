@@ -26,7 +26,7 @@
       ],
       [
         "M = ΣνᵢMᵢ",
-        ""
+        "νᵢ>0"
       ],
       [
         "N_A = 6.02214076×10²³ mol⁻¹",
@@ -89,7 +89,7 @@
       ],
       [
         "m_atom = M/N_A",
-        ""
+        "M: kg/mol"
       ],
       [
         "mᵤ ≈ 1.66054×10⁻²⁷ kg",
@@ -175,11 +175,11 @@
       ],
       [
         "nᵢ = nᵢ,₀+νᵢξ",
-        ""
+        "νᵢ<0 ∨ νᵢ>0"
       ],
       [
         "ξ_max = min(nᵢ,₀/|νᵢ|)",
-        "νᵢ<0"
+        "νᵢ<0; ξ≥0"
       ],
       [
         "|Δn_A|/|ν_A| = |Δn_B|/|ν_B|",
@@ -202,8 +202,8 @@
         ""
       ],
       [
-        "E_atom% = 100ν_P M_P/Σ|νᵢ|Mᵢ",
-        "νᵢ<0"
+        "E_atom% = 100ν_P M_P/Σᵢ|νᵢ|Mᵢ",
+        "Σᵢ: νᵢ<0; ν_P>0"
       ]
     ]
   ],
@@ -258,7 +258,7 @@
       ],
       [
         "r₁/r₂ = √(M₂/M₁)",
-        "T=const; @ideal"
+        "T=const; @idealgas"
       ]
     ]
   ],
@@ -293,7 +293,7 @@
       ],
       [
         "c = ρw/M",
-        ""
+        "ρ: g/L; M: g/mol"
       ],
       [
         "c₁V₁ = c₂V₂",
@@ -301,7 +301,7 @@
       ],
       [
         "c_mix = ΣcᵢVᵢ/V_final",
-        ""
+        "n_final=Σnᵢ"
       ],
       [
         "w_mix = Σwᵢmᵢ/Σmᵢ",
@@ -309,7 +309,7 @@
       ],
       [
         "S = 100m_solute/m_solvent",
-        ""
+        "S: g/100 g"
       ],
       [
         "c_eq = |z|c",
@@ -376,7 +376,7 @@
       ],
       [
         "K_aK_b = K_w",
-        "HA/A⁻"
+        "HA/A⁻; T=const"
       ],
       [
         "pK_a = −log₁₀K_a",
@@ -391,103 +391,103 @@
     [
       [
         "H₂O",
-        ""
+        "@water"
       ],
       [
         "CO₂",
-        ""
+        "@carbondioxide"
       ],
       [
         "NaCl",
-        ""
+        "@sodiumchloride"
       ],
       [
         "KCl",
-        ""
+        "@potassiumchloride"
       ],
       [
         "CaCO₃",
-        ""
+        "@calciumcarbonate"
       ],
       [
         "NaHCO₃",
-        ""
+        "@sodiumbicarbonate"
       ],
       [
         "MgO",
-        ""
+        "@magnesiumoxide"
       ],
       [
         "CaO",
-        ""
+        "@calciumoxide"
       ],
       [
         "SiO₂",
-        ""
+        "@silicondioxide"
       ],
       [
         "Al₂O₃",
-        ""
+        "@aluminiumoxide"
       ],
       [
         "Fe₂O₃",
-        ""
+        "@ironoxide"
       ],
       [
         "Fe₃O₄",
-        ""
+        "@magnetite"
       ],
       [
         "CaSO₄·2H₂O",
-        ""
+        "@gypsum"
       ],
       [
         "Na₂CO₃",
-        ""
+        "@sodiumcarbonate"
       ],
       [
         "MgSO₄",
-        ""
+        "@magnesiumsulfate"
       ],
       [
         "Ca(OH)₂",
-        ""
+        "@calciumhydroxide"
       ],
       [
         "NaOH",
-        ""
+        "@sodiumhydroxide"
       ],
       [
         "KOH",
-        ""
+        "@potassiumhydroxide"
       ],
       [
         "HCl",
-        ""
+        "@hydrogenchloride"
       ],
       [
         "H₂SO₄",
-        ""
+        "@sulfuricacid"
       ],
       [
         "H₃PO₄",
-        ""
+        "@phosphoricacid"
       ],
       [
         "NH₃",
-        ""
+        "@ammonia"
       ],
       [
         "NH₄Cl",
-        ""
+        "@ammoniumchloride"
       ],
       [
         "Na₂HPO₄",
-        ""
+        "@disodiumphosphate"
       ],
       [
         "KH₂PO₄",
-        ""
+        "@potassiumphosphate"
       ]
     ]
   ],
@@ -518,7 +518,7 @@
       ],
       [
         "CₙH₂ₙO",
-        "n≥2; @aldehyde"
+        "n≥1; @aldehyde"
       ],
       [
         "CₙH₂ₙO₂",
@@ -526,47 +526,47 @@
       ],
       [
         "R−OH",
-        ""
+        "R: CₙH₂ₙ₊₁"
       ],
       [
         "R−O−R′",
-        ""
+        "@ether"
       ],
       [
         "R−CHO",
-        ""
+        "R: H, CₙH₂ₙ₊₁"
       ],
       [
         "R−CO−R′",
-        ""
+        "@ketone"
       ],
       [
         "R−COOH",
-        ""
+        "R: H, CₙH₂ₙ₊₁"
       ],
       [
         "R−COO−R′",
-        ""
+        "@ester"
       ],
       [
         "R−NH₂",
-        ""
+        "@amine"
       ],
       [
         "R−CONH₂",
-        ""
+        "@amide"
       ],
       [
         "R−SH",
-        ""
+        "@thiol"
       ],
       [
         "R−X",
-        ""
+        "@halide"
       ],
       [
         "DBE = (2C+2+N−H−X)/2",
-        "@closedShell"
+        "@closedshell"
       ]
     ]
   ],
@@ -613,7 +613,7 @@
       ],
       [
         "E_n ≈ −13.6 Z²/n² eV",
-        "@hydrogenlike"
+        "@hydrogenlike; @approx"
       ],
       [
         "1/λ = R_H(1/n_f²−1/n_i²)",
@@ -664,7 +664,7 @@
       ],
       [
         "q_p = ΔH",
-        "p=const; w=−p_extΔV"
+        "p=p_ext=const; w=−p_extΔV"
       ],
       [
         "q_V = ΔU",
@@ -711,11 +711,11 @@
       ],
       [
         "Q < K ⇒ dξ>0",
-        ""
+        "T,p=const"
       ],
       [
         "Q > K ⇒ dξ<0",
-        ""
+        "T,p=const"
       ],
       [
         "K_reverse = 1/K",
@@ -739,15 +739,15 @@
       ],
       [
         "aᵢ = γᵢcᵢ/c°",
-        ""
+        "c°=1 mol/L"
       ],
       [
         "aᵢ = pᵢ/p°",
         "@idealgas"
       ],
       [
-        "aᵢ ≈ 1",
-        "@purephase"
+        "aᵢ = 1",
+        "@purephase; p=p°"
       ]
     ]
   ],
@@ -841,7 +841,7 @@
       ],
       [
         "K_sp ≈ (m s/c°)^m(n s/c°)^n",
-        "AₘBₙ; @ideal"
+        "AₘBₙ ⇌ mA^(n+) + nB^(m−); @ideal"
       ],
       [
         "c_A ≈ K_sp(c°)²/c_B",
@@ -876,7 +876,7 @@
       ],
       [
         "m+n",
-        ""
+        "@order"
       ],
       [
         "c_A = c_A,₀−kt",
@@ -924,7 +924,7 @@
       ],
       [
         "K = k_f/k_r",
-        "A ⇌ B; @ideal"
+        "A ⇌ B; @ideal; r_f=k_f c_A; r_r=k_r c_B"
       ]
     ]
   ],
@@ -950,7 +950,7 @@
         ""
       ],
       [
-        "OS(F) = −1",
+        "OS(F⁻) = −1",
         ""
       ],
       [
@@ -1014,7 +1014,7 @@
       ],
       [
         "E=0",
-        "Q=K"
+        "n>0; @equilibrium"
       ],
       [
         "Q = It",
@@ -1034,7 +1034,7 @@
       ],
       [
         "κ = G l/A",
-        ""
+        "l: m; A: m²"
       ],
       [
         "Λ_m = κ/c",
@@ -1100,7 +1100,7 @@
     [
       [
         "c_A V_A/|ν_A| = c_B V_B/|ν_B|",
-        ""
+        "|ν_A|,|ν_B|>0"
       ],
       [
         "m_A = m_P (M_A|ν_A|)/(M_P|ν_P|)",
@@ -1152,11 +1152,11 @@
       ],
       [
         "LOD ≈ 3σ/m",
-        ""
+        "σ>0; m>0"
       ],
       [
         "LOQ ≈ 10σ/m",
-        ""
+        "σ>0; m>0"
       ]
     ]
   ],
@@ -1250,7 +1250,7 @@
     [
       [
         "F = C−P+2",
-        ""
+        "C,P≥1; @equilibrium"
       ],
       [
         "μᵢ^α = μᵢ^β",
@@ -1262,11 +1262,11 @@
       ],
       [
         "d ln p_sat/dT ≈ ΔH_vap/(RT²)",
-        "@idealgas"
+        "V_g≫V_l; @idealgas"
       ],
       [
         "ln(p₂/p₁) ≈ −ΔH_vap(1/T₂−1/T₁)/R",
-        "ΔH_vap=const; @idealgas"
+        "ΔH_vap=const; V_g≫V_l; @idealgas"
       ],
       [
         "p_total = Σxᵢpᵢ*",
@@ -1278,7 +1278,7 @@
       ],
       [
         "f_β = (z−x)/(y−x)",
-        "y≠x"
+        "y≠x; 0≤f_β≤1"
       ],
       [
         "Z = pV_m/(RT)",
@@ -1286,7 +1286,7 @@
       ],
       [
         "p = RT/(V_m−b)−a/V_m²",
-        ""
+        "V_m>b"
       ],
       [
         "Z = 1+B(T)/V_m+C(T)/V_m²+…",
@@ -1312,7 +1312,7 @@
         "@dilute"
       ],
       [
-        "log₁₀γᵢ ≈ −Azᵢ²√I_m/(1+Baᵢ√I_m)",
+        "log₁₀γᵢ ≈ −Azᵢ²√I_m/(1+Bdᵢ√I_m)",
         "@dilute"
       ],
       [
@@ -1498,7 +1498,7 @@
       ],
       [
         "h = 2γ cos θ/(ρgr)",
-        ""
+        "r>0; @equilibrium"
       ],
       [
         "Γ = −(1/RT)dγ/d ln a",
@@ -1541,7 +1541,7 @@
       ],
       [
         "v = V_max[S]/(αK_M+α′[S])",
-        ""
+        "α=1+[I]/K_i; α′=1+[I]/K_i′"
       ],
       [
         "θ = [L]/(K_d+[L])",
@@ -1553,11 +1553,11 @@
       ],
       [
         "θ = [L]^n/(K_d^n+[L]^n)",
-        ""
+        "n>0; K_d>0"
       ],
       [
         "ΔG_bind° = RT ln(K_d/c°)",
-        ""
+        "K_d: mol/L"
       ],
       [
         "pH = pK_a+log₁₀(a_A⁻/a_HA)",
@@ -1677,7 +1677,7 @@
     "≡",
     [
       [
-        "R = 8.31446261815324 J/(mol·K)",
+        "R ≈ 8.31446261815324 J/(mol·K)",
         ""
       ],
       [
