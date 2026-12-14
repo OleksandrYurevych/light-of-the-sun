@@ -38,7 +38,7 @@ function round(a,b,minus=false){const r=Math.ceil(b/100)*100,e=r-b;return pack(a
 export const lessons=[
  {group:0,symbol:'5 + 1',example:()=>soroban(27),generate:()=>soroban(n(10,999))},
  {group:0,symbol:'± 5 · ± 10',example:()=>complement(4,3,false,5),extra:()=>complement(12,7,true,10),generate:()=>{const base=n(0,1)?5:10,b=n(1,base-1),sub=!!n(0,1);return complement(sub?n(base,99):n(1,99),b,sub,base)}},
- {group:1,symbol:'× 100',example:()=>near100(98,97),generate:()=>near100(n(91,99),n(91,99))},
+ {group:1,symbol:'× ≈ 100',example:()=>near100(98,97),generate:()=>near100(n(91,99),n(91,99))},
  {group:1,symbol:'…5²',example:()=>square5(8),generate:()=>square5(n(1,49))},
  {group:2,symbol:'× 11',example:()=>times11(497),generate:()=>times11(n(12,99999))},
  {group:3,symbol:'+',example:()=>splitAdd(4876,238),generate:()=>splitAdd(n(1000,99999),n(111,999))},
