@@ -61,7 +61,15 @@
     "iodizedsalt": "Iodized salt",
     "water": "Fluoridated drinking water",
     "fortified": "Fortified foods",
-    "salt": "Table salt"
+    "salt": "Table salt",
+    "oxygen": "Oxygen transport",
+    "calciumabs": "Calcium absorption",
+    "fattyfish": "Fatty fish",
+    "fortifiedb12": "Foods fortified with vitamin B12",
+    "fortifiedd": "Foods fortified with vitamin D",
+    "fluoridenote": "Fluoride helps protect teeth against decay.",
+    "all": "All",
+    "back": "Back to tables"
   },
   "uk": {
     "title": "Вітаміни та мінерали",
@@ -125,7 +133,15 @@
     "iodizedsalt": "Йодована сіль",
     "water": "Фторована питна вода",
     "fortified": "Збагачені продукти",
-    "salt": "Кухонна сіль"
+    "salt": "Кухонна сіль",
+    "oxygen": "Перенесення кисню",
+    "calciumabs": "Засвоєння кальцію",
+    "fattyfish": "Жирна риба",
+    "fortifiedb12": "Продукти, збагачені вітаміном B12",
+    "fortifiedd": "Продукти, збагачені вітаміном D",
+    "fluoridenote": "Фторид допомагає захищати зуби від карієсу.",
+    "all": "Усі",
+    "back": "До таблиць"
   },
   "ru": {
     "title": "Витамины и минералы",
@@ -189,7 +205,15 @@
     "iodizedsalt": "Йодированная соль",
     "water": "Фторированная питьевая вода",
     "fortified": "Обогащённые продукты",
-    "salt": "Поваренная соль"
+    "salt": "Поваренная соль",
+    "oxygen": "Перенос кислорода",
+    "calciumabs": "Усвоение кальция",
+    "fattyfish": "Жирная рыба",
+    "fortifiedb12": "Продукты, обогащённые витамином B12",
+    "fortifiedd": "Продукты, обогащённые витамином D",
+    "fluoridenote": "Фторид помогает защищать зубы от кариеса.",
+    "all": "Все",
+    "back": "К таблицам"
   },
   "pl": {
     "title": "Witaminy i minerały",
@@ -253,7 +277,15 @@
     "iodizedsalt": "Sól jodowana",
     "water": "Fluorowana woda pitna",
     "fortified": "Żywność wzbogacana",
-    "salt": "Sól kuchenna"
+    "salt": "Sól kuchenna",
+    "oxygen": "Transport tlenu",
+    "calciumabs": "Wchłanianie wapnia",
+    "fattyfish": "Tłuste ryby",
+    "fortifiedb12": "Żywność wzbogacana w witaminę B12",
+    "fortifiedd": "Żywność wzbogacana w witaminę D",
+    "fluoridenote": "Fluorki pomagają chronić zęby przed próchnicą.",
+    "all": "Wszystkie",
+    "back": "Wróć do tabel"
   },
   "de": {
     "title": "Vitamine und Mineralstoffe",
@@ -317,7 +349,15 @@
     "iodizedsalt": "Jodsalz",
     "water": "Fluoridiertes Trinkwasser",
     "fortified": "Angereicherte Lebensmittel",
-    "salt": "Speisesalz"
+    "salt": "Speisesalz",
+    "oxygen": "Sauerstofftransport",
+    "calciumabs": "Calciumaufnahme",
+    "fattyfish": "Fettreiche Fische",
+    "fortifiedb12": "Mit Vitamin B12 angereicherte Lebensmittel",
+    "fortifiedd": "Mit Vitamin D angereicherte Lebensmittel",
+    "fluoridenote": "Fluorid trägt zum Schutz vor Karies bei.",
+    "all": "Alle",
+    "back": "Zurück zu Tabellen"
   },
   "fr": {
     "title": "Vitamines et minéraux",
@@ -381,7 +421,15 @@
     "iodizedsalt": "Sel iodé",
     "water": "Eau potable fluorée",
     "fortified": "Aliments enrichis",
-    "salt": "Sel de table"
+    "salt": "Sel de table",
+    "oxygen": "Transport de l’oxygène",
+    "calciumabs": "Absorption du calcium",
+    "fattyfish": "Poissons gras",
+    "fortifiedb12": "Aliments enrichis en vitamine B12",
+    "fortifiedd": "Aliments enrichis en vitamine D",
+    "fluoridenote": "Le fluorure aide à protéger les dents contre les caries.",
+    "all": "Tout",
+    "back": "Retour aux tableaux"
   },
   "es": {
     "title": "Vitaminas y minerales",
@@ -445,7 +493,15 @@
     "iodizedsalt": "Sal yodada",
     "water": "Agua potable fluorada",
     "fortified": "Alimentos enriquecidos",
-    "salt": "Sal de mesa"
+    "salt": "Sal de mesa",
+    "oxygen": "Transporte de oxígeno",
+    "calciumabs": "Absorción de calcio",
+    "fattyfish": "Pescados grasos",
+    "fortifiedb12": "Alimentos enriquecidos con vitamina B12",
+    "fortifiedd": "Alimentos enriquecidos con vitamina D",
+    "fluoridenote": "El fluoruro ayuda a proteger los dientes de la caries.",
+    "all": "Todo",
+    "back": "Volver a tablas"
   },
   "it": {
     "title": "Vitamine e minerali",
@@ -509,7 +565,15 @@
     "iodizedsalt": "Sale iodato",
     "water": "Acqua potabile fluorata",
     "fortified": "Alimenti fortificati",
-    "salt": "Sale da cucina"
+    "salt": "Sale da cucina",
+    "oxygen": "Trasporto dell’ossigeno",
+    "calciumabs": "Assorbimento del calcio",
+    "fattyfish": "Pesci grassi",
+    "fortifiedb12": "Alimenti fortificati con vitamina B12",
+    "fortifiedd": "Alimenti fortificati con vitamina D",
+    "fluoridenote": "Il fluoruro aiuta a proteggere i denti dalla carie.",
+    "all": "Tutto",
+    "back": "Torna alle tabelle"
   },
   "pt": {
     "title": "Vitaminas e minerais",
@@ -573,7 +637,15 @@
     "iodizedsalt": "Sal iodado",
     "water": "Água potável fluoretada",
     "fortified": "Alimentos enriquecidos",
-    "salt": "Sal de mesa"
+    "salt": "Sal de mesa",
+    "oxygen": "Transporte de oxigénio",
+    "calciumabs": "Absorção de cálcio",
+    "fattyfish": "Peixe gordo",
+    "fortifiedb12": "Alimentos enriquecidos com vitamina B12",
+    "fortifiedd": "Alimentos enriquecidos com vitamina D",
+    "fluoridenote": "O fluoreto ajuda a proteger os dentes das cáries.",
+    "all": "Tudo",
+    "back": "Voltar às tabelas"
   },
   "nl": {
     "title": "Vitaminen en mineralen",
@@ -637,7 +709,15 @@
     "iodizedsalt": "Gejodeerd zout",
     "water": "Gefluorideerd drinkwater",
     "fortified": "Verrijkte voedingsmiddelen",
-    "salt": "Tafelzout"
+    "salt": "Tafelzout",
+    "oxygen": "Zuurstoftransport",
+    "calciumabs": "Calciumopname",
+    "fattyfish": "Vette vis",
+    "fortifiedb12": "Voedingsmiddelen verrijkt met vitamine B12",
+    "fortifiedd": "Voedingsmiddelen verrijkt met vitamine D",
+    "fluoridenote": "Fluoride helpt tanden tegen tandbederf te beschermen.",
+    "all": "Alles",
+    "back": "Terug naar tabellen"
   },
   "ro": {
     "title": "Vitamine și minerale",
@@ -701,7 +781,15 @@
     "iodizedsalt": "Sare iodată",
     "water": "Apă potabilă fluorurată",
     "fortified": "Alimente fortificate",
-    "salt": "Sare de masă"
+    "salt": "Sare de masă",
+    "oxygen": "Transportul oxigenului",
+    "calciumabs": "Absorbția calciului",
+    "fattyfish": "Pește gras",
+    "fortifiedb12": "Alimente fortificate cu vitamina B12",
+    "fortifiedd": "Alimente fortificate cu vitamina D",
+    "fluoridenote": "Fluorura ajută la protejarea dinților împotriva cariilor.",
+    "all": "Toate",
+    "back": "Înapoi la tabele"
   },
   "cs": {
     "title": "Vitaminy a minerály",
@@ -765,7 +853,15 @@
     "iodizedsalt": "Jodovaná sůl",
     "water": "Fluoridovaná pitná voda",
     "fortified": "Obohacené potraviny",
-    "salt": "Kuchyňská sůl"
+    "salt": "Kuchyňská sůl",
+    "oxygen": "Přenos kyslíku",
+    "calciumabs": "Vstřebávání vápníku",
+    "fattyfish": "Tučné ryby",
+    "fortifiedb12": "Potraviny obohacené vitaminem B12",
+    "fortifiedd": "Potraviny obohacené vitaminem D",
+    "fluoridenote": "Fluorid pomáhá chránit zuby před zubním kazem.",
+    "all": "Vše",
+    "back": "Zpět k tabulkám"
   },
   "sk": {
     "title": "Vitamíny a minerály",
@@ -829,7 +925,15 @@
     "iodizedsalt": "Jódovaná soľ",
     "water": "Fluoridovaná pitná voda",
     "fortified": "Obohatené potraviny",
-    "salt": "Kuchynská soľ"
+    "salt": "Kuchynská soľ",
+    "oxygen": "Prenos kyslíka",
+    "calciumabs": "Vstrebávanie vápnika",
+    "fattyfish": "Tučné ryby",
+    "fortifiedb12": "Potraviny obohatené vitamínom B12",
+    "fortifiedd": "Potraviny obohatené vitamínom D",
+    "fluoridenote": "Fluorid pomáha chrániť zuby pred zubným kazom.",
+    "all": "Všetky",
+    "back": "Späť k tabuľkám"
   },
   "hu": {
     "title": "Vitaminok és ásványi anyagok",
@@ -893,7 +997,15 @@
     "iodizedsalt": "Jódozott só",
     "water": "Fluoridozott ivóvíz",
     "fortified": "Dúsított élelmiszerek",
-    "salt": "Konyhasó"
+    "salt": "Konyhasó",
+    "oxygen": "Oxigénszállítás",
+    "calciumabs": "Kalcium felszívódása",
+    "fattyfish": "Zsíros halak",
+    "fortifiedb12": "B12-vitaminnal dúsított élelmiszerek",
+    "fortifiedd": "D-vitaminnal dúsított élelmiszerek",
+    "fluoridenote": "A fluorid segít megvédeni a fogakat a szuvasodástól.",
+    "all": "Mind",
+    "back": "Vissza a táblázatokhoz"
   },
   "bg": {
     "title": "Витамини и минерали",
@@ -957,7 +1069,15 @@
     "iodizedsalt": "Йодирана сол",
     "water": "Флуорирана питейна вода",
     "fortified": "Обогатени храни",
-    "salt": "Готварска сол"
+    "salt": "Готварска сол",
+    "oxygen": "Пренос на кислород",
+    "calciumabs": "Усвояване на калций",
+    "fattyfish": "Мазна риба",
+    "fortifiedb12": "Храни, обогатени с витамин B12",
+    "fortifiedd": "Храни, обогатени с витамин D",
+    "fluoridenote": "Флуоридът помага за защита на зъбите от кариес.",
+    "all": "Всички",
+    "back": "Към таблиците"
   },
   "sr": {
     "title": "Vitamini i minerali",
@@ -1021,7 +1141,15 @@
     "iodizedsalt": "Jodirana so",
     "water": "Fluorisana voda za piće",
     "fortified": "Obogaćena hrana",
-    "salt": "Kuhinjska so"
+    "salt": "Kuhinjska so",
+    "oxygen": "Prenos kiseonika",
+    "calciumabs": "Apsorpcija kalcijuma",
+    "fattyfish": "Masna riba",
+    "fortifiedb12": "Hrana obogaćena vitaminom B12",
+    "fortifiedd": "Hrana obogaćena vitaminom D",
+    "fluoridenote": "Fluorid pomaže u zaštiti zuba od karijesa.",
+    "all": "Sve",
+    "back": "Nazad na tabele"
   },
   "hr": {
     "title": "Vitamini i minerali",
@@ -1085,7 +1213,15 @@
     "iodizedsalt": "Jodirana sol",
     "water": "Fluoridirana pitka voda",
     "fortified": "Obogaćena hrana",
-    "salt": "Kuhinjska sol"
+    "salt": "Kuhinjska sol",
+    "oxygen": "Prijenos kisika",
+    "calciumabs": "Apsorpcija kalcija",
+    "fattyfish": "Masna riba",
+    "fortifiedb12": "Hrana obogaćena vitaminom B12",
+    "fortifiedd": "Hrana obogaćena vitaminom D",
+    "fluoridenote": "Fluorid pomaže u zaštiti zuba od karijesa.",
+    "all": "Sve",
+    "back": "Natrag na tablice"
   },
   "sl": {
     "title": "Vitamini in minerali",
@@ -1149,7 +1285,15 @@
     "iodizedsalt": "Jodirana sol",
     "water": "Fluorirana pitna voda",
     "fortified": "Obogatena živila",
-    "salt": "Kuhinjska sol"
+    "salt": "Kuhinjska sol",
+    "oxygen": "Prenos kisika",
+    "calciumabs": "Absorpcija kalcija",
+    "fattyfish": "Mastne ribe",
+    "fortifiedb12": "Živila, obogatena z vitaminom B12",
+    "fortifiedd": "Živila, obogatena z vitaminom D",
+    "fluoridenote": "Fluorid pomaga ščititi zobe pred kariesom.",
+    "all": "Vse",
+    "back": "Nazaj k tabelam"
   },
   "el": {
     "title": "Βιταμίνες και μέταλλα",
@@ -1213,7 +1357,15 @@
     "iodizedsalt": "Ιωδιούχο αλάτι",
     "water": "Φθοριωμένο πόσιμο νερό",
     "fortified": "Εμπλουτισμένα τρόφιμα",
-    "salt": "Επιτραπέζιο αλάτι"
+    "salt": "Επιτραπέζιο αλάτι",
+    "oxygen": "Μεταφορά οξυγόνου",
+    "calciumabs": "Απορρόφηση ασβεστίου",
+    "fattyfish": "Λιπαρά ψάρια",
+    "fortifiedb12": "Τρόφιμα εμπλουτισμένα με βιταμίνη B12",
+    "fortifiedd": "Τρόφιμα εμπλουτισμένα με βιταμίνη D",
+    "fluoridenote": "Το φθόριο βοηθά στην προστασία των δοντιών από την τερηδόνα.",
+    "all": "Όλα",
+    "back": "Πίσω στους πίνακες"
   },
   "tr": {
     "title": "Vitaminler ve mineraller",
@@ -1277,7 +1429,15 @@
     "iodizedsalt": "İyotlu tuz",
     "water": "Florürlü içme suyu",
     "fortified": "Zenginleştirilmiş gıdalar",
-    "salt": "Sofra tuzu"
+    "salt": "Sofra tuzu",
+    "oxygen": "Oksijen taşınması",
+    "calciumabs": "Kalsiyum emilimi",
+    "fattyfish": "Yağlı balıklar",
+    "fortifiedb12": "B12 vitaminiyle zenginleştirilmiş gıdalar",
+    "fortifiedd": "D vitaminiyle zenginleştirilmiş gıdalar",
+    "fluoridenote": "Florür dişleri çürümeye karşı korumaya yardımcı olur.",
+    "all": "Tümü",
+    "back": "Tablolara dön"
   },
   "sv": {
     "title": "Vitaminer och mineraler",
@@ -1341,7 +1501,15 @@
     "iodizedsalt": "Joderat salt",
     "water": "Fluoriderat dricksvatten",
     "fortified": "Berikade livsmedel",
-    "salt": "Bordssalt"
+    "salt": "Bordssalt",
+    "oxygen": "Syretransport",
+    "calciumabs": "Kalciumupptag",
+    "fattyfish": "Fet fisk",
+    "fortifiedb12": "Livsmedel berikade med vitamin B12",
+    "fortifiedd": "Livsmedel berikade med vitamin D",
+    "fluoridenote": "Fluorid hjälper till att skydda tänderna mot karies.",
+    "all": "Alla",
+    "back": "Tillbaka till tabeller"
   },
   "no": {
     "title": "Vitaminer og mineraler",
@@ -1405,7 +1573,15 @@
     "iodizedsalt": "Jodisert salt",
     "water": "Fluoridert drikkevann",
     "fortified": "Berikede matvarer",
-    "salt": "Bordsalt"
+    "salt": "Bordsalt",
+    "oxygen": "Oksygentransport",
+    "calciumabs": "Kalsiumopptak",
+    "fattyfish": "Fet fisk",
+    "fortifiedb12": "Matvarer beriket med vitamin B12",
+    "fortifiedd": "Matvarer beriket med vitamin D",
+    "fluoridenote": "Fluorid bidrar til å beskytte tennene mot karies.",
+    "all": "Alle",
+    "back": "Tilbake til tabeller"
   },
   "da": {
     "title": "Vitaminer og mineraler",
@@ -1469,7 +1645,15 @@
     "iodizedsalt": "Jodberiget salt",
     "water": "Fluorideret drikkevand",
     "fortified": "Berigede fødevarer",
-    "salt": "Bordsalt"
+    "salt": "Bordsalt",
+    "oxygen": "Ilttransport",
+    "calciumabs": "Calciumoptagelse",
+    "fattyfish": "Fed fisk",
+    "fortifiedb12": "Fødevarer beriget med vitamin B12",
+    "fortifiedd": "Fødevarer beriget med vitamin D",
+    "fluoridenote": "Fluorid hjælper med at beskytte tænderne mod caries.",
+    "all": "Alle",
+    "back": "Tilbage til tabeller"
   },
   "fi": {
     "title": "Vitamiinit ja kivennäisaineet",
@@ -1533,7 +1717,15 @@
     "iodizedsalt": "Jodioitu suola",
     "water": "Fluorattu juomavesi",
     "fortified": "Täydennetyt elintarvikkeet",
-    "salt": "Ruokasuola"
+    "salt": "Ruokasuola",
+    "oxygen": "Hapen kuljetus",
+    "calciumabs": "Kalsiumin imeytyminen",
+    "fattyfish": "Rasvainen kala",
+    "fortifiedb12": "B12-vitamiinilla täydennetyt elintarvikkeet",
+    "fortifiedd": "D-vitamiinilla täydennetyt elintarvikkeet",
+    "fluoridenote": "Fluoridi auttaa suojaamaan hampaita reikiintymiseltä.",
+    "all": "Kaikki",
+    "back": "Takaisin taulukoihin"
   },
   "et": {
     "title": "Vitamiinid ja mineraalained",
@@ -1597,7 +1789,15 @@
     "iodizedsalt": "Jodeeritud sool",
     "water": "Fluoritud joogivesi",
     "fortified": "Rikastatud toidud",
-    "salt": "Lauasool"
+    "salt": "Lauasool",
+    "oxygen": "Hapniku transport",
+    "calciumabs": "Kaltsiumi imendumine",
+    "fattyfish": "Rasvane kala",
+    "fortifiedb12": "B12-vitamiiniga rikastatud toidud",
+    "fortifiedd": "D-vitamiiniga rikastatud toidud",
+    "fluoridenote": "Fluoriid aitab kaitsta hambaid kaariese eest.",
+    "all": "Kõik",
+    "back": "Tagasi tabelitesse"
   },
   "lv": {
     "title": "Vitamīni un minerālvielas",
@@ -1661,7 +1861,15 @@
     "iodizedsalt": "Jodēts sāls",
     "water": "Fluorēts dzeramais ūdens",
     "fortified": "Bagātināta pārtika",
-    "salt": "Galda sāls"
+    "salt": "Galda sāls",
+    "oxygen": "Skābekļa transportēšana",
+    "calciumabs": "Kalcija uzsūkšanās",
+    "fattyfish": "Treknas zivis",
+    "fortifiedb12": "Ar B12 vitamīnu bagātināta pārtika",
+    "fortifiedd": "Ar D vitamīnu bagātināta pārtika",
+    "fluoridenote": "Fluorīds palīdz aizsargāt zobus pret kariesu.",
+    "all": "Visas",
+    "back": "Atpakaļ uz tabulām"
   },
   "lt": {
     "title": "Vitaminai ir mineralai",
@@ -1725,7 +1933,15 @@
     "iodizedsalt": "Joduota druska",
     "water": "Fluoriduotas geriamasis vanduo",
     "fortified": "Praturtinti maisto produktai",
-    "salt": "Valgomoji druska"
+    "salt": "Valgomoji druska",
+    "oxygen": "Deguonies pernaša",
+    "calciumabs": "Kalcio įsisavinimas",
+    "fattyfish": "Riebios žuvys",
+    "fortifiedb12": "Vitaminu B12 praturtinti produktai",
+    "fortifiedd": "Vitaminu D praturtinti produktai",
+    "fluoridenote": "Fluoridas padeda apsaugoti dantis nuo ėduonies.",
+    "all": "Visos",
+    "back": "Atgal į lenteles"
   },
   "ka": {
     "title": "ვიტამინები და მინერალები",
@@ -1789,7 +2005,15 @@
     "iodizedsalt": "იოდირებული მარილი",
     "water": "ფტორირებული სასმელი წყალი",
     "fortified": "გამდიდრებული საკვები",
-    "salt": "სუფრის მარილი"
+    "salt": "სუფრის მარილი",
+    "oxygen": "ჟანგბადის გადატანა",
+    "calciumabs": "კალციუმის შეწოვა",
+    "fattyfish": "ცხიმიანი თევზი",
+    "fortifiedb12": "B12 ვიტამინით გამდიდრებული საკვები",
+    "fortifiedd": "D ვიტამინით გამდიდრებული საკვები",
+    "fluoridenote": "ფტორიდი ხელს უწყობს კბილების დაცვას კარიესისგან.",
+    "all": "ყველა",
+    "back": "ცხრილებთან დაბრუნება"
   },
   "hy": {
     "title": "Վիտամիններ և հանքանյութեր",
@@ -1853,7 +2077,15 @@
     "iodizedsalt": "Յոդացված աղ",
     "water": "Ֆտորացված խմելու ջուր",
     "fortified": "Հարստացված մթերք",
-    "salt": "Կերակրի աղ"
+    "salt": "Կերակրի աղ",
+    "oxygen": "Թթվածնի տեղափոխում",
+    "calciumabs": "Կալցիումի ներծծում",
+    "fattyfish": "Յուղոտ ձուկ",
+    "fortifiedb12": "B12 վիտամինով հարստացված մթերք",
+    "fortifiedd": "D վիտամինով հարստացված մթերք",
+    "fluoridenote": "Ֆտորիդն օգնում է պաշտպանել ատամները կարիեսից։",
+    "all": "Բոլորը",
+    "back": "Վերադառնալ աղյուսակներին"
   },
   "az": {
     "title": "Vitaminlər və minerallar",
@@ -1917,7 +2149,15 @@
     "iodizedsalt": "Yodlaşdırılmış duz",
     "water": "Flüorlaşdırılmış içməli su",
     "fortified": "Zənginləşdirilmiş qidalar",
-    "salt": "Xörək duzu"
+    "salt": "Xörək duzu",
+    "oxygen": "Oksigenin daşınması",
+    "calciumabs": "Kalsiumun sorulması",
+    "fattyfish": "Yağlı balıq",
+    "fortifiedb12": "B12 vitamini ilə zənginləşdirilmiş qidalar",
+    "fortifiedd": "D vitamini ilə zənginləşdirilmiş qidalar",
+    "fluoridenote": "Flüorid dişləri kariyesdən qorumağa kömək edir.",
+    "all": "Hamısı",
+    "back": "Cədvəllərə qayıt"
   },
   "kk": {
     "title": "Дәрумендер мен минералдар",
@@ -1981,7 +2221,15 @@
     "iodizedsalt": "Йодталған тұз",
     "water": "Фторланған ауыз су",
     "fortified": "Байытылған тағамдар",
-    "salt": "Ас тұзы"
+    "salt": "Ас тұзы",
+    "oxygen": "Оттегін тасымалдау",
+    "calciumabs": "Кальцийдің сіңуі",
+    "fattyfish": "Майлы балық",
+    "fortifiedb12": "B12 дәруменімен байытылған тағамдар",
+    "fortifiedd": "D дәруменімен байытылған тағамдар",
+    "fluoridenote": "Фторид тістерді жегіден қорғауға көмектеседі.",
+    "all": "Барлығы",
+    "back": "Кестелерге оралу"
   },
   "zh": {
     "title": "维生素和矿物质",
@@ -2045,7 +2293,15 @@
     "iodizedsalt": "碘盐",
     "water": "加氟饮用水",
     "fortified": "强化食品",
-    "salt": "食盐"
+    "salt": "食盐",
+    "oxygen": "氧气运输",
+    "calciumabs": "钙吸收",
+    "fattyfish": "富含脂肪的鱼类",
+    "fortifiedb12": "维生素B12强化食品",
+    "fortifiedd": "维生素D强化食品",
+    "fluoridenote": "氟化物有助于预防龋齿。",
+    "all": "全部",
+    "back": "返回表格"
   },
   "ja": {
     "title": "ビタミンとミネラル",
@@ -2109,7 +2365,15 @@
     "iodizedsalt": "ヨウ素添加塩",
     "water": "フッ化物添加飲料水",
     "fortified": "栄養強化食品",
-    "salt": "食塩"
+    "salt": "食塩",
+    "oxygen": "酸素の運搬",
+    "calciumabs": "カルシウムの吸収",
+    "fattyfish": "脂の多い魚",
+    "fortifiedb12": "ビタミンB12強化食品",
+    "fortifiedd": "ビタミンD強化食品",
+    "fluoridenote": "フッ化物は虫歯の予防に役立ちます。",
+    "all": "すべて",
+    "back": "表に戻る"
   },
   "ko": {
     "title": "비타민과 무기질",
@@ -2173,7 +2437,15 @@
     "iodizedsalt": "요오드 첨가 소금",
     "water": "불소 첨가 식수",
     "fortified": "영양 강화 식품",
-    "salt": "식염"
+    "salt": "식염",
+    "oxygen": "산소 운반",
+    "calciumabs": "칼슘 흡수",
+    "fattyfish": "지방이 많은 생선",
+    "fortifiedb12": "비타민 B12 강화 식품",
+    "fortifiedd": "비타민 D 강화 식품",
+    "fluoridenote": "플루오린화물은 충치 예방에 도움이 됩니다.",
+    "all": "모두",
+    "back": "표로 돌아가기"
   },
   "ar": {
     "title": "الفيتامينات والمعادن",
@@ -2237,7 +2509,15 @@
     "iodizedsalt": "الملح المدعم باليود",
     "water": "مياه شرب مفلورة",
     "fortified": "الأطعمة المدعمة",
-    "salt": "ملح الطعام"
+    "salt": "ملح الطعام",
+    "oxygen": "نقل الأكسجين",
+    "calciumabs": "امتصاص الكالسيوم",
+    "fattyfish": "الأسماك الدهنية",
+    "fortifiedb12": "أطعمة مدعمة بفيتامين B12",
+    "fortifiedd": "أطعمة مدعمة بفيتامين D",
+    "fluoridenote": "يساعد الفلوريد على حماية الأسنان من التسوس.",
+    "all": "الكل",
+    "back": "العودة إلى الجداول"
   },
   "hi": {
     "title": "विटामिन और खनिज",
@@ -2301,7 +2581,15 @@
     "iodizedsalt": "आयोडीन युक्त नमक",
     "water": "फ्लोराइड युक्त पेयजल",
     "fortified": "पोषक तत्वों से समृद्ध खाद्य",
-    "salt": "खाने का नमक"
+    "salt": "खाने का नमक",
+    "oxygen": "ऑक्सीजन का परिवहन",
+    "calciumabs": "कैल्शियम अवशोषण",
+    "fattyfish": "वसायुक्त मछली",
+    "fortifiedb12": "विटामिन B12 से समृद्ध खाद्य",
+    "fortifiedd": "विटामिन D से समृद्ध खाद्य",
+    "fluoridenote": "फ्लोराइड दाँतों को क्षय से बचाने में मदद करता है।",
+    "all": "सभी",
+    "back": "सारणियों पर लौटें"
   },
   "id": {
     "title": "Vitamin dan mineral",
@@ -2365,7 +2653,15 @@
     "iodizedsalt": "Garam beryodium",
     "water": "Air minum berfluorida",
     "fortified": "Makanan fortifikasi",
-    "salt": "Garam dapur"
+    "salt": "Garam dapur",
+    "oxygen": "Pengangkutan oksigen",
+    "calciumabs": "Penyerapan kalsium",
+    "fattyfish": "Ikan berlemak",
+    "fortifiedb12": "Makanan yang diperkaya vitamin B12",
+    "fortifiedd": "Makanan yang diperkaya vitamin D",
+    "fluoridenote": "Fluorida membantu melindungi gigi dari karies.",
+    "all": "Semua",
+    "back": "Kembali ke tabel"
   },
   "vi": {
     "title": "Vitamin và khoáng chất",
@@ -2429,7 +2725,15 @@
     "iodizedsalt": "Muối iốt",
     "water": "Nước uống bổ sung florua",
     "fortified": "Thực phẩm tăng cường vi chất",
-    "salt": "Muối ăn"
+    "salt": "Muối ăn",
+    "oxygen": "Vận chuyển oxy",
+    "calciumabs": "Hấp thu canxi",
+    "fattyfish": "Cá béo",
+    "fortifiedb12": "Thực phẩm tăng cường vitamin B12",
+    "fortifiedd": "Thực phẩm tăng cường vitamin D",
+    "fluoridenote": "Florua giúp bảo vệ răng khỏi sâu răng.",
+    "all": "Tất cả",
+    "back": "Quay lại các bảng"
   },
   "th": {
     "title": "วิตามินและแร่ธาตุ",
@@ -2493,7 +2797,15 @@
     "iodizedsalt": "เกลือเสริมไอโอดีน",
     "water": "น้ำดื่มเติมฟลูออไรด์",
     "fortified": "อาหารเสริมสารอาหาร",
-    "salt": "เกลือบริโภค"
+    "salt": "เกลือบริโภค",
+    "oxygen": "การขนส่งออกซิเจน",
+    "calciumabs": "การดูดซึมแคลเซียม",
+    "fattyfish": "ปลาที่มีไขมันสูง",
+    "fortifiedb12": "อาหารเสริมวิตามิน B12",
+    "fortifiedd": "อาหารเสริมวิตามิน D",
+    "fluoridenote": "ฟลูออไรด์ช่วยป้องกันฟันผุ",
+    "all": "ทั้งหมด",
+    "back": "กลับไปยังตาราง"
   },
   "ms": {
     "title": "Vitamin dan mineral",
@@ -2557,6 +2869,14 @@
     "iodizedsalt": "Garam beriodin",
     "water": "Air minuman berfluorida",
     "fortified": "Makanan diperkaya",
-    "salt": "Garam meja"
+    "salt": "Garam meja",
+    "oxygen": "Pengangkutan oksigen",
+    "calciumabs": "Penyerapan kalsium",
+    "fattyfish": "Ikan berlemak",
+    "fortifiedb12": "Makanan diperkaya vitamin B12",
+    "fortifiedd": "Makanan diperkaya vitamin D",
+    "fluoridenote": "Fluorida membantu melindungi gigi daripada kerosakan.",
+    "all": "Semua",
+    "back": "Kembali ke jadual"
   }
 }
