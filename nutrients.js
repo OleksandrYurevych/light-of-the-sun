@@ -31,7 +31,7 @@ main.nut-wide #education-tables{padding:clamp(10px,2vw,22px)}
 `;
 const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 export async function mountNutrients(select){
- const [data,locales,common]=await Promise.all(['nutrients-data.json','nutrients-locales.json','chemistry-formulas-locales.json'].map(async file=>{const r=await fetch(new URL(file,import.meta.url));if(!r.ok)throw Error(file);return r.json()}));
+ const [data,locales]=await Promise.all(['nutrients-data.json','nutrients-locales.json'].map(async file=>{const r=await fetch(new URL(file,import.meta.url));if(!r.ok)throw Error(file);return r.json()}));
  const root=document.getElementById('education-tables'),cards=document.getElementById('pt-cards'),card=document.getElementById('nut-card'),view=document.getElementById('nut-view');
  if(!root||!cards||!card||!view)return;
  const style=make('style');style.textContent=css;document.head.append(style);
@@ -40,19 +40,19 @@ export async function mountNutrients(select){
  const head=make('div','nut-head'),title=make('h2'),back=make('button','nut-back');back.type='button';head.append(title,back);
  const filters=make('div','nut-filters'),searchRow=make('div','nut-search'),search=make('input'),count=make('span','nut-count');search.type='search';count.setAttribute('aria-live','polite');searchRow.append(search,count);
  const note=make('p','nut-note'),results=make('div'),source=make('a','nut-source','NIH · Office of Dietary Supplements');source.href='https://ods.od.nih.gov/factsheets/list-VitaminsMinerals/';source.target='_blank';source.rel='noopener noreferrer';view.append(head,filters,searchRow,note,results,source);
- const get=()=>locales[lang]||locales.en,ui=()=>common.ui[lang]||common.ui.en;
+ const get=()=>locales[lang]||locales.en;
  const norm=s=>String(s).toLocaleLowerCase().normalize('NFKC').trim();
- function renderFilters(){const t=get();filters.replaceChildren();for(const key of ['all',...groups]){const b=make('button','nut-filter',key==='all'?ui().all:t[key]);b.type='button';b.setAttribute('aria-pressed',String(key===filter));b.onclick=()=>{filter=key;renderFilters();renderRows()};filters.append(b)}}
+ function renderFilters(){const t=get();filters.replaceChildren();for(const key of ['all',...groups]){const b=make('button','nut-filter',key==='all'?t.all:t[key]);b.type='button';b.setAttribute('aria-pressed',String(key===filter));b.onclick=()=>{filter=key;renderFilters();renderRows()};filters.append(b)}}
  function renderRows(){const t=get(),q=norm(search.value);results.replaceChildren();let hits=0;
  for(const [idx,group] of groups.entries()){if(filter!=='all'&&filter!==group)continue;
  const rows=data.filter(r=>r[0]===group).map(([g,k,s,roles,foods])=>({name:g==='vitamins'?t.vitamin+' '+k:t[k],symbol:s||k,roles:roles.map(x=>t[x]).join(' · '),foods:foods.map(x=>t[x]).join(' · ')})).filter(r=>!q||norm([t[group],r.name,r.symbol,r.roles,r.foods].join(' ')).includes(q));
  if(!rows.length)continue;hits+=rows.length;
- const sec=make('section','nut-group');sec.style.setProperty('--nut-color',colors[idx]);sec.append(make('h3',null,t[group]+' · '+rows.length));
+ const sec=make('div','nut-group');sec.style.setProperty('--nut-color',colors[idx]);sec.append(make('h3',null,t[group]+' · '+rows.length));
  const scroll=make('div','nut-scroll'),table=make('table','nut-table'),thead=make('thead'),tr=make('tr');for(const k of ['nutrient','roles','sources']){const th=make('th',null,t[k]);th.scope='col';tr.append(th)}thead.append(tr);table.append(thead);const tbody=make('tbody');
  for(const r of rows){const row=make('tr'),a=make('td'),b=make('td'),c=make('td');a.append(make('span','nut-bubble',r.symbol),document.createTextNode(r.name));b.append(make('span','nut-mobile-label',t.roles),document.createTextNode(r.roles));c.append(make('span','nut-mobile-label',t.sources),document.createTextNode(r.foods));row.append(a,b,c);tbody.append(row)}
  table.append(tbody);scroll.append(table);sec.append(scroll);results.append(sec);
  }count.textContent=hits+' / '+data.length}
- function render(){lang=select.value;const t=get();title.textContent=t.title;card.querySelector('strong').textContent=t.title;card.querySelector('small').textContent='13 + 14';back.textContent='← '+ui().back;search.placeholder=t.search;search.setAttribute('aria-label',t.search);note.textContent=t.note;renderFilters();renderRows()}
+ function render(){lang=select.value;const t=get();title.textContent=t.title;card.querySelector('strong').textContent=t.title;card.querySelector('small').textContent='13 + 14';back.textContent='← '+t.back;search.placeholder=t.search;search.setAttribute('aria-label',t.search);note.textContent=t.note;renderFilters();renderRows()}
  function layout(){document.querySelector('main').classList.toggle('nut-wide',opened&&!root.hidden)}
  function open(){opened=true;cards.hidden=true;view.hidden=false;layout();render();back.focus({preventScroll:true})}
  function close(){opened=false;view.hidden=true;cards.hidden=false;layout();card.focus({preventScroll:true})}
