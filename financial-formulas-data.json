@@ -1,0 +1,502 @@
+{
+  "chapters": [
+    [
+      "percent",
+      1,
+      "%",
+      [
+        [
+          "p% = p/100",
+          ""
+        ],
+        [
+          "A = P·p/100",
+          "@portion"
+        ],
+        [
+          "p = 100A/P",
+          "P≠0"
+        ],
+        [
+          "P = 100A/p",
+          "p≠0"
+        ],
+        [
+          "FV = PV(1+p/100)",
+          "@increase"
+        ],
+        [
+          "FV = PV(1−p/100)",
+          "@discount"
+        ],
+        [
+          "p = 100(FV/PV−1)",
+          "PV>0"
+        ],
+        [
+          "p = p₂−p₁",
+          "@points"
+        ]
+      ]
+    ],
+    [
+      "simple",
+      1,
+      "I",
+      [
+        [
+          "I = PV·r·t",
+          "@simple"
+        ],
+        [
+          "FV = PV(1+r·t)",
+          "@simple"
+        ],
+        [
+          "PV = FV/(1+r·t)",
+          "1+r·t>0"
+        ],
+        [
+          "r = (FV/PV−1)/t",
+          "PV,t>0"
+        ],
+        [
+          "t = (FV/PV−1)/r",
+          "PV,r>0"
+        ]
+      ]
+    ],
+    [
+      "compound",
+      1,
+      "↗",
+      [
+        [
+          "FV = PV(1+r)ⁿ",
+          "@compound"
+        ],
+        [
+          "PV = FV/(1+r)ⁿ",
+          "r>−1"
+        ],
+        [
+          "I = FV−PV",
+          ""
+        ],
+        [
+          "r = (FV/PV)^(1/n)−1",
+          "PV,FV,n>0"
+        ],
+        [
+          "n = ln(FV/PV)/ln(1+r)",
+          "PV,FV>0; r>−1; r≠0"
+        ],
+        [
+          "FV = PV(1+j/m)^(mt)",
+          "m≥1; 1+j/m>0"
+        ],
+        [
+          "EAR = (1+j/m)^m−1",
+          "m≥1"
+        ],
+        [
+          "j = m[(1+EAR)^(1/m)−1]",
+          "EAR>−1"
+        ],
+        [
+          "FV = PV·e^(r·t)",
+          "@continuous"
+        ],
+        [
+          "PV = FV·e^(−r·t)",
+          "@continuous"
+        ],
+        [
+          "t₂ = ln(2)/ln(1+r)",
+          "r>0"
+        ],
+        [
+          "t₂ ≈ 72/(100r)",
+          "@approx; r>0"
+        ]
+      ]
+    ],
+    [
+      "inflation",
+      1,
+      "π",
+      [
+        [
+          "r_real = (1+r)/(1+π)−1",
+          "π>−1"
+        ],
+        [
+          "r_real ≈ r−π",
+          "@approx; |r|,|π|≪1"
+        ],
+        [
+          "FV_real = FV/(1+π)ⁿ",
+          "π>−1"
+        ],
+        [
+          "π = CPI₁/CPI₀−1",
+          "CPI₀>0"
+        ],
+        [
+          "r_after = r(1−τ)",
+          "@simple; 0≤τ≤1"
+        ]
+      ]
+    ],
+    [
+      "annuities",
+      2,
+      "Σ",
+      [
+        [
+          "FV = A[(1+r)ⁿ−1]/r",
+          "@end; r>0"
+        ],
+        [
+          "PV = A[1−(1+r)^(−n)]/r",
+          "@end; r>0"
+        ],
+        [
+          "FV_due = A[(1+r)ⁿ−1](1+r)/r",
+          "@begin; r>0"
+        ],
+        [
+          "PV_due = A[1−(1+r)^(−n)](1+r)/r",
+          "@begin; r>0"
+        ],
+        [
+          "FV = PV = nA",
+          "r=0"
+        ],
+        [
+          "A = FV·r/[(1+r)ⁿ−1]",
+          "@end; r>0"
+        ],
+        [
+          "PV = A/r",
+          "@perpetuity; r>0"
+        ],
+        [
+          "PV = A₁/(r−g)",
+          "@perpetuity; r>g"
+        ]
+      ]
+    ],
+    [
+      "loans",
+      2,
+      "▤",
+      [
+        [
+          "A = PV·r/[1−(1+r)^(−n)]",
+          "@end; r>0"
+        ],
+        [
+          "A = PV/n",
+          "r=0"
+        ],
+        [
+          "I_k = B_(k−1)·r",
+          ""
+        ],
+        [
+          "P_k = A−I_k",
+          ""
+        ],
+        [
+          "B_k = B_(k−1)−P_k",
+          "B₀=PV"
+        ],
+        [
+          "B_k = PV(1+r)^k−A[(1+r)^k−1]/r",
+          "r>0; 0≤k≤n"
+        ],
+        [
+          "B_k = PV−kA",
+          "r=0"
+        ],
+        [
+          "I_total = nA−PV",
+          "@nofees"
+        ],
+        [
+          "P_k = PV/n",
+          "@equalprincipal"
+        ],
+        [
+          "A_k = PV/n + [PV−(k−1)PV/n]r",
+          "@equalprincipal"
+        ],
+        [
+          "I_total = PV·r(n+1)/2",
+          "@equalprincipal"
+        ],
+        [
+          "n = −ln(1−PV·r/A)/ln(1+r)",
+          "A>PV·r; r>0"
+        ]
+      ]
+    ],
+    [
+      "returns",
+      2,
+      "ROI",
+      [
+        [
+          "R = (P₁−P₀+D)/P₀",
+          "P₀>0"
+        ],
+        [
+          "ROI = (G−C)/C",
+          "C>0"
+        ],
+        [
+          "R_total = ∏(1+R_k)−1",
+          ""
+        ],
+        [
+          "CAGR = (FV/PV)^(1/n)−1",
+          "PV,FV,n>0; @noflows"
+        ],
+        [
+          "R̄ = ΣR_k/n",
+          "n≥1"
+        ],
+        [
+          "R_geo = [∏(1+R_k)]^(1/n)−1",
+          "R_k≥−1"
+        ],
+        [
+          "R_annual = (1+R_period)^m−1",
+          "R_period>−1"
+        ],
+        [
+          "R_net = R_gross−f",
+          "@samebase"
+        ]
+      ]
+    ],
+    [
+      "cashflow",
+      2,
+      "NPV",
+      [
+        [
+          "PV = Σ CF_k/(1+r)^k",
+          "r>−1"
+        ],
+        [
+          "NPV = Σ_(k=0)^n CF_k/(1+r)^k",
+          "CF₀=−PV"
+        ],
+        [
+          "0 = Σ_(k=0)^n CF_k/(1+IRR)^k",
+          "IRR>−1; @multiple"
+        ],
+        [
+          "PI = [Σ_(k=1)^n CF_k/(1+r)^k]/PV",
+          "PV>0; CF₀=−PV"
+        ],
+        [
+          "MIRR = (FV_positive/|PV_negative|)^(1/n)−1",
+          "n>0"
+        ],
+        [
+          "T = PV/CF",
+          "CF>0; @constantflow"
+        ]
+      ]
+    ],
+    [
+      "bonds",
+      3,
+      "B",
+      [
+        [
+          "P = Σ_(k=1)^n C/(1+y)^k + F/(1+y)^n",
+          "@end; y>−1"
+        ],
+        [
+          "P = F/(1+y)^n",
+          "@zerocoupon"
+        ],
+        [
+          "C = F·j/m",
+          "m≥1"
+        ],
+        [
+          "Current yield = mC/P",
+          "P>0"
+        ],
+        [
+          "P = C[1−(1+y)^(−n)]/y + F/(1+y)^n",
+          "y≠0; y>−1"
+        ],
+        [
+          "P = nC+F",
+          "y=0"
+        ],
+        [
+          "D_M = Σ k·CF_k/(1+y)^k / P",
+          "P>0; @periods"
+        ],
+        [
+          "D_mod = D_M/(1+y)",
+          "y>−1"
+        ],
+        [
+          "ΔP/P ≈ −D_mod·Δy",
+          "@approx"
+        ]
+      ]
+    ],
+    [
+      "stocks",
+      3,
+      "D",
+      [
+        [
+          "P₀ = D₁/(r−g)",
+          "r>g; @perpetuity"
+        ],
+        [
+          "P₀ = D/r",
+          "r>0; @perpetuity"
+        ],
+        [
+          "P₀ = Σ_(k=1)^n D_k/(1+r)^k + P_n/(1+r)^n",
+          "r>−1"
+        ],
+        [
+          "Dividend yield = D_year/P₀",
+          "P₀>0"
+        ],
+        [
+          "EPS = (NI−PD)/S",
+          "S>0"
+        ],
+        [
+          "P/E = P₀/EPS",
+          "EPS>0"
+        ],
+        [
+          "P/B = P₀/BVPS",
+          "BVPS>0"
+        ]
+      ]
+    ],
+    [
+      "risk",
+      3,
+      "σ",
+      [
+        [
+          "E(R) = Σ p_kR_k",
+          "p_k≥0; Σp_k=1"
+        ],
+        [
+          "Var(R) = Σ p_k[R_k−E(R)]²",
+          ""
+        ],
+        [
+          "σ = √Var(R)",
+          ""
+        ],
+        [
+          "s² = Σ(R_k−R̄)²/(n−1)",
+          "n>1"
+        ],
+        [
+          "E(R_p) = Σ w_iE(R_i)",
+          "Σw_i=1"
+        ],
+        [
+          "σ_p² = w₁²σ₁²+w₂²σ₂²+2w₁w₂ρσ₁σ₂",
+          "w₁+w₂=1"
+        ],
+        [
+          "σ_p² = Σ_i Σ_j w_iw_j Cov(R_i,R_j)",
+          ""
+        ],
+        [
+          "ρ = Cov(R₁,R₂)/(σ₁σ₂)",
+          "σ₁σ₂>0"
+        ],
+        [
+          "β = Cov(R_i,R_m)/Var(R_m)",
+          "Var(R_m)>0"
+        ],
+        [
+          "E(R_i) = r_f+β_i[E(R_m)−r_f]",
+          "CAPM"
+        ],
+        [
+          "Sharpe = E(R_p−r_f)/σ(R_p−r_f)",
+          "σ(R_p−r_f)>0"
+        ]
+      ]
+    ],
+    [
+      "capital",
+      3,
+      "W",
+      [
+        [
+          "WACC = w_Er_E+w_Dr_D(1−τ)",
+          "w_E+w_D=1"
+        ],
+        [
+          "w_E = E/(E+D)",
+          "E+D>0"
+        ],
+        [
+          "w_D = D/(E+D)",
+          "E+D>0"
+        ],
+        [
+          "r_E = r_f+β[E(R_m)−r_f]",
+          "CAPM"
+        ],
+        [
+          "r_D,after = r_D(1−τ)",
+          "0≤τ≤1"
+        ],
+        [
+          "EV = Σ FCFF_k/(1+WACC)^k",
+          "@allflows; WACC>−1"
+        ],
+        [
+          "TV_n = FCFF_(n+1)/(WACC−g)",
+          "WACC>g"
+        ]
+      ]
+    ]
+  ],
+  "sources": [
+    [
+      "OpenStax · TVM",
+      "https://openstax.org/books/principles-finance-2e/pages/7-2-time-value-of-money-tvm-basics"
+    ],
+    [
+      "OpenStax · Annuities",
+      "https://openstax.org/books/principles-finance-2e/pages/8-2-annuities"
+    ],
+    [
+      "OpenStax · Loans",
+      "https://openstax.org/books/principles-finance-2e/pages/8-3-loan-amortization"
+    ],
+    [
+      "OpenStax · Bonds",
+      "https://openstax.org/books/principles-finance-2e/pages/10-2-bond-valuation"
+    ],
+    [
+      "OpenStax · Risk",
+      "https://openstax.org/books/principles-finance-2e/pages/15-1-risk-and-return-to-an-individual-asset"
+    ]
+  ]
+}
