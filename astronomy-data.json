@@ -1,0 +1,383 @@
+{
+  "planets": [
+    [
+      "mercury",
+      "rocky",
+      4879,
+      0.33,
+      57.9,
+      88
+    ],
+    [
+      "venus",
+      "rocky",
+      12104,
+      4.87,
+      108.2,
+      224.7
+    ],
+    [
+      "earth",
+      "rocky",
+      12756,
+      5.97,
+      149.6,
+      365.2
+    ],
+    [
+      "mars",
+      "rocky",
+      6792,
+      0.642,
+      228,
+      687
+    ],
+    [
+      "jupiter",
+      "gas",
+      142984,
+      1898,
+      778.5,
+      4331
+    ],
+    [
+      "saturn",
+      "gas",
+      120536,
+      568,
+      1432,
+      10747
+    ],
+    [
+      "uranus",
+      "ice",
+      51118,
+      86.8,
+      2867,
+      30589
+    ],
+    [
+      "neptune",
+      "ice",
+      49528,
+      102,
+      4515,
+      59800
+    ]
+  ],
+  "dwarfs": [
+    [
+      "ceres",
+      2.77,
+      4.6
+    ],
+    [
+      "pluto",
+      39.5,
+      247.9
+    ],
+    [
+      "haumea",
+      43.1,
+      284.8
+    ],
+    [
+      "makemake",
+      45.5,
+      307.5
+    ],
+    [
+      "eris",
+      67.8,
+      557.6
+    ]
+  ],
+  "stars": [
+    [
+      "sun",
+      null,
+      "G2 V"
+    ],
+    [
+      "proxima",
+      4.25,
+      "M5.5 V"
+    ],
+    [
+      "sirius",
+      8.6,
+      "A1 V"
+    ],
+    [
+      "barnard",
+      6,
+      "M4 V"
+    ],
+    [
+      "procyon",
+      11.46,
+      "F5 IV–V"
+    ],
+    [
+      "altair",
+      16.73,
+      "A7 V"
+    ],
+    [
+      "vega",
+      25.04,
+      "A0 V"
+    ],
+    [
+      "arcturus",
+      36.72,
+      "K1.5 III"
+    ],
+    [
+      "aldebaran",
+      66.64,
+      "K5 III"
+    ],
+    [
+      "canopus",
+      309,
+      "F0 II"
+    ],
+    [
+      "betelgeuse",
+      498,
+      "M2 I"
+    ],
+    [
+      "rigel",
+      863,
+      "B8 I"
+    ],
+    [
+      "antares",
+      554,
+      "M1.5 I + B2.5 V"
+    ]
+  ],
+  "chapters": [
+    [
+      "units",
+      [
+        [
+          "1 au = 149 597 870 700 m",
+          ""
+        ],
+        [
+          "1 ly = c·(365.25·86400 s)",
+          ""
+        ],
+        [
+          "1 ly ≈ 9.46073×10¹⁵ m",
+          ""
+        ],
+        [
+          "1 pc = (648000/π) au",
+          ""
+        ],
+        [
+          "1 pc ≈ 3.26156 ly",
+          ""
+        ],
+        [
+          "d(pc) = 1/p(″)",
+          "p>0"
+        ],
+        [
+          "θ(rad) ≈ D/d",
+          "@smallangle"
+        ],
+        [
+          "d = c·Δt/2",
+          "@radar"
+        ]
+      ]
+    ],
+    [
+      "orbits",
+      [
+        [
+          "F = GMm/r²",
+          ""
+        ],
+        [
+          "g = GM/r²",
+          ""
+        ],
+        [
+          "v = √(GM/r)",
+          "@circular; m≪M"
+        ],
+        [
+          "vₑ = √(2GM/r)",
+          ""
+        ],
+        [
+          "P² = 4π²a³/[G(M+m)]",
+          "@twobody"
+        ],
+        [
+          "P(yr)² ≈ a(au)³",
+          "M=M☉; m≪M"
+        ],
+        [
+          "v² = G(M+m)(2/r−1/a)",
+          "@twobody"
+        ],
+        [
+          "rₚ = a(1−e)",
+          "0≤e<1"
+        ],
+        [
+          "rₐ = a(1+e)",
+          "0≤e<1"
+        ],
+        [
+          "E = −GMm/(2a)",
+          "@bound"
+        ],
+        [
+          "ρ = 3M/(4πR³)",
+          "@sphere"
+        ],
+        [
+          "T² = 3π/(Gρ)",
+          "@circular; r=R; m≪M"
+        ]
+      ]
+    ],
+    [
+      "radiation",
+      [
+        [
+          "c = λν",
+          "@vacuumwave"
+        ],
+        [
+          "E = hν = hc/λ",
+          "@photon"
+        ],
+        [
+          "λₘₐₓT = b",
+          "@blackbody"
+        ],
+        [
+          "L = 4πR²σT⁴",
+          "@blackbody; @sphere"
+        ],
+        [
+          "F = L/(4πd²)",
+          "@isotropic"
+        ],
+        [
+          "L/L☉ = (R/R☉)²(T/T☉)⁴",
+          "@blackbody"
+        ],
+        [
+          "m₁−m₂ = −2.5 log₁₀(F₁/F₂)",
+          "F₁,F₂>0"
+        ],
+        [
+          "m−M = 5 log₁₀(d/10 pc)",
+          "@noextinction"
+        ],
+        [
+          "m−M = 5 log₁₀(d/10 pc)+A",
+          ""
+        ]
+      ]
+    ],
+    [
+      "cosmology",
+      [
+        [
+          "z = (λobs−λemit)/λemit",
+          ""
+        ],
+        [
+          "v ≈ cz",
+          "|z|≪1; @doppler"
+        ],
+        [
+          "v ≈ H₀d",
+          "@nearby"
+        ],
+        [
+          "tH = 1/H₀",
+          ""
+        ],
+        [
+          "a₀/aemit = 1+z",
+          "@cosmology"
+        ],
+        [
+          "rₛ = 2GM/c²",
+          "@schwarzschild"
+        ],
+        [
+          "E = mc²",
+          ""
+        ],
+        [
+          "ρc = 3H²/(8πG)",
+          "@cosmology"
+        ]
+      ]
+    ],
+    [
+      "optics",
+      [
+        [
+          "θ ≈ 1.22λ/D",
+          "@circularaperture"
+        ],
+        [
+          "A = πD²/4",
+          "@circularaperture"
+        ],
+        [
+          "N = f/D",
+          ""
+        ],
+        [
+          "|M| = fobj/feye",
+          "@telescope"
+        ],
+        [
+          "1/f = 1/do + 1/di",
+          "@thinlens"
+        ]
+      ]
+    ]
+  ],
+  "sources": [
+    [
+      "NASA · Planetary Fact Sheet",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    ],
+    [
+      "NASA · Dwarf Planets",
+      "https://science.nasa.gov/dwarf-planets/"
+    ],
+    [
+      "JPL · Physical Parameters",
+      "https://ssd.jpl.nasa.gov/planets/phys_par.html"
+    ],
+    [
+      "OpenStax · Stars",
+      "https://openstax.org/books/astronomy-2e/pages/j-the-brightest-twenty-stars"
+    ],
+    [
+      "OpenStax · Nearest Stars",
+      "https://openstax.org/books/astronomy-2e/pages/i-the-nearest-stars-brown-dwarfs-and-white-dwarfs"
+    ],
+    [
+      "OpenStax · Astronomy 2e",
+      "https://openstax.org/books/astronomy-2e/pages/1-introduction"
+    ]
+  ]
+}
