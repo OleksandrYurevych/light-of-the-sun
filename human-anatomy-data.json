@@ -1,0 +1,379 @@
+{
+  "groups": {
+    "systems": [
+      [
+        "integumentary",
+        "Systema integumentale",
+        "barrier",
+        "temperature"
+      ],
+      [
+        "skeletal",
+        "Systema skeletale",
+        "support",
+        "protection",
+        "movement",
+        "bloodformation"
+      ],
+      [
+        "muscular",
+        "Systema musculare",
+        "movement",
+        "posture",
+        "heat"
+      ],
+      [
+        "nervous",
+        "Systema nervosum",
+        "control",
+        "signals"
+      ],
+      [
+        "endocrine",
+        "Systema endocrinum",
+        "hormones"
+      ],
+      [
+        "cardiovascular",
+        "Systema cardiovasculare",
+        "circulation"
+      ],
+      [
+        "lymphatic",
+        "Systema lymphaticum",
+        "immunity",
+        "fluidreturn"
+      ],
+      [
+        "respiratory",
+        "Systema respiratorium",
+        "gasexchange"
+      ],
+      [
+        "digestive",
+        "Systema digestorium",
+        "digestion",
+        "absorption"
+      ],
+      [
+        "urinary",
+        "Systema urinarium",
+        "filtration",
+        "fluidbalance"
+      ],
+      [
+        "reproductive",
+        "Systema genitale",
+        "reproduction"
+      ]
+    ],
+    "organs": [
+      [
+        "skin",
+        "Cutis",
+        "barrier",
+        "temperature"
+      ],
+      [
+        "brain",
+        "Encephalon",
+        "control",
+        "signals"
+      ],
+      [
+        "spinalcord",
+        "Medulla spinalis",
+        "signals",
+        "reflexes"
+      ],
+      [
+        "heart",
+        "Cor",
+        "pump"
+      ],
+      [
+        "lungs",
+        "Pulmones",
+        "gasexchange"
+      ],
+      [
+        "trachea",
+        "Trachea",
+        "airflow"
+      ],
+      [
+        "esophagus",
+        "Oesophagus",
+        "foodtransport"
+      ],
+      [
+        "stomach",
+        "Gaster",
+        "digestion"
+      ],
+      [
+        "liver",
+        "Hepar",
+        "metabolism",
+        "bile"
+      ],
+      [
+        "gallbladder",
+        "Vesica biliaris",
+        "bilestorage"
+      ],
+      [
+        "pancreas",
+        "Pancreas",
+        "enzymes",
+        "hormones"
+      ],
+      [
+        "smallintestine",
+        "Intestinum tenue",
+        "digestion",
+        "absorption"
+      ],
+      [
+        "largeintestine",
+        "Intestinum crassum",
+        "waterabsorption"
+      ],
+      [
+        "kidneys",
+        "Renes",
+        "filtration",
+        "fluidbalance"
+      ],
+      [
+        "bladder",
+        "Vesica urinaria",
+        "urinestorage"
+      ],
+      [
+        "spleen",
+        "Splen",
+        "immunity",
+        "bloodfilter"
+      ],
+      [
+        "thyroid",
+        "Glandula thyroidea",
+        "hormones"
+      ],
+      [
+        "pituitary",
+        "Hypophysis",
+        "hormones"
+      ],
+      [
+        "adrenals",
+        "Glandulae suprarenales",
+        "hormones"
+      ],
+      [
+        "ovaries",
+        "Ovaria",
+        "reproduction",
+        "hormones"
+      ],
+      [
+        "testes",
+        "Testes",
+        "reproduction",
+        "hormones"
+      ],
+      [
+        "uterus",
+        "Uterus",
+        "gestation"
+      ]
+    ],
+    "bones": [
+      [
+        "skull",
+        "Cranium",
+        "protection"
+      ],
+      [
+        "mandible",
+        "Mandibula",
+        "chewing"
+      ],
+      [
+        "vertebrae",
+        "Vertebrae",
+        "support",
+        "protection"
+      ],
+      [
+        "ribs",
+        "Costae",
+        "protection",
+        "breathing"
+      ],
+      [
+        "sternum",
+        "Sternum",
+        "protection"
+      ],
+      [
+        "clavicle",
+        "Clavicula",
+        "support",
+        "movement"
+      ],
+      [
+        "scapula",
+        "Scapula",
+        "movement"
+      ],
+      [
+        "humerus",
+        "Humerus",
+        "movement"
+      ],
+      [
+        "radius",
+        "Radius",
+        "movement"
+      ],
+      [
+        "ulna",
+        "Ulna",
+        "movement"
+      ],
+      [
+        "handbones",
+        "Ossa manus",
+        "movement"
+      ],
+      [
+        "pelvis",
+        "Pelvis",
+        "support",
+        "protection"
+      ],
+      [
+        "femur",
+        "Femur",
+        "support",
+        "movement"
+      ],
+      [
+        "patella",
+        "Patella",
+        "movement",
+        "protection"
+      ],
+      [
+        "tibia",
+        "Tibia",
+        "support",
+        "movement"
+      ],
+      [
+        "fibula",
+        "Fibula",
+        "stability"
+      ],
+      [
+        "footbones",
+        "Ossa pedis",
+        "support",
+        "movement"
+      ]
+    ],
+    "muscles": [
+      [
+        "masseter",
+        "M. masseter",
+        "chewing"
+      ],
+      [
+        "sternocleidomastoid",
+        "M. sternocleidomastoideus",
+        "headmovement"
+      ],
+      [
+        "trapezius",
+        "M. trapezius",
+        "shouldermovement"
+      ],
+      [
+        "deltoid",
+        "M. deltoideus",
+        "shouldermovement"
+      ],
+      [
+        "pectoralis",
+        "M. pectoralis major",
+        "armmovement"
+      ],
+      [
+        "biceps",
+        "M. biceps brachii",
+        "elbowflexion"
+      ],
+      [
+        "triceps",
+        "M. triceps brachii",
+        "elbowextension"
+      ],
+      [
+        "latissimus",
+        "M. latissimus dorsi",
+        "armmovement"
+      ],
+      [
+        "rectus",
+        "M. rectus abdominis",
+        "trunkflexion"
+      ],
+      [
+        "diaphragm",
+        "Diaphragma",
+        "breathing"
+      ],
+      [
+        "gluteus",
+        "M. gluteus maximus",
+        "hipextension"
+      ],
+      [
+        "quadriceps",
+        "M. quadriceps femoris",
+        "kneeextension"
+      ],
+      [
+        "hamstrings",
+        "Mm. ischiocrurales",
+        "kneeflexion"
+      ],
+      [
+        "gastrocnemius",
+        "M. gastrocnemius",
+        "plantarflexion"
+      ],
+      [
+        "soleus",
+        "M. soleus",
+        "plantarflexion"
+      ]
+    ]
+  },
+  "sources": [
+    [
+      "OpenStax · Anatomy and Physiology 2e",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-2-structural-organization-of-the-human-body"
+    ],
+    [
+      "OpenStax · Skeleton",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-1-divisions-of-the-skeletal-system"
+    ],
+    [
+      "OpenStax · Muscles",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-chapter-review"
+    ]
+  ]
+}
