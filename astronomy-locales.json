@@ -182,7 +182,12 @@
       "betelgeuse": "Betelgeuse",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Type",
+    "lightyear": "light-year",
+    "astrounit": "astronomical unit",
+    "year": "year",
+    "day": "day"
   },
   "uk": {
     "uniform": "Рівномірний рух або потік",
@@ -367,7 +372,12 @@
       "betelgeuse": "Бетельгейзе",
       "rigel": "Рігель",
       "antares": "Антарес"
-    }
+    },
+    "class": "Тип",
+    "lightyear": "світловий рік",
+    "astrounit": "астрономічна одиниця",
+    "year": "рік",
+    "day": "доба"
   },
   "ru": {
     "uniform": "Равномерное движение или поток",
@@ -552,7 +562,12 @@
       "betelgeuse": "Бетельгейзе",
       "rigel": "Ригель",
       "antares": "Антарес"
-    }
+    },
+    "class": "Тип",
+    "lightyear": "световой год",
+    "astrounit": "астрономическая единица",
+    "year": "год",
+    "day": "сутки"
   },
   "pl": {
     "uniform": "Ruch lub przepływ jednostajny",
@@ -737,7 +752,12 @@
       "betelgeuse": "Betelgeza",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Typ",
+    "lightyear": "rok świetlny",
+    "astrounit": "jednostka astronomiczna",
+    "year": "rok",
+    "day": "doba"
   },
   "de": {
     "uniform": "Gleichförmige Bewegung oder Strömung",
@@ -922,7 +942,12 @@
       "betelgeuse": "Beteigeuze",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Typ",
+    "lightyear": "Lichtjahr",
+    "astrounit": "Astronomische Einheit",
+    "year": "Jahr",
+    "day": "Tag"
   },
   "fr": {
     "uniform": "Mouvement ou écoulement uniforme",
@@ -1107,7 +1132,12 @@
       "betelgeuse": "Bételgeuse",
       "rigel": "Rigel",
       "antares": "Antarès"
-    }
+    },
+    "class": "Type",
+    "lightyear": "année-lumière",
+    "astrounit": "unité astronomique",
+    "year": "année",
+    "day": "jour"
   },
   "es": {
     "uniform": "Movimiento o flujo uniforme",
@@ -1292,7 +1322,12 @@
       "betelgeuse": "Betelgeuse",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Tipo",
+    "lightyear": "año luz",
+    "astrounit": "unidad astronómica",
+    "year": "año",
+    "day": "día"
   },
   "it": {
     "uniform": "Moto o flusso uniforme",
@@ -1477,7 +1512,12 @@
       "betelgeuse": "Betelgeuse",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Tipo",
+    "lightyear": "anno luce",
+    "astrounit": "unità astronomica",
+    "year": "anno",
+    "day": "giorno"
   },
   "pt": {
     "uniform": "Movimento ou escoamento uniforme",
@@ -1662,7 +1702,12 @@
       "betelgeuse": "Betelgeuse",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Tipo",
+    "lightyear": "ano-luz",
+    "astrounit": "unidade astronómica",
+    "year": "ano",
+    "day": "dia"
   },
   "nl": {
     "uniform": "Eenparige beweging of stroming",
@@ -1847,7 +1892,12 @@
       "betelgeuse": "Betelgeuze",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Type",
+    "lightyear": "lichtjaar",
+    "astrounit": "astronomische eenheid",
+    "year": "jaar",
+    "day": "dag"
   },
   "ro": {
     "uniform": "Mișcare sau curgere uniformă",
@@ -2032,7 +2082,12 @@
       "betelgeuse": "Betelgeuse",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Tip",
+    "lightyear": "an-lumină",
+    "astrounit": "unitate astronomică",
+    "year": "an",
+    "day": "zi"
   },
   "cs": {
     "uniform": "Rovnoměrný pohyb nebo proudění",
@@ -2217,7 +2272,12 @@
       "betelgeuse": "Betelgeuse",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Typ",
+    "lightyear": "světelný rok",
+    "astrounit": "astronomická jednotka",
+    "year": "rok",
+    "day": "den"
   },
   "sk": {
     "uniform": "Rovnomerný pohyb alebo prúdenie",
@@ -2402,7 +2462,12 @@
       "betelgeuse": "Betelgeuze",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Typ",
+    "lightyear": "svetelný rok",
+    "astrounit": "astronomická jednotka",
+    "year": "rok",
+    "day": "deň"
   },
   "hu": {
     "uniform": "Egyenletes mozgás vagy áramlás",
@@ -2587,7 +2652,12 @@
       "betelgeuse": "Betelgeuse",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Típus",
+    "lightyear": "fényév",
+    "astrounit": "csillagászati egység",
+    "year": "év",
+    "day": "nap"
   },
   "bg": {
     "uniform": "Равномерно движение или поток",
@@ -2772,7 +2842,12 @@
       "betelgeuse": "Бетелгейзе",
       "rigel": "Ригел",
       "antares": "Антарес"
-    }
+    },
+    "class": "Тип",
+    "lightyear": "светлинна година",
+    "astrounit": "астрономическа единица",
+    "year": "година",
+    "day": "ден"
   },
   "sr": {
     "uniform": "Ravnomerno kretanje ili strujanje",
@@ -2957,7 +3032,12 @@
       "betelgeuse": "Betelgez",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Tip",
+    "lightyear": "svetlosna godina",
+    "astrounit": "astronomska jedinica",
+    "year": "godina",
+    "day": "dan"
   },
   "hr": {
     "uniform": "Jednoliko gibanje ili strujanje",
@@ -3142,7 +3222,12 @@
       "betelgeuse": "Betelgez",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Tip",
+    "lightyear": "svjetlosna godina",
+    "astrounit": "astronomska jedinica",
+    "year": "godina",
+    "day": "dan"
   },
   "sl": {
     "uniform": "Enakomerno gibanje ali tok",
@@ -3327,7 +3412,12 @@
       "betelgeuse": "Betelgeza",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Tip",
+    "lightyear": "svetlobno leto",
+    "astrounit": "astronomska enota",
+    "year": "leto",
+    "day": "dan"
   },
   "el": {
     "uniform": "Ομοιόμορφη κίνηση ή ροή",
@@ -3512,7 +3602,12 @@
       "betelgeuse": "Μπετελγκέζ",
       "rigel": "Ρίγκελ",
       "antares": "Αντάρης"
-    }
+    },
+    "class": "Τύπος",
+    "lightyear": "έτος φωτός",
+    "astrounit": "αστρονομική μονάδα",
+    "year": "έτος",
+    "day": "ημέρα"
   },
   "tr": {
     "uniform": "Düzgün hareket veya akış",
@@ -3697,7 +3792,12 @@
       "betelgeuse": "Betelgeuse",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Tür",
+    "lightyear": "ışık yılı",
+    "astrounit": "astronomik birim",
+    "year": "yıl",
+    "day": "gün"
   },
   "sv": {
     "uniform": "Likformig rörelse eller strömning",
@@ -3882,7 +3982,12 @@
       "betelgeuse": "Betelgeuse",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Typ",
+    "lightyear": "ljusår",
+    "astrounit": "astronomisk enhet",
+    "year": "år",
+    "day": "dygn"
   },
   "no": {
     "uniform": "Jevn bevegelse eller strømning",
@@ -4067,7 +4172,12 @@
       "betelgeuse": "Betelgeuse",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Type",
+    "lightyear": "lysår",
+    "astrounit": "astronomisk enhet",
+    "year": "år",
+    "day": "døgn"
   },
   "da": {
     "uniform": "Jævn bevægelse eller strømning",
@@ -4252,7 +4362,12 @@
       "betelgeuse": "Betelgeuse",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Type",
+    "lightyear": "lysår",
+    "astrounit": "astronomisk enhed",
+    "year": "år",
+    "day": "døgn"
   },
   "fi": {
     "uniform": "Tasainen liike tai virtaus",
@@ -4437,7 +4552,12 @@
       "betelgeuse": "Betelgeuse",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Tyyppi",
+    "lightyear": "valovuosi",
+    "astrounit": "astronominen yksikkö",
+    "year": "vuosi",
+    "day": "vuorokausi"
   },
   "et": {
     "uniform": "Ühtlane liikumine või vool",
@@ -4622,7 +4742,12 @@
       "betelgeuse": "Betelgeuse",
       "rigel": "Riigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Tüüp",
+    "lightyear": "valgusaasta",
+    "astrounit": "astronoomiline ühik",
+    "year": "aasta",
+    "day": "ööpäev"
   },
   "lv": {
     "uniform": "Vienmērīga kustība vai plūsma",
@@ -4807,7 +4932,12 @@
       "betelgeuse": "Betelgeize",
       "rigel": "Rīgels",
       "antares": "Antaress"
-    }
+    },
+    "class": "Tips",
+    "lightyear": "gaismas gads",
+    "astrounit": "astronomiskā vienība",
+    "year": "gads",
+    "day": "diennakts"
   },
   "lt": {
     "uniform": "Tolygus judėjimas arba srautas",
@@ -4992,7 +5122,12 @@
       "betelgeuse": "Betelgeizė",
       "rigel": "Rigelis",
       "antares": "Antaris"
-    }
+    },
+    "class": "Tipas",
+    "lightyear": "šviesmetis",
+    "astrounit": "astronominis vienetas",
+    "year": "metai",
+    "day": "para"
   },
   "ka": {
     "uniform": "თანაბარი მოძრაობა ან დინება",
@@ -5177,7 +5312,12 @@
       "betelgeuse": "ბეტელგეიზე",
       "rigel": "რიგელი",
       "antares": "ანტარესი"
-    }
+    },
+    "class": "ტიპი",
+    "lightyear": "სინათლის წელი",
+    "astrounit": "ასტრონომიული ერთეული",
+    "year": "წელი",
+    "day": "დღე"
   },
   "hy": {
     "uniform": "Հավասարաչափ շարժում կամ հոսք",
@@ -5362,7 +5502,12 @@
       "betelgeuse": "Բետելգեյզե",
       "rigel": "Ռիգել",
       "antares": "Անտարես"
-    }
+    },
+    "class": "Տեսակ",
+    "lightyear": "լուսատարի",
+    "astrounit": "աստղագիտական միավոր",
+    "year": "տարի",
+    "day": "օր"
   },
   "az": {
     "uniform": "Bərabərsürətli hərəkət və ya axın",
@@ -5547,7 +5692,12 @@
       "betelgeuse": "Betelgeyze",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Növ",
+    "lightyear": "işıq ili",
+    "astrounit": "astronomik vahid",
+    "year": "il",
+    "day": "gün"
   },
   "kk": {
     "uniform": "Бірқалыпты қозғалыс немесе ағын",
@@ -5732,7 +5882,12 @@
       "betelgeuse": "Бетельгейзе",
       "rigel": "Ригель",
       "antares": "Антарес"
-    }
+    },
+    "class": "Түрі",
+    "lightyear": "жарық жылы",
+    "astrounit": "астрономиялық бірлік",
+    "year": "жыл",
+    "day": "тәулік"
   },
   "zh": {
     "uniform": "匀速运动或均匀流动",
@@ -5917,7 +6072,12 @@
       "betelgeuse": "参宿四",
       "rigel": "参宿七",
       "antares": "心宿二"
-    }
+    },
+    "class": "类型",
+    "lightyear": "光年",
+    "astrounit": "天文单位",
+    "year": "年",
+    "day": "日"
   },
   "ja": {
     "uniform": "等速運動または一様流",
@@ -6102,7 +6262,12 @@
       "betelgeuse": "ベテルギウス",
       "rigel": "リゲル",
       "antares": "アンタレス"
-    }
+    },
+    "class": "種類",
+    "lightyear": "光年",
+    "astrounit": "天文単位",
+    "year": "年",
+    "day": "日"
   },
   "ko": {
     "uniform": "등속 운동 또는 균일 흐름",
@@ -6287,7 +6452,12 @@
       "betelgeuse": "베텔게우스",
       "rigel": "리겔",
       "antares": "안타레스"
-    }
+    },
+    "class": "유형",
+    "lightyear": "광년",
+    "astrounit": "천문단위",
+    "year": "년",
+    "day": "일"
   },
   "ar": {
     "uniform": "حركة أو جريان منتظم",
@@ -6472,7 +6642,12 @@
       "betelgeuse": "منكب الجوزاء",
       "rigel": "رجل الجبار",
       "antares": "قلب العقرب"
-    }
+    },
+    "class": "النوع",
+    "lightyear": "سنة ضوئية",
+    "astrounit": "وحدة فلكية",
+    "year": "سنة",
+    "day": "يوم"
   },
   "hi": {
     "uniform": "एकसमान गति या प्रवाह",
@@ -6657,7 +6832,12 @@
       "betelgeuse": "बीटलग्यूज़",
       "rigel": "राइजल",
       "antares": "एंटारेस"
-    }
+    },
+    "class": "प्रकार",
+    "lightyear": "प्रकाश वर्ष",
+    "astrounit": "खगोलीय इकाई",
+    "year": "वर्ष",
+    "day": "दिन"
   },
   "id": {
     "uniform": "Gerak atau aliran seragam",
@@ -6842,7 +7022,12 @@
       "betelgeuse": "Betelgeuse",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Jenis",
+    "lightyear": "tahun cahaya",
+    "astrounit": "satuan astronomi",
+    "year": "tahun",
+    "day": "hari"
   },
   "vi": {
     "uniform": "Chuyển động hoặc dòng chảy đều",
@@ -7027,7 +7212,12 @@
       "betelgeuse": "Sâm Tú Tứ",
       "rigel": "Sâm Tú Thất",
       "antares": "Tâm Tú Nhị"
-    }
+    },
+    "class": "Loại",
+    "lightyear": "năm ánh sáng",
+    "astrounit": "đơn vị thiên văn",
+    "year": "năm",
+    "day": "ngày"
   },
   "th": {
     "uniform": "การเคลื่อนที่หรือการไหลสม่ำเสมอ",
@@ -7212,7 +7402,12 @@
       "betelgeuse": "บีเทลจุส",
       "rigel": "ไรเจล",
       "antares": "แอนทาเรส"
-    }
+    },
+    "class": "ประเภท",
+    "lightyear": "ปีแสง",
+    "astrounit": "หน่วยดาราศาสตร์",
+    "year": "ปี",
+    "day": "วัน"
   },
   "ms": {
     "uniform": "Gerakan atau aliran seragam",
@@ -7397,6 +7592,11 @@
       "betelgeuse": "Betelgeuse",
       "rigel": "Rigel",
       "antares": "Antares"
-    }
+    },
+    "class": "Jenis",
+    "lightyear": "tahun cahaya",
+    "astrounit": "unit astronomi",
+    "year": "tahun",
+    "day": "hari"
   }
 }
