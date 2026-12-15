@@ -1,0 +1,1020 @@
+{
+  "chapters": [
+    [
+      "angles",
+      1,
+      "∠",
+      [
+        [
+          "180° = π rad",
+          ""
+        ],
+        [
+          "θ_rad = θ_deg·π/180",
+          ""
+        ],
+        [
+          "θ_deg = θ_rad·180/π",
+          ""
+        ],
+        [
+          "360° = 2π rad",
+          ""
+        ],
+        [
+          "s = Rθ",
+          "θ≥0; @radians"
+        ],
+        [
+          "S = R²θ/2",
+          "0≤θ≤2π; @radians"
+        ],
+        [
+          "θ + φ = π/2",
+          "@complementary"
+        ],
+        [
+          "θ + φ = π",
+          "@supplementary"
+        ]
+      ]
+    ],
+    [
+      "ratios",
+      1,
+      "△",
+      [
+        [
+          "sin α = a/c",
+          "@righttriangle"
+        ],
+        [
+          "cos α = b/c",
+          "@righttriangle"
+        ],
+        [
+          "tan α = a/b",
+          "@righttriangle"
+        ],
+        [
+          "cot α = b/a",
+          "@righttriangle"
+        ],
+        [
+          "sec α = c/b",
+          "@righttriangle"
+        ],
+        [
+          "csc α = c/a",
+          "@righttriangle"
+        ],
+        [
+          "a = c sin α",
+          "@righttriangle"
+        ],
+        [
+          "b = c cos α",
+          "@righttriangle"
+        ],
+        [
+          "a = b tan α",
+          "@righttriangle"
+        ],
+        [
+          "c = √(a²+b²)",
+          "@righttriangle"
+        ],
+        [
+          "(x,y) = (cos θ,sin θ)",
+          "@unitcircle"
+        ],
+        [
+          "x²+y² = 1",
+          "@unitcircle"
+        ],
+        [
+          "x = R cos θ; y = R sin θ",
+          "R>0"
+        ]
+      ]
+    ],
+    [
+      "identities",
+      1,
+      "≡",
+      [
+        [
+          "sin² x + cos² x = 1",
+          ""
+        ],
+        [
+          "tan x = sin x/cos x",
+          "cos x≠0"
+        ],
+        [
+          "cot x = cos x/sin x",
+          "sin x≠0"
+        ],
+        [
+          "sec x = 1/cos x",
+          "cos x≠0"
+        ],
+        [
+          "csc x = 1/sin x",
+          "sin x≠0"
+        ],
+        [
+          "tan x·cot x = 1",
+          "sin x·cos x≠0"
+        ],
+        [
+          "1+tan² x = sec² x",
+          "cos x≠0"
+        ],
+        [
+          "1+cot² x = csc² x",
+          "sin x≠0"
+        ],
+        [
+          "sin² x = 1−cos² x",
+          ""
+        ],
+        [
+          "cos² x = 1−sin² x",
+          ""
+        ],
+        [
+          "sin x = ±√(1−cos² x)",
+          "@sign"
+        ],
+        [
+          "cos x = ±√(1−sin² x)",
+          "@sign"
+        ]
+      ]
+    ],
+    [
+      "periodic",
+      1,
+      "∿",
+      [
+        [
+          "sin(x+2πk) = sin x",
+          "k∈ℤ"
+        ],
+        [
+          "cos(x+2πk) = cos x",
+          "k∈ℤ"
+        ],
+        [
+          "tan(x+πk) = tan x",
+          "k∈ℤ; cos x≠0"
+        ],
+        [
+          "cot(x+πk) = cot x",
+          "k∈ℤ; sin x≠0"
+        ],
+        [
+          "sec(x+2πk) = sec x",
+          "k∈ℤ; cos x≠0"
+        ],
+        [
+          "csc(x+2πk) = csc x",
+          "k∈ℤ; sin x≠0"
+        ],
+        [
+          "sin(−x) = −sin x",
+          "@odd"
+        ],
+        [
+          "cos(−x) = cos x",
+          "@even"
+        ],
+        [
+          "tan(−x) = −tan x",
+          "@odd; cos x≠0"
+        ],
+        [
+          "cot(−x) = −cot x",
+          "@odd; sin x≠0"
+        ],
+        [
+          "sec(−x) = sec x",
+          "@even; cos x≠0"
+        ],
+        [
+          "csc(−x) = −csc x",
+          "@odd; sin x≠0"
+        ],
+        [
+          "y = A sin(Bx+C)+D",
+          "@amplitude: |A|; @period: 2π/|B|; B≠0"
+        ],
+        [
+          "y = A cos(Bx+C)+D",
+          "@amplitude: |A|; @period: 2π/|B|; B≠0"
+        ],
+        [
+          "y = A tan(Bx+C)+D",
+          "@period: π/|B|; B≠0; cos(Bx+C)≠0"
+        ]
+      ]
+    ],
+    [
+      "reduction",
+      2,
+      "↻",
+      [
+        [
+          "sin(π/2−x) = cos x",
+          ""
+        ],
+        [
+          "cos(π/2−x) = sin x",
+          ""
+        ],
+        [
+          "tan(π/2−x) = cot x",
+          "sin x≠0"
+        ],
+        [
+          "cot(π/2−x) = tan x",
+          "cos x≠0"
+        ],
+        [
+          "sin(π/2+x) = cos x",
+          ""
+        ],
+        [
+          "cos(π/2+x) = −sin x",
+          ""
+        ],
+        [
+          "tan(π/2+x) = −cot x",
+          "sin x≠0"
+        ],
+        [
+          "cot(π/2+x) = −tan x",
+          "cos x≠0"
+        ],
+        [
+          "sin(π−x) = sin x",
+          ""
+        ],
+        [
+          "cos(π−x) = −cos x",
+          ""
+        ],
+        [
+          "tan(π−x) = −tan x",
+          "cos x≠0"
+        ],
+        [
+          "cot(π−x) = −cot x",
+          "sin x≠0"
+        ],
+        [
+          "sin(π+x) = −sin x",
+          ""
+        ],
+        [
+          "cos(π+x) = −cos x",
+          ""
+        ],
+        [
+          "sin(2π−x) = −sin x",
+          ""
+        ],
+        [
+          "cos(2π−x) = cos x",
+          ""
+        ]
+      ]
+    ],
+    [
+      "addition",
+      2,
+      "±",
+      [
+        [
+          "sin(x+y) = sin x cos y + cos x sin y",
+          ""
+        ],
+        [
+          "sin(x−y) = sin x cos y − cos x sin y",
+          ""
+        ],
+        [
+          "cos(x+y) = cos x cos y − sin x sin y",
+          ""
+        ],
+        [
+          "cos(x−y) = cos x cos y + sin x sin y",
+          ""
+        ],
+        [
+          "tan(x+y) = (tan x+tan y)/(1−tan x tan y)",
+          "cos x cos y cos(x+y)≠0"
+        ],
+        [
+          "tan(x−y) = (tan x−tan y)/(1+tan x tan y)",
+          "cos x cos y cos(x−y)≠0"
+        ],
+        [
+          "cot(x+y) = (cot x cot y−1)/(cot x+cot y)",
+          "sin x sin y sin(x+y)≠0"
+        ],
+        [
+          "cot(x−y) = (cot x cot y+1)/(cot y−cot x)",
+          "sin x sin y sin(x−y)≠0"
+        ]
+      ]
+    ],
+    [
+      "multiple",
+      2,
+      "2x",
+      [
+        [
+          "sin 2x = 2 sin x cos x",
+          ""
+        ],
+        [
+          "cos 2x = cos² x−sin² x",
+          ""
+        ],
+        [
+          "cos 2x = 1−2sin² x",
+          ""
+        ],
+        [
+          "cos 2x = 2cos² x−1",
+          ""
+        ],
+        [
+          "tan 2x = 2tan x/(1−tan² x)",
+          "cos x cos 2x≠0"
+        ],
+        [
+          "cot 2x = (cot² x−1)/(2cot x)",
+          "sin 2x≠0"
+        ],
+        [
+          "sin 3x = 3sin x−4sin³ x",
+          ""
+        ],
+        [
+          "cos 3x = 4cos³ x−3cos x",
+          ""
+        ],
+        [
+          "tan 3x = (3tan x−tan³ x)/(1−3tan² x)",
+          "cos x cos 3x≠0"
+        ],
+        [
+          "sin 4x = 2sin 2x cos 2x",
+          ""
+        ],
+        [
+          "cos 4x = 2cos² 2x−1",
+          ""
+        ]
+      ]
+    ],
+    [
+      "half",
+      2,
+      "½",
+      [
+        [
+          "sin²(x/2) = (1−cos x)/2",
+          ""
+        ],
+        [
+          "cos²(x/2) = (1+cos x)/2",
+          ""
+        ],
+        [
+          "sin(x/2) = ±√[(1−cos x)/2]",
+          "@sign"
+        ],
+        [
+          "cos(x/2) = ±√[(1+cos x)/2]",
+          "@sign"
+        ],
+        [
+          "tan(x/2) = ±√[(1−cos x)/(1+cos x)]",
+          "@sign; cos(x/2)≠0"
+        ],
+        [
+          "tan(x/2) = sin x/(1+cos x)",
+          "cos(x/2)≠0"
+        ],
+        [
+          "tan(x/2) = (1−cos x)/sin x",
+          "sin x≠0"
+        ],
+        [
+          "sin² x = (1−cos 2x)/2",
+          ""
+        ],
+        [
+          "cos² x = (1+cos 2x)/2",
+          ""
+        ],
+        [
+          "sin³ x = (3sin x−sin 3x)/4",
+          ""
+        ],
+        [
+          "cos³ x = (3cos x+cos 3x)/4",
+          ""
+        ],
+        [
+          "sin⁴ x = (3−4cos 2x+cos 4x)/8",
+          ""
+        ],
+        [
+          "cos⁴ x = (3+4cos 2x+cos 4x)/8",
+          ""
+        ]
+      ]
+    ],
+    [
+      "products",
+      2,
+      "×",
+      [
+        [
+          "sin x sin y = [cos(x−y)−cos(x+y)]/2",
+          ""
+        ],
+        [
+          "cos x cos y = [cos(x−y)+cos(x+y)]/2",
+          ""
+        ],
+        [
+          "sin x cos y = [sin(x+y)+sin(x−y)]/2",
+          ""
+        ],
+        [
+          "cos x sin y = [sin(x+y)−sin(x−y)]/2",
+          ""
+        ],
+        [
+          "sin x+sin y = 2sin[(x+y)/2]cos[(x−y)/2]",
+          ""
+        ],
+        [
+          "sin x−sin y = 2cos[(x+y)/2]sin[(x−y)/2]",
+          ""
+        ],
+        [
+          "cos x+cos y = 2cos[(x+y)/2]cos[(x−y)/2]",
+          ""
+        ],
+        [
+          "cos x−cos y = −2sin[(x+y)/2]sin[(x−y)/2]",
+          ""
+        ],
+        [
+          "tan x+tan y = sin(x+y)/(cos x cos y)",
+          "cos x cos y≠0"
+        ],
+        [
+          "tan x−tan y = sin(x−y)/(cos x cos y)",
+          "cos x cos y≠0"
+        ]
+      ]
+    ],
+    [
+      "inverse",
+      2,
+      "⁻¹",
+      [
+        [
+          "y = arcsin x ⇔ sin y=x",
+          "|x|≤1; −π/2≤y≤π/2"
+        ],
+        [
+          "y = arccos x ⇔ cos y=x",
+          "|x|≤1; 0≤y≤π"
+        ],
+        [
+          "y = arctan x ⇔ tan y=x",
+          "x∈ℝ; −π/2<y<π/2"
+        ],
+        [
+          "y = arccot x ⇔ cot y=x",
+          "x∈ℝ; 0<y<π"
+        ],
+        [
+          "arcsin x+arccos x = π/2",
+          "|x|≤1"
+        ],
+        [
+          "arctan x+arccot x = π/2",
+          "x∈ℝ"
+        ],
+        [
+          "arcsin(−x) = −arcsin x",
+          "|x|≤1"
+        ],
+        [
+          "arccos(−x) = π−arccos x",
+          "|x|≤1"
+        ],
+        [
+          "arctan(−x) = −arctan x",
+          "x∈ℝ"
+        ],
+        [
+          "cos(arcsin x) = √(1−x²)",
+          "|x|≤1"
+        ],
+        [
+          "sin(arccos x) = √(1−x²)",
+          "|x|≤1"
+        ],
+        [
+          "sin(arctan x) = x/√(1+x²)",
+          "x∈ℝ"
+        ],
+        [
+          "cos(arctan x) = 1/√(1+x²)",
+          "x∈ℝ"
+        ]
+      ]
+    ],
+    [
+      "equations",
+      2,
+      "=",
+      [
+        [
+          "sin x = a ⇒ x = (−1)^k arcsin a + kπ",
+          "|a|≤1; k∈ℤ"
+        ],
+        [
+          "cos x = a ⇒ x = ±arccos a + 2πk",
+          "|a|≤1; k∈ℤ"
+        ],
+        [
+          "tan x = a ⇒ x = arctan a + πk",
+          "a∈ℝ; k∈ℤ"
+        ],
+        [
+          "cot x = a ⇒ x = arccot a + πk",
+          "a∈ℝ; k∈ℤ"
+        ],
+        [
+          "sin x = 0 ⇒ x = πk",
+          "k∈ℤ"
+        ],
+        [
+          "cos x = 0 ⇒ x = π/2+πk",
+          "k∈ℤ"
+        ],
+        [
+          "sin x = 1 ⇒ x = π/2+2πk",
+          "k∈ℤ"
+        ],
+        [
+          "sin x = −1 ⇒ x = −π/2+2πk",
+          "k∈ℤ"
+        ],
+        [
+          "cos x = 1 ⇒ x = 2πk",
+          "k∈ℤ"
+        ],
+        [
+          "cos x = −1 ⇒ x = π+2πk",
+          "k∈ℤ"
+        ],
+        [
+          "a sin x+b cos x = R sin(x+φ)",
+          "R=√(a²+b²)>0; cos φ=a/R; sin φ=b/R"
+        ],
+        [
+          "t = tan(x/2)",
+          "x≠π+2πk; k∈ℤ"
+        ],
+        [
+          "sin x = 2t/(1+t²)",
+          "t=tan(x/2)"
+        ],
+        [
+          "cos x = (1−t²)/(1+t²)",
+          "t=tan(x/2)"
+        ],
+        [
+          "tan x = 2t/(1−t²)",
+          "t=tan(x/2); t²≠1"
+        ]
+      ]
+    ],
+    [
+      "triangle",
+      2,
+      "△",
+      [
+        [
+          "A+B+C = π",
+          "@triangle"
+        ],
+        [
+          "a/sin A = b/sin B = c/sin C = 2R",
+          "@triangle"
+        ],
+        [
+          "a² = b²+c²−2bc cos A",
+          "@triangle"
+        ],
+        [
+          "b² = a²+c²−2ac cos B",
+          "@triangle"
+        ],
+        [
+          "c² = a²+b²−2ab cos C",
+          "@triangle"
+        ],
+        [
+          "cos A = (b²+c²−a²)/(2bc)",
+          "@triangle"
+        ],
+        [
+          "S = ab sin C/2",
+          "@triangle"
+        ],
+        [
+          "S = bc sin A/2",
+          "@triangle"
+        ],
+        [
+          "S = ca sin B/2",
+          "@triangle"
+        ],
+        [
+          "tan[(A−B)/2] = (a−b)/(a+b)·cot(C/2)",
+          "@triangle"
+        ],
+        [
+          "sin(A/2) = √[(s−b)(s−c)/(bc)]",
+          "s=(a+b+c)/2"
+        ],
+        [
+          "cos(A/2) = √[s(s−a)/(bc)]",
+          "s=(a+b+c)/2"
+        ],
+        [
+          "tan(A/2) = √[(s−b)(s−c)/(s(s−a))]",
+          "s=(a+b+c)/2"
+        ]
+      ]
+    ],
+    [
+      "calculus",
+      3,
+      "∫",
+      [
+        [
+          "lim_(x→0) sin x/x = 1",
+          "@radians"
+        ],
+        [
+          "lim_(x→0) tan x/x = 1",
+          "@radians"
+        ],
+        [
+          "lim_(x→0) (1−cos x)/x² = 1/2",
+          "@radians"
+        ],
+        [
+          "(sin x)′ = cos x",
+          "@radians"
+        ],
+        [
+          "(cos x)′ = −sin x",
+          "@radians"
+        ],
+        [
+          "(tan x)′ = sec² x",
+          "cos x≠0"
+        ],
+        [
+          "(cot x)′ = −csc² x",
+          "sin x≠0"
+        ],
+        [
+          "(sec x)′ = sec x tan x",
+          "cos x≠0"
+        ],
+        [
+          "(csc x)′ = −csc x cot x",
+          "sin x≠0"
+        ],
+        [
+          "(arcsin x)′ = 1/√(1−x²)",
+          "|x|<1"
+        ],
+        [
+          "(arccos x)′ = −1/√(1−x²)",
+          "|x|<1"
+        ],
+        [
+          "(arctan x)′ = 1/(1+x²)",
+          ""
+        ],
+        [
+          "(arccot x)′ = −1/(1+x²)",
+          ""
+        ],
+        [
+          "∫ sin x dx = −cos x+C",
+          ""
+        ],
+        [
+          "∫ cos x dx = sin x+C",
+          ""
+        ],
+        [
+          "∫ tan x dx = −ln|cos x|+C",
+          "cos x≠0"
+        ],
+        [
+          "∫ cot x dx = ln|sin x|+C",
+          "sin x≠0"
+        ],
+        [
+          "∫ sec² x dx = tan x+C",
+          "cos x≠0"
+        ],
+        [
+          "∫ csc² x dx = −cot x+C",
+          "sin x≠0"
+        ],
+        [
+          "∫ sec x tan x dx = sec x+C",
+          "cos x≠0"
+        ],
+        [
+          "∫ csc x cot x dx = −csc x+C",
+          "sin x≠0"
+        ],
+        [
+          "∫ sec x dx = ln|sec x+tan x|+C",
+          "cos x≠0"
+        ],
+        [
+          "∫ csc x dx = ln|csc x−cot x|+C",
+          "sin x≠0"
+        ],
+        [
+          "∫ sin² x dx = x/2−sin 2x/4+C",
+          ""
+        ],
+        [
+          "∫ cos² x dx = x/2+sin 2x/4+C",
+          ""
+        ]
+      ]
+    ],
+    [
+      "complex",
+      3,
+      "i",
+      [
+        [
+          "e^(ix) = cos x+i sin x",
+          "i²=−1"
+        ],
+        [
+          "cos x = [e^(ix)+e^(−ix)]/2",
+          ""
+        ],
+        [
+          "sin x = [e^(ix)−e^(−ix)]/(2i)",
+          ""
+        ],
+        [
+          "(cos x+i sin x)^n = cos(nx)+i sin(nx)",
+          "n∈ℤ"
+        ],
+        [
+          "z = R(cos θ+i sin θ) = R e^(iθ)",
+          "R>0"
+        ],
+        [
+          "z^n = R^n e^(inθ)",
+          "n∈ℤ"
+        ],
+        [
+          "z_k = R^(1/n)e^[i(θ+2πk)/n]",
+          "n∈ℕ; n≥1; k=0,…,n−1; z_k^n=z"
+        ],
+        [
+          "sin x = Σ_(k=0)^∞ (−1)^k x^(2k+1)/(2k+1)!",
+          "x∈ℝ"
+        ],
+        [
+          "cos x = Σ_(k=0)^∞ (−1)^k x^(2k)/(2k)!",
+          "x∈ℝ"
+        ],
+        [
+          "tan x = x+x³/3+2x⁵/15+17x⁷/315+…",
+          "|x|<π/2"
+        ]
+      ]
+    ]
+  ],
+  "angles": [
+    [
+      0,
+      "0",
+      "0",
+      "1",
+      "0",
+      "—",
+      "1",
+      "—"
+    ],
+    [
+      30,
+      "π/6",
+      "1/2",
+      "√3/2",
+      "√3/3",
+      "√3",
+      "2√3/3",
+      "2"
+    ],
+    [
+      45,
+      "π/4",
+      "√2/2",
+      "√2/2",
+      "1",
+      "1",
+      "√2",
+      "√2"
+    ],
+    [
+      60,
+      "π/3",
+      "√3/2",
+      "1/2",
+      "√3",
+      "√3/3",
+      "2",
+      "2√3/3"
+    ],
+    [
+      90,
+      "π/2",
+      "1",
+      "0",
+      "—",
+      "0",
+      "—",
+      "1"
+    ],
+    [
+      120,
+      "2π/3",
+      "√3/2",
+      "−1/2",
+      "−√3",
+      "−√3/3",
+      "−2",
+      "2√3/3"
+    ],
+    [
+      135,
+      "3π/4",
+      "√2/2",
+      "−√2/2",
+      "−1",
+      "−1",
+      "−√2",
+      "√2"
+    ],
+    [
+      150,
+      "5π/6",
+      "1/2",
+      "−√3/2",
+      "−√3/3",
+      "−√3",
+      "−2√3/3",
+      "2"
+    ],
+    [
+      180,
+      "π",
+      "0",
+      "−1",
+      "0",
+      "—",
+      "−1",
+      "—"
+    ],
+    [
+      210,
+      "7π/6",
+      "−1/2",
+      "−√3/2",
+      "√3/3",
+      "√3",
+      "−2√3/3",
+      "−2"
+    ],
+    [
+      225,
+      "5π/4",
+      "−√2/2",
+      "−√2/2",
+      "1",
+      "1",
+      "−√2",
+      "−√2"
+    ],
+    [
+      240,
+      "4π/3",
+      "−√3/2",
+      "−1/2",
+      "√3",
+      "√3/3",
+      "−2",
+      "−2√3/3"
+    ],
+    [
+      270,
+      "3π/2",
+      "−1",
+      "0",
+      "—",
+      "0",
+      "—",
+      "−1"
+    ],
+    [
+      300,
+      "5π/3",
+      "−√3/2",
+      "1/2",
+      "−√3",
+      "−√3/3",
+      "2",
+      "−2√3/3"
+    ],
+    [
+      315,
+      "7π/4",
+      "−√2/2",
+      "√2/2",
+      "−1",
+      "−1",
+      "√2",
+      "−√2"
+    ],
+    [
+      330,
+      "11π/6",
+      "−1/2",
+      "√3/2",
+      "−√3/3",
+      "−√3",
+      "2√3/3",
+      "−2"
+    ],
+    [
+      360,
+      "2π",
+      "0",
+      "1",
+      "0",
+      "—",
+      "1",
+      "—"
+    ]
+  ],
+  "sources": [
+    [
+      "OpenStax · Precalculus 2e",
+      "https://openstax.org/books/precalculus-2e/pages/a-basic-functions-and-identities"
+    ],
+    [
+      "OpenStax · Trigonometric equations",
+      "https://openstax.org/books/precalculus-2e/pages/7-5-solving-trigonometric-equations"
+    ],
+    [
+      "OpenStax · Derivatives",
+      "https://openstax.org/books/calculus-volume-1/pages/b-table-of-derivatives"
+    ],
+    [
+      "OpenStax · Integrals",
+      "https://openstax.org/books/calculus-volume-1/pages/a-table-of-integrals"
+    ]
+  ]
+}
