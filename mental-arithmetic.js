@@ -1,4 +1,4 @@
-import {locales} from './mental-arithmetic-locales.js?v=40-20261214';
+import {locales} from './mental-arithmetic-locales.js?v=40-20261216-complementary-tens';
 const css=`
 .ma{margin:16px 0 3px;border:1px solid #a48652;border-radius:13px;background:#211b28;color:#f7ead1;text-align:start;overflow-wrap:anywhere}
 .ma summary{cursor:pointer;color:#f4c66d;font-weight:700;padding:12px;list-style-position:inside}
@@ -35,6 +35,7 @@ function splitAdd(a,b){let h=Math.floor(b/100)*100,t=Math.floor(b%100/10)*10,u=b
 function splitMul(a,b){const t=Math.floor(b/10)*10,u=b%10;return pack(a+' × '+b,a*b,[b+' = '+t+' + '+u,a+' × '+t+' = '+a*t,a+' × '+u+' = '+a*u,a*t+' + '+a*u+' = '+a*b])}
 function splitDiv(d,q1,q2){const a=d*q1,b=d*q2;return pack((a+b)+' ÷ '+d,q1+q2,[(a+b)+' = '+a+' + '+b,a+' ÷ '+d+' = '+q1,b+' ÷ '+d+' = '+q2,q1+' + '+q2+' = '+(q1+q2)])}
 function round(a,b,minus=false){const r=Math.ceil(b/100)*100,e=r-b;return pack(a+(minus?' − ':' + ')+b,minus?a-b:a+b,[b+' = '+r+' − '+e,a+(minus?' − ':' + ')+r+' = '+(minus?a-r:a+r),(minus?a-r:a+r)+(minus?' + ':' − ')+e+' = '+(minus?a-b:a+b)])}
+function complementaryTens(a,b,c){const x=10*a+c,y=10*b+c,left=a*b+c,right=c*c;return pack(x+' × '+y,x*y,[a+' + '+b+' = 10',a+' × '+b+' + '+c+' = '+left,c+' × '+c+' = '+String(right).padStart(2,'0'),left+' × 100 + '+right+' = '+x*y,'('+10*a+' + '+c+') × ('+10*b+' + '+c+') = 100 × ('+a+' × '+b+' + '+c+') + '+c+'²'])}
 export const lessons=[
  {group:0,symbol:'5 + 1',example:()=>soroban(27),generate:()=>soroban(n(10,999))},
  {group:0,symbol:'± 5 · ± 10',example:()=>complement(4,3,false,5),extra:()=>complement(12,7,true,10),generate:()=>{const base=n(0,1)?5:10,b=n(1,base-1),sub=!!n(0,1);return complement(sub?n(base,99):n(1,99),b,sub,base)}},
@@ -45,7 +46,8 @@ export const lessons=[
  {group:3,symbol:'×',example:()=>splitMul(47,23),generate:()=>splitMul(n(12,999),n(11,99))},
  {group:3,symbol:'÷',example:()=>splitDiv(8,100,17),generate:()=>splitDiv(n(2,19),n(2,9)*100,n(11,99))},
  {group:4,symbol:'+',example:()=>round(4786,299),generate:()=>round(n(1000,99999),n(2,99)*100-n(1,19))},
- {group:4,symbol:'−',example:()=>round(4786,299,true),generate:()=>{let b=n(2,99)*100-n(1,19);return round(b+n(100,99999),b,true)}}
+ {group:4,symbol:'−',example:()=>round(4786,299,true),generate:()=>{let b=n(2,99)*100-n(1,19);return round(b+n(100,99999),b,true)}},
+ {group:1,symbol:'87 × 27 · a + b = 10',descriptionIndex:23,example:()=>complementaryTens(8,2,7),extra:()=>complementaryTens(7,3,2),generate:()=>{const a=n(1,9);return complementaryTens(a,10-a,n(0,9))}}
 ];
 const make=(tag,cls='',text='')=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;return e};
 function beads(value){const frame=make('div','ma-abacus');frame.setAttribute('aria-hidden','true');for(const d of String(value)){const v=Number(d),rod=make('div','ma-rod'),up=make('div','ma-upper'),beam=make('div','ma-beam'),low=make('div','ma-lower');const b=make('span','ma-bead'+(v>=5?' on':''));b.style.top=v>=5?'30px':'3px';up.append(b);const units=v%5;for(let i=0;i<4;i++){const active=i<units,k=make('span','ma-bead'+(active?' on':''));k.style.top=(active?i*16:(i*16+35))+'px';low.append(k)}rod.append(up,beam,low);frame.append(rod)}return frame}
@@ -63,6 +65,6 @@ export function mountMentalArithmetic(select,view){
  rows.push({i,desc,prTitle,answer,check,next,show,feedback});
  }}
  const refs=make('div','ma-sources');for(const [label,url] of [['Soroban','https://sorobanlearn.space/en/articles/complements-friends-5-10'],['Trachtenberg','https://trachtenberg.app/multiply-by-11-trick'],['Nikhilam','https://vedatopper.com/vedic-maths-base-multiplication-nikhilam']]){const a=make('a','',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';refs.append(a)}body.append(refs);
- function render(){language=select.value;dict=locales[language]||locales.en;root.dir=language==='ar'?'rtl':'ltr';title.textContent='🧠 '+t(0);groups.forEach((s,i)=>s.textContent=['🧮','✦','⚡','➗','±'][i]+' '+t(i+1));for(const r of rows){r.desc.textContent=t(6+r.i);r.prTitle.textContent=t(16);r.check.textContent=t(17);r.next.textContent=t(18);r.show.textContent=t(19);r.answer.placeholder=t(22);r.answer.setAttribute('aria-label',t(22));r.feedback.textContent=''}}
+ function render(){language=select.value;dict=locales[language]||locales.en;root.dir=language==='ar'?'rtl':'ltr';title.textContent='🧠 '+t(0);groups.forEach((s,i)=>s.textContent=['🧮','✦','⚡','➗','±'][i]+' '+t(i+1));for(const r of rows){r.desc.textContent=t(lessons[r.i].descriptionIndex??(6+r.i));r.prTitle.textContent=t(16);r.check.textContent=t(17);r.next.textContent=t(18);r.show.textContent=t(19);r.answer.placeholder=t(22);r.answer.setAttribute('aria-label',t(22));r.feedback.textContent=''}}
  select.addEventListener('change',render);render();
 }
