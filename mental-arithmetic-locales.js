@@ -22,7 +22,8 @@ export const locales={
     "Show solution",
     "Correct!",
     "Try again",
-    "Your answer"
+    "Your answer",
+    "Use this shortcut only when the two-digit factors have identical units c and their tens digits a and b add to 10. Compute a × b + c, then append c² as exactly two digits (e.g. 04)."
   ],
   "uk": [
     "Ментальна арифметика · Швидкий рахунок",
@@ -47,7 +48,8 @@ export const locales={
     "Показати розв’язання",
     "Правильно!",
     "Спробуйте ще",
-    "Ваша відповідь"
+    "Ваша відповідь",
+    "Застосовуйте прийом лише тоді, коли двоцифрові множники мають однакові одиниці c, а їхні цифри десятків a і b у сумі дають 10. Обчисліть a × b + c і допишіть c² рівно двома цифрами (наприклад, 04)."
   ],
   "ru": [
     "Ментальная арифметика · Скоростной счёт",
@@ -72,7 +74,8 @@ export const locales={
     "Показать решение",
     "Правильно!",
     "Попробуйте ещё",
-    "Ваш ответ"
+    "Ваш ответ",
+    "Применяйте приём только когда у двузначных множителей одинаковая цифра единиц c, а цифры десятков a и b в сумме дают 10. Вычислите a × b + c и припишите c² ровно двумя цифрами (например, 04)."
   ],
   "pl": [
     "Arytmetyka mentalna · Szybkie liczenie",
@@ -97,7 +100,8 @@ export const locales={
     "Pokaż rozwiązanie",
     "Dobrze!",
     "Spróbuj ponownie",
-    "Twoja odpowiedź"
+    "Twoja odpowiedź",
+    "Stosuj ten sposób tylko wtedy, gdy dwucyfrowe czynniki mają tę samą cyfrę jedności c, a cyfry dziesiątek a i b sumują się do 10. Oblicz a × b + c i dopisz c² jako dokładnie dwie cyfry (np. 04)."
   ],
   "de": [
     "Kopfrechnen · Schnellrechnen",
@@ -122,7 +126,8 @@ export const locales={
     "Lösung anzeigen",
     "Richtig!",
     "Erneut versuchen",
-    "Deine Antwort"
+    "Deine Antwort",
+    "Nutze den Trick nur bei zweistelligen Faktoren mit gleicher Einerziffer c und Zehnerziffern a und b, deren Summe 10 ist. Berechne a × b + c und hänge c² genau zweistellig an (z. B. 04)."
   ],
   "fr": [
     "Calcul mental · Calcul rapide",
@@ -147,7 +152,8 @@ export const locales={
     "Voir la solution",
     "Correct !",
     "Réessayer",
-    "Ta réponse"
+    "Ta réponse",
+    "Utilisez cette astuce uniquement si les deux facteurs à deux chiffres ont le même chiffre des unités c et si leurs chiffres des dizaines a et b totalisent 10. Calculez a × b + c, puis ajoutez c² à droite sur exactement deux chiffres (ex. 04)."
   ],
   "es": [
     "Cálculo mental · Cálculo rápido",
@@ -172,7 +178,8 @@ export const locales={
     "Mostrar solución",
     "¡Correcto!",
     "Inténtalo de nuevo",
-    "Tu respuesta"
+    "Tu respuesta",
+    "Usa este truco solo si los factores de dos cifras tienen la misma cifra de unidades c y sus decenas a y b suman 10. Calcula a × b + c y añade c² a la derecha con exactamente dos cifras (p. ej., 04)."
   ],
   "it": [
     "Calcolo mentale · Calcolo rapido",
@@ -197,7 +204,8 @@ export const locales={
     "Mostra soluzione",
     "Corretto!",
     "Riprova",
-    "La tua risposta"
+    "La tua risposta",
+    "Usa il trucco solo se i fattori di due cifre hanno la stessa cifra delle unità c e le decine a e b sommano 10. Calcola a × b + c e accoda c² con esattamente due cifre (es. 04)."
   ],
   "pt": [
     "Cálculo mental · Cálculo rápido",
@@ -222,7 +230,8 @@ export const locales={
     "Mostrar solução",
     "Correto!",
     "Tente novamente",
-    "A sua resposta"
+    "A sua resposta",
+    "Use este truque apenas quando os fatores de dois algarismos têm a mesma unidade c e as dezenas a e b somam 10. Calcule a × b + c e acrescente c² à direita com exatamente dois algarismos (ex.: 04)."
   ],
   "nl": [
     "Hoofdrekenen · Snel rekenen",
@@ -247,7 +256,8 @@ export const locales={
     "Toon oplossing",
     "Goed!",
     "Probeer opnieuw",
-    "Jouw antwoord"
+    "Jouw antwoord",
+    "Gebruik deze truc alleen als de twee tweecijferige factoren dezelfde eenhedencijfer c hebben en hun tientallencijfers a en b samen 10 zijn. Bereken a × b + c en voeg c² rechts toe met precies twee cijfers (bv. 04)."
   ],
   "ro": [
     "Aritmetică mentală · Calcul rapid",
@@ -272,7 +282,8 @@ export const locales={
     "Arată soluția",
     "Corect!",
     "Încearcă din nou",
-    "Răspunsul tău"
+    "Răspunsul tău",
+    "Folosiți metoda numai dacă factorii de două cifre au aceeași cifră a unităților c, iar cifrele zecilor a și b însumează 10. Calculați a × b + c și scrieți c² la dreapta cu exact două cifre (de exemplu, 04)."
   ],
   "cs": [
     "Mentální aritmetika · Rychlé počítání",
@@ -297,7 +308,8 @@ export const locales={
     "Ukázat řešení",
     "Správně!",
     "Zkus znovu",
-    "Tvá odpověď"
+    "Tvá odpověď",
+    "Použijte trik jen tehdy, mají-li dvojciferné činitele stejnou číslici jednotek c a součet číslic desítek a a b je 10. Vypočítejte a × b + c a připojte c² přesně dvěma číslicemi (např. 04)."
   ],
   "sk": [
     "Mentálna aritmetika · Rýchle počítanie",
@@ -322,7 +334,8 @@ export const locales={
     "Ukázať riešenie",
     "Správne!",
     "Skús znova",
-    "Tvoja odpoveď"
+    "Tvoja odpoveď",
+    "Použite trik iba vtedy, keď majú dvojciferné činitele rovnakú číslicu jednotiek c a súčet číslic desiatok a a b je 10. Vypočítajte a × b + c a pripíšte c² presne dvoma číslicami (napr. 04)."
   ],
   "hu": [
     "Fejszámolás · Gyors számolás",
@@ -347,7 +360,8 @@ export const locales={
     "Megoldás megjelenítése",
     "Helyes!",
     "Próbáld újra",
-    "A válaszod"
+    "A válaszod",
+    "Csak akkor használd a trükköt, ha a kétjegyű tényezők egyesjegye azonos (c), és a tízesjegyek (a és b) összege 10. Számítsd ki a × b + c értékét, majd írd mögé c²-t pontosan két számjeggyel (pl. 04)."
   ],
   "bg": [
     "Ментална аритметика · Бързо смятане",
@@ -372,7 +386,8 @@ export const locales={
     "Покажи решението",
     "Вярно!",
     "Опитай пак",
-    "Твоят отговор"
+    "Твоят отговор",
+    "Използвайте трика само когато двуцифрените множители имат еднаква цифра на единиците c, а цифрите на десетиците a и b имат сбор 10. Изчислете a × b + c и допишете c² с точно две цифри (напр. 04)."
   ],
   "sr": [
     "Mentalna aritmetika · Brzo računanje",
@@ -397,7 +412,8 @@ export const locales={
     "Prikaži rešenje",
     "Tačno!",
     "Pokušaj ponovo",
-    "Tvoj odgovor"
+    "Tvoj odgovor",
+    "Koristite trik samo kada dvocifreni činioci imaju istu cifru jedinica c, a zbir cifara desetica a i b iznosi 10. Izračunajte a × b + c i dopišite c² sa tačno dve cifre (npr. 04)."
   ],
   "hr": [
     "Mentalna aritmetika · Brzo računanje",
@@ -422,7 +438,8 @@ export const locales={
     "Prikaži rješenje",
     "Točno!",
     "Pokušaj ponovno",
-    "Tvoj odgovor"
+    "Tvoj odgovor",
+    "Koristite trik samo kada dvoznamenkasti faktori imaju istu znamenku jedinica c, a zbroj znamenaka desetica a i b iznosi 10. Izračunajte a × b + c i dopišite c² s točno dvije znamenke (npr. 04)."
   ],
   "sl": [
     "Miselna aritmetika · Hitro računanje",
@@ -447,7 +464,8 @@ export const locales={
     "Prikaži rešitev",
     "Pravilno!",
     "Poskusi znova",
-    "Tvoj odgovor"
+    "Tvoj odgovor",
+    "Trik uporabite le, če imata dvomestna faktorja enako števko enic c, števki desetic a in b pa imata vsoto 10. Izračunajte a × b + c in pripišite c² z natanko dvema števkama (npr. 04)."
   ],
   "el": [
     "Νοερή αριθμητική · Γρήγοροι υπολογισμοί",
@@ -472,7 +490,8 @@ export const locales={
     "Δείξε τη λύση",
     "Σωστά!",
     "Δοκίμασε ξανά",
-    "Η απάντησή σου"
+    "Η απάντησή σου",
+    "Χρησιμοποιήστε το τέχνασμα μόνο όταν οι διψήφιοι παράγοντες έχουν ίδιο ψηφίο μονάδων c και τα ψηφία δεκάδων a και b έχουν άθροισμα 10. Υπολογίστε a × b + c και γράψτε δεξιά το c² με ακριβώς δύο ψηφία (π.χ. 04)."
   ],
   "tr": [
     "Zihinsel aritmetik · Hızlı hesaplama",
@@ -497,7 +516,8 @@ export const locales={
     "Çözümü göster",
     "Doğru!",
     "Tekrar dene",
-    "Cevabın"
+    "Cevabın",
+    "Bu yöntemi yalnızca iki basamaklı çarpanların birler basamağı c aynı ve onlar basamakları a ile b toplamı 10 ise kullanın. a × b + c hesaplayın, ardından c² değerini tam iki basamakla sağa yazın (örn. 04)."
   ],
   "sv": [
     "Huvudräkning · Snabbräkning",
@@ -522,7 +542,8 @@ export const locales={
     "Visa lösning",
     "Rätt!",
     "Försök igen",
-    "Ditt svar"
+    "Ditt svar",
+    "Använd knepet bara när de tvåsiffriga faktorerna har samma entalssiffra c och tiotalssiffrorna a och b tillsammans är 10. Beräkna a × b + c och skriv c² efteråt med exakt två siffror (t.ex. 04)."
   ],
   "no": [
     "Hoderegning · Hurtigregning",
@@ -547,7 +568,8 @@ export const locales={
     "Vis løsning",
     "Riktig!",
     "Prøv igjen",
-    "Ditt svar"
+    "Ditt svar",
+    "Bruk trikset bare når de tosifrede faktorene har samme enersiffer c og tier­sifrene a og b har sum 10. Regn ut a × b + c og skriv c² bak med nøyaktig to sifre (f.eks. 04)."
   ],
   "da": [
     "Hovedregning · Hurtig regning",
@@ -572,7 +594,8 @@ export const locales={
     "Vis løsning",
     "Rigtigt!",
     "Prøv igen",
-    "Dit svar"
+    "Dit svar",
+    "Brug kun tricket, når de tocifrede faktorer har samme enerciffer c, og tiercifrene a og b giver 10 tilsammen. Beregn a × b + c, og skriv c² bagefter med præcis to cifre (f.eks. 04)."
   ],
   "fi": [
     "Päässälasku · Nopea laskeminen",
@@ -597,7 +620,8 @@ export const locales={
     "Näytä ratkaisu",
     "Oikein!",
     "Yritä uudelleen",
-    "Vastauksesi"
+    "Vastauksesi",
+    "Käytä oikotietä vain, kun kaksinumeroisten tekijöiden ykkösnumero c on sama ja kymmenien numerot a ja b ovat yhteensä 10. Laske a × b + c ja kirjoita perään c² täsmälleen kaksinumeroisena (esim. 04)."
   ],
   "et": [
     "Peastarvutamine · Kiirarvutamine",
@@ -622,7 +646,8 @@ export const locales={
     "Näita lahendust",
     "Õige!",
     "Proovi uuesti",
-    "Sinu vastus"
+    "Sinu vastus",
+    "Kasuta võtet ainult siis, kui kahekohaliste tegurite üheliste number c on sama ning kümneliste numbrite a ja b summa on 10. Arvuta a × b + c ja kirjuta lõppu c² täpselt kahe numbriga (nt 04)."
   ],
   "lv": [
     "Mentālā aritmētika · Ātra rēķināšana",
@@ -647,7 +672,8 @@ export const locales={
     "Rādīt risinājumu",
     "Pareizi!",
     "Mēģini vēlreiz",
-    "Tava atbilde"
+    "Tava atbilde",
+    "Izmanto paņēmienu tikai tad, ja divciparu reizinātājiem vienu cipars c ir vienāds un desmitu ciparu a un b summa ir 10. Aprēķini a × b + c un pieraksti c² tieši ar diviem cipariem (piem., 04)."
   ],
   "lt": [
     "Mentalinė aritmetika · Greitas skaičiavimas",
@@ -672,7 +698,8 @@ export const locales={
     "Rodyti sprendimą",
     "Teisingai!",
     "Bandyk dar kartą",
-    "Tavo atsakymas"
+    "Tavo atsakymas",
+    "Taikykite būdą tik tada, kai dviženkliai dauginamieji turi tą patį vienetų skaitmenį c, o dešimčių skaitmenų a ir b suma yra 10. Apskaičiuokite a × b + c ir gale prirašykite c² lygiai dviem skaitmenimis (pvz., 04)."
   ],
   "ka": [
     "მენტალური არითმეტიკა · სწრაფი გამოთვლა",
@@ -697,7 +724,8 @@ export const locales={
     "ამოხსნის ჩვენება",
     "სწორია!",
     "სცადე კიდევ",
-    "შენი პასუხი"
+    "შენი პასუხი",
+    "გამოიყენეთ ხერხი მხოლოდ მაშინ, როცა ორნიშნა მამრავლების ერთეულების ციფრი c ერთნაირია, ხოლო ათეულების ციფრების a და b ჯამი 10-ს უდრის. გამოთვალეთ a × b + c და ბოლოში მიაწერეთ c² ზუსტად ორი ციფრით (მაგ., 04)."
   ],
   "hy": [
     "Մտավոր թվաբանություն · Արագ հաշվարկ",
@@ -722,7 +750,8 @@ export const locales={
     "Ցույց տալ լուծումը",
     "Ճիշտ է։",
     "Փորձիր կրկին",
-    "Քո պատասխանը"
+    "Քո պատասխանը",
+    "Օգտագործեք հնարքը միայն երբ երկնիշ արտադրիչների միավորների c թվանշանը նույնն է, իսկ տասնավորների a և b թվանշանների գումարը 10 է։ Հաշվեք a × b + c և աջից գրեք c²-ը ճիշտ երկու թվանշանով (օր.՝ 04)։"
   ],
   "az": [
     "Zehni hesab · Sürətli hesablama",
@@ -747,7 +776,8 @@ export const locales={
     "Həlli göstər",
     "Düzdür!",
     "Yenidən cəhd et",
-    "Cavabın"
+    "Cavabın",
+    "Bu üsulu yalnız ikirəqəmli vuruqların təklik rəqəmi c eyni, onluq rəqəmləri a və b-nin cəmi 10 olduqda tətbiq edin. a × b + c hesablayın, sonra c²-ni sağa düz iki rəqəmlə yazın (məs., 04)."
   ],
   "kk": [
     "Менталды арифметика · Жылдам есептеу",
@@ -772,7 +802,8 @@ export const locales={
     "Шешімді көрсету",
     "Дұрыс!",
     "Қайта көр",
-    "Жауабың"
+    "Жауабың",
+    "Бұл тәсілді екі таңбалы көбейткіштердің бірлік цифры c бірдей, ал ондық цифрлары a мен b қосындысы 10 болғанда ғана қолданыңыз. a × b + c есептеп, оң жағына c² мәнін дәл екі цифрмен жазыңыз (мысалы, 04)."
   ],
   "zh": [
     "心算 · 快速计算",
@@ -797,7 +828,8 @@ export const locales={
     "显示解法",
     "正确！",
     "再试一次",
-    "你的答案"
+    "你的答案",
+    "仅当两个两位数的个位数字 c 相同，且十位数字 a 与 b 之和为 10 时使用此技巧。先计算 a × b + c，再在右侧写上恰好两位的 c²（例如 04）。"
   ],
   "ja": [
     "暗算 · 速算",
@@ -822,7 +854,8 @@ export const locales={
     "解き方を表示",
     "正解！",
     "もう一度",
-    "あなたの答え"
+    "あなたの答え",
+    "2桁の因数の一の位 c が同じで、十の位 a と b の和が10になる場合にだけ使えます。a × b + c を計算し、右側に c² を必ず2桁で付けます（例：04）。"
   ],
   "ko": [
     "암산 · 빠른 계산",
@@ -847,7 +880,8 @@ export const locales={
     "풀이 보기",
     "정답!",
     "다시 시도",
-    "답"
+    "답",
+    "두 자리 수의 일의 자리 c가 같고 십의 자리 a와 b의 합이 10일 때만 사용하세요. a × b + c를 계산한 뒤 c²을 정확히 두 자리로 오른쪽에 붙입니다(예: 04)."
   ],
   "ar": [
     "الحساب الذهني · الحساب السريع",
@@ -872,7 +906,8 @@ export const locales={
     "أظهر الحل",
     "صحيح!",
     "حاول مجدداً",
-    "إجابتك"
+    "إجابتك",
+    "استخدم هذه الطريقة فقط إذا كان للعاملين المكونين من رقمين رقم الآحاد نفسه c وكان مجموع رقمي العشرات a و b يساوي 10. احسب a × b + c ثم ألحق c² على اليمين في خانتين بالضبط (مثل 04)."
   ],
   "hi": [
     "मानसिक अंकगणित · तेज गणना",
@@ -897,7 +932,8 @@ export const locales={
     "हल दिखाएँ",
     "सही!",
     "फिर प्रयास करें",
-    "आपका उत्तर"
+    "आपका उत्तर",
+    "इस विधि का उपयोग तभी करें जब दोनों दो-अंकीय गुणकों का इकाई अंक c समान हो और दहाई अंकों a तथा b का योग 10 हो। a × b + c निकालें, फिर दाईं ओर c² ठीक दो अंकों में लिखें (जैसे 04)।"
   ],
   "id": [
     "Aritmetika mental · Hitung cepat",
@@ -922,7 +958,8 @@ export const locales={
     "Tampilkan solusi",
     "Benar!",
     "Coba lagi",
-    "Jawabanmu"
+    "Jawabanmu",
+    "Gunakan trik ini hanya jika kedua faktor dua digit memiliki digit satuan c yang sama dan jumlah digit puluhan a dan b adalah 10. Hitung a × b + c, lalu tulis c² di kanan dengan tepat dua digit (misalnya 04)."
   ],
   "vi": [
     "Số học tư duy · Tính nhanh",
@@ -947,7 +984,8 @@ export const locales={
     "Hiện lời giải",
     "Đúng!",
     "Thử lại",
-    "Câu trả lời của bạn"
+    "Câu trả lời của bạn",
+    "Chỉ dùng mẹo khi hai thừa số có hai chữ số, cùng chữ số hàng đơn vị c và tổng hai chữ số hàng chục a, b bằng 10. Tính a × b + c rồi viết c² bên phải với đúng hai chữ số (ví dụ 04)."
   ],
   "th": [
     "เลขคณิตในใจ · คิดเลขเร็ว",
@@ -972,7 +1010,8 @@ export const locales={
     "แสดงวิธีทำ",
     "ถูกต้อง!",
     "ลองอีกครั้ง",
-    "คำตอบของคุณ"
+    "คำตอบของคุณ",
+    "ใช้วิธีนี้เฉพาะเมื่อตัวคูณสองหลักมีเลขหลักหน่วย c เหมือนกัน และเลขหลักสิบ a กับ b รวมกันได้ 10 คำนวณ a × b + c แล้วเขียน c² ต่อท้ายให้ครบสองหลัก (เช่น 04)"
   ],
   "ms": [
     "Aritmetik mental · Kiraan pantas",
@@ -997,6 +1036,7 @@ export const locales={
     "Tunjuk penyelesaian",
     "Betul!",
     "Cuba lagi",
-    "Jawapan anda"
+    "Jawapan anda",
+    "Gunakan kaedah ini hanya apabila kedua-dua faktor dua digit mempunyai digit sa c yang sama dan jumlah digit puluh a dan b ialah 10. Kira a × b + c, kemudian tulis c² di sebelah kanan dengan tepat dua digit (contohnya 04)."
   ]
 };
