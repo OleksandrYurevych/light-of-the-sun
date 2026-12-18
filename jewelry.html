@@ -70,6 +70,7 @@
 </section><footer>☀ Light of the Sun</footer></main>
 <script type="module">
 import {jewelryLocales,jewelryText,jewelryMenuText} from './jewelry-locales.js?v=20261218-2';
+import {showChains} from './jewelry-chains.js?v=20261218-1';
 const categories=["chains","rings","earrings","bracelets","necklaces","other","gemstones","software","precious-metals","other-metals"];
 const programs=[{"n":"Rhinoceros 3D (Rhino)","url":"https://www.rhino3d.com/for/jewelry/","icon":"3D"},{"n":"Adobe Photoshop","url":"https://www.adobe.com/products/photoshop.html","icon":"Ps"},{"n":"MatrixGold","url":"https://www.stuller.com/services/custom-jewelry-design-services/3d-jewelry-design-software/matrixgold","icon":"CAD"},{"n":"Adobe Illustrator","url":"https://www.adobe.com/products/illustrator.html","icon":"Ai"},{"n":"Blender","url":"https://www.blender.org/","icon":"3D"},{"n":"ZBrush","url":"https://www.maxon.net/en/zbrush","icon":"Z"},{"n":"KeyShot","url":"https://www.keyshot.com/","icon":"KS"}];
 const countries={"en":"gb","uk":"ua","ru":"ru","pl":"pl","de":"de","fr":"fr","es":"es","it":"it","pt":"pt","nl":"nl","ro":"ro","cs":"cz","sk":"sk","hu":"hu","bg":"bg","sr":"rs","hr":"hr","sl":"si","el":"gr","tr":"tr","sv":"se","no":"no","da":"dk","fi":"fi","et":"ee","lv":"lv","lt":"lt","ka":"ge","hy":"am","az":"az","kk":"kz","zh":"cn","ja":"jp","ko":"kr","ar":"sa","hi":"in","id":"id","vi":"vn","th":"th","ms":"my"};
@@ -137,7 +138,7 @@ document.querySelectorAll('[data-unit]').forEach(b=>b.addEventListener('click',(
 function renderView(moveFocus=false){
  const key=location.hash.slice(1),index=categories.indexOf(key),labels=jewelryMenuText(lang);
  get('jewelry-catalog').hidden=index!==-1;get('category-view').hidden=index===-1;
- get('jewelry-software').hidden=key!=='software';get('jewelry-status').hidden=key==='software'||metalKeys.includes(key)||index===-1;showMetals(key);
+ get('jewelry-software').hidden=key!=='software';get('jewelry-status').hidden=key==='software'||key==='chains'||metalKeys.includes(key)||index===-1;showMetals(key);showChains(get('jewelry-content'),key,lang);
  if(index!==-1){get('category-title').textContent=metalKeys.includes(key)?metalText().titles[metalKeys.indexOf(key)]:labels[index];if(moveFocus){get('category-title').focus({preventScroll:true});window.scrollTo(0,0)}}
 }
 function setLanguage(code){
