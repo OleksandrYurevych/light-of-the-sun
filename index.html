@@ -133,4 +133,21 @@ const header=document.querySelector('[data-sl-weather-title]');if(header)new Mut
 }
 @media not all and (hover:hover) and (pointer:fine){#solar-launch{cursor:default}}
 #solar-launch{border:0;flex:none}#solar-launch:disabled{opacity:1}</style><script>(()=>{const b=document.getElementById('solar-launch'),desktop=matchMedia('(hover:hover) and (pointer:fine) and (min-width:768px)');let loading=false;function sync(){b.disabled=false;const label=window.slHomeT(desktop.matches?'solar':'astro');b.setAttribute('aria-label',label);b.title=label}sync();desktop.addEventListener?.('change',sync);b.addEventListener('click',()=>{if(loading)return;if(window.slOpenSolarSystem){window.slOpenSolarSystem();return}loading=true;b.setAttribute('aria-busy','true');const script=document.createElement('script');script.src='./solar-system.js?v=6';script.onload=()=>{loading=false;b.removeAttribute('aria-busy');if(window.slOpenSolarSystem)window.slOpenSolarSystem()};script.onerror=()=>{loading=false;b.removeAttribute('aria-busy');script.remove();alert('Solar System unavailable. Please try again.')};document.head.append(script)})})();</script>
+<!-- Seasonal snowfall: December through February, local calendar. -->
+<style>
+#sl-winter-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1000;contain:strict}
+#sl-winter-snow span{position:absolute;top:-32px;left:var(--x);color:var(--c);font-size:var(--s);line-height:1;opacity:var(--o);text-shadow:0 0 5px #a7dfff80;animation:sl-snow-fall var(--t) linear var(--d) infinite;pointer-events:none}
+@keyframes sl-snow-fall{0%{transform:translate3d(0,-32px,0) rotate(0deg)}50%{transform:translate3d(var(--w),52vh,0) rotate(150deg);opacity:calc(var(--o)*.65)}100%{transform:translate3d(0,calc(100vh + 64px),0) rotate(300deg)}}
+#sl-winter-snow[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#sl-winter-snow{display:none}}
+</style>
+<script>
+(()=>{const reduced=matchMedia('(prefers-reduced-motion: reduce)');let layer;
+function sync(){const m=new Date().getMonth(),active=(m===11||m<2)&&!reduced.matches;
+if(!active){layer?.remove();layer=null;return}
+if(!layer){layer=document.createElement('div');layer.id='sl-winter-snow';layer.setAttribute('aria-hidden','true');const count=innerWidth<600?16:32;
+for(let i=0;i<count;i++){const f=document.createElement('span'),t=12+Math.random()*16;f.textContent=['❄','❅','❆','·'][i%4];for(const [k,v] of Object.entries({x:Math.random()*100+'%',c:i%3===0?'#b9e4ff':'#ffffff',s:7+Math.random()*13+'px',o:.22+Math.random()*.45,t:t+'s',d:-Math.random()*t+'s',w:(Math.random()-.5)*100+'px'}))f.style.setProperty('--'+k,v);layer.append(f)}document.body.append(layer)}
+layer.hidden=document.hidden}
+sync();document.addEventListener('visibilitychange',sync);reduced.addEventListener?.('change',sync);setInterval(sync,60000)})();
+</script>
 </body><script defer src="https://oleksandryurevych.github.io/sunlight-points/menu-sound.js?v=20261212-hover"></script></html>
