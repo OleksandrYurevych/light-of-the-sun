@@ -27,6 +27,7 @@ async function check(){if(busy||loaded)return;busy=true;request.hidden=login.hid
 const uid=u.id;if(!/^[a-f0-9-]{36}$/i.test(uid))throw Error('Invalid session');
 const html=res.data.html.replace(/<html\b/,'<html data-course-user="'+uid+'"');
 loaded=true;
+window.slCourseLearningClient=client;
 document.open();document.write(html);document.close();
 if(state?.roles?.includes('teacher')){const note=document.createElement('div');note.setAttribute('role','status');note.style.cssText='margin:12px auto;padding:12px;max-width:900px;border:1px solid #4a9665;border-radius:12px;background:#173525;color:#d0f7d9;text-align:center;font:600 14px/1.4 system-ui';note.textContent=({ru:'🎓 Этот курс доступен вам бесплатно благодаря статусу TEACHER.',uk:'🎓 Цей курс доступний вам безкоштовно завдяки статусу TEACHER.'})[code]||'🎓 This course is available to you free of charge thanks to your TEACHER status.';document.body.prepend(note);}
 
