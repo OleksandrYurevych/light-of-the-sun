@@ -2,6 +2,7 @@
 function start(){if(!window.supabase||document.getElementById('lp-shared-notice'))return;
 const title=document.querySelector('[data-sl-weather-title]');if(!title)return;
 const client=window.supabase.createClient('https://dodueoapkduhgwtuanrq.supabase.co','sb_publishable_lzA5o1eHgEETOHnxuTFAsw_zymDAsip',{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+window.slCourseAccountClient=client;
 const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
 const root=make('span');root.id='lp-shared-notice';root.hidden=true;
 const bell=make('button',null,'portal-account-bell');bell.type='button';bell.setAttribute('aria-label','SunPoints notifications');bell.setAttribute('aria-haspopup','dialog');bell.setAttribute('aria-controls','lp-shared-dialog');const glyph=make('span','🔔');glyph.setAttribute('aria-hidden','true');const count=make('span',null,'portal-unread');count.hidden=true;bell.append(glyph,count);
