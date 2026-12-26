@@ -156,12 +156,20 @@ sync();document.addEventListener('visibilitychange',sync);reduced.addEventListen
 #sl-home-bee-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9;contain:layout style paint}
 #sl-home-bee{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;contain:layout style;opacity:0;will-change:transform;transition:opacity .16s}
 #sl-home-bee[data-phase="flight"],#sl-home-bee[data-phase="landed"]{opacity:1}
-#sl-home-bee .sl-bee-art{position:absolute;bottom:0;left:0;width:var(--bee-size,clamp(36px,calc(33px + 2.7vw),60px));height:auto;aspect-ratio:104/78;overflow:visible;filter:drop-shadow(0 3px 4px #0008);transform:translateX(-50%) scaleX(var(--bee-facing,1)) rotate(var(--bee-tilt,0deg));transform-origin:50% 88%}
-#sl-home-bee .sl-bee-wing{transform-box:fill-box;transform-origin:85% 90%;animation:sl-bee-wing .095s ease-in-out infinite alternate}
-#sl-home-bee .sl-bee-wing.back{animation-delay:-.045s}
-#sl-home-bee[data-phase="landed"] .sl-bee-wing{animation:none;transform:rotate(17deg) scaleY(.65)}
-#sl-home-bee[data-phase="landed"] .sl-bee-wing.back{transform:rotate(35deg) scaleY(.55)}
-@keyframes sl-bee-wing{from{transform:rotate(-15deg) scaleY(1)}to{transform:rotate(23deg) scaleY(.3)}}
+#sl-home-bee .sl-bee-art{position:absolute;bottom:0;left:0;width:var(--bee-size,clamp(48px,calc(38px + 3.2vw),82px));height:auto;aspect-ratio:150/116;overflow:visible;filter:drop-shadow(0 3px 3px #29191490);transform:translateX(-50%) scaleX(var(--bee-facing,1)) rotate(var(--bee-tilt,0deg));transform-origin:50% 96%}
+#sl-home-bee .sl-bee-wing{transform-box:fill-box;transform-origin:88% 88%;animation:sl-bee-wing .105s cubic-bezier(.4,0,.6,1) infinite alternate}
+#sl-home-bee .sl-bee-wing.back{animation-delay:-.05s}
+#sl-home-bee[data-phase="landed"] .sl-bee-wing{animation:none;transform:rotate(11deg) scaleY(.85);transition:transform .22s ease-out}
+#sl-home-bee[data-phase="landed"] .sl-bee-wing.back{transform:rotate(23deg) scaleY(.8)}
+#sl-home-bee .sl-bee-eyes{transform-box:fill-box;transform-origin:center;animation:sl-bee-blink 3.6s infinite}
+#sl-home-bee .sl-bee-body{transform-box:fill-box;transform-origin:center bottom}
+#sl-home-bee[data-phase="landed"] .sl-bee-body{animation:sl-bee-settle .52s cubic-bezier(.22,.7,.3,1)}
+#sl-home-bee .sl-bee-paw{transform-box:fill-box;transform-origin:92% 45%}
+#sl-home-bee[data-phase="landed"] .sl-bee-paw{animation:sl-bee-greet 1.1s .28s ease-in-out}
+@keyframes sl-bee-wing{from{transform:rotate(-12deg) scaleY(1)}to{transform:rotate(15deg) scaleY(.43)}}
+@keyframes sl-bee-blink{0%,38%,44%,88%,94%,100%{transform:scaleY(1)}41%,91%{transform:scaleY(.08)}}
+@keyframes sl-bee-settle{0%{transform:scale(1.07,.9)}42%{transform:scale(.96,1.04)}72%{transform:scale(1.02,.985)}100%{transform:scale(1)}}
+@keyframes sl-bee-greet{0%,100%{transform:rotate(0)}25%,65%{transform:rotate(30deg)}45%,85%{transform:rotate(9deg)}}
 @media(prefers-reduced-motion:reduce){#sl-home-bee{display:none!important}}
 </style>
 <script id="sl-home-bee-script">
@@ -176,30 +184,60 @@ layer.id='sl-home-bee-layer';
 layer.setAttribute('aria-hidden','true');
 const bee=document.createElement('div');
 bee.id='sl-home-bee';bee.setAttribute('aria-hidden','true');
-bee.innerHTML=`<svg class="sl-bee-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 78" focusable="false">
+bee.innerHTML=`<svg class="sl-bee-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 116" focusable="false" aria-hidden="true">
 <defs>
-<radialGradient id="slhbGold" cx=".32" cy=".22" r=".84"><stop stop-color="#fff1a0"/><stop offset=".42" stop-color="#f6bd38"/><stop offset="1" stop-color="#b96b16"/></radialGradient>
-<radialGradient id="slhbFur" cx=".33" cy=".3" r=".8"><stop stop-color="#e5b35a"/><stop offset=".46" stop-color="#99703b"/><stop offset="1" stop-color="#3b241a"/></radialGradient>
-<radialGradient id="slhbHead" cx=".34" cy=".22" r=".86"><stop stop-color="#8d654a"/><stop offset=".42" stop-color="#514036"/><stop offset="1" stop-color="#201a19"/></radialGradient>
-<linearGradient id="slhbStripe" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#665040"/><stop offset=".55" stop-color="#332b27"/><stop offset="1" stop-color="#1e1716"/></linearGradient>
-<linearGradient id="slhbWing" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#d9f2ff" stop-opacity=".68"/><stop offset="1" stop-color="#87c5e4" stop-opacity=".45"/></linearGradient>
-<clipPath id="slhbAbdomen"><path d="M12 45 Q2 39 14 29 Q26 17 46 24 Q61 29 62 44 Q61 62 42 65 Q25 69 12 45Z"/></clipPath>
+ <radialGradient id="slhbHoney" cx=".30" cy=".19" r=".87"><stop stop-color="#fff3a5"/><stop offset=".39" stop-color="#ffe04b"/><stop offset=".73" stop-color="#f9b623"/><stop offset="1" stop-color="#dc7d19"/></radialGradient>
+ <radialGradient id="slhbFace" cx=".34" cy=".23" r=".85"><stop stop-color="#fff9be"/><stop offset=".39" stop-color="#ffdf61"/><stop offset=".78" stop-color="#ffc13a"/><stop offset="1" stop-color="#e99c23"/></radialGradient>
+ <linearGradient id="slhbChocolate" x1="0" y1="0" x2=".45" y2="1"><stop stop-color="#72503c"/><stop offset=".48" stop-color="#43302e"/><stop offset="1" stop-color="#271e27"/></linearGradient>
+ <linearGradient id="slhbWing" x1=".1" y1="0" x2=".8" y2="1"><stop stop-color="#fffdfd" stop-opacity=".98"/><stop offset=".37" stop-color="#ddf6ff" stop-opacity=".95"/><stop offset=".78" stop-color="#a8e5f3" stop-opacity=".83"/><stop offset="1" stop-color="#bdb5f8" stop-opacity=".90"/></linearGradient>
+ <radialGradient id="slhbIris" cx=".35" cy=".23" r=".8"><stop stop-color="#be8a4d"/><stop offset=".65" stop-color="#82492f"/><stop offset="1" stop-color="#57352e"/></radialGradient>
+ <radialGradient id="slhbBlush"><stop stop-color="#fb8e83" stop-opacity=".95"/><stop offset="1" stop-color="#ff9b78" stop-opacity="0"/></radialGradient>
+ <clipPath id="slhbBelly"><path d="M20 77C19 57 33 43 54 44C76 44 91 58 90 78C89 97 72 108 51 105C32 103 21 92 20 77Z"/></clipPath>
 </defs>
-<g fill="url(#slhbWing)" stroke="#d8edff" stroke-width="1.2">
-<g class="sl-bee-wing back"><path d="M58 31C37 31 19 12 29 5C42 -3 60 12 61 29Z"/><path d="M57 28Q43 17 32 9" fill="none" stroke="#8bb2c9" opacity=".7"/></g>
+<!-- Petal-shaped, luminous wings -->
+<g class="sl-bee-wing back" fill="url(#slhbWing)" stroke="#9fcbdc" stroke-width="1.9">
+ <path d="M79 54C54 43 47 22 57 9C66-2 85 7 89 24C92 36 87 47 79 54Z"/>
+ <path d="M79 47Q77 27 64 15" fill="none" stroke="#fff" opacity=".86" stroke-width="2.8" stroke-linecap="round"/>
 </g>
-<g stroke="#35261f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M38 58l-4 10-8 5"/><path d="M54 58l1 11 9 5"/><path d="M67 56l9 10 9 5"/></g>
-<path d="M12 45 Q2 39 14 29 Q26 17 46 24 Q61 29 62 44 Q61 62 42 65 Q25 69 12 45Z" fill="url(#slhbGold)" stroke="#492d1c" stroke-width="1.6"/>
-<g clip-path="url(#slhbAbdomen)" fill="url(#slhbStripe)"><path d="M9 19Q28 36 24 71L12 72Q17 43 2 31Z"/><path d="M29 18Q44 39 39 70L30 72Q35 42 19 22Z"/><path d="M47 19Q61 39 53 67L44 68Q49 46 38 21Z"/></g>
-<path d="M15 33Q33 20 47 30" fill="none" stroke="#fff2b5" stroke-width="2" opacity=".65" stroke-linecap="round"/>
-<ellipse cx="62" cy="43" rx="16" ry="19" fill="url(#slhbFur)" stroke="#5b3c26" stroke-width="1.4"/>
-<g class="sl-bee-wing" fill="url(#slhbWing)" stroke="#e5f4ff" stroke-width="1.25"><path d="M58 34C35 31 10 12 17 4C27 -6 54 4 61 30Z"/><path d="M57 30Q38 13 20 8M43 19L33 8M37 15L24 19" fill="none" stroke="#91bfd7" stroke-width=".8" opacity=".7"/></g>
-<ellipse cx="81" cy="41" rx="14" ry="15" fill="url(#slhbHead)" stroke="#342421" stroke-width="1.4"/>
-<ellipse cx="86" cy="38" rx="5.5" ry="7" fill="#17161b"/><ellipse cx="88" cy="35.7" rx="1.8" ry="2.3" fill="#fff"/>
-<path d="M76 28Q73 18 67 14M87 27Q91 17 97 16" fill="none" stroke="#47332b" stroke-width="2.4" stroke-linecap="round"/><circle cx="67" cy="14" r="2.3" fill="#60432c"/><circle cx="97" cy="16" r="2.3" fill="#60432c"/>
-<path d="M86 48q4 2 6-1" fill="none" stroke="#e8bd78" stroke-width="1.2" stroke-linecap="round"/>
-<g fill="none" stroke="#ffd17a" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M50 29l-2-3M55 26l-1-4M60 25l1-4M64 25l2-4M51 58l-3 3M60 62l-1 4M65 61l2 3"/></g>
-<g stroke="#503324" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M47 56l-7 13-10 2"/><path d="M62 57l-1 13 8 3"/><path d="M75 53l10 12 8 1"/></g>
+<g class="sl-bee-wing" fill="url(#slhbWing)" stroke="#a7c9e2" stroke-width="1.9">
+ <path d="M73 56C49 54 21 44 17 25C14 12 23 5 37 9C57 13 70 34 73 56Z"/>
+ <path d="M65 48Q46 23 27 18M49 31L36 31" fill="none" stroke="#fff" opacity=".9" stroke-width="2.6" stroke-linecap="round"/>
+ <path d="M59 43Q42 38 36 31" fill="none" stroke="#b6b1e6" stroke-width="1.2" opacity=".6" stroke-linecap="round"/>
+</g>
+<g class="sl-bee-body">
+ <!-- Small rounded feet and soft, striped honey body -->
+ <path d="M26 71Q13 65 12 76Q16 84 24 84" fill="url(#slhbChocolate)" stroke="#56362d" stroke-width="1.6" stroke-linejoin="round"/>
+ <path d="M43 98q-2 10-10 11m33-9q3 9 12 10m27-17q0 11 10 14" fill="none" stroke="#54352d" stroke-width="5.4" stroke-linecap="round"/>
+ <ellipse cx="31" cy="109" rx="7.4" ry="4.5" fill="url(#slhbChocolate)" transform="rotate(-8 31 109)"/>
+ <ellipse cx="79" cy="110" rx="7.4" ry="4.4" fill="url(#slhbChocolate)" transform="rotate(9 79 110)"/>
+ <ellipse cx="116" cy="108" rx="7.2" ry="4.4" fill="url(#slhbChocolate)" transform="rotate(9 116 108)"/>
+ <path d="M20 77C19 57 33 43 54 44C76 44 91 58 90 78C89 97 72 108 51 105C32 103 21 92 20 77Z" fill="url(#slhbHoney)" stroke="#9a5c27" stroke-width="2"/>
+ <g clip-path="url(#slhbBelly)" fill="url(#slhbChocolate)"><path d="M22 48Q41 73 34 104L22 106Q31 74 9 58Z"/><path d="M46 42Q65 72 58 110L45 111Q52 83 34 47Z"/><path d="M72 47Q91 72 83 105L70 110Q77 75 59 44Z"/></g>
+ <path d="M29 57Q44 43 60 49" fill="none" stroke="#fff3bb" stroke-width="4" opacity=".68" stroke-linecap="round"/>
+ <!-- Curled antennae -->
+ <path d="M89 38Q83 24 91 16Q95 12 98 15M116 34Q120 21 130 19" stroke="#60402e" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+ <circle cx="98" cy="15" r="5" fill="url(#slhbChocolate)"/><circle cx="130" cy="19" r="5" fill="url(#slhbChocolate)"/>
+ <circle cx="96.8" cy="13.3" r="1.4" fill="#e3b183"/><circle cx="128.8" cy="17.4" r="1.4" fill="#e3b183"/>
+ <path d="M73 64C71 44 84 31 106 31C128 31 141 46 141 66C141 86 127 99 106 100C86 100 73 87 73 64Z" fill="url(#slhbFace)" stroke="#aa6724" stroke-width="2"/>
+ <!-- Cheek highlights and a tiny cowlick -->
+ <path d="M87 39Q94 33 99 38Q102 29 111 29Q109 36 117 37" fill="none" stroke="#e8a32a" stroke-width="3" stroke-linecap="round"/>
+ <path d="M82 50Q90 38 103 37" fill="none" stroke="#fff7bb" stroke-width="3.4" opacity=".85" stroke-linecap="round"/>
+ <ellipse cx="88" cy="77" rx="12" ry="8" fill="url(#slhbBlush)"/><ellipse cx="130" cy="77" rx="10" ry="8" fill="url(#slhbBlush)"/>
+ <g fill="none" stroke="#8f572c" stroke-width="2.6" stroke-linecap="round"><path d="M86 50q7-6 15-2"/><path d="M114 47q9-5 15 1"/></g>
+ <g class="sl-bee-eyes">
+  <ellipse cx="95" cy="62" rx="11.1" ry="14.1" fill="#fffdf5" stroke="#b77935" stroke-width="1.2"/>
+  <ellipse cx="122" cy="61.2" rx="10.7" ry="13.8" fill="#fffdf5" stroke="#b77935" stroke-width="1.2"/>
+  <ellipse cx="98.3" cy="63" rx="7.6" ry="10.4" fill="url(#slhbIris)"/><ellipse cx="124.8" cy="62.3" rx="7.5" ry="10.2" fill="url(#slhbIris)"/>
+  <ellipse cx="99.4" cy="63.5" rx="4.8" ry="7.8" fill="#2d2329"/><ellipse cx="125.9" cy="62.7" rx="4.8" ry="7.7" fill="#2d2329"/>
+  <g fill="#fff"><circle cx="96.3" cy="58.4" r="3.5"/><circle cx="122.8" cy="57.8" r="3.4"/><circle cx="102.1" cy="67.9" r="1.55"/><circle cx="128.6" cy="67.1" r="1.5"/></g>
+ </g>
+ <ellipse cx="110" cy="72.6" rx="3.8" ry="2.8" fill="#ed9a37"/><ellipse cx="108.8" cy="71.7" rx="1.2" ry=".8" fill="#fff2b5"/>
+ <path d="M98 80Q109 86 122 79Q121 91 110 92Q101 91 98 80Z" fill="#64362b" stroke="#9a5327" stroke-width="1.1" stroke-linejoin="round"/>
+ <path d="M103 87Q111 83 117 87Q115 91 110 91Q105 91 103 87Z" fill="#ff9d92"/>
+ <path d="M98 80Q109 85 122 79" fill="none" stroke="#753e29" stroke-width="1.5" stroke-linecap="round"/>
+ <!-- The front paw waves after landing -->
+ <g class="sl-bee-paw"><path d="M84 87Q78 93 70 89" fill="none" stroke="#65412f" stroke-width="4.6" stroke-linecap="round"/><ellipse cx="69" cy="88" rx="5.1" ry="4.8" transform="rotate(-15 69 88)" fill="url(#slhbHoney)" stroke="#a26528" stroke-width="1.2"/></g>
+</g>
 </svg>`;
 layer.append(bee);document.body.append(layer);
 let timer=0,raf=0,run=0,last=-1,scrollTimer=0;
@@ -216,7 +254,7 @@ return v?{left:v.offsetLeft,top:v.offsetTop,w:v.width,h:v.height}:{left:0,top:0,
 function point(el){
 const r=el.getBoundingClientRect(),v=viewport();
 if(!r.width||!r.height)return null;
-const size=Math.min(60,Math.max(36,33+v.w*.027),Math.max(32,v.h*.11),r.width*.82);
+const size=Math.min(82,Math.max(48,38+v.w*.032),Math.max(36,v.h*.13),r.width*.95);
 // Land on the upper shoulder of the medallion rather than its label.
 const left=r.left+r.width*.20,right=r.left+r.width*.80;
 let x=right,y=r.top+r.height*.16;
@@ -240,7 +278,7 @@ function place(p,facing,tilt){bee.style.transform='translate3d('+p.x.toFixed(1)+
 function cubic(a,b,c,d,t){const u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d}
 function arc(start,end,side,duration,done,token,depart=false){
 const v=viewport(),scale=Math.min(1.15,Math.max(.55,v.w/900),Math.max(.5,v.h/650));
-const ceiling=v.top+Math.max(24,Math.min(start.size||end.size||40,60)*.8);
+const ceiling=v.top+Math.max(24,Math.min(start.size||end.size||48,82)*.82);
 const c1={x:start.x+(end.x-start.x)*.32,y:Math.max(ceiling,start.y-rand(48,110)*scale)};
 const c2={x:start.x+(end.x-start.x)*.78,y:Math.max(ceiling,end.y-rand(36,90)*scale)};
 let t0;
@@ -249,7 +287,7 @@ function frame(now){
 if(token!==run||paused())return;
 if(t0===undefined)t0=now;
 const t=Math.min(1,(now-t0)/duration),q=t*t*(3-2*t);
-const bob=Math.sin(t*Math.PI*5)*Math.sin(t*Math.PI)*7*scale;
+const bob=Math.sin(t*Math.PI*5)*Math.sin(t*Math.PI)*8*scale;
 const p={x:cubic(start.x,c1.x,c2.x,end.x,q),y:cubic(start.y,c1.y,c2.y,end.y,q)+bob};
 place(p,side,Math.sin(t*Math.PI)*(depart?-13:12)+Math.sin(t*Math.PI*5)*3);
 if(t<1)raf=requestAnimationFrame(frame);else done();
@@ -278,7 +316,7 @@ if(token!==run||paused())return;
 const rest=point(target.el);if(!rest){clear();schedule(1800);return}
 const vv=viewport(),right=Math.random()<.5,exit={x:right?vv.left+vv.w+rest.size+6:vv.left-rest.size-6,y:Math.max(vv.top+rest.size,rest.y-rand(75,150)*Math.min(1,vv.h/700)),size:rest.size};
 arc(rest,exit,right?1:-1,flightTime(rest,exit),()=>{if(token!==run)return;bee.dataset.phase='idle';schedule(rand(3000,6500))},token,true);
-},rand(1600,3000));
+},rand(2200,3500));
 },token);
 }
 function restart(){clear();clearTimeout(scrollTimer);if(!paused())schedule(1200)}
