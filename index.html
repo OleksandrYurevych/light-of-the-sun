@@ -150,4 +150,128 @@ for(let i=0;i<count;i++){const f=document.createElement('span'),t=12+Math.random
 layer.hidden=document.hidden}
 sync();document.addEventListener('visibilitychange',sync);reduced.addEventListener?.('change',sync);setInterval(sync,60000)})();
 </script>
+
+<!-- Sunlight honeybee: decorative, touch-safe home animation. -->
+<style id="sl-home-bee-style">
+#sl-home-bee{position:fixed;left:0;top:0;width:0;height:0;z-index:9;pointer-events:none;contain:layout style;opacity:0;will-change:transform;transition:opacity .16s}
+#sl-home-bee[data-phase="flight"],#sl-home-bee[data-phase="landed"]{opacity:1}
+#sl-home-bee .sl-bee-art{position:absolute;bottom:0;left:0;width:58px;height:auto;overflow:visible;filter:drop-shadow(0 3px 4px #0008);transform:translateX(-50%) scaleX(var(--bee-facing,1)) rotate(var(--bee-tilt,0deg));transform-origin:50% 88%}
+#sl-home-bee .sl-bee-wing{transform-box:fill-box;transform-origin:85% 90%;animation:sl-bee-wing .095s ease-in-out infinite alternate}
+#sl-home-bee .sl-bee-wing.back{animation-delay:-.045s}
+#sl-home-bee[data-phase="landed"] .sl-bee-wing{animation:none;transform:rotate(17deg) scaleY(.65)}
+#sl-home-bee[data-phase="landed"] .sl-bee-wing.back{transform:rotate(35deg) scaleY(.55)}
+@keyframes sl-bee-wing{from{transform:rotate(-15deg) scaleY(1)}to{transform:rotate(23deg) scaleY(.3)}}
+@media(max-width:600px){#sl-home-bee .sl-bee-art{width:46px}}
+@media(prefers-reduced-motion:reduce){#sl-home-bee{display:none!important}}
+</style>
+<script id="sl-home-bee-script">
+(()=>{
+'use strict';
+const nav=document.querySelector('nav.projects');
+if(!nav||document.getElementById('sl-home-bee-layer'))return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const layer=document.createElement('div');
+layer.id='sl-home-bee-layer';
+// The decorative layer never participates in layout or captures clicks.
+layer.setAttribute('aria-hidden','true');
+const bee=document.createElement('div');
+bee.id='sl-home-bee';bee.setAttribute('aria-hidden','true');
+bee.innerHTML=`<svg class="sl-bee-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 78" focusable="false">
+<defs>
+<radialGradient id="slhbGold" cx=".32" cy=".22" r=".84"><stop stop-color="#fff1a0"/><stop offset=".42" stop-color="#f6bd38"/><stop offset="1" stop-color="#b96b16"/></radialGradient>
+<radialGradient id="slhbFur" cx=".33" cy=".3" r=".8"><stop stop-color="#e5b35a"/><stop offset=".46" stop-color="#99703b"/><stop offset="1" stop-color="#3b241a"/></radialGradient>
+<radialGradient id="slhbHead" cx=".34" cy=".22" r=".86"><stop stop-color="#8d654a"/><stop offset=".42" stop-color="#514036"/><stop offset="1" stop-color="#201a19"/></radialGradient>
+<linearGradient id="slhbStripe" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#665040"/><stop offset=".55" stop-color="#332b27"/><stop offset="1" stop-color="#1e1716"/></linearGradient>
+<linearGradient id="slhbWing" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#d9f2ff" stop-opacity=".68"/><stop offset="1" stop-color="#87c5e4" stop-opacity=".45"/></linearGradient>
+<clipPath id="slhbAbdomen"><path d="M12 45 Q2 39 14 29 Q26 17 46 24 Q61 29 62 44 Q61 62 42 65 Q25 69 12 45Z"/></clipPath>
+</defs>
+<g fill="url(#slhbWing)" stroke="#d8edff" stroke-width="1.2">
+<g class="sl-bee-wing back"><path d="M58 31C37 31 19 12 29 5C42 -3 60 12 61 29Z"/><path d="M57 28Q43 17 32 9" fill="none" stroke="#8bb2c9" opacity=".7"/></g>
+</g>
+<g stroke="#35261f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M38 58l-4 10-8 5"/><path d="M54 58l1 11 9 5"/><path d="M67 56l9 10 9 5"/></g>
+<path d="M12 45 Q2 39 14 29 Q26 17 46 24 Q61 29 62 44 Q61 62 42 65 Q25 69 12 45Z" fill="url(#slhbGold)" stroke="#492d1c" stroke-width="1.6"/>
+<g clip-path="url(#slhbAbdomen)" fill="url(#slhbStripe)"><path d="M9 19Q28 36 24 71L12 72Q17 43 2 31Z"/><path d="M29 18Q44 39 39 70L30 72Q35 42 19 22Z"/><path d="M47 19Q61 39 53 67L44 68Q49 46 38 21Z"/></g>
+<path d="M15 33Q33 20 47 30" fill="none" stroke="#fff2b5" stroke-width="2" opacity=".65" stroke-linecap="round"/>
+<ellipse cx="62" cy="43" rx="16" ry="19" fill="url(#slhbFur)" stroke="#5b3c26" stroke-width="1.4"/>
+<g class="sl-bee-wing" fill="url(#slhbWing)" stroke="#e5f4ff" stroke-width="1.25"><path d="M58 34C35 31 10 12 17 4C27 -6 54 4 61 30Z"/><path d="M57 30Q38 13 20 8M43 19L33 8M37 15L24 19" fill="none" stroke="#91bfd7" stroke-width=".8" opacity=".7"/></g>
+<ellipse cx="81" cy="41" rx="14" ry="15" fill="url(#slhbHead)" stroke="#342421" stroke-width="1.4"/>
+<ellipse cx="86" cy="38" rx="5.5" ry="7" fill="#17161b"/><ellipse cx="88" cy="35.7" rx="1.8" ry="2.3" fill="#fff"/>
+<path d="M76 28Q73 18 67 14M87 27Q91 17 97 16" fill="none" stroke="#47332b" stroke-width="2.4" stroke-linecap="round"/><circle cx="67" cy="14" r="2.3" fill="#60432c"/><circle cx="97" cy="16" r="2.3" fill="#60432c"/>
+<path d="M86 48q4 2 6-1" fill="none" stroke="#e8bd78" stroke-width="1.2" stroke-linecap="round"/>
+<g fill="none" stroke="#ffd17a" stroke-width="1" stroke-linecap="round" opacity=".8"><path d="M50 29l-2-3M55 26l-1-4M60 25l1-4M64 25l2-4M51 58l-3 3M60 62l-1 4M65 61l2 3"/></g>
+<g stroke="#503324" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M47 56l-7 13-10 2"/><path d="M62 57l-1 13 8 3"/><path d="M75 53l10 12 8 1"/></g>
+</svg>`;
+layer.append(bee);document.body.append(layer);
+let timer=0,raf=0,run=0,last=-1,scrollTimer=0;
+const rand=(a,b)=>a+Math.random()*(b-a);
+const list=()=>Array.from(nav.querySelectorAll('a.project .medallion'));
+const paused=()=>document.hidden||reduced.matches;
+const clear=()=>{run++;clearTimeout(timer);cancelAnimationFrame(raf);bee.dataset.phase='idle'};
+function schedule(ms){clearTimeout(timer);if(!paused())timer=setTimeout(fly,ms)}
+function point(el){
+const r=el.getBoundingClientRect();
+if(!r.width||r.bottom<32||r.top<52||r.top>innerHeight-30||r.right<22||r.left>innerWidth-22)return null;
+return {x:r.left+r.width*.5,y:r.top+4};
+}
+function pick(){
+const all=list(),available=all.map((el,i)=>({el,i,p:point(el)})).filter(x=>x.p);
+if(!available.length)return null;
+if(last<0)return available[Math.floor(Math.random()*available.length)];
+const n=all.length;
+const gap=x=>Math.min(Math.abs(x.i-last),n-Math.abs(x.i-last));
+const preferred=available.filter(x=>gap(x)===2||gap(x)===3);
+const other=available.filter(x=>gap(x)>=2);
+const pool=preferred.length?preferred:other;
+return pool.length?pool[Math.floor(Math.random()*pool.length)]:null;
+}
+function place(p,facing,tilt){bee.style.transform='translate3d('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px,0)';bee.style.setProperty('--bee-facing',facing);bee.style.setProperty('--bee-tilt',tilt.toFixed(1)+'deg')}
+function cubic(a,b,c,d,t){const u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d}
+function arc(start,end,side,duration,done,token,depart=false){
+const c1={x:start.x+(end.x-start.x)*.32,y:start.y-rand(48,110)};
+const c2={x:start.x+(end.x-start.x)*.78,y:end.y-rand(36,90)};
+let t0;
+bee.dataset.phase='flight';
+function frame(now){
+if(token!==run||paused())return;
+if(t0===undefined)t0=now;
+const t=Math.min(1,(now-t0)/duration),q=t*t*(3-2*t);
+const bob=Math.sin(t*Math.PI*5)*Math.sin(t*Math.PI)*7;
+const p={x:cubic(start.x,c1.x,c2.x,end.x,q),y:cubic(start.y,c1.y,c2.y,end.y,q)+bob};
+place(p,side,Math.sin(t*Math.PI)*(depart?-13:12)+Math.sin(t*Math.PI*5)*3);
+if(t<1)raf=requestAnimationFrame(frame);else done();
+}
+raf=requestAnimationFrame(frame);
+}
+function fly(){
+if(paused())return;
+const target=pick();
+if(!target){schedule(rand(1900,3500));return}
+const token=++run;
+const p=target.p,fromLeft=Math.random()<.5,side=fromLeft?1:-1;
+const start={x:fromLeft?-65:innerWidth+65,y:Math.max(45,p.y-rand(45,130))};
+place(start,side,0);
+arc(start,p,side,rand(1600,2300),()=>{
+if(token!==run||paused())return;
+const fresh=point(target.el);if(!fresh){clear();schedule(1500);return}
+last=target.i;
+place(fresh,side,0);bee.dataset.phase='landed';
+timer=setTimeout(()=>{
+if(token!==run||paused())return;
+const rest=point(target.el);if(!rest){clear();schedule(1800);return}
+const right=Math.random()<.5,exit={x:right?innerWidth+65:-65,y:Math.max(35,rest.y-rand(75,150))};
+arc(rest,exit,right?1:-1,rand(1300,1900),()=>{if(token!==run)return;bee.dataset.phase='idle';schedule(rand(3000,6500))},token,true);
+},rand(1600,3000));
+},token);
+}
+function restart(){clear();clearTimeout(scrollTimer);if(!paused())schedule(1200)}
+function onViewportChange(){clear();clearTimeout(scrollTimer);if(!paused())scrollTimer=setTimeout(()=>schedule(750),150)}
+document.addEventListener('visibilitychange',restart);
+reduced.addEventListener?.('change',restart);
+window.addEventListener('scroll',onViewportChange,{passive:true});
+window.addEventListener('resize',onViewportChange,{passive:true});
+window.addEventListener('pagehide',()=>{clear();clearTimeout(scrollTimer)});
+window.addEventListener('pageshow',restart);
+restart();
+})();
+</script>
 </body><script defer src="https://oleksandryurevych.github.io/sunlight-points/menu-sound.js?v=20261212-hover"></script></html>
