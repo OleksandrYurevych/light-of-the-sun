@@ -153,15 +153,15 @@ sync();document.addEventListener('visibilitychange',sync);reduced.addEventListen
 
 <!-- Sunlight honeybee: decorative, touch-safe home animation. -->
 <style id="sl-home-bee-style">
-#sl-home-bee{position:fixed;left:0;top:0;width:0;height:0;z-index:9;pointer-events:none;contain:layout style;opacity:0;will-change:transform;transition:opacity .16s}
+#sl-home-bee-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9;contain:layout style paint}
+#sl-home-bee{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;contain:layout style;opacity:0;will-change:transform;transition:opacity .16s}
 #sl-home-bee[data-phase="flight"],#sl-home-bee[data-phase="landed"]{opacity:1}
-#sl-home-bee .sl-bee-art{position:absolute;bottom:0;left:0;width:58px;height:auto;overflow:visible;filter:drop-shadow(0 3px 4px #0008);transform:translateX(-50%) scaleX(var(--bee-facing,1)) rotate(var(--bee-tilt,0deg));transform-origin:50% 88%}
+#sl-home-bee .sl-bee-art{position:absolute;bottom:0;left:0;width:var(--bee-size,clamp(36px,calc(33px + 2.7vw),60px));height:auto;aspect-ratio:104/78;overflow:visible;filter:drop-shadow(0 3px 4px #0008);transform:translateX(-50%) scaleX(var(--bee-facing,1)) rotate(var(--bee-tilt,0deg));transform-origin:50% 88%}
 #sl-home-bee .sl-bee-wing{transform-box:fill-box;transform-origin:85% 90%;animation:sl-bee-wing .095s ease-in-out infinite alternate}
 #sl-home-bee .sl-bee-wing.back{animation-delay:-.045s}
 #sl-home-bee[data-phase="landed"] .sl-bee-wing{animation:none;transform:rotate(17deg) scaleY(.65)}
 #sl-home-bee[data-phase="landed"] .sl-bee-wing.back{transform:rotate(35deg) scaleY(.55)}
 @keyframes sl-bee-wing{from{transform:rotate(-15deg) scaleY(1)}to{transform:rotate(23deg) scaleY(.3)}}
-@media(max-width:600px){#sl-home-bee .sl-bee-art{width:46px}}
 @media(prefers-reduced-motion:reduce){#sl-home-bee{display:none!important}}
 </style>
 <script id="sl-home-bee-script">
@@ -208,10 +208,22 @@ const list=()=>Array.from(nav.querySelectorAll('a.project .medallion'));
 const paused=()=>document.hidden||reduced.matches;
 const clear=()=>{run++;clearTimeout(timer);cancelAnimationFrame(raf);bee.dataset.phase='idle'};
 function schedule(ms){clearTimeout(timer);if(!paused())timer=setTimeout(fly,ms)}
+// The visual viewport also responds to orientation changes and mobile zoom.
+function viewport(){
+const v=window.visualViewport;
+return v?{left:v.offsetLeft,top:v.offsetTop,w:v.width,h:v.height}:{left:0,top:0,w:innerWidth,h:innerHeight};
+}
 function point(el){
-const r=el.getBoundingClientRect();
-if(!r.width||r.bottom<32||r.top<52||r.top>innerHeight-30||r.right<22||r.left>innerWidth-22)return null;
-return {x:r.left+r.width*.5,y:r.top+4};
+const r=el.getBoundingClientRect(),v=viewport();
+if(!r.width||!r.height)return null;
+const size=Math.min(60,Math.max(36,33+v.w*.027),Math.max(32,v.h*.11),r.width*.82);
+// Land on the upper shoulder of the medallion rather than its label.
+const left=r.left+r.width*.20,right=r.left+r.width*.80;
+let x=right,y=r.top+r.height*.16;
+if(right+size*.55>v.left+v.w-3)x=left;
+if(x-size*.55<v.left+3||x+size*.55>v.left+v.w-3||
+y-size*.80<v.top+5||y>v.top+v.h-8)return null;
+return {x,y,size};
 }
 function pick(){
 const all=list(),available=all.map((el,i)=>({el,i,p:point(el)})).filter(x=>x.p);
@@ -227,15 +239,17 @@ return pool.length?pool[Math.floor(Math.random()*pool.length)]:null;
 function place(p,facing,tilt){bee.style.transform='translate3d('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px,0)';bee.style.setProperty('--bee-facing',facing);bee.style.setProperty('--bee-tilt',tilt.toFixed(1)+'deg')}
 function cubic(a,b,c,d,t){const u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d}
 function arc(start,end,side,duration,done,token,depart=false){
-const c1={x:start.x+(end.x-start.x)*.32,y:start.y-rand(48,110)};
-const c2={x:start.x+(end.x-start.x)*.78,y:end.y-rand(36,90)};
+const v=viewport(),scale=Math.min(1.15,Math.max(.55,v.w/900),Math.max(.5,v.h/650));
+const ceiling=v.top+Math.max(24,Math.min(start.size||end.size||40,60)*.8);
+const c1={x:start.x+(end.x-start.x)*.32,y:Math.max(ceiling,start.y-rand(48,110)*scale)};
+const c2={x:start.x+(end.x-start.x)*.78,y:Math.max(ceiling,end.y-rand(36,90)*scale)};
 let t0;
 bee.dataset.phase='flight';
 function frame(now){
 if(token!==run||paused())return;
 if(t0===undefined)t0=now;
 const t=Math.min(1,(now-t0)/duration),q=t*t*(3-2*t);
-const bob=Math.sin(t*Math.PI*5)*Math.sin(t*Math.PI)*7;
+const bob=Math.sin(t*Math.PI*5)*Math.sin(t*Math.PI)*7*scale;
 const p={x:cubic(start.x,c1.x,c2.x,end.x,q),y:cubic(start.y,c1.y,c2.y,end.y,q)+bob};
 place(p,side,Math.sin(t*Math.PI)*(depart?-13:12)+Math.sin(t*Math.PI*5)*3);
 if(t<1)raf=requestAnimationFrame(frame);else done();
@@ -247,19 +261,23 @@ if(paused())return;
 const target=pick();
 if(!target){schedule(rand(1900,3500));return}
 const token=++run;
-const p=target.p,fromLeft=Math.random()<.5,side=fromLeft?1:-1;
-const start={x:fromLeft?-65:innerWidth+65,y:Math.max(45,p.y-rand(45,130))};
+const p=target.p,v=viewport(),fromLeft=Math.random()<.5,side=fromLeft?1:-1;
+bee.style.setProperty('--bee-size',p.size.toFixed(1)+'px');
+const start={x:fromLeft?v.left-p.size-6:v.left+v.w+p.size+6,y:Math.max(v.top+p.size,p.y-rand(45,130)*Math.min(1,v.h/700)),size:p.size};
 place(start,side,0);
-arc(start,p,side,rand(1600,2300),()=>{
+// Keep the physical impression of flying speed consistent on small and wide screens.
+const flightTime=(a,b)=>Math.min(2350,Math.max(1150,Math.abs(a.x-b.x)*2.2+600));
+arc(start,p,side,flightTime(start,p),()=>{
 if(token!==run||paused())return;
 const fresh=point(target.el);if(!fresh){clear();schedule(1500);return}
 last=target.i;
+bee.style.setProperty('--bee-size',fresh.size.toFixed(1)+'px');
 place(fresh,side,0);bee.dataset.phase='landed';
 timer=setTimeout(()=>{
 if(token!==run||paused())return;
 const rest=point(target.el);if(!rest){clear();schedule(1800);return}
-const right=Math.random()<.5,exit={x:right?innerWidth+65:-65,y:Math.max(35,rest.y-rand(75,150))};
-arc(rest,exit,right?1:-1,rand(1300,1900),()=>{if(token!==run)return;bee.dataset.phase='idle';schedule(rand(3000,6500))},token,true);
+const vv=viewport(),right=Math.random()<.5,exit={x:right?vv.left+vv.w+rest.size+6:vv.left-rest.size-6,y:Math.max(vv.top+rest.size,rest.y-rand(75,150)*Math.min(1,vv.h/700)),size:rest.size};
+arc(rest,exit,right?1:-1,flightTime(rest,exit),()=>{if(token!==run)return;bee.dataset.phase='idle';schedule(rand(3000,6500))},token,true);
 },rand(1600,3000));
 },token);
 }
@@ -269,6 +287,8 @@ document.addEventListener('visibilitychange',restart);
 reduced.addEventListener?.('change',restart);
 window.addEventListener('scroll',onViewportChange,{passive:true});
 window.addEventListener('resize',onViewportChange,{passive:true});
+window.visualViewport?.addEventListener('resize',onViewportChange,{passive:true});
+window.visualViewport?.addEventListener('scroll',onViewportChange,{passive:true});
 window.addEventListener('pagehide',()=>{clear();clearTimeout(scrollTimer)});
 window.addEventListener('pageshow',restart);
 restart();
