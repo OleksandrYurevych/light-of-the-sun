@@ -1,0 +1,24 @@
+(()=>{'use strict';
+const P=window.SLParents,A=window.SLBeautyActions,$=id=>document.getElementById(id),rtl=new Set(['ar','he','fa','ur']),key='sl-beauty-code-language-v1',groups=[[0,3],[3,7],[7,10],[10,17],[17,21],[21,24],[24,27]],warnings=new Set([6,9,13,23,26]);let lang='pl',generation=0,loaded=null;
+const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+const anchor=(href,text)=>{const a=node('a','',text);a.href=href;return a};
+function flag(country){const f=node('span','flag',String.fromCodePoint(...Array.from(country.toUpperCase(),c=>127397+c.charCodeAt(0))));f.setAttribute('aria-hidden','true');const im=document.createElement('img');im.alt='';im.loading='lazy';im.src='https://flagcdn.com/w40/'+country+'.png';im.onerror=()=>im.remove();f.append(im);return f}
+function labelFlag(row){const span=node('span','',row[1]);span.lang=row[0];return [flag(row[2]),span]}
+const ordered=['en','uk','pl','ru'].map(x=>P.languages.find(r=>r[0]===x)).concat(P.languages.filter(r=>!['en','uk','pl','ru'].includes(r[0])));
+for(const row of ordered){const b=node('button');b.type='button';b.lang=row[0];b.dataset.lang=row[0];b.append(...labelFlag(row));b.addEventListener('click',()=>{void select(row[0],true);$('language').open=false;$('language-summary').focus()});$('language-list').append(b)}
+function descriptor(row,i,data){return {id:'item:22:'+i,title:row[0],description:row[1]+'\n\n'+data.notice,imageCell:P.imageCell(i)}}
+function render(data){$('toc').replaceChildren();$('reading').replaceChildren();for(const [start,end] of groups){const group=node('section','parent-group'),heading=node('h2','',String(start+1).padStart(2,'0')+'–'+String(end).padStart(2,'0')+' · '+data.rows[start][0]),grid=node('div','beauty-product-grid');group.append(heading,grid);$('toc').append(node('span','group',heading.textContent));for(let i=start;i<end;i++){const row=data.rows[i],id='topic-'+(i+1),n=String(i+1).padStart(2,'0');$('toc').append(anchor('#'+id,n+' · '+row[0]));const card=node('article','beauty-product-card'+(warnings.has(i)?' warning':''));card.id=id;P.addImage(card,i,row[0]);const h=node('h3');h.append(anchor('#'+id,n+' · '+row[0]));card.append(h,node('p','',row[1]));const sources=node('div','sources');for(const [name,url] of P.sources[i]){const a=anchor(url,name+' ↗');a.target='_blank';a.rel='noopener noreferrer';sources.append(a)}card.append(sources);const related=node('div','related');const refs=i===6?[9,23]:i===17?[18,19]:i===18?[19,20]:i===25?[13,22]:i===26?[23,24]:[];for(const j of refs)related.append(anchor('#topic-'+(j+1),data.rows[j][0]+' ↗'));if(refs.length)card.append(related);A?.attachCard(card,descriptor(row,i,data),lang);grid.append(card)}$('reading').append(group)}$('all').textContent='27 ↘';$('all').onclick=e=>{e.preventDefault();render(data);$('reading').scrollIntoView({block:'start'})}}
+async function select(code,persist){
+ if(!P.labels[code])code='pl';lang=code;const token=++generation;loaded=null;
+ document.documentElement.lang=lang;document.documentElement.dir=rtl.has(lang)?'rtl':'ltr';
+ const row=P.languages.find(r=>r[0]===lang);$('language-summary').replaceChildren(...labelFlag(row),node('span','','▾'));$('language-summary').setAttribute('aria-label',row[3]+': '+row[1]);$('language-list').setAttribute('aria-label',row[3]);for(const b of $('language-list').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
+ $('back').href='beauty-code.html?lang='+encodeURIComponent(lang);$('title').textContent=P.labels[lang];document.title=P.labels[lang]+' | Beauty Code Sun';$('notice').textContent='';$('toc').replaceChildren();$('reading').replaceChildren();$('favorite-control').replaceChildren();$('status').hidden=false;$('status').textContent='…';
+ if(persist){try{localStorage.setItem(key,lang);const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch{}}
+ try{
+ const data=await P.load(lang);if(token!==generation)return;loaded=data;$('title').textContent=data.title;document.title=data.title+' | Beauty Code Sun';$('notice').textContent=data.notice;$('status').hidden=true;render(data);
+ if(A){const fav=A.favoritesButton(lang,()=>{if(loaded!==data)return;A.showFavorites($('reading'),lang,id=>{const m=/^item:22:(\d+)$/.exec(id);if(!m)return null;const i=Number(m[1]);return data.rows[i]?descriptor(data.rows[i],i,data):null},()=>render(data));$('reading').scrollIntoView({block:'start'})});$('favorite-control').append(fav)}
+ if(location.hash.startsWith('#topic-'))document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'})
+ }catch(e){if(token===generation){$('status').textContent='⚠ '+P.labels[lang];$('status').hidden=false}}
+ }
+let initial=new URL(location.href).searchParams.get('lang');if(!initial)try{initial=localStorage.getItem(key)}catch{}void select(initial||'pl',false);
+})();
