@@ -1,9 +1,10 @@
-/* Beauty Code — grooming & shaving catalog. 40 aligned locales × 10 entries.
+/* Beauty Code — grooming & shaving catalog. 40 aligned locales × 11 entries.
 Original educational summaries informed by:
 https://www.aad.org/public/everyday-care/skin-care-basics/hair/how-to-shave
 https://www.aad.org/public/everyday-care/skin-care-secrets/face/healthy-beard
 https://www.aad.org/public/everyday-care/skin-care-secrets/face/diy-treatment-common-beard-problems
 https://www.aad.org/public/everyday-care/skin-care-basics/hair/razor-bump-prevention
+https://www.aad.org/public/everyday-care/skin-care-basics/hair/remove-unwanted-hair
 https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely
 Not medical treatment advice. Follow each product/device's instructions; grooming is optional, not a requirement at a particular age. */
 window.SLBeautyGroomingCatalog={
@@ -47,6 +48,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Beard cleanser, conditioner and oil",
       "A gentle cleanser removes dirt; conditioner softens hair, while a small amount of oil can soften hair and skin. Use according to the label and skin needs, only if facial hair requires care."
+    ],
+    [
+      "Depilatory cream, mousse or foam (adults)",
+      "Chemically breaks down hair; not inherently better than shaving. Use on the face or beard only if the label explicitly permits that area and hair type. Follow the label and patch test as directed. Avoid eyes, lips and damaged skin. Rinse off immediately if irritation occurs; chemical burns are possible."
     ]
   ],
   "uk": [
@@ -89,6 +94,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Очищувач, кондиціонер та олія для бороди",
       "М’який очищувач видаляє бруд, кондиціонер пом’якшує волосся, а невелика кількість олії може пом’якшити волосся та шкіру. Використовуйте за інструкцією відповідно до потреб шкіри, лише якщо волосся на обличчі потребує догляду."
+    ],
+    [
+      "Крем, мус або пінка для депіляції (дорослим)",
+      "Хімічно руйнує волосся; не обов’язково кращий за гоління. Для обличчя чи бороди використовуйте лише засіб, етикетка якого прямо дозволяє цю ділянку й тип волосся. Дотримуйтеся інструкції та зробіть пробу за етикеткою. Уникайте очей, губ і пошкодженої шкіри. При подразненні негайно змийте; можливі хімічні опіки."
     ]
   ],
   "ru": [
@@ -131,6 +140,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Очищение, кондиционер и масло для бороды",
       "Мягкое очищающее средство удаляет грязь, кондиционер смягчает волосы, а немного масла может смягчить волосы и кожу. Используйте по инструкции с учётом потребностей кожи, только если волосы на лице нуждаются в уходе."
+    ],
+    [
+      "Крем, мусс или пена для депиляции (для взрослых)",
+      "Химически разрушает волосы; не обязательно лучше бритья. На лице или бороде используйте только средство, на этикетке которого прямо разрешены эта зона и тип волос. Следуйте инструкции и проведите пробу по этикетке. Избегайте глаз, губ и повреждённой кожи. При раздражении немедленно смойте; возможны химические ожоги."
     ]
   ],
   "ka": [
@@ -173,6 +186,10 @@ window.SLBeautyGroomingCatalog={
     [
       "წვერის გამწმენდი, კონდიციონერი და ზეთი",
       "ნაზი გამწმენდი ჭუჭყს აშორებს, კონდიციონერი თმას არბილებს, მცირე რაოდენობის ზეთმა კი შეიძლება თმა და კანი დაარბილოს. გამოიყენეთ ინსტრუქციისა და კანის საჭიროებების მიხედვით, მხოლოდ თუ სახის თმას მოვლა სჭირდება."
+    ],
+    [
+      "დეპილაციის კრემი, მუსი ან ქაფი (ზრდასრულებისთვის)",
+      "ქიმიურად შლის თმას; გაპარსვაზე აუცილებლად უკეთესი არაა. სახეზე ან წვერზე გამოიყენეთ მხოლოდ თუ ეტიკეტი პირდაპირ უშვებს ამ ზონასა და თმის ტიპს. დაიცავით მითითებები და ჩაატარეთ კანის სინჯი. მოერიდეთ თვალებს, ტუჩებსა და დაზიანებულ კანს. გაღიზიანებისას დაუყოვნებლივ ჩამოიბანეთ; ქიმიური დამწვრობა შესაძლებელია."
     ]
   ],
   "ar": [
@@ -215,6 +232,10 @@ window.SLBeautyGroomingCatalog={
     [
       "منظف وبلسم وزيت اللحية",
       "المنظف اللطيف يزيل الأوساخ والبلسم يلين الشعر، وقد تلين كمية صغيرة من الزيت الشعر والجلد. استعملها حسب التعليمات وحاجة البشرة، فقط عندما يتطلب شعر الوجه العناية."
+    ],
+    [
+      "كريم أو موس أو رغوة إزالة الشعر (للبالغين)",
+      "يحلل الشعر كيميائيًا، وليس بالضرورة أفضل من الحلاقة. لا تستخدمه على الوجه أو اللحية إلا إذا سمحت العبوة صراحةً بهذه المنطقة ونوع الشعر. اتبع التعليمات واختبره على مساحة صغيرة حسبها. تجنب العينين والشفتين والجلد المتضرر. اشطفه فورًا عند التهيج؛ الحروق الكيميائية ممكنة."
     ]
   ],
   "hy": [
@@ -257,6 +278,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Մորուքի մաքրող միջոց, կոնդիցիոներ և յուղ",
       "Մեղմ մաքրող միջոցը հեռացնում է կեղտը, կոնդիցիոները փափկեցնում է մազերը, քիչ յուղը կարող է փափկեցնել մազերն ու մաշկը։ Օգտագործեք ըստ ցուցումների ու մաշկի կարիքների, միայն եթե դեմքի մազերը խնամք են պահանջում։"
+    ],
+    [
+      "Մազահեռացման քսուք, մուս կամ փրփուր (մեծահասակների համար)",
+      "Քիմիապես քայքայում է մազերը, պարտադիր չէ, որ սափրվելուց լավ լինի։ Դեմքի կամ մորուքի վրա կիրառեք միայն եթե պիտակը հստակ թույլ է տալիս այդ հատվածն ու մազատեսակը։ Հետևեք հրահանգին և կատարեք մաշկային փորձարկում։ Խուսափեք աչքերից, շուրթերից և վնասված մաշկից։ Գրգռման դեպքում անմիջապես լվացեք. հնարավոր են քիմիական այրվածքներ։"
     ]
   ],
   "pl": [
@@ -299,6 +324,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Środek myjący, odżywka i olejek do brody",
       "Delikatny środek myjący usuwa brud, odżywka zmiękcza włosy, a odrobina olejku może zmiękczyć włosy i skórę. Używaj zgodnie z etykietą i potrzebami skóry, tylko jeśli zarost wymaga pielęgnacji."
+    ],
+    [
+      "Krem, mus lub pianka do depilacji (dla dorosłych)",
+      "Chemicznie rozkłada włosy; nie jest zawsze lepszy od golenia. Na twarz lub brodę stosuj tylko, jeśli etykieta wyraźnie dopuszcza ten obszar i rodzaj włosów. Przestrzegaj instrukcji i wykonaj próbę skórną. Unikaj oczu, ust i uszkodzonej skóry. Przy podrażnieniu natychmiast spłucz; możliwe oparzenia chemiczne."
     ]
   ],
   "ro": [
@@ -341,6 +370,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Produs de curățare, balsam și ulei pentru barbă",
       "Un produs blând de curățare îndepărtează murdăria, balsamul înmoaie firele, iar puțin ulei poate înmuia părul și pielea. Folosește-le conform etichetei și nevoilor pielii, doar dacă părul facial necesită îngrijire."
+    ],
+    [
+      "Cremă, spumă sau mousse depilator (adulți)",
+      "Descompune firul de păr chimic; nu este neapărat mai bun decât bărbieritul. Pe față sau barbă, folosiți doar dacă eticheta permite explicit zona și tipul firului. Respectați instrucțiunile și testul cutanat indicat. Evitați ochii, buzele și pielea lezată. Clătiți imediat la iritație; sunt posibile arsuri chimice."
     ]
   ],
   "de": [
@@ -383,6 +416,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Bartreiniger, Conditioner und Öl",
       "Ein sanfter Reiniger entfernt Schmutz; Conditioner macht Haare weich, etwas Öl kann Haare und Haut geschmeidiger machen. Nach Packungsangabe und Hautbedürfnis verwenden, nur wenn Gesichtshaare Pflege benötigen."
+    ],
+    [
+      "Enthaarungscreme, Mousse oder Schaum (Erwachsene)",
+      "Löst Haare chemisch auf; nicht grundsätzlich besser als Rasieren. Für Gesicht oder Bart nur verwenden, wenn das Etikett Bereich und Haartyp ausdrücklich zulässt. Anleitung beachten und Hauttest nach Etikett durchführen. Augen, Lippen und verletzte Haut meiden. Bei Reizung sofort abspülen; chemische Verbrennungen sind möglich."
     ]
   ],
   "fr": [
@@ -425,6 +462,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Nettoyant, après-shampoing et huile pour la barbe",
       "Un nettoyant doux élimine les saletés, l’après-shampoing assouplit les poils et un peu d’huile peut adoucir poils et peau. Suivre l’étiquette et les besoins de la peau, uniquement si les poils du visage nécessitent des soins."
+    ],
+    [
+      "Crème, mousse ou écume dépilatoire (adultes)",
+      "Dégrade chimiquement le poil; pas forcément meilleure que le rasage. Sur le visage ou la barbe, utiliser uniquement si l’étiquette autorise explicitement la zone et le type de poil. Suivre les consignes et effectuer le test cutané indiqué. Éviter yeux, lèvres et peau lésée. Rincer aussitôt en cas d’irritation; brûlures chimiques possibles."
     ]
   ],
   "es": [
@@ -467,6 +508,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Limpiador, acondicionador y aceite para barba",
       "Un limpiador suave elimina la suciedad, el acondicionador suaviza el pelo y un poco de aceite puede suavizar el pelo y la piel. Úsalos según la etiqueta y las necesidades de la piel, solo si el vello facial necesita cuidados."
+    ],
+    [
+      "Crema, mousse o espuma depilatoria (adultos)",
+      "Descompone químicamente el pelo; no es necesariamente mejor que afeitarse. Para rostro o barba, usar solo si la etiqueta permite expresamente esa zona y tipo de pelo. Seguir instrucciones y realizar la prueba cutánea indicada. Evitar ojos, labios y piel lesionada. Enjuagar de inmediato ante irritación; pueden producirse quemaduras químicas."
     ]
   ],
   "it": [
@@ -509,6 +554,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Detergente, balsamo e olio per barba",
       "Un detergente delicato rimuove lo sporco, il balsamo ammorbidisce i peli e poco olio può ammorbidire peli e pelle. Usali secondo l’etichetta e le esigenze della pelle, solo se la barba richiede cura."
+    ],
+    [
+      "Crema, mousse o schiuma depilatoria (adulti)",
+      "Degrada chimicamente i peli; non è necessariamente migliore della rasatura. Usare su viso o barba solo se l’etichetta permette esplicitamente quella zona e tipo di pelo. Seguire le istruzioni e fare il test cutaneo indicato. Evitare occhi, labbra e cute lesa. Risciacquare subito se irrita; possibili ustioni chimiche."
     ]
   ],
   "pt": [
@@ -551,6 +600,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Produto de limpeza, condicionador e óleo de barba",
       "Um produto suave remove a sujidade, o condicionador amacia os pelos e um pouco de óleo pode amaciar pelo e pele. Usa conforme o rótulo e as necessidades da pele, apenas se o pelo facial precisar de cuidados."
+    ],
+    [
+      "Creme, mousse ou espuma depilatória (adultos)",
+      "Decompõe quimicamente os pelos; não é necessariamente melhor que barbear. No rosto ou barba, use apenas se o rótulo permitir explicitamente a área e o tipo de pelo. Siga as instruções e faça o teste cutâneo indicado. Evite olhos, lábios e pele lesionada. Enxágue imediatamente se houver irritação; podem ocorrer queimaduras químicas."
     ]
   ],
   "nl": [
@@ -593,6 +646,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Baardreiniger, conditioner en olie",
       "Een milde reiniger verwijdert vuil, conditioner verzacht het haar en een beetje olie kan haar en huid verzachten. Gebruik volgens het etiket en de huidbehoeften, alleen als gezichtshaar verzorging nodig heeft."
+    ],
+    [
+      "Ontharingscrème, mousse of schuim (volwassenen)",
+      "Breekt haar chemisch af; niet per se beter dan scheren. Gebruik op gezicht of baard alleen als het etiket die plek en dat haartype uitdrukkelijk toestaat. Volg aanwijzingen en doe de aangegeven huidtest. Vermijd ogen, lippen en beschadigde huid. Spoel bij irritatie direct af; chemische brandwonden zijn mogelijk."
     ]
   ],
   "sv": [
@@ -635,6 +692,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Skäggrengöring, balsam och olja",
       "Mild rengöring tar bort smuts, balsam mjukgör håret och lite olja kan mjukgöra hår och hud. Använd enligt etiketten och hudens behov, bara om ansiktshåret behöver vård."
+    ],
+    [
+      "Hårborttagningskräm, mousse eller skum (vuxna)",
+      "Bryter ned hår kemiskt; inte nödvändigtvis bättre än rakning. Använd i ansiktet eller skägget bara om etiketten uttryckligen tillåter området och hårtypen. Följ anvisningar och gör hudtest enligt etiketten. Undvik ögon, läppar och skadad hud. Skölj genast vid irritation; kemiska brännskador kan uppstå."
     ]
   ],
   "no": [
@@ -677,6 +738,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Skjeggrens, balsam og olje",
       "En mild rens fjerner smuss, balsam mykgjør håret, og litt olje kan mykgjøre hår og hud. Bruk etter etiketten og hudens behov, bare hvis ansiktshåret trenger pleie."
+    ],
+    [
+      "Hårfjerningskrem, mousse eller skum (voksne)",
+      "Bryter ned hår kjemisk; ikke nødvendigvis bedre enn barbering. Bruk på ansikt eller skjegg bare hvis etiketten uttrykkelig tillater området og hårtypen. Følg anvisningene og utfør hudtest som angitt. Unngå øyne, lepper og skadet hud. Skyll straks ved irritasjon; kjemiske brannskader kan oppstå."
     ]
   ],
   "da": [
@@ -719,6 +784,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Skægrens, balsam og olie",
       "Mild rens fjerner snavs, balsam blødgør håret, og lidt olie kan blødgøre hår og hud. Brug efter etiketten og hudens behov, kun hvis ansigtshåret har brug for pleje."
+    ],
+    [
+      "Hårfjerningscreme, mousse eller skum (voksne)",
+      "Nedbryder hår kemisk; ikke nødvendigvis bedre end barbering. Brug kun på ansigt eller skæg, hvis etiketten udtrykkeligt tillader området og hårtypen. Følg vejledningen og udfør hudtest som angivet. Undgå øjne, læber og beskadiget hud. Skyl straks ved irritation; kemiske forbrændinger kan forekomme."
     ]
   ],
   "fi": [
@@ -761,6 +830,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Parranpuhdistusaine, hoitoaine ja öljy",
       "Hellävarainen puhdistusaine poistaa lian, hoitoaine pehmentää karvoja ja pieni määrä öljyä voi pehmentää karvoja ja ihoa. Käytä etiketin ja ihon tarpeiden mukaan vain, jos kasvojen karvat tarvitsevat hoitoa."
+    ],
+    [
+      "Karvanpoistovoide, mousse tai vaahto (aikuisille)",
+      "Hajottaa karvoja kemiallisesti; ei välttämättä parempi kuin ajelu. Käytä kasvoille tai parralle vain, jos etiketti nimenomaan sallii alueen ja karvatyypin. Noudata ohjeita ja tee ohjeen mukainen ihotesti. Vältä silmiä, huulia ja vaurioitunutta ihoa. Huuhtele heti ärsytyksen ilmetessä; kemialliset palovammat ovat mahdollisia."
     ]
   ],
   "cs": [
@@ -803,6 +876,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Čisticí přípravek, kondicionér a olej na vousy",
       "Jemný čisticí přípravek odstraní nečistoty, kondicionér změkčuje vousy a trocha oleje může změkčit vousy i pokožku. Používej podle etikety a potřeb pokožky, jen pokud vousy vyžadují péči."
+    ],
+    [
+      "Depilační krém, mousse nebo pěna (dospělí)",
+      "Chemicky rozkládá chloupky; není vždy lepší než holení. Na obličej či vousy používejte jen pokud etiketa výslovně povoluje oblast i typ chloupků. Dodržujte pokyny a proveďte kožní test dle etikety. Vyhněte se očím, rtům a poškozené kůži. Při podráždění ihned opláchněte; možné chemické popáleniny."
     ]
   ],
   "sk": [
@@ -845,6 +922,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Čistiaci prípravok, kondicionér a olej na bradu",
       "Jemný čistiaci prípravok odstráni nečistoty, kondicionér zmäkčuje chĺpky a trocha oleja môže zmäkčiť chĺpky aj pokožku. Používaj podľa etikety a potrieb pokožky, len ak brada vyžaduje starostlivosť."
+    ],
+    [
+      "Depilačný krém, mousse alebo pena (dospelí)",
+      "Chemicky rozkladá chlpy; nie je vždy lepší než holenie. Na tvár alebo bradu používajte len ak etiketa výslovne povoľuje danú oblasť a typ chlpov. Dodržujte pokyny a vykonajte kožný test podľa etikety. Vyhnite sa očiam, perám a poškodenej koži. Pri podráždení ihneď opláchnite; možné chemické popáleniny."
     ]
   ],
   "hu": [
@@ -887,6 +968,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Szakálltisztító, balzsam és olaj",
       "A gyengéd tisztító eltávolítja a szennyeződést, a kondicionáló puhítja a szőrt, kevés olaj pedig puhíthatja a szőrt és a bőrt. A címke és a bőr igénye szerint használd, csak ha az arcszőrzet ápolást igényel."
+    ],
+    [
+      "Szőrtelenítő krém, mousse vagy hab (felnőtteknek)",
+      "Kémiailag bontja a szőrt; nem feltétlenül jobb a borotválásnál. Arcra vagy szakállra csak akkor használd, ha a címke kifejezetten engedi a területet és a szőrtípust. Kövesd az útmutatót és végezz előírt bőrpróbát. Kerüld a szemet, ajkat és sérült bőrt. Irritációnál azonnal öblítsd le; vegyi égés lehetséges."
     ]
   ],
   "bg": [
@@ -929,6 +1014,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Почистващ продукт, балсам и олио за брада",
       "Нежният продукт отстранява замърсяванията, балсамът омекотява космите, а малко олио може да омекоти космите и кожата. Използвай по етикета и според нуждите на кожата, само ако брадата се нуждае от грижа."
+    ],
+    [
+      "Депилиращ крем, мус или пяна (възрастни)",
+      "Разгражда космите химически; не е непременно по-добър от бръсненето. На лице или брада използвайте само ако етикетът изрично допуска зоната и типа косми. Следвайте указанията и направете кожен тест. Избягвайте очите, устните и увредената кожа. При раздразнение отмийте веднага; възможни са химически изгаряния."
     ]
   ],
   "el": [
@@ -971,6 +1060,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Καθαριστικό, μαλακτικό και λάδι για γένια",
       "Ήπιο καθαριστικό αφαιρεί τη βρομιά, μαλακτικό μαλακώνει τις τρίχες και λίγο λάδι μπορεί να μαλακώσει τρίχες και δέρμα. Χρησιμοποίησε σύμφωνα με τις οδηγίες και τις ανάγκες του δέρματος, μόνο όταν οι τρίχες του προσώπου χρειάζονται φροντίδα."
+    ],
+    [
+      "Αποτριχωτική κρέμα, μους ή αφρός (ενήλικες)",
+      "Διασπά χημικά τις τρίχες· όχι απαραίτητα καλύτερο από το ξύρισμα. Στο πρόσωπο ή τα γένια μόνο αν η ετικέτα επιτρέπει ρητά την περιοχή και τον τύπο τρίχας. Ακολουθήστε οδηγίες και κάντε δοκιμή στο δέρμα. Αποφύγετε μάτια, χείλη και τραυματισμένο δέρμα. Ξεπλύνετε αμέσως αν ερεθίσει· πιθανά χημικά εγκαύματα."
     ]
   ],
   "tr": [
@@ -1013,6 +1106,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Sakal temizleyicisi, saç kremi ve yağ",
       "Nazik temizleyici kiri giderir, bakım kremi kılları yumuşatır, az yağ ise kılları ve cildi yumuşatabilir. Etiket ve cilt ihtiyaçlarına göre, yalnızca yüz kılları bakım gerektiriyorsa kullan."
+    ],
+    [
+      "Tüy dökücü krem, köpük veya mousse (yetişkinler)",
+      "Tüyleri kimyasal olarak parçalar; tıraştan mutlaka üstün değildir. Yüzde veya sakalda yalnızca etiket o bölge ve kıl tipine açıkça izin veriyorsa kullanın. Talimata uyun ve belirtilen cilt testini yapın. Göz, dudak ve hasarlı ciltten uzak tutun. Tahrişte hemen durulayın; kimyasal yanık oluşabilir."
     ]
   ],
   "he": [
@@ -1055,6 +1152,10 @@ window.SLBeautyGroomingCatalog={
     [
       "תכשיר ניקוי, מרכך ושמן לזקן",
       "תכשיר ניקוי עדין מסיר לכלוך, מרכך מרכך את השיער ומעט שמן יכול לרכך שיער ועור. השתמשו לפי התווית וצורכי העור, רק אם שיער הפנים דורש טיפול."
+    ],
+    [
+      "קרם, מוס או קצף להסרת שיער (למבוגרים)",
+      "מפרק שיער כימית; לא בהכרח עדיף על גילוח. בפנים או בזקן השתמשו רק אם התווית מתירה במפורש את האזור וסוג השיער. פעלו לפי ההוראות ובצעו בדיקת עור לפי התווית. הימנעו מעיניים, שפתיים ועור פגוע. שטפו מיד במקרה גירוי; כוויות כימיות אפשריות."
     ]
   ],
   "fa": [
@@ -1097,6 +1198,10 @@ window.SLBeautyGroomingCatalog={
     [
       "پاک‌کننده، نرم‌کننده و روغن ریش",
       "پاک‌کنندهٔ ملایم آلودگی را برمی‌دارد، نرم‌کننده مو را نرم می‌کند و اندکی روغن ممکن است مو و پوست را نرم کند. طبق برچسب و نیاز پوست، تنها اگر موی صورت نیاز به مراقبت دارد استفاده کنید."
+    ],
+    [
+      "کرم، موس یا فوم موبر (بزرگسالان)",
+      "مو را به‌صورت شیمیایی تجزیه می‌کند؛ لزوماً بهتر از اصلاح نیست. روی صورت یا ریش تنها اگر برچسب صراحتاً آن ناحیه و نوع مو را مجاز بداند، استفاده کنید. طبق دستور و آزمون پوستی روی برچسب عمل کنید. از چشم، لب و پوست آسیب‌دیده دوری کنید. در صورت تحریک فوراً بشویید؛ سوختگی شیمیایی ممکن است."
     ]
   ],
   "az": [
@@ -1139,6 +1244,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Saqqal təmizləyicisi, kondisioner və yağ",
       "Yumşaq təmizləyici çirki aparır, kondisioner tükləri yumşaldır, az yağ isə tük və dərini yumşalda bilər. Etiketə və dəri ehtiyacına uyğun, yalnız üz tükləri qulluq tələb etdikdə istifadə et."
+    ],
+    [
+      "Depilyasiya kremi, muss və ya köpük (böyüklər üçün)",
+      "Tükləri kimyəvi parçalayır; təraşdan mütləq yaxşı deyil. Üz və saqqalda yalnız etiket həmin sahəyə və tük tipinə açıq icazə verirsə istifadə edin. Təlimata əməl edin və dəri sınağı aparın. Göz, dodaq və zədələnmiş dəridən uzaq tutun. Qıcıqlanma olduqda dərhal yuyun; kimyəvi yanıq mümkündür."
     ]
   ],
   "kk": [
@@ -1181,6 +1290,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Сақал тазартқышы, кондиционері және майы",
       "Жұмсақ тазартқыш кірді кетіреді, кондиционер түкті жұмсартады, аз май түк пен теріні жұмсартуы мүмкін. Нұсқауға және тері қажеттілігіне сай, беттегі түк күтімді қажет еткенде ғана қолдан."
+    ],
+    [
+      "Депиляция кремі, муссы немесе көбігі (ересектерге)",
+      "Түкті химиялық ыдыратады; қырынудан міндетті түрде жақсы емес. Бетке немесе сақалға тек жапсырма сол аймақ пен түк түріне нақты рұқсат етсе қолданыңыз. Нұсқауды орындап, тері сынамасын жасаңыз. Көз, ерін және зақымданған теріден аулақ ұстаңыз. Тітіркенсе дереу шайыңыз; химиялық күйік болуы мүмкін."
     ]
   ],
   "zh": [
@@ -1223,6 +1336,10 @@ window.SLBeautyGroomingCatalog={
     [
       "胡须清洁剂、护发素和胡须油",
       "温和的清洁剂去除污垢，护发素软化毛发，少量油可帮助软化毛发和皮肤。按标签和皮肤需求使用，仅在面部毛发需要护理时使用。"
+    ],
+    [
+      "脱毛膏、慕斯或泡沫（成人）",
+      "以化学方式分解毛发，不一定比剃毛更好。只有标签明确允许用于该部位及毛发类型时，才可用于面部或胡须。按标签使用并做局部皮肤测试。避开眼睛、嘴唇和受损皮肤。若刺激立即冲洗；可能造成化学灼伤。"
     ]
   ],
   "ja": [
@@ -1265,6 +1382,10 @@ window.SLBeautyGroomingCatalog={
     [
       "ヒゲ用洗浄剤・コンディショナー・オイル",
       "穏やかな洗浄剤は汚れを落とし、コンディショナーは毛を柔らかくし、少量のオイルは毛や肌を柔らかくすることがあります。ヒゲの手入れが必要な場合に限り、表示と肌の状態に合わせて使いましょう。"
+    ],
+    [
+      "除毛クリーム・ムース・フォーム（成人向け）",
+      "毛を化学的に分解します。シェービングより常に優れているわけではありません。顔やひげには、その部位と毛の種類が使用可能と表示されている場合のみ使用してください。表示に従いパッチテストを行い、目や唇、傷ついた皮膚は避けます。刺激があれば直ちに洗い流してください。化学熱傷のおそれがあります。"
     ]
   ],
   "ko": [
@@ -1307,6 +1428,10 @@ window.SLBeautyGroomingCatalog={
     [
       "수염 세정제·컨디셔너·오일",
       "순한 세정제는 오염을 제거하고 컨디셔너는 털을 부드럽게 하며 소량의 오일은 털과 피부를 부드럽게 할 수 있습니다. 얼굴 털 관리가 필요할 때만 제품 표시와 피부 상태에 맞게 사용하세요."
+    ],
+    [
+      "제모 크림·무스·폼 (성인용)",
+      "털을 화학적으로 분해하며 면도보다 반드시 좋은 것은 아닙니다. 얼굴이나 수염에는 라벨에 해당 부위와 털 유형이 명시적으로 허용된 경우에만 사용하세요. 설명과 피부 패치 테스트 지침을 따르세요. 눈, 입술, 손상 피부를 피하고 자극 시 즉시 씻어내세요. 화학적 화상 위험이 있습니다."
     ]
   ],
   "hi": [
@@ -1349,6 +1474,10 @@ window.SLBeautyGroomingCatalog={
     [
       "दाढ़ी क्लींजर, कंडीशनर और तेल",
       "हल्का क्लींजर गंदगी हटाता है, कंडीशनर बालों को नरम करता है, और थोड़ा तेल बालों व त्वचा को नरम कर सकता है। लेबल और त्वचा की जरूरत के अनुसार, केवल ज़रूरत होने पर इस्तेमाल करें।"
+    ],
+    [
+      "बाल हटाने की क्रीम, मूस या फोम (वयस्कों के लिए)",
+      "बालों को रासायनिक रूप से तोड़ता है; शेविंग से हमेशा बेहतर नहीं। चेहरे या दाढ़ी पर तभी लगाएं जब लेबल उस जगह और बाल के प्रकार की स्पष्ट अनुमति दे। निर्देश और पैच टेस्ट का पालन करें। आंखों, होंठों और क्षतिग्रस्त त्वचा से बचाएं। जलन होने पर तुरंत धो लें; रासायनिक जलन संभव है।"
     ]
   ],
   "bn": [
@@ -1391,6 +1520,10 @@ window.SLBeautyGroomingCatalog={
     [
       "দাড়ির ক্লিনজার, কন্ডিশনার ও তেল",
       "মৃদু ক্লিনজার ময়লা সরায়, কন্ডিশনার লোম নরম করে, আর সামান্য তেল লোম ও ত্বক নরম করতে পারে। লেবেল ও ত্বকের প্রয়োজন অনুযায়ী ব্যবহার করুন, শুধু মুখের লোমে যত্ন দরকার হলে।"
+    ],
+    [
+      "লোম অপসারণের ক্রিম, মুস বা ফোম (প্রাপ্তবয়স্কদের জন্য)",
+      "রাসায়নিকভাবে লোম ভাঙে; শেভিংয়ের চেয়ে সবসময় ভালো নয়। মুখ বা দাড়িতে কেবল লেবেলে ওই স্থান ও লোমের ধরন স্পষ্টভাবে অনুমোদিত হলে ব্যবহার করুন। নির্দেশনা ও প্যাচ টেস্ট অনুসরণ করুন। চোখ, ঠোঁট ও ক্ষতিগ্রস্ত ত্বক এড়ান। জ্বালা হলে সঙ্গে সঙ্গে ধুয়ে ফেলুন; রাসায়নিক পোড়া সম্ভব।"
     ]
   ],
   "ur": [
@@ -1433,6 +1566,10 @@ window.SLBeautyGroomingCatalog={
     [
       "داڑھی کا کلینزر، کنڈیشنر اور تیل",
       "ہلکا کلینزر میل دور کرتا ہے، کنڈیشنر بال نرم کرتا ہے، اور تھوڑا تیل بالوں اور جلد کو نرم کر سکتا ہے۔ لیبل اور جلد کی ضرورت کے مطابق، صرف چہرے کے بالوں کی دیکھ بھال کی ضرورت ہونے پر استعمال کریں۔"
+    ],
+    [
+      "بال ہٹانے کی کریم، موس یا فوم (بالغوں کے لیے)",
+      "بال کیمیائی طور پر توڑتا ہے؛ شیونگ سے لازماً بہتر نہیں۔ چہرے یا داڑھی پر صرف تب استعمال کریں جب لیبل اس جگہ اور بالوں کی قسم کی واضح اجازت دے۔ ہدایات اور جلد کا ٹیسٹ کریں۔ آنکھوں، ہونٹوں اور زخمی جلد سے بچائیں۔ جلن ہو تو فوراً دھوئیں؛ کیمیائی جلنے کا خطرہ ہے۔"
     ]
   ],
   "id": [
@@ -1475,6 +1612,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Pembersih, kondisioner, dan minyak jenggot",
       "Pembersih lembut mengangkat kotoran, kondisioner melembutkan rambut, dan sedikit minyak dapat melembutkan rambut serta kulit. Gunakan sesuai label dan kebutuhan kulit, hanya jika rambut wajah memerlukan perawatan."
+    ],
+    [
+      "Krim, mousse atau busa penghilang bulu (dewasa)",
+      "Mengurai rambut secara kimia; tidak selalu lebih baik dari mencukur. Pada wajah atau janggut, gunakan hanya bila label secara jelas mengizinkan area dan jenis rambut tersebut. Ikuti petunjuk dan uji kulit sesuai label. Hindari mata, bibir dan kulit rusak. Segera bilas jika iritasi; luka bakar kimia mungkin terjadi."
     ]
   ],
   "vi": [
@@ -1517,6 +1658,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Sản phẩm làm sạch, dầu xả và dầu dưỡng râu",
       "Sản phẩm làm sạch dịu nhẹ loại bỏ bụi bẩn, dầu xả làm mềm lông, một ít dầu có thể làm mềm cả lông và da. Dùng theo nhãn và nhu cầu da, chỉ khi lông mặt cần chăm sóc."
+    ],
+    [
+      "Kem, mousse hoặc bọt tẩy lông (người lớn)",
+      "Phân hủy lông bằng hóa chất; không nhất thiết tốt hơn cạo. Chỉ dùng trên mặt hoặc râu khi nhãn ghi rõ cho phép vùng và loại lông đó. Làm theo hướng dẫn và thử trên vùng da nhỏ theo nhãn. Tránh mắt, môi và da tổn thương. Rửa ngay khi kích ứng; có nguy cơ bỏng hóa chất."
     ]
   ],
   "th": [
@@ -1559,6 +1704,10 @@ window.SLBeautyGroomingCatalog={
     [
       "ผลิตภัณฑ์ทำความสะอาด ครีมนวด และน้ำมันเครา",
       "ผลิตภัณฑ์ทำความสะอาดอ่อนโยนช่วยขจัดสิ่งสกปรก ครีมนวดทำให้ขนนุ่ม และน้ำมันเล็กน้อยอาจทำให้ขนและผิวนุ่ม ใช้ตามฉลากและความต้องการของผิวเฉพาะเมื่อขนบนใบหน้าต้องการการดูแล"
+    ],
+    [
+      "ครีม มูส หรือโฟมกำจัดขน (ผู้ใหญ่)",
+      "สลายเส้นขนด้วยสารเคมี ไม่จำเป็นต้องดีกว่าการโกน ใช้กับใบหน้าหรือหนวดเคราเฉพาะเมื่อฉลากระบุชัดว่าใช้ได้กับบริเวณและชนิดขนนั้น ทำตามคำแนะนำและทดสอบผิวตามฉลาก หลีกเลี่ยงตา ริมฝีปาก และผิวมีแผล ล้างออกทันทีเมื่อระคายเคือง อาจเกิดแผลไหม้จากสารเคมี"
     ]
   ],
   "fil": [
@@ -1601,6 +1750,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Panlinis, conditioner at langis ng balbas",
       "Tinatanggal ng banayad na panlinis ang dumi, pinapalambot ng conditioner ang buhok, at maaaring palambutin ng kaunting langis ang buhok at balat. Gamitin ayon sa label at pangangailangan ng balat, kung kailangan lamang ng buhok sa mukha ng pangangalaga."
+    ],
+    [
+      "Depilatory cream, mousse o foam (para sa matatanda)",
+      "Kemikal na nagpapahina at sumisira sa buhok; hindi laging mas mabuti kaysa pag-ahit. Sa mukha o balbas, gamitin lamang kung hayagang pinapayagan ng label ang lugar at uri ng buhok. Sundin ang tagubilin at patch test sa label. Iwasan ang mata, labi at sugatang balat. Banlawan agad kapag may iritasyon; posibleng kemikal na paso."
     ]
   ],
   "sw": [
@@ -1643,6 +1796,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Kisafishaji, kondishena na mafuta ya ndevu",
       "Kisafishaji laini huondoa uchafu, kondishena hulainisha nywele na mafuta kidogo yanaweza kulainisha nywele na ngozi. Tumia kulingana na lebo na mahitaji ya ngozi, tu ikiwa nywele za usoni zinahitaji utunzaji."
+    ],
+    [
+      "Krimu, mousse au povu la kuondoa nywele (watu wazima)",
+      "Huvunja nywele kwa kemikali; si lazima iwe bora kuliko kunyoa. Tumia usoni au kwenye ndevu tu ikiwa lebo inaruhusu wazi eneo na aina hiyo ya nywele. Fuata maelekezo na jaribio la ngozi la lebo. Epuka macho, midomo na ngozi iliyojeruhiwa. Suuza mara moja ikiwasha; kemikali zinaweza kuunguza ngozi."
     ]
   ],
   "sr": [
@@ -1685,6 +1842,10 @@ window.SLBeautyGroomingCatalog={
     [
       "Средство за чишћење, регенератор и уље за браду",
       "Благо средство уклања прљавштину, регенератор омекшава длаке, а мало уља може омекшати длаке и кожу. Користи према етикети и потребама коже, само ако длаке на лицу захтевају негу."
+    ],
+    [
+      "Крема, мус или пена за депилацију (одрасли)",
+      "Хемијски разграђује длаке; није нужно боље од бријања. На лицу или бради користите само ако етикета изричито дозвољава зону и тип длаке. Пратите упутство и урадите кожни тест по етикети. Избегавајте очи, усне и оштећену кожу. При иритацији одмах исперите; могуће су хемијске опекотине."
     ]
   ]
 };
