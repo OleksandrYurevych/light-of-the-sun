@@ -46,6 +46,7 @@ main{flex:1;display:grid;place-items:center;gap:22px;padding-block:clamp(26px,6v
 @media(max-width:720px){.beauty-catalog.categories{grid-template-columns:minmax(0,1fr);gap:12px}.beauty-topics{display:none}.beauty-topic-select{display:block}.beauty-reading{min-height:210px}.explore{padding:18px}.beauty-reading{padding:20px 16px}}
 .beauty-product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:18px 0}.beauty-product-card{min-width:0;padding:17px;border:1px solid #bd8a6f66;border-radius:14px;background:linear-gradient(145deg,#3b293c,#302432)}.beauty-product-card h4{margin:0 0 9px;font-size:17px;line-height:1.35;color:#ffdab0;font-weight:700}.beauty-product-card p{margin:0;color:#ffeadf;font:15px/1.65 system-ui,sans-serif}.beauty-catalog-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:9px;margin-block:20px}.beauty-catalog-index button{min-height:53px;text-align:start}.beauty-catalog-heading{font:600 18px/1.35 system-ui,sans-serif;color:#f3cd91;margin:24px 0 8px}.beauty-product-grid[aria-busy="true"]{opacity:.7}
 @media(min-width:721px){.beauty-topics{position:sticky;top:16px;max-height:calc(100dvh - 36px);overflow:auto;padding:2px;overscroll-behavior:contain}}
+.beauty-search{width:100%;min-height:48px;border:1px solid var(--line);border-radius:11px;background:#332535;color:var(--ink);font:inherit;padding:10px 14px;margin-block:0 12px;box-sizing:border-box}.beauty-search::placeholder{color:#e1bfc6}.beauty-search-result{color:var(--gold);font-size:13px;min-height:1em;margin:6px 0}.beauty-product-card .beauty-result-group{color:#f4be9d;font-size:12px;margin:0 0 8px}
 </style>
 <script defer src="https://oleksandryurevych.github.io/sunlight-points/sun-presence.js?v=cb2d326" data-sun-keep-awake="true"></script>
 </head>
@@ -85,6 +86,7 @@ const beautyCatalogSources={
  18:[['FDA — nail care products','https://www.fda.gov/cosmetics/cosmetic-products/nail-care-products']],
  19:[['FDA — cosmetic safety','https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely']]
 };
+const beautySearchLabels={"en":"Search products","uk":"Пошук засобів","ru":"Поиск средств","ka":"საშუალებების ძიება","ar":"البحث عن المنتجات","hy":"Միջոցների որոնում","pl":"Szukaj produktów","ro":"Caută produse","de":"Produkte suchen","fr":"Rechercher des produits","es":"Buscar productos","it":"Cerca prodotti","pt":"Pesquisar produtos","nl":"Producten zoeken","sv":"Sök produkter","no":"Søk produkter","da":"Søg produkter","fi":"Hae tuotteita","cs":"Hledat produkty","sk":"Hľadať produkty","hu":"Termékek keresése","bg":"Търсене на продукти","el":"Αναζήτηση προϊόντων","tr":"Ürün ara","he":"חיפוש מוצרים","fa":"جستجوی محصولات","az":"Məhsul axtar","kk":"Құралдарды іздеу","zh":"搜索产品","ja":"製品を検索","ko":"제품 검색","hi":"उत्पाद खोजें","bn":"পণ্য খুঁজুন","ur":"مصنوعات تلاش کریں","id":"Cari produk","vi":"Tìm sản phẩm","th":"ค้นหาผลิตภัณฑ์","fil":"Maghanap ng produkto","sw":"Tafuta bidhaa","sr":"Претрага производа"};
 const beautyCatalogModules=new Map();
 function beautyCatalogFor(id){return beautyCatalogRegistry[id===8?11:id]||null;}
 function loadBeautyCatalog(spec){
@@ -113,6 +115,18 @@ function appendBeautyCatalog(reading,id,w,selectedLang,selectedAge){
   if(beautyCatalogSources[id]){const links=document.createElement('div');links.className='beauty-sources';for(const[label,url]of beautyCatalogSources[id]){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';links.append(a)}reading.append(links);}
  });
 }
+function appendBeautySearch(reading,ids,w,content){
+ const input=document.createElement('input'),status=document.createElement('div'),results=document.createElement('div');input.type='search';input.className='beauty-search';input.placeholder='🔎 '+beautySearchLabels[code];input.setAttribute('aria-label',beautySearchLabels[code]);input.autocomplete='off';status.className='beauty-search-result';status.setAttribute('aria-live','polite');results.className='beauty-product-grid';reading.append(input,status,results);
+ const lang=code,ageValue=age.value;let run=0,timer;
+ const norm=s=>String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase(lang).trim();
+ input.addEventListener('input',()=>{clearTimeout(timer);const token=++run,query=norm(input.value);results.replaceChildren();status.textContent='';if(!query)return;status.textContent='…';timer=setTimeout(async()=>{
+  const groups=ids.filter(id=>id!==8&&beautyCatalogFor(id));const data=await Promise.all(groups.map(id=>loadBeautyCatalog(beautyCatalogFor(id))));
+  if(token!==run||selectedTopic!==15||!results.isConnected||code!==lang||age.value!==ageValue)return;
+  const matched=[];for(let i=0;i<groups.length;i++){const rows=data[i]?.[lang];if(!Array.isArray(rows))continue;const id=groups[i];for(const pair of visibleBeautyProducts(rows,id,ageValue)){if(pair.length!==2)continue;const title=norm(pair[0]),body=norm(pair[1]);if(title.includes(query)||body.includes(query))matched.push({pair,id,exact:title.includes(query)});}}
+  matched.sort((a,b)=>Number(b.exact)-Number(a.exact));status.textContent=String(matched.length);
+  for(const {pair,id}of matched.slice(0,30)){const card=document.createElement('article');card.className='beauty-product-card';const h=document.createElement('h4'),group=document.createElement('div'),p=document.createElement('p');h.textContent=pair[0];group.className='beauty-result-group';group.textContent=beautyTopicTitle(w,content,id);p.textContent=pair[1];card.append(h,group,p);results.append(card);}
+ },180);});
+}
 function beautyTopicTitle(w,content,id){return id===18?content[4]:id===19?content[5]:w[id];}
 function beautyTopicIds(audienceValue,ageValue){if(ageValue==='child')return[8,9,10];if(ageValue==='teen')return[8,9,10,11,18];return[8,9,10,11,18,...(audienceValue==='women'?[12,13]:[13,12]),14,15,19,16,17];}
 function renderTopics(){
@@ -128,7 +142,7 @@ function renderTopics(){
   reading.replaceChildren();const icon=document.createElement('div');icon.className='topic-symbol';icon.textContent=icons[id];icon.setAttribute('aria-hidden','true');const title=document.createElement('h3');title.textContent=beautyTopicTitle(w,content,id);reading.append(icon,title);
   if(id===17){const a=document.createElement('a');a.href='https://oleksandryurevych.github.io/sunlight-holidays/?lang='+encodeURIComponent(code);a.textContent=w[id]+' ↗ Light of the Sun';reading.append(a);}
   else if(id===16){for(const [group,brands]of Object.entries(beautyBrandDirectory)){const h=document.createElement('h4');h.className='beauty-catalog-heading';h.textContent=beautyTopicTitle(w,content,Number(group));const grid=document.createElement('div');grid.className='beauty-product-grid';for(const [name,url]of brands){const card=document.createElement('article');card.className='beauty-product-card';const title=document.createElement('h4');title.textContent=name;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=new URL(url).hostname+' ↗';card.append(title,a);grid.append(card);}reading.append(h,grid);}}
-  else if(id===15){const grid=document.createElement('div');grid.className='beauty-catalog-index';for(const topic of [8,9,10,11,18,12,13,19,16]){if(!ids.includes(topic))continue;const b=document.createElement('button');b.type='button';b.className='beauty-topic';b.textContent=icons[topic]+' '+beautyTopicTitle(w,content,topic);b.addEventListener('click',()=>show(topic));grid.append(b);}reading.append(grid);}
+  else if(id===15){appendBeautySearch(reading,ids,w,content);const grid=document.createElement('div');grid.className='beauty-catalog-index';for(const topic of [8,9,10,11,18,12,13,19,16]){if(!ids.includes(topic))continue;const b=document.createElement('button');b.type='button';b.className='beauty-topic';b.textContent=icons[topic]+' '+beautyTopicTitle(w,content,topic);b.addEventListener('click',()=>show(topic));grid.append(b);}reading.append(grid);}
   else{
    if(id>=8&&id<=11||!beautyCatalogFor(id)){const p=document.createElement('p');p.textContent=id>=8&&id<=11?content[id-8]:locale.words[3];reading.append(p);}
    if(beautySources[id]){const links=document.createElement('div');links.className='beauty-sources';for(const[label,url]of beautySources[id]){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';links.append(a)}reading.append(links);}
