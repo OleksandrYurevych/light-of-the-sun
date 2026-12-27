@@ -9,7 +9,7 @@ const bands=['0–3','4–6','7–12','13–17','18–24','25–39','40–59','6
 let recipient='all',age='all';
 function node(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
 function select(label,values,value,change){const wrap=node('label','beauty-gift-filter'),text=node('span','',label),s=node('select','');s.setAttribute('aria-label',label);values.forEach(([key,caption])=>{const opt=node('option','',caption);opt.value=key;s.append(opt)});s.value=value;s.addEventListener('change',()=>change(s.value));wrap.append(text,s);return wrap}
-function render(root,lang,w){
+function render(root,lang,w,appendImage){
 const data=catalog[lang]||catalog.en,L=labels[lang]||labels.en,controls=node('div','beauty-gift-controls'),result=node('div','beauty-gift-results');result.setAttribute('aria-live','polite');const note=node('p','beauty-gift-note',L[3]);root.replaceChildren(controls,note,result);
 controls.append(select(L[0],[['all',w[5]],['women',w[3]],['men',w[4]]],recipient,v=>{recipient=v;update()}),select(w[6],[['all',L[1]],...bands.map((x,i)=>[String(i),x])],age,v=>{age=v;update()}));
 function update(){result.replaceChildren();const count=node('div','beauty-gift-count');count.setAttribute('role','status');result.append(count);
@@ -17,7 +17,7 @@ const matches=meta.map((m,i)=>({m,i})).filter(({m})=>(age==='all'||m.ages.includ
 count.textContent=String(matches.length)+' / '+String(meta.length);
 function section(aud,heading,parent,careOnly){const items=matches.filter(({m,i})=>m.aud===aud&&careOrder.includes(i)===careOnly);if(careOnly)items.sort((a,b)=>careOrder.indexOf(a.i)-careOrder.indexOf(b.i));if(!items.length)return;
 const wrap=node('section','beauty-gift-section'),h=node('h4','beauty-gift-heading',heading),grid=node('div',aud==='all'?'beauty-product-grid beauty-gift-grid':'beauty-gift-column');wrap.append(h,grid);
-for(const {m,i}of items){const pair=data[i],card=node('article','beauty-product-card beauty-gift-card'),icon=node('span','beauty-gift-icon',m.icon),title=node('h4','',pair[0]),p=node('p','',pair[1]);icon.setAttribute('aria-hidden','true');card.append(icon,title,p);window.SLBeautyActions?.attachCard(card,{id:'item:17:'+i,title:pair[0],description:pair[1]},lang);grid.append(card)}parent.append(wrap)}
+for(const {m,i}of items){const pair=data[i],card=node('article','beauty-product-card beauty-gift-card'),icon=node('span','beauty-gift-icon',m.icon),title=node('h4','',pair[0]),p=node('p','',pair[1]);icon.setAttribute('aria-hidden','true');const imageCell=appendImage?.(card,i,pair[0]);if(!Number.isInteger(imageCell))card.append(icon);card.append(title,p);window.SLBeautyActions?.attachCard(card,{id:'item:17:'+i,title:pair[0],description:pair[1],imageCell},lang);grid.append(card)}parent.append(wrap)}
 const careBlock=node('section','beauty-gift-care-first'),careTitle=node('h4','beauty-gift-heading',careLabels[lang]||careLabels.en);careBlock.append(careTitle);const firstCols=node('div','beauty-gift-recipient-columns');section('women',w[3],firstCols,true);section('men',w[4],firstCols,true);if(firstCols.children.length)careBlock.append(firstCols);section('all',L[2],careBlock,true);if(careBlock.children.length>1)result.append(careBlock);section('all',L[2],result,false);const cols=node('div','beauty-gift-recipient-columns');section('women',w[3],cols,false);section('men',w[4],cols,false);if(cols.children.length)result.append(cols);
 }
 update();
