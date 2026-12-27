@@ -13,7 +13,7 @@ function sync(){for(const b of document.querySelectorAll('[data-beauty-fav]')){c
 function setFavorite(id,wanted){if(!validKey(id))return false;if(wanted)saved.add(id);else saved.delete(id);try{localStorage.setItem(key,JSON.stringify([...saved]));sync();return true}catch{sync();return false}}
 function favoriteButton(id,lang,status,onChange){const b=button('');b.classList.add('beauty-action-icon');b.dataset.beautyFav=id;b.dataset.lang=lang;const set=()=>{const yes=saved.has(id),l=langLabels(lang);b.textContent=yes?'★':'☆';b.title=l[yes?1:0];b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(yes))};set();b.addEventListener('click',()=>{const yes=!saved.has(id),ok=setFavorite(id,yes);set();status.textContent=ok?'':langLabels(lang)[8];if(onChange)onChange(yes,ok)});return b}
 window.addEventListener('storage',e=>{if(e.key===key){saved=read();sync()}});
-const SHEETS=['beauty-illustrations/procedure-sheet-01.png?v=c623605','beauty-illustrations/procedure-sheet-02.png?v=2'];
+const SHEETS=['beauty-illustrations/procedure-sheet-01.png?v=c623605','beauty-illustrations/procedure-sheet-02.png?v=2','beauty-illustrations/procedure-sheet-03.png?v=3'];
 const sheetPromises=new Map();
 function loadSheet(cell=0){const index=Math.floor(cell/9);if(!SHEETS[index])return Promise.resolve(null);if(sheetPromises.has(index))return sheetPromises.get(index);const sheet=new Image();const promise=new Promise(resolve=>{const finish=()=>resolve(sheet.complete&&sheet.naturalWidth?sheet:null);sheet.onload=finish;sheet.onerror=finish;sheet.src=SHEETS[index];setTimeout(finish,3500)});sheetPromises.set(index,promise);promise.then(result=>{if(!result)sheetPromises.delete(index)});return promise}
 function cardSnapshot(item){const blocks=[];if(Number.isInteger(item.imageCell)&&item.imageCell>=0&&item.imageCell<SHEETS.length*9)blocks.push({kind:'image',cell:item.imageCell});blocks.push({kind:'title',text:item.title});if(item.description)blocks.push({kind:'body',text:item.description});return {id:item.id,title:item.title,blocks}}
@@ -44,7 +44,7 @@ function actionToolbar(host,item,lang,getSnapshot,opts={}){const l=langLabels(la
  const execute=async asCopy=>{const token=++current;copy.disabled=download.disabled=true;status.textContent='…';pages.replaceChildren();try{const snapshot=getSnapshot(),plan=makePlan(snapshot,lang),png=renderPage(plan,0);
    let copied=false,clipboardResult=null;if(asCopy&&navigator.clipboard?.write&&typeof ClipboardItem==='function'){try{clipboardResult=Promise.resolve(navigator.clipboard.write([new ClipboardItem({'image/png':png})])).then(()=>true,()=>false)}catch{}}
    const blob=await png;if(clipboardResult)copied=await clipboardResult;if(token!==current)return;const a=offerPages(plan,blob,pages);
-   if(asCopy){status.textContent=copied?l[6]+(plan.pages.length>1?' '+l[12]+' 1/'+plan.pages.length:''):l[7];}else{status.textContent=l[9];a.click()}
+   if(asCopy){status.textContent=copied?l[6]+(plan.pages.length>1?' '+l[12]+' 1/'+plan.pages.length:''):l[7];if(copied&&plan.pages.length===1)pages.replaceChildren();}else{status.textContent=l[9];a.click();if(plan.pages.length===1)pages.replaceChildren()}
  }catch{if(token===current)status.textContent=l[10]}finally{if(token===current)copy.disabled=download.disabled=false}};
  copy.addEventListener('click',()=>execute(true));download.addEventListener('click',()=>execute(false));}
  host.append(box,status,pages);return {box,status,pages}}
