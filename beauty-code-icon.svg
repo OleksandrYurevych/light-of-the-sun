@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Beauty Code flower emblem">
+<defs><radialGradient id="bg" cx=".45" cy=".35" r=".75"><stop stop-color="#4f2b41"/><stop offset="1" stop-color="#160f1c"/></radialGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bc"/><stop offset=".45" stop-color="#dba961"/><stop offset="1" stop-color="#98623b"/></linearGradient><linearGradient id="petal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2b5b7"/><stop offset="1" stop-color="#a55778"/></linearGradient></defs>
+<circle cx="80" cy="80" r="72" fill="url(#bg)" stroke="url(#gold)" stroke-width="2"/>
+<circle cx="80" cy="80" r="65" fill="none" stroke="#d4a668" stroke-opacity=".4" stroke-width=".8"/>
+<g fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-width="1.5"><path d="M80 13v9M80 138v9M13 80h9M138 80h9M33 33l7 7M120 120l7 7M33 127l7-7M120 40l7-7"/></g>
+<g stroke="url(#gold)" stroke-width="1.8" stroke-linejoin="round"><path fill="url(#petal)" d="M80 80C45 59 53 32 80 26c27 6 35 33 0 54Z"/><path fill="url(#petal)" d="M80 80c17-38 46-35 60-12-3 27-30 42-60 12Z"/><path fill="url(#petal)" d="M80 80c41 2 49 30 30 50-27 6-47-15-30-50Z"/><path fill="url(#petal)" d="M80 80c17 36-3 56-30 50-19-20-11-48 30-50Z"/><path fill="url(#petal)" d="M80 80C50 110 23 95 20 68c14-23 43-26 60 12Z"/></g>
+<g fill="#eec9b7" stroke="url(#gold)" stroke-width="1.4"><path d="M80 80C59 57 70 42 80 40c10 2 21 17 0 40Z"/><path d="M80 80c10-22 30-25 40-10-8 16-24 22-40 10Z"/><path d="M80 80c25 3 31 21 18 34-18 1-26-15-18-34Z"/><path d="M80 80c8 19 0 35-18 34-13-13-7-31 18-34Z"/><path d="M80 80C64 92 48 86 40 70c10-15 30-12 40 10Z"/></g>
+<circle cx="80" cy="80" r="11" fill="#f9d48e" stroke="#fff0bc" stroke-width="1.5"/><circle cx="77" cy="77" r="3" fill="#fff5d5"/>
+</svg>
