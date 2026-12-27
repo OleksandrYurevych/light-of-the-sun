@@ -1,13 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Baby with pacifier">
- <defs><linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2c8"/><stop offset="1" stop-color="#e3ad75"/></linearGradient><linearGradient id="pac" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9ce5da"/><stop offset="1" stop-color="#4fafa9"/></linearGradient></defs>
- <g stroke="#8b562c" stroke-width="3" stroke-linejoin="round">
-  <ellipse cx="25.5" cy="62" rx="9" ry="12" fill="#e4b37f"/><ellipse cx="94.5" cy="62" rx="9" ry="12" fill="#e4b37f"/>
-  <path d="M60 22C84 22 95 41 95 63c0 25-14 40-35 40S25 88 25 63c0-22 11-41 35-41Z" fill="url(#skin)"/>
-  <path d="M61 22c-9-1-13-7-8-12 6-6 17 2 12 8" fill="none" stroke="#a26a36" stroke-linecap="round" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Smiling baby with a pacifier">
+ <defs>
+  <radialGradient id="skin" cx=".37" cy=".28" r=".81"><stop stop-color="#fff3d6"/><stop offset=".72" stop-color="#f8d29d"/><stop offset="1" stop-color="#e8b278"/></radialGradient>
+  <linearGradient id="soother" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b5eae1"/><stop offset="1" stop-color="#62bfb4"/></linearGradient>
+ </defs>
+ <!-- Round head, small ears, a tiny curl. No face strokes around the mouth. -->
+ <circle cx="24" cy="66" r="11" fill="#efbf8a"/>
+ <circle cx="96" cy="66" r="11" fill="#efbf8a"/>
+ <circle cx="24" cy="67" r="5.3" fill="#e8a899"/>
+ <circle cx="96" cy="67" r="5.3" fill="#e8a899"/>
+ <path d="M60 19C85 19 101 38 101 64c0 28-18 45-41 45S19 92 19 64C19 38 35 19 60 19Z" fill="url(#skin)" stroke="#c98b52" stroke-width="2"/>
+ <path d="M58 20c-8-3-9-10-4-13 5-3 11 1 9 5" fill="none" stroke="#b27840" stroke-width="4" stroke-linecap="round"/>
+ <!-- Big soft eyes with visible catchlights. -->
+ <g fill="#4e3429">
+  <ellipse cx="45" cy="57" rx="6" ry="8.3"/>
+  <ellipse cx="75" cy="57" rx="6" ry="8.3"/>
  </g>
- <g fill="#6f4931"><ellipse cx="47" cy="57" rx="3.7" ry="5.7"/><ellipse cx="73" cy="57" rx="3.7" ry="5.7"/></g>
- <g fill="#e7a29a" opacity=".65"><ellipse cx="39" cy="68" rx="7.4" ry="4.4"/><ellipse cx="81" cy="68" rx="7.4" ry="4.4"/></g>
- <path d="M60 73c-7-5-18-5-18 5 0 9 10 12 18 9 8 3 18 0 18-9 0-10-11-10-18-5Z" fill="url(#pac)" stroke="#4f8980" stroke-width="2.7"/>
- <circle cx="60" cy="80" r="5.6" fill="#e3f8ed" stroke="#4f8980" stroke-width="2"/>
- <circle cx="60" cy="88.5" r="8" fill="none" stroke="#6eafa5" stroke-width="3.4"/>
+ <g fill="#fff9ec"><circle cx="43.3" cy="54.2" r="2.3"/><circle cx="73.3" cy="54.2" r="2.3"/></g>
+ <g fill="#e88f90" opacity=".78"><circle cx="35" cy="71" r="8.5"/><circle cx="85" cy="71" r="8.5"/></g>
+ <ellipse cx="60" cy="69" rx="4" ry="3" fill="#eab880"/>
+ <!-- A compact circular pacifier, with an unmistakable vertical finger ring. -->
+ <path d="M60 75c-10-3-19 1-19 9 0 10 8 16 19 16s19-6 19-16c0-8-9-12-19-9Z" fill="url(#soother)"/>
+ <circle cx="48.5" cy="85.5" r="2.2" fill="#e0f5ea"/>
+ <circle cx="71.5" cy="85.5" r="2.2" fill="#e0f5ea"/>
+ <circle cx="60" cy="82.5" r="6.4" fill="#eaf8eb" stroke="#78c3b8" stroke-width="1.6"/>
+ <circle cx="60" cy="94" r="11.2" fill="#b6e8dd" stroke="#4a9f98" stroke-width="1.5"/>
+ <circle cx="60" cy="94" r="6.9" fill="#f8d29d"/>
 </svg>
