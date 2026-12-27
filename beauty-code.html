@@ -70,15 +70,27 @@ body{background-color:#430b20;background-image:radial-gradient(ellipse at 50% 44
 <style>
 .beauty-gift-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 12px}.beauty-gift-filter{display:grid;gap:5px;min-width:0;color:#ffdab0;font-size:14px;font-weight:650}.beauty-gift-filter select{width:100%;max-width:100%;min-height:44px;color:#fff0e8;background:#512c43;border:1px solid #d2a38a99;border-radius:10px;padding:8px;font:inherit}.beauty-gift-filter select:focus-visible{outline:2px solid #f3cd91;outline-offset:2px}.beauty-reading .beauty-gift-note{font-size:14px;line-height:1.6;margin:8px 0;color:#ffeadf}.beauty-gift-count{font-size:12px;text-align:end;color:#f5d7bb}.beauty-gift-section{min-width:0}.beauty-gift-heading{font-size:20px;color:#ffdab0;margin:18px 0 10px}.beauty-gift-recipient-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.beauty-gift-column{display:grid;gap:12px;align-content:start}.beauty-gift-card .beauty-gift-icon{font-size:27px;display:block;margin-bottom:5px}.beauty-gift-holidays{display:inline-block;margin-top:18px}.beauty-gift-card p{overflow-wrap:anywhere}.beauty-gift-grid{margin:10px 0}.beauty-gift-card .beauty-action-toolbar{margin-top:12px}@media(max-width:480px){.beauty-gift-controls{grid-template-columns:minmax(0,1fr);gap:8px}.beauty-gift-recipient-columns{grid-template-columns:minmax(0,1fr)}}
 </style><style>.beauty-gift-care-first{border:1px solid #f3cd916b;border-radius:14px;padding:12px 14px;margin:12px 0 22px;background:linear-gradient(145deg,#5c304d60,#3f24396b)}.beauty-gift-care-first>.beauty-gift-heading{margin:4px 0 10px;font-size:21px}.beauty-gift-care-first .beauty-gift-recipient-columns{align-items:start}.beauty-gift-care-first .beauty-gift-card{background:linear-gradient(145deg,#623548,#4b2840)}</style><style id="beauty-theme-backgrounds">
-/* Each topic has its own photographic background; cards stay readable. */
-body[data-beauty-background="welcome"]{--beauty-scene:url('beauty-backgrounds/welcome.webp?v=1')}
+/* Theme photography is independent of translations and card export. */
 body[data-beauty-background="8"]{--beauty-scene:url('beauty-backgrounds/hygiene.webp?v=1')}
 body[data-beauty-background="9"]{--beauty-scene:url('beauty-backgrounds/skin.webp?v=1')}
 body[data-beauty-background="10"]{--beauty-scene:url('beauty-backgrounds/hair.webp?v=1')}
-body[data-beauty-background]:is([data-beauty-background="welcome"],[data-beauty-background="8"],[data-beauty-background="9"],[data-beauty-background="10"]){background-image:linear-gradient(105deg,#381020a8,#5b1a33a0),var(--beauty-scene);background-size:cover,cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed}
+body[data-beauty-background="11"]{--beauty-scene:url('beauty-backgrounds/body.webp?v=1')}
+body[data-beauty-background="12"]{--beauty-scene:url('beauty-backgrounds/makeup.webp?v=1')}
+body[data-beauty-background="13"]{--beauty-scene:url('beauty-backgrounds/grooming.webp?v=1')}
+body[data-beauty-background="14"]{--beauty-scene:url('beauty-backgrounds/procedures.webp?v=1')}
+body[data-beauty-background="15"]{--beauty-scene:url('beauty-backgrounds/cosmetics.webp?v=1')}
+body[data-beauty-background="16"]{--beauty-scene:url('beauty-backgrounds/brands.webp?v=1')}
+body[data-beauty-background="17"]{--beauty-scene:url('beauty-backgrounds/gifts.webp?v=1')}
+body[data-beauty-background="18"]{--beauty-scene:url('beauty-backgrounds/nails.webp?v=1')}
+body[data-beauty-background="19"]{--beauty-scene:url('beauty-backgrounds/perfume.webp?v=1')}
+body[data-beauty-background="20"]{--beauty-scene:url('beauty-backgrounds/courses.webp?v=1')}
+body[data-beauty-background="21"]{--beauty-scene:url('beauty-backgrounds/surgery.webp?v=1')}
+body[data-beauty-background="welcome"]{--beauty-scene:url('beauty-backgrounds/welcome.webp?v=1')}
+body[data-beauty-background="favorites"]{--beauty-scene:url('beauty-backgrounds/favorites.webp?v=1')}
+body[data-beauty-background]{background-image:linear-gradient(105deg,#381020a8,#5b1a33a0),var(--beauty-scene,none);background-size:cover,cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed}
 body[data-beauty-background="welcome"] .hero,body[data-beauty-background="welcome"] .explore{background:linear-gradient(120deg,#42182bd9,#42182b99),var(--beauty-scene) center/cover no-repeat}
-body[data-beauty-background]:is([data-beauty-background="8"],[data-beauty-background="9"],[data-beauty-background="10"]) .explore{background:linear-gradient(145deg,#6a344bd0,#3e1528d9)}
-body[data-beauty-background]:is([data-beauty-background="8"],[data-beauty-background="9"],[data-beauty-background="10"]) .beauty-reading{background:linear-gradient(145deg,#622b4380,#491b30d9);box-shadow:0 12px 34px #28071044}
+body[data-beauty-background]:not([data-beauty-background="welcome"]) .explore{background:linear-gradient(145deg,#6a344bd0,#3e1528d9)}
+body[data-beauty-background]:not([data-beauty-background="welcome"]) .beauty-reading{background:linear-gradient(145deg,#622b4380,#491b30d9);box-shadow:0 12px 34px #28071044}
 @media(max-width:720px){body[data-beauty-background] .hero,body[data-beauty-background] .explore{background-position:center}}
 </style></head>
 <body data-beauty-background="welcome">
