@@ -1,0 +1,4 @@
+/* Shared readable surface for Education science pages; original scenery and its motion are loaded separately. */
+html.sl-shared-alpine-active body>main{background:linear-gradient(145deg,#18354cbd,#0a1a2fe0);border:1px solid #b89b5b80;border-radius:22px;margin-block:16px 28px;box-shadow:0 15px 45px #0006}
+html.sl-shared-alpine-active body>main>header,html.sl-shared-alpine-active body>main>footer{text-shadow:0 2px 5px #071529}
+@media(max-width:760px){html.sl-shared-alpine-active body>main{max-width:calc(100% - 16px);margin-block:8px 20px;margin-inline:auto}}
