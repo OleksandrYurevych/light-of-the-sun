@@ -336,6 +336,7 @@ function initializeLedger(){
       if(currencies.includes(view.c))$('currency').value=view.c;
     }
   }catch{}
+  window.SLLedgerRefreshSafe=()=>!busy&&!submitting&&!editing&&!pendingSave&&!$('amount').value&&!$('desc').value;
   window.addEventListener('pagehide',()=>{try{const view=period();sessionStorage.setItem(refreshKey,JSON.stringify({y:view.y,m:view.m,c:view.c}));}catch{}});
   initLedgerPeriod();render();lock();window.ledgerStarted=true;$('cloudRetry').onclick=loadCloud;loadCloud();
   try{initLanguagePicker()}catch(e){$('ledgerLanguageButton').hidden=true;$('language').hidden=false}try{localizeCurrencyOptions();initCurrencyPicker()}catch(e){$('currencyMenu').hidden=true;$('currency').hidden=false}
