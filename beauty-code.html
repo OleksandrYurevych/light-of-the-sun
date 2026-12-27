@@ -107,7 +107,7 @@ function visibleBeautyProducts(records,id,ageValue){
 }
 function appendBeautyCatalog(reading,id,w,selectedLang,selectedAge){
  const spec=beautyCatalogFor(id);if(!spec)return;
- const heading=document.createElement('h4');heading.className='beauty-catalog-heading';heading.textContent=w[15];
+ const heading=document.createElement('h4');heading.className='beauty-catalog-heading';heading.textContent=id===14?w[14]:w[15];
  const list=document.createElement('div');list.className='beauty-product-grid';list.setAttribute('aria-busy','true');reading.append(heading,list);
  loadBeautyCatalog(spec).then(data=>{
   if(!list.isConnected||selectedTopic!==id||code!==selectedLang||age.value!==selectedAge)return;
