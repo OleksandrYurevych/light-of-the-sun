@@ -322,6 +322,21 @@ document.addEventListener('click',e=>{if(e.target.closest('button,a'))tone()});
 // Critical UI and account initialization are independent of optional currency enhancements.
 function initializeLedger(){
   refreshText();resetForm(true);$('reportMonth').value=localToday().slice(0,7);$('reportScope').value='all';
+  // Refresh-only UI state: selected display period/currency, not entries or personal data.
+  const refreshKey='sl.ledger.display.refresh.v1';
+  try{
+    const nav=performance.getEntriesByType('navigation')[0];
+    const raw=sessionStorage.getItem(refreshKey);sessionStorage.removeItem(refreshKey);
+    if(nav?.type==='reload'&&raw){
+      const view=JSON.parse(raw);
+      if(Number.isInteger(view.y)&&view.y>=1900&&view.y<=9999&&Number.isInteger(view.m)&&view.m>=1&&view.m<=12){
+        selectedPeriod={y:view.y,m:view.m};calendarYear=view.y;
+        $('reportMonth').value=String(view.y).padStart(4,'0')+'-'+pad(view.m);
+      }
+      if(currencies.includes(view.c))$('currency').value=view.c;
+    }
+  }catch{}
+  window.addEventListener('pagehide',()=>{try{const view=period();sessionStorage.setItem(refreshKey,JSON.stringify({y:view.y,m:view.m,c:view.c}));}catch{}});
   initLedgerPeriod();render();lock();window.ledgerStarted=true;$('cloudRetry').onclick=loadCloud;loadCloud();
   try{initLanguagePicker()}catch(e){$('ledgerLanguageButton').hidden=true;$('language').hidden=false}try{localizeCurrencyOptions();initCurrencyPicker()}catch(e){$('currencyMenu').hidden=true;$('currency').hidden=false}
 }
