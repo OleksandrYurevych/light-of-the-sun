@@ -74,6 +74,7 @@ window.addEventListener('pagehide',()=>{try{if(validAudience.has(audience))sessi
 function flag(locale){const box=document.createElement('span');box.className='flag';box.setAttribute('aria-hidden','true');const emoji=document.createElement('span');emoji.textContent=String.fromCodePoint(...Array.from(locale.flag.toUpperCase(),c=>127397+c.charCodeAt(0)));box.append(emoji);const img=document.createElement('img');img.alt='';img.width=24;img.height=18;img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>img.remove(),{once:true});img.src='https://flagcdn.com/w40/'+locale.flag+'.png';box.append(img);return box;}
 // Catalog data is split by subject and loaded only when needed.
 const beautyCatalogRegistry={};
+const beautyBrandDirectory={12:[['INGLOT','https://inglotcosmetics.com/en/'],['MAC Cosmetics','https://www.maccosmetics.com/'],['Maybelline New York','https://www.maybelline.com/'],['NYX Professional Makeup','https://global.nyxcosmetics.com/']],9:[['CeraVe','https://www.cerave.com/'],['The Ordinary','https://theordinary.com/en-us'],['NIVEA','https://www.beiersdorf.com/brands/nivea']],10:[['Kérastase','https://www.kerastase.com/'],['Schwarzkopf','https://www.schwarzkopf.com/']],18:[['OPI','https://www.opi.com/']],19:[['CHANEL','https://www.chanel.com/us/fragrance/'],['DIOR','https://www.dior.com/en_int/beauty/parfums']]};
 const beautyCatalogSources={
  8:[['CDC — Centers for Disease Control and Prevention','https://www.cdc.gov/clean-hands/about/'],['ADA — American Dental Association','https://www.ada.org/resources/ada-library/oral-health-topics/toothpastes/']],
  9:[['AAD — American Academy of Dermatology','https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-budget'],['AAD — skincare by age','https://www.aad.org/news/dermatologist-guide-skincare']],
@@ -95,7 +96,7 @@ function loadBeautyCatalog(spec){
 function visibleBeautyProducts(records,id,ageValue){
  if(id===8)return records.slice(0,2);
  if(ageValue==='child')return records.slice(0,id===9?3:id===10?4:id===18?2:3);
- if(ageValue==='teen')return records.slice(0,id===9?7:id===10?8:id===18?5:id===11?9:records.length);
+ if(ageValue==='teen')return records.slice(0,id===9?7:id===10?7:id===18?2:id===11?7:records.length);
  return records;
 }
 function appendBeautyCatalog(reading,id,w,selectedLang,selectedAge){
@@ -126,6 +127,7 @@ function renderTopics(){
   for(const b of buttons)b.setAttribute('aria-pressed',String(Number(b.dataset.topic)===id));
   reading.replaceChildren();const icon=document.createElement('div');icon.className='topic-symbol';icon.textContent=icons[id];icon.setAttribute('aria-hidden','true');const title=document.createElement('h3');title.textContent=beautyTopicTitle(w,content,id);reading.append(icon,title);
   if(id===17){const a=document.createElement('a');a.href='https://oleksandryurevych.github.io/sunlight-holidays/?lang='+encodeURIComponent(code);a.textContent=w[id]+' ↗ Light of the Sun';reading.append(a);}
+  else if(id===16){for(const [group,brands]of Object.entries(beautyBrandDirectory)){const h=document.createElement('h4');h.className='beauty-catalog-heading';h.textContent=beautyTopicTitle(w,content,Number(group));const grid=document.createElement('div');grid.className='beauty-product-grid';for(const [name,url]of brands){const card=document.createElement('article');card.className='beauty-product-card';const title=document.createElement('h4');title.textContent=name;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=new URL(url).hostname+' ↗';card.append(title,a);grid.append(card);}reading.append(h,grid);}}
   else if(id===15){const grid=document.createElement('div');grid.className='beauty-catalog-index';for(const topic of [8,9,10,11,18,12,13,19,16]){if(!ids.includes(topic))continue;const b=document.createElement('button');b.type='button';b.className='beauty-topic';b.textContent=icons[topic]+' '+beautyTopicTitle(w,content,topic);b.addEventListener('click',()=>show(topic));grid.append(b);}reading.append(grid);}
   else{
    if(id>=8&&id<=11||!beautyCatalogFor(id)){const p=document.createElement('p');p.textContent=id>=8&&id<=11?content[id-8]:locale.words[3];reading.append(p);}
