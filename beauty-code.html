@@ -92,7 +92,8 @@ body[data-beauty-background="welcome"] .hero,body[data-beauty-background="welcom
 body[data-beauty-background]:not([data-beauty-background="welcome"]) .explore{background:linear-gradient(145deg,#6a344bd0,#3e1528d9)}
 body[data-beauty-background]:not([data-beauty-background="welcome"]) .beauty-reading{background:linear-gradient(145deg,#622b4380,#491b30d9);box-shadow:0 12px 34px #28071044}
 @media(max-width:720px){body[data-beauty-background] .hero,body[data-beauty-background] .explore{background-position:center}}
-</style><style>.beauty-parent-link{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;max-width:100%;margin:16px 0 6px;padding:10px 16px;min-height:44px;border:1px solid #f3cd91;border-radius:12px;background:linear-gradient(135deg,#80445a,#532639);color:#ffe0a6;font-weight:700;text-decoration:none;overflow-wrap:anywhere}.beauty-parent-link:hover{background:#985466}.beauty-topics .beauty-parent-link{display:flex;width:100%;margin:0;justify-content:flex-start;font-size:14px;padding:12px 14px}</style></head>
+</style><style>.beauty-parent-link{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;max-width:100%;margin:16px 0 6px;padding:10px 16px;min-height:44px;border:1px solid #f3cd91;border-radius:12px;background:linear-gradient(135deg,#80445a,#532639);color:#ffe0a6;font-weight:700;text-decoration:none;overflow-wrap:anywhere}.beauty-parent-link:hover{background:#985466}.beauty-topics .beauty-parent-link{display:flex;width:100%;margin:0;justify-content:flex-start;font-size:14px;padding:12px 14px}</style><link rel="stylesheet" href="beauty-salon-live.css?v=1">
+</head>
 <body data-beauty-background="welcome">
 <header class="site-header shell"><a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="6" fill="#f4cd8d"/><g stroke="#f4cd8d" stroke-width="1.5" stroke-linecap="round"><path d="M14 1v5m0 16v5M1 14h5m16 0h5M5 5l4 4m10 10 4 4M5 23l4-4M19 9l4-4"/></g></svg><span>Light of the Sun</span></a>
 <details class="language" id="language"><summary id="language-summary" aria-label="Language: English"><span class="flag" aria-hidden="true">🇬🇧</span><span>English</span><span aria-hidden="true">⌄</span></summary><div class="language-list" id="language-list" role="group" aria-label="Language" dir="ltr"></div></details></header>
@@ -264,5 +265,6 @@ for(const [p,s,l,m] of [[picker,summary,list,buttons],[entryPicker,entrySummary,
 window.addEventListener('storage',event=>{if(event.key===storageKey)apply(event.newValue||'pl')});apply(code,Boolean(requested&&Object.hasOwn(locales,requested)));
 })();
 </script>
+<script defer src="beauty-salon-live.js?v=1"></script>
 </body>
 </html>
