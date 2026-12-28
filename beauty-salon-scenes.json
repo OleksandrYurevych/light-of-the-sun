@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "scenes": [
+    {
+      "id": "luxury-hair",
+      "title": "Luxury Hair",
+      "desktop": "beauty-salon-scenes/luxury-hair.webp",
+      "mobile": "beauty-salon-scenes/luxury-hair-mobile.webp",
+      "position": "50% 50%",
+      "author": "Light of the Sun · AI-generated original salon interior",
+      "license": "Original generated illustration",
+      "kind": "generated",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "width": 1672,
+      "height": 940,
+      "mobileWidth": 528,
+      "mobileHeight": 940
+    },
+    {
+      "id": "daylight-studio",
+      "title": "Daylight Studio",
+      "desktop": "beauty-salon-scenes/daylight-studio.webp",
+      "mobile": "beauty-salon-scenes/daylight-studio-mobile.webp",
+      "position": "50% 50%",
+      "author": "Light of the Sun · AI-generated original salon interior",
+      "license": "Original generated illustration",
+      "kind": "generated",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "width": 1672,
+      "height": 940,
+      "mobileWidth": 528,
+      "mobileHeight": 940
+    },
+    {
+      "id": "barbershop",
+      "title": "Barbershop",
+      "desktop": "beauty-salon-scenes/barbershop.webp",
+      "mobile": "beauty-salon-scenes/barbershop-mobile.webp",
+      "position": "50% 50%",
+      "author": "Light of the Sun · AI-generated original salon interior",
+      "license": "Original generated illustration",
+      "kind": "generated",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "width": 1672,
+      "height": 940,
+      "mobileWidth": 528,
+      "mobileHeight": 940
+    },
+    {
+      "id": "manicure-pedicure",
+      "title": "Manicure Pedicure",
+      "desktop": "beauty-salon-scenes/manicure-pedicure.webp",
+      "mobile": "beauty-salon-scenes/manicure-pedicure-mobile.webp",
+      "position": "50% 50%",
+      "author": "Light of the Sun · AI-generated original salon interior",
+      "license": "Original generated illustration",
+      "kind": "generated",
+      "sourceWidth": 1672,
+      "sourceHeight": 941,
+      "width": 1672,
+      "height": 940,
+      "mobileWidth": 528,
+      "mobileHeight": 940
+    }
+  ]
+}
