@@ -92,10 +92,11 @@ dialog button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
   @media(prefers-reduced-motion:reduce){#sl-galaxy-sky .sl-galaxy-stars i{animation:none!important;will-change:auto}}
   #sl-galaxy-sky .sl-galaxy-comet{position:absolute;z-index:3;width:clamp(42px,5vw,84px);height:1px;background:linear-gradient(90deg,transparent,rgba(137,179,245,.1) 25%,rgba(218,236,255,.60) 80%,#fff 100%);border-radius:2px;opacity:0;will-change:transform,opacity}
   #sl-galaxy-sky .sl-galaxy-comet::after{content:"";position:absolute;right:0;top:-.65px;height:2.3px;width:2.3px;border-radius:50%;background:#fff;box-shadow:0 0 6px #dcedff}
-  #sl-galaxy-sky .sl-galaxy-comet-a{left:-7vw;top:30vh;animation:slGalaxyCometA 83s linear -4s infinite}
-  #sl-galaxy-sky .sl-galaxy-comet-b{left:108vw;top:76vh;animation:slGalaxyCometB 111s linear -51s infinite}
-  @keyframes slGalaxyCometA{0%,14%{opacity:0;transform:translate3d(0,0,0) rotate(-19deg)}14.55%{opacity:.65;transform:translate3d(9vw,-3.1vh,0) rotate(-19deg)}16.5%{opacity:.58;transform:translate3d(40vw,-13.8vh,0) rotate(-19deg)}17.1%,100%{opacity:0;transform:translate3d(50vw,-17.2vh,0) rotate(-19deg)}}
-  @keyframes slGalaxyCometB{0%,69%{opacity:0;transform:translate3d(0,0,0) rotate(199deg)}69.4%{opacity:.58;transform:translate3d(-8vw,-2.7vh,0) rotate(199deg)}71%{opacity:.58;transform:translate3d(-39vw,-13.3vh,0) rotate(199deg)}71.6%,100%{opacity:0;transform:translate3d(-52vw,-17.7vh,0) rotate(199deg)}}
+  #sl-galaxy-sky .sl-galaxy-comet-a{left:-7vw;top:30vh;animation:slGalaxyCometA 600s linear -4s infinite}
+  #sl-galaxy-sky .sl-galaxy-comet-b{left:108vw;top:76vh;animation:slGalaxyCometB 600s linear -4s infinite}
+  /* Alternating trajectories give one comet every five minutes, never two together. */
+  @keyframes slGalaxyCometA{0%,1.9%{opacity:0;transform:translate3d(0,0,0) rotate(-19deg)}2%{opacity:.65;transform:translate3d(9vw,-3.1vh,0) rotate(-19deg)}2.35%{opacity:.58;transform:translate3d(40vw,-13.8vh,0) rotate(-19deg)}2.45%,100%{opacity:0;transform:translate3d(50vw,-17.2vh,0) rotate(-19deg)}}
+  @keyframes slGalaxyCometB{0%,51.9%{opacity:0;transform:translate3d(0,0,0) rotate(199deg)}52%{opacity:.58;transform:translate3d(-8vw,-2.7vh,0) rotate(199deg)}52.35%{opacity:.58;transform:translate3d(-39vw,-13.3vh,0) rotate(199deg)}52.45%,100%{opacity:0;transform:translate3d(-52vw,-17.7vh,0) rotate(199deg)}}
   #sl-galaxy-sky .sl-civil-satellite{position:absolute;z-index:3;left:-8vw;top:8vh;width:clamp(22px,3vw,44px);height:auto;opacity:0;filter:drop-shadow(0 0 2px #d5eaff4d);animation:slGalaxySatellite 151s linear infinite;will-change:transform,opacity}
   @keyframes slGalaxySatellite{
     0%,16%{opacity:0;transform:translate3d(0,0,0) rotate(-12deg) scale(.9)}
