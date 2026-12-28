@@ -1,0 +1,15 @@
+/* Live salon scenery, isolated to the Beauty Code welcome screen. */
+body[data-beauty-background="welcome"].bcs-live-salons{isolation:isolate;position:relative;background-color:#29121f!important;background-image:none!important}
+#beauty-live-wallpaper{display:none;position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;background:#2b1524}
+body[data-beauty-background="welcome"].bcs-live-salons>#beauty-live-wallpaper{display:block}
+#beauty-live-wallpaper .bcs-salon-scene{position:absolute;inset:-1%;width:102%;height:102%;display:block;object-fit:cover;object-position:center;pointer-events:none;opacity:0;transform:scale(1.002);transition:opacity 2.8s ease-in-out;animation:bcs-salon-breathe 54s linear both;will-change:opacity,transform}
+#beauty-live-wallpaper .bcs-salon-scene.bcs-visible{opacity:1}
+#beauty-live-wallpaper .bcs-salon-scene.bcs-instant{transition:none}
+#beauty-live-wallpaper::after{content:"";position:absolute;inset:0;z-index:5;background:linear-gradient(180deg,rgba(28,10,22,.13),rgba(28,10,22,.18) 52%,rgba(28,10,22,.37));pointer-events:none}
+@keyframes bcs-salon-breathe{from{transform:scale(1.002)}to{transform:scale(1.045)}}
+body[data-beauty-background="welcome"].bcs-live-salons .hero,body[data-beauty-background="welcome"].bcs-live-salons .explore{background:linear-gradient(130deg,rgba(53,20,40,.53),rgba(38,13,30,.61))!important;border-color:#e6b5a581;box-shadow:0 18px 48px #17071366;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+body[data-beauty-background="welcome"].bcs-live-salons .beauty-blog-invitation{background:linear-gradient(130deg,rgba(53,20,40,.65),rgba(38,13,30,.73))!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+body[data-beauty-background="welcome"].bcs-live-salons .site-footer{text-shadow:0 1px 4px #180812,0 0 6px #180812}
+body.bcs-static-salons #beauty-live-wallpaper .bcs-salon-scene{animation:none!important;transform:none!important;transition:none!important}
+@media(max-width:720px){body[data-beauty-background="welcome"].bcs-live-salons .hero,body[data-beauty-background="welcome"].bcs-live-salons .explore{background:linear-gradient(130deg,rgba(53,20,40,.59),rgba(38,13,30,.68))!important}}
+@media(prefers-reduced-motion:reduce){#beauty-live-wallpaper .bcs-salon-scene{animation:none!important;transform:none!important;transition:none!important}}
