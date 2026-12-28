@@ -187,33 +187,8 @@ dialog button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
   function promote(){
     const prior=base;base=upper;upper=prior;handoff=null;assignRoles();
   }
-  function credits(indices){
-    const items=indices.map(i=>scenes[i]).filter(x=>x&&x.credit);
-    const unique=items.filter((x,i,a)=>a.findIndex(y=>y.credit===x.credit&&y.sourceUrl===x.sourceUrl)===i);
-    const signature=unique.map(x=>x.file).join("|");
-    if(signature===creditSignature)return;
-    const foot=document.querySelector("footer");if(!foot)return;
-    creditSignature=signature;
-    if(!creditRow&&unique.length){
-      creditDetails=document.createElement("details");creditDetails.className="sl-galaxy-credit-details";const label=document.createElement("summary");label.textContent="ⓘ";const lang=document.documentElement.lang;const title=({uk:"Джерело та авторство фонового зображення",ru:"Источник и авторство фонового изображения",ro:"Sursa și autorul imaginii de fundal",pl:"Źródło i autor obrazu tła",de:"Quelle und Urheber des Hintergrundbildes"})[lang]||"Background image credits";label.title=title;label.setAttribute("aria-label",title);creditRow=document.createElement("small");creditRow.className="sl-galaxy-credit";creditDetails.append(label,creditRow);foot.append(creditDetails);
-    }
-    if(!creditRow)return;
-    creditRow.replaceChildren();creditDetails.hidden=!unique.length;
-    function safeHref(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:null}catch(_){return null}}
-    function linked(label,href,description){
-      const h=safeHref(href);
-      if(!h){const t=document.createElement("span");t.textContent=label;return t}
-      const a=document.createElement("a");a.href=h;a.target="_blank";a.rel="noopener noreferrer";
-      a.textContent=label;if(description){a.title=description;a.setAttribute("aria-label",description)}return a;
-    }
-    unique.forEach((item,i)=>{
-      if(i)creditRow.append(document.createTextNode("  |  "));
-      const label=item.title?item.title+" — "+item.credit:item.credit;
-      creditRow.append(linked(label,item.sourceUrl,label));
-      if(item.license){creditRow.append(document.createTextNode(" · "),linked(item.license,item.licenseUrl,item.license))}
-      if(item.note)creditRow.append(document.createTextNode(" · "+item.note));
-    });
-  }
+  // Image sources are listed in About the project (about.html#space-credits).
+  function credits(){}
   function tick(){
     clearSchedule();if(paused||document.hidden)return;
     const phase=phaseAt(Date.now()),staticMode=reduced.matches;
