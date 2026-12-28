@@ -106,7 +106,7 @@ dialog button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
   #sl-galaxy-sky.sl-galaxy-real .sl-galaxy-photo-scrim{opacity:1}
   #sl-galaxy-sky::after{content:"";position:absolute;inset:0;z-index:4;background:radial-gradient(ellipse at 50% 51%,rgba(7,10,25,.16),rgba(7,10,25,.07) 62%,transparent 91%);pointer-events:none}
   .hero h1,.hero p,.project>span:last-child,footer{ text-shadow:0 1px 3px #080c20,0 0 12px #080c2080 }
-  footer .sl-galaxy-credit{display:block;max-width:min(100%,920px);padding-inline:8px;margin:8px auto 0;font:400 11px/1.45 system-ui,sans-serif;color:#ced1e0;opacity:.8;overflow-wrap:anywhere}footer .sl-galaxy-credit[hidden]{display:none}footer .sl-galaxy-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}footer .sl-galaxy-credit a:focus-visible{outline:1px solid #f4c66d;outline-offset:2px}
+  footer .sl-galaxy-credit{display:block;max-width:min(100%,920px);padding-inline:8px;margin:8px auto 0;font:400 11px/1.45 system-ui,sans-serif;color:#ced1e0;opacity:.8;overflow-wrap:anywhere}footer .sl-galaxy-credit-details{margin:3px auto 0;width:fit-content;max-width:100%;text-align:center}.sl-galaxy-credit-details[hidden]{display:none}.sl-galaxy-credit-details summary{display:inline-flex;align-items:center;justify-content:center;list-style:none;cursor:pointer;color:#e0c68e;font-size:15px;width:28px;height:28px;line-height:1;border-radius:50%;opacity:.8}.sl-galaxy-credit-details summary::-webkit-details-marker{display:none}.sl-galaxy-credit-details summary:focus-visible{outline:1px solid #f4c66d;outline-offset:2px}.sl-galaxy-credit[hidden]{display:none}footer .sl-galaxy-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}footer .sl-galaxy-credit a:focus-visible{outline:1px solid #f4c66d;outline-offset:2px}
   #sl-galaxy-sky.sl-galaxy-paused *{animation-play-state:paused!important}
   @media(max-width:760px){
     #sl-galaxy-sky .sl-galaxy-scene{object-position:var(--galaxy-mobile-position,50% 50%)}
@@ -152,7 +152,7 @@ dialog button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const layer=el=>({el,index:-1,ready:false,loading:false,generation:0,retryAt:0,loadedAt:0});
   let base=layer(sky.querySelector(".sl-galaxy-layer-a")),upper=layer(sky.querySelector(".sl-galaxy-layer-b"));
-  let timer=0,frame=0,paused=false,frozenIndex=null,handoff=null,creditSignature=null,creditRow=null;
+  let timer=0,frame=0,paused=false,frozenIndex=null,handoff=null,creditSignature=null,creditRow=null,creditDetails=null;
   function sceneVeil(i){sky.classList.toggle("sl-galaxy-real",!!scenes[i]?.sourceUrl)}
   function alpha(l,p){const a=String(Math.max(0,Math.min(1,p)));if(l.el.style.opacity!==a)l.el.style.opacity=a}
   function assignRoles(){base.el.style.zIndex="0";upper.el.style.zIndex="1";alpha(upper,0);alpha(base,1)}
@@ -195,10 +195,10 @@ dialog button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
     const foot=document.querySelector("footer");if(!foot)return;
     creditSignature=signature;
     if(!creditRow&&unique.length){
-      creditRow=document.createElement("small");creditRow.className="sl-galaxy-credit";foot.append(creditRow);
+      creditDetails=document.createElement("details");creditDetails.className="sl-galaxy-credit-details";const label=document.createElement("summary");label.textContent="ⓘ";const lang=document.documentElement.lang;const title=({uk:"Джерело та авторство фонового зображення",ru:"Источник и авторство фонового изображения",ro:"Sursa și autorul imaginii de fundal",pl:"Źródło i autor obrazu tła",de:"Quelle und Urheber des Hintergrundbildes"})[lang]||"Background image credits";label.title=title;label.setAttribute("aria-label",title);creditRow=document.createElement("small");creditRow.className="sl-galaxy-credit";creditDetails.append(label,creditRow);foot.append(creditDetails);
     }
     if(!creditRow)return;
-    creditRow.replaceChildren();creditRow.hidden=!unique.length;
+    creditRow.replaceChildren();creditDetails.hidden=!unique.length;
     function safeHref(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:null}catch(_){return null}}
     function linked(label,href,description){
       const h=safeHref(href);
