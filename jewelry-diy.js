@@ -58,17 +58,19 @@ function mount({client,state,uid,language='en'}){
   const root=el('section');root.id='sl-jewelry-diy';root.hidden=true;
   const outer=el('details','sl-diy-main'),heading=el('summary'),status=el('p'),retry=el('button'),list=el('div','sl-diy-list');
   status.setAttribute('role','status');status.setAttribute('aria-live','polite');retry.type='button';retry.hidden=true;
-  outer.append(heading,status,retry,list);root.append(outer);
+  outer.append(heading,status,retry,list);const back=el('a','jewelry-back');back.href='#catalog';root.append(back,outer);
   const target=document.querySelector('#jewelry-catalog');
-  if(target?.parentElement)target.before(root);else (document.querySelector('main')||document.body).prepend(root);
+  const tile=el('a','jewelry-card sl-diy-tile'),tileIcon=el('span','symbol','🧵'),tileLabel=el('strong');tile.href='#jewelry-diy';tile.hidden=true;tileIcon.setAttribute('aria-hidden','true');tile.append(tileIcon,tileLabel);if(target?.parentElement){target.append(tile);target.after(root)}else (document.querySelector('main')||document.body).prepend(root);
   const css=el('style');css.textContent=style;document.head.append(css);
   let allowed=false,dead=false,seq=0,kNow=null,loaded=false,busy=false,lastState=null,variantOpen=false,variantLoaded=false,variantBusy=false,variantGroup=null;
   const opened=new Set(),artCache=new Map(),pending=new Map();
   let zoomDialog=null;
   const lang=()=>{let k=String(document.documentElement.lang||language||'en').toLowerCase().split('-')[0];if(k==='nb')k='no';return Object.hasOwn(labels,k)?k:'en'};
-  function localize(){const t=labels[lang()];heading.textContent='🧵 '+t[0];retry.textContent=t[6]}
+  function localize(){const t=labels[lang()];heading.textContent='🧵 '+t[0];tileLabel.textContent=t[0];back.textContent=document.querySelector('#jewelry-back')?.textContent||'←';retry.textContent=t[6]}
+  function place(){if(dead||!allowed)return;const active=location.hash==='#jewelry-diy';root.hidden=!active;tile.hidden=false;if(active){outer.open=true;const cat=document.querySelector('#jewelry-catalog');if(cat)cat.hidden=true;const view=document.querySelector('#category-view');if(view)view.hidden=true;}else outer.open=false;}
+  const route=()=>{place();if(allowed&&location.hash==='#jewelry-diy')root.scrollIntoView({block:'start',behavior:'smooth'})};window.addEventListener('hashchange',route);tile.addEventListener('click',e=>{if(!allowed){e.preventDefault();return}if(location.hash==='#jewelry-diy'){e.preventDefault();route()}});
   function closeZoom(){const old=zoomDialog;if(!old)return;zoomDialog=null;if(old.open&&typeof old.close==='function')old.close();old.remove()}
-  function hide(){allowed=false;closeZoom();seq++;allowed=loaded=busy=variantOpen=variantLoaded=variantBusy=false;variantGroup=null;kNow=null;lastState=null;root.hidden=true;list.replaceChildren();status.textContent='';retry.hidden=true;outer.open=false;opened.clear();artCache.clear();pending.clear()}
+  function hide(){allowed=false;closeZoom();seq++;allowed=loaded=busy=variantOpen=variantLoaded=variantBusy=false;variantGroup=null;kNow=null;lastState=null;root.hidden=true;tile.hidden=true;list.replaceChildren();status.textContent='';retry.hidden=true;outer.open=false;opened.clear();artCache.clear();pending.clear()}
   async function ownSession(){const {data,error}=await client.auth.getSession();if(error||data?.session?.user?.id!==uid||data.session.user.is_anonymous)throw Error('Access unavailable')}
   async function getArt(id,diagram=false){
     if(!allowed||dead)throw Error('Access unavailable');
@@ -176,7 +178,7 @@ function mount({client,state,uid,language='en'}){
   async function sync(next,force=false){
     if(dead)return;
     if(!(next?.admin||next?.access?.includes('jewelry'))){hide();return}
-    lastState=next;allowed=true;localize();root.hidden=false;
+    lastState=next;allowed=true;localize();place();
     const k=lang();if(!force&&kNow===k&&(loaded||busy)){if(loaded)loadVariants(k);return;}
     closeZoom();kNow=k;loaded=false;busy=true;variantLoaded=variantBusy=false;variantGroup=null;pending.clear();const token=++seq;list.replaceChildren();status.textContent=labels[k][4];retry.hidden=true;
     try{await ownSession();if(dead||token!==seq||!allowed)return;
@@ -189,7 +191,7 @@ function mount({client,state,uid,language='en'}){
   }
   retry.onclick=()=>sync(lastState,true);
   const observer=new MutationObserver(()=>{if(lastState&&allowed)sync(lastState)});observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  instance={sync,hide,destroy(){dead=true;hide();observer.disconnect();root.remove();css.remove()}};
+  instance={sync,hide,destroy(){dead=true;hide();observer.disconnect();window.removeEventListener('hashchange',route);tile.remove();root.remove();css.remove()}};
   sync(state);
 }
 window.SLJewelryDIY={mount,sync(st){instance?.sync(st)},hide(){instance?.hide()}};

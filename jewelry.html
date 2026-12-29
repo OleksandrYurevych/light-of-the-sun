@@ -141,9 +141,9 @@ try{const sheet=document.createElement('script');sheet.src='jewelry-wallpapers.j
 // Community settings are stored separately under course RLS; no URL is included in public HTML.
 try{const communityScript=document.createElement('script');communityScript.src='jewelry-community.js?v=20261229-4';communityScript.onload=()=>window.SLJewelryCommunity?.mount({client,state,uid,language:code});document.head.append(communityScript)}catch(_){}
 // DIY lesson text and illustrations are loaded only after protected course access.
-try{const diyScript=document.createElement('script');diyScript.src='jewelry-diy.js?v=20261229-clean-v1';diyScript.onload=()=>window.SLJewelryDIY?.mount({client,state,uid,language:code});document.head.append(diyScript)}catch(_){}
+try{const diyScript=document.createElement('script');diyScript.src='jewelry-diy.js?v=20261229-round2';diyScript.onload=()=>window.SLJewelryDIY?.mount({client,state,uid,language:code});document.head.append(diyScript)}catch(_){}
 // Original editorial presentation and metal palette; access gate and course content unchanged.
-try{const editorialScript=document.createElement('script');editorialScript.src='jewelry-editorial.js?v=20261229-vip1';editorialScript.onload=()=>window.SLJewelryEditorial?.mount({client,state,uid,language:code});document.head.append(editorialScript)}catch(_){}
+try{const editorialScript=document.createElement('script');editorialScript.src='jewelry-editorial.js?v=20261229-round2';editorialScript.onload=()=>window.SLJewelryEditorial?.mount({client,state,uid,language:code});document.head.append(editorialScript)}catch(_){}
 try{const paletteScript=document.createElement('script');paletteScript.src='jewelry-metal-palette.js?v=20261229-1';paletteScript.onload=()=>window.SLJewelryMetalPalette?.mount({client,state,uid,language:code});document.head.append(paletteScript)}catch(_){}
 // Protected replacement images for core stone-settings and client-care lessons.
 try{const coreArtScript=document.createElement('script');coreArtScript.src='jewelry-core-illustrations.js?v=20261229-1';coreArtScript.onload=()=>window.SLJewelryCoreIllustrations?.mount({client,state,uid});document.head.append(coreArtScript)}catch(_){}
