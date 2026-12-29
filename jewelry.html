@@ -36,6 +36,8 @@ loaded=true;
 window.slCourseLearningClient=client;
 try{window.SLJewelryWallpapers?.destroy()}catch(_){}
 document.open();document.write(html);document.close();
+try{const reminderScript=document.createElement('script');reminderScript.src='https://oleksandryurevych.github.io/sunlight-points/course-checkpoint-sync.js?v=20261229-per-course';reminderScript.onload=()=>window.SLCourseSync?.mountCoursePreferences?.();document.head.append(reminderScript)}catch(_){}
+
 // Temporary screenshot permission is opted in and available only after server-confirmed admin status. Printing and paid access remain protected.
 if(adminCapture){try{const captureStyle=document.createElement('style');captureStyle.id='sl-admin-capture-work';captureStyle.textContent='html[data-course-capture="work"].sl-course-private-veiled #sl-course-veil{display:none!important}html[data-course-capture="work"].sl-course-private-veiled dialog[open]{visibility:visible!important}';document.head.append(captureStyle);document.documentElement.dataset.courseCapture='work';setTimeout(()=>document.documentElement.removeAttribute('data-course-capture'),Math.max(0,captureUntil-Date.now()))}catch(_){}}
 // Wider desktop course canvas only; mobile and tablet CSS stay unchanged.
