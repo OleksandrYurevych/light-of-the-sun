@@ -39,6 +39,18 @@ const sheet = `
 
 
 `;
+const toolbarSheet=`
+.sl-jc-toolbar{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;margin:15px auto 22px;width:100%;max-width:520px;min-width:0;text-align:start}
+.sl-jc-toolbar #jewelry-language{flex:0 1 230px;width:auto;min-width:0;margin:0;max-width:100%;z-index:5}
+.sl-jc-toolbar #jewelry-language summary{box-sizing:border-box;min-height:44px;min-width:0;padding:8px 11px;white-space:nowrap}
+.sl-jc-toolbar #jewelry-language #jewelry-language-name{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sl-jc-toolbar #jewelry-language .jewelry-language-menu{inline-size:min(230px,calc(100vw - 42px));min-inline-size:100%;inset-inline-start:0;inset-inline-end:auto}
+.sl-jc-toolbar #sl-jewelry-community{flex:0 1 auto;min-width:0;max-width:52%;margin:0;padding:0;gap:0}
+.sl-jc-toolbar #sl-jewelry-community.sl-jc-empty{position:absolute;width:0;max-width:0;overflow:visible}
+.sl-jc-toolbar #sl-jewelry-community .sl-jc-preview{max-width:100%;min-width:0}
+.sl-jc-toolbar #sl-jewelry-community .sl-jc-link{display:block;min-height:44px;max-width:100%;padding:11px 13px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+@media(max-width:430px){.sl-jc-toolbar{gap:7px}.sl-jc-toolbar #jewelry-language summary{padding-inline:8px;gap:5px;font-size:13px}.sl-jc-toolbar #sl-jewelry-community .sl-jc-link{padding-inline:9px;font-size:12px}}
+`;
 const validHost=/^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?$/i;
 function safeURL(value){
   if(typeof value!=='string'||value.length>2048||!value.startsWith('https://')||/[\s\x00-\x1f\x7f\\]/u.test(value))return null;
@@ -64,10 +76,16 @@ function mount({client,state,uid,language='en'}){
   form.append(nameLabel,urlLabel,check,save,feedback);editor.append(form);
   const hiddenText=node('small','sl-jc-domain');hiddenText.hidden=true;editor.append(hiddenText);
   root.append(heading,preview,editor);
+  const languageControl=document.querySelector('#jewelry-language');
   const catalog=document.querySelector('#jewelry-catalog');
-  if(catalog?.parentElement)catalog.before(root);else (document.querySelector('main')||document.body).prepend(root);
+  let toolbar=null;
+  if(languageControl?.parentElement){
+    toolbar=node('div','sl-jc-toolbar');
+    languageControl.before(toolbar);
+    toolbar.append(languageControl,root);
+  }else if(catalog?.parentElement)catalog.before(root);else (document.querySelector('main')||document.body).prepend(root);
   
-  const style=node('style');style.textContent=sheet;document.head.append(style);
+  const style=node('style');style.textContent=sheet+toolbarSheet;document.head.append(style);
   // Preserve the course's existing decorative top diamond; only an authorized admin may use it.
   const diamond=document.querySelector('.jewelry-panel > .medallion');
   const diamondAttrs=['aria-hidden','role','tabindex','title','aria-label','aria-haspopup','aria-expanded','aria-controls'];
@@ -110,7 +128,7 @@ function mount({client,state,uid,language='en'}){
   }
   function loadFields(next){
     nameInput.value=next?.title||'';urlInput.value=next?.url||'';published.checked=!!next?.published;dirty=false;
-    // No automatic editor opening: the gear is the only entry point.
+    // No automatic editor opening: the existing diamond is the only entry point.
   }
   function deny(){
     seq++;allowed=admin=loaded=false;row=null;dirty=false;loadFields(null);render();
@@ -165,7 +183,7 @@ function mount({client,state,uid,language='en'}){
     }finally{if(!dead){saving=false;render()}}
   });
   const languageObserver=new MutationObserver(locale);languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  current={sync,hide:deny,destroy(){dead=true;seq++;if(editor.open)editor.close();diamond?.removeEventListener('click',openEditor);diamond?.removeEventListener('keydown',keyEditor);restoreDiamond();languageObserver.disconnect();root.remove();style.remove()}};
+  current={sync,hide:deny,destroy(){dead=true;seq++;if(editor.open)editor.close();diamond?.removeEventListener('click',openEditor);diamond?.removeEventListener('keydown',keyEditor);restoreDiamond();languageObserver.disconnect();if(toolbar?.parentElement){toolbar.before(languageControl);toolbar.remove()}root.remove();style.remove()}};
   render();sync(state);
 }
 window.SLJewelryCommunity={mount,sync(state){current?.sync(state)},hide(){current?.hide()}};
