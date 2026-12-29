@@ -1,0 +1,174 @@
+/* Original Light of the Sun editorial presentation. No course content or credentials here. */
+(()=>{'use strict';
+const BASE=new URL('./assets/jewelry-editorial/',document.currentScript?.src||location.href).href;
+const ASSETS=['editorial-hero.webp','editorial-gems.webp','editorial-craft.webp'];
+const labels={
+en:['All sections','Find a section','Pause animation','Play animation','Sound','Back to lessons'],
+ru:['Все разделы','Найти раздел','Пауза анимации','Включить анимацию','Звук','К урокам'],
+uk:['Усі розділи','Знайти розділ','Пауза анімації','Увімкнути анімацію','Звук','До уроків'],
+pl:['Wszystkie działy','Znajdź dział','Wstrzymaj animację','Wznów animację','Dźwięk','Do lekcji'],
+ro:['Toate secțiunile','Caută secțiunea','Pauză animație','Pornește animația','Sunet','Înapoi la lecții'],
+de:['Alle Bereiche','Bereich finden','Animation pausieren','Animation starten','Ton','Zu den Lektionen'],
+fr:['Toutes les rubriques','Trouver une rubrique','Pause de l’animation','Lire l’animation','Son','Retour aux leçons'],
+es:['Todas las secciones','Buscar sección','Pausar animación','Reanudar animación','Sonido','Volver a las lecciones'],
+it:['Tutte le sezioni','Cerca una sezione','Sospendi animazione','Riprendi animazione','Audio','Torna alle lezioni'],
+pt:['Todas as secções','Encontrar secção','Pausar animação','Retomar animação','Som','Voltar às aulas'],
+nl:['Alle onderdelen','Zoek een onderdeel','Animatie pauzeren','Animatie hervatten','Geluid','Terug naar lessen'],
+cs:['Všechny sekce','Najít sekci','Pozastavit animaci','Spustit animaci','Zvuk','Zpět k lekcím'],
+sk:['Všetky sekcie','Nájsť sekciu','Pozastaviť animáciu','Spustiť animáciu','Zvuk','Späť k lekciám'],
+hu:['Minden rész','Rész keresése','Animáció szüneteltetése','Animáció folytatása','Hang','Vissza a leckékhez'],
+bg:['Всички раздели','Намери раздел','Пауза на анимацията','Пусни анимацията','Звук','Към уроците'],
+sr:['Сви одељци','Пронађи одељак','Паузирај анимацију','Покрени анимацију','Звук','Назад на лекције'],
+hr:['Svi odjeljci','Pronađi odjeljak','Pauziraj animaciju','Pokreni animaciju','Zvuk','Natrag na lekcije'],
+sl:['Vsi razdelki','Poišči razdelek','Zaustavi animacijo','Zaženi animacijo','Zvok','Nazaj k lekcijam'],
+el:['Όλες οι ενότητες','Εύρεση ενότητας','Παύση κίνησης','Έναρξη κίνησης','Ήχος','Πίσω στα μαθήματα'],
+tr:['Tüm bölümler','Bölüm ara','Animasyonu duraklat','Animasyonu başlat','Ses','Derslere dön'],
+sv:['Alla avsnitt','Hitta avsnitt','Pausa animation','Starta animation','Ljud','Till lektionerna'],
+no:['Alle deler','Finn en del','Sett animasjon på pause','Start animasjon','Lyd','Tilbake til leksjoner'],
+da:['Alle afsnit','Find et afsnit','Sæt animation på pause','Start animation','Lyd','Tilbage til lektioner'],
+fi:['Kaikki osiot','Etsi osio','Pysäytä animaatio','Käynnistä animaatio','Ääni','Takaisin oppitunteihin'],
+et:['Kõik jaotised','Otsi jaotist','Peata animatsioon','Käivita animatsioon','Heli','Tagasi õppetundidesse'],
+lv:['Visas sadaļas','Meklēt sadaļu','Apturēt animāciju','Atsākt animāciju','Skaņa','Atpakaļ pie nodarbībām'],
+lt:['Visi skyriai','Rasti skyrių','Sustabdyti animaciją','Paleisti animaciją','Garsas','Atgal į pamokas'],
+ka:['ყველა განყოფილება','განყოფილების ძებნა','ანიმაციის შეჩერება','ანიმაციის გაშვება','ხმა','გაკვეთილებზე დაბრუნება'],
+hy:['Բոլոր բաժինները','Գտնել բաժինը','Դադարեցնել անիմացիան','Միացնել անիմացիան','Ձայն','Հետ դասերին'],
+az:['Bütün bölmələr','Bölmə axtar','Animasiyanı dayandır','Animasiyanı başlat','Səs','Dərslərə qayıt'],
+kk:['Барлық бөлімдер','Бөлімді іздеу','Анимацияны кідірту','Анимацияны қосу','Дыбыс','Сабақтарға оралу'],
+zh:['全部章节','查找章节','暂停动画','播放动画','声音','返回课程'],
+ja:['すべてのセクション','セクションを検索','アニメーションを一時停止','アニメーションを再生','サウンド','レッスンに戻る'],
+ko:['모든 섹션','섹션 검색','애니메이션 일시 정지','애니메이션 재생','소리','수업으로 돌아가기'],
+ar:['كل الأقسام','ابحث عن قسم','إيقاف الحركة مؤقتاً','تشغيل الحركة','الصوت','العودة إلى الدروس'],
+hi:['सभी खंड','खंड खोजें','एनीमेशन रोकें','एनीमेशन चलाएँ','ध्वनि','पाठों पर वापस जाएँ'],
+id:['Semua bagian','Cari bagian','Jeda animasi','Putar animasi','Suara','Kembali ke pelajaran'],
+vi:['Tất cả chuyên mục','Tìm chuyên mục','Tạm dừng hoạt ảnh','Phát hoạt ảnh','Âm thanh','Trở lại bài học'],
+th:['ทุกหมวด','ค้นหาหมวด','หยุดภาพเคลื่อนไหว','เล่นภาพเคลื่อนไหว','เสียง','กลับไปยังบทเรียน'],
+ms:['Semua bahagian','Cari bahagian','Jeda animasi','Mainkan animasi','Bunyi','Kembali ke pelajaran']
+};
+const LEAF='#sl-jewelry-diy .sl-diy-list > details:not(.sl-diy-variants),#sl-jewelry-diy .sl-diy-variant-list > details,#sl-jewelry-workshop .sl-jw-list > details,#sl-jewelry-brands .sl-jb-card,#sl-jewelry-pricing .sl-jp-card,#sl-jewelry-clients-marketing .sl-jcm-card';
+const css=`
+html.sl-ec-ready[data-course-user] main{width:min(100%,1540px)!important;padding:clamp(8px,2vw,28px)!important;max-width:none!important}
+html.sl-ec-ready[data-course-user] .jewelry-panel{padding:clamp(12px,2.2vw,30px)!important;background:linear-gradient(155deg,rgba(17,13,18,.82),rgba(23,17,24,.72))!important;border:1px solid #c6a36566!important;border-radius:18px!important;box-shadow:0 26px 60px #0007;text-align:start}
+html.sl-ec-ready[data-course-user] .jewelry-panel>.medallion{display:none}
+html.sl-ec-ready[data-course-user] .jewelry-panel>.brand{font-family:Georgia,serif;letter-spacing:.18em;font-size:clamp(12px,1.6vw,15px);color:#eed5a3;text-transform:uppercase;text-align:center;margin:4px auto 8px}
+html.sl-ec-ready[data-course-user] .jewelry-panel>h1{font:400 clamp(24px,3.1vw,43px)/1.2 Georgia,serif;margin:10px auto 15px;text-align:center;color:#f8ead1;letter-spacing:.02em}
+html.sl-ec-ready[data-course-user] .jewelry-panel>h1:lang(ja),html.sl-ec-ready[data-course-user] .jewelry-panel>h1:lang(zh),html.sl-ec-ready[data-course-user] .jewelry-panel>h1:lang(ko),html.sl-ec-ready[data-course-user] .jewelry-panel>h1:lang(ar){font-family:system-ui,sans-serif}
+.sl-ec-hero{position:relative;overflow:hidden;min-height:clamp(205px,31vw,440px);border-radius:12px;isolation:isolate;background:#38241a;display:grid;align-items:center;margin:15px 0 20px;border:1px solid #c7a46980}
+.sl-ec-hero[hidden],.sl-ec-search[hidden],.sl-ec-nav[hidden]{display:none!important}
+.sl-ec-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% center;opacity:0;transition:opacity 1.2s ease;z-index:-2;transform:scale(1.005);pointer-events:none}
+.sl-ec-hero img.is-current{opacity:1;animation:slEcPan 12s ease-out both}
+.sl-ec-hero.is-paused img.is-current{animation-play-state:paused}
+@keyframes slEcPan{from{transform:scale(1.005)}to{transform:scale(1.055)}}
+.sl-ec-hero:after{position:absolute;inset:0;content:'';z-index:-1;background:linear-gradient(90deg,rgba(8,6,9,.81),rgba(12,8,9,.47) 43%,transparent 72%);pointer-events:none}
+.sl-ec-hero[dir=rtl]:after{background:linear-gradient(270deg,rgba(8,6,9,.88),rgba(12,8,9,.47) 52%,transparent 100%)}
+.sl-ec-hero-copy{max-width:min(50%,650px);padding:clamp(17px,4vw,70px);color:#fff4e0}
+.sl-ec-hero-copy>span{display:block;color:#f2cb86;font:500 clamp(10px,1.2vw,14px)/1.5 system-ui;letter-spacing:.16em;text-transform:uppercase}
+.sl-ec-hero-copy>h2{font:400 clamp(25px,4vw,54px)/1.1 Georgia,serif;margin:10px 0 18px;overflow-wrap:anywhere;letter-spacing:.01em;color:#fff4e0}
+.sl-ec-hero-copy a{text-decoration:none!important;border:1px solid #e0bc78!important;border-radius:4px;background:#1f1819b0!important;color:#fff0ca!important;display:inline-flex;align-items:center;padding:11px 18px;font:600 13px/1.25 system-ui;min-height:38px}
+.sl-ec-dots{position:absolute;inset-inline-end:15px;bottom:12px;display:flex;align-items:center;gap:7px}
+.sl-ec-dots button,.sl-ec-sound{appearance:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid #c4a46c99;border-radius:50%;background:#1b1216d9;color:#f6dda6;font:600 13px system-ui;cursor:pointer}
+.sl-ec-dots button[aria-pressed=true]{background:#d7b275;color:#21191c}
+.sl-ec-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin:10px 0 13px}
+.sl-ec-nav{min-width:0;display:flex;gap:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#d1b078 #241c22;position:relative;align-items:center;border-bottom:1px solid #c7a46966}
+.sl-ec-nav a{color:#e5dccb!important;text-decoration:none!important;font:500 13px/1.35 system-ui;white-space:nowrap;border-bottom:2px solid transparent;min-height:44px;padding:11px 14px;display:flex;align-items:center;flex:0 0 auto;cursor:pointer}
+.sl-ec-nav a[aria-current=page]{color:#ffe4a7!important;border-color:#e4ba6f;font-weight:650}
+.sl-ec-nav a:hover{color:#ffdf95!important;background:#f6d88e0b}
+.sl-ec-search{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:0 0 17px}
+.sl-ec-search input{background:#f5efe6!important;color:#241c1d!important;border:1px solid #ab8753!important;padding:12px 15px!important;border-radius:4px!important;min-height:44px;font:400 15px/1.3 system-ui;flex:1;min-width:0;max-width:630px}
+.sl-ec-search output{font:500 13px system-ui;color:#dfccad;white-space:nowrap}
+html.sl-ec-ready[data-course-user] #jewelry-catalog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;margin:0!important}
+html.sl-ec-ready[data-course-user] #jewelry-catalog[hidden]{display:none!important}
+html.sl-ec-ready[data-course-user] #jewelry-catalog .jewelry-card{background:linear-gradient(155deg,#fbf6ee,#e9e0d4)!important;color:#272025!important;border:1px solid #b28f5e!important;border-radius:4px!important;box-shadow:0 4px 12px #0003;min-width:0!important;min-height:0!important;padding:0!important;gap:0!important;display:flex!important;flex-direction:column!important;justify-content:stretch!important;align-items:stretch!important;text-align:start!important;text-decoration:none!important;overflow:hidden;transition:transform .2s,box-shadow .2s}
+html.sl-ec-ready[data-course-user] #jewelry-catalog .jewelry-card[hidden],html.sl-ec-ready[data-course-user] #jewelry-catalog .jewelry-card.sl-ec-filtered{display:none!important}
+html.sl-ec-ready[data-course-user] #jewelry-catalog .jewelry-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px #d2ad6855}
+html.sl-ec-ready[data-course-user] #jewelry-catalog .jewelry-card>strong{font:600 clamp(13px,1.2vw,17px)/1.35 system-ui!important;color:#30241e!important;padding:13px 14px 15px;display:block;min-height:4.3em;overflow-wrap:anywhere}
+html.sl-ec-ready[data-course-user] #jewelry-catalog .jewelry-card>strong:after{content:' ↗';color:#967440;font-weight:400}
+html.sl-ec-ready[data-course-user] #jewelry-catalog .jewelry-card .jewelry-card-art,.sl-ec-cover{display:block;width:100%;height:auto;aspect-ratio:1.43;overflow:hidden;border:0!important;border-bottom:1px solid #c5ae86!important;border-radius:0!important;position:relative;background:#f5f0e7}
+html.sl-ec-ready[data-course-user] #jewelry-catalog .jewelry-card .jewelry-card-art img,.sl-ec-cover img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0!important}
+html.sl-ec-ready[data-course-user] #jewelry-catalog .jewelry-card .jewelry-card-art img{object-fit:contain}
+html.sl-ec-ready[data-course-user] #jewelry-catalog .jewelry-card .jewelry-card-art small{display:none!important}
+html.sl-ec-ready[data-course-user] #jewelry-catalog .jewelry-card.has-jewelry-photo>.sl-ec-cover{display:none}
+html.sl-ec-ready[data-course-user] #jewelry-catalog .jewelry-card:has(.sl-ec-cover)>.symbol{display:none}
+html.sl-ec-ready[data-course-user] #jewelry-catalog .jewelry-card:has(.jewelry-card-art)>.symbol{display:none}
+html.sl-ec-ready[data-course-user] #category-view{padding:clamp(12px,2vw,32px)!important;border-top:1px solid #c5a56e66;background:rgba(20,15,21,.8);border-radius:6px}
+html.sl-ec-ready[data-course-user] #category-view h2,html.sl-ec-ready[data-course-user] #category-view h3{letter-spacing:.005em}
+html.sl-ec-ready[data-course-user] #category-view h2{font-family:Georgia,serif;font-weight:400;color:#f8e2b5}
+html.sl-ec-ready[data-course-user] #category-view p{line-height:1.68}
+html.sl-ec-ready[data-course-user] .jewelry-back{border:0!important;border-bottom:1px solid #a98e5a!important;border-radius:0!important;background:transparent!important;padding:8px 0!important;color:#f6d99a!important}
+html.sl-ec-ready[data-course-user] :is(#sl-jewelry-diy,#sl-jewelry-workshop,#sl-jewelry-buying,#sl-jewelry-pricing,#sl-jewelry-clients-marketing,#sl-jewelry-brands,#sl-jewelry-rhino,#sl-jewelry-filing,#sl-jewelry-wax-engraving,#sl-jewelry-care,.sl-gem-reference,.sl-jstyle) summary{border-radius:4px!important;font-weight:550!important;line-height:1.45!important;padding:15px 18px!important}
+html.sl-ec-ready[data-course-user] :is(#sl-jewelry-diy,#sl-jewelry-workshop,#sl-jewelry-buying,#sl-jewelry-pricing,#sl-jewelry-clients-marketing,#sl-jewelry-brands,#sl-jewelry-rhino,#sl-jewelry-filing,#sl-jewelry-wax-engraving,#sl-jewelry-care,.sl-gem-reference,.sl-jstyle) summary::after{content:'›'!important;background:transparent!important;box-shadow:none!important;border:0!important;color:#e9c57e!important;font:400 25px/1 Georgia,serif!important;display:grid!important;place-items:center!important;flex:0 0 29px!important;width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important}
+html.sl-ec-ready[data-course-user] :is(#sl-jewelry-diy,#sl-jewelry-workshop,#sl-jewelry-buying,#sl-jewelry-pricing,#sl-jewelry-clients-marketing,#sl-jewelry-brands,#sl-jewelry-rhino,#sl-jewelry-filing,#sl-jewelry-wax-engraving,#sl-jewelry-care,.sl-gem-reference,.sl-jstyle) details[open]>summary::after,
+html.sl-ec-ready[data-course-user] :is(#sl-jewelry-diy,#sl-jewelry-workshop,#sl-jewelry-buying,#sl-jewelry-pricing,#sl-jewelry-clients-marketing,#sl-jewelry-brands,#sl-jewelry-rhino,#sl-jewelry-filing,#sl-jewelry-wax-engraving,#sl-jewelry-care,.sl-gem-reference,.sl-jstyle)[open]>summary::after{content:'⌄'!important;background:transparent!important}
+.sl-ec-reader-group{display:block!important}
+.sl-ec-reader-group>details:not(.sl-ec-reading){display:none!important}
+.sl-ec-reading{display:block!important;width:100%!important;border-radius:6px!important;grid-column:1/-1!important}
+.sl-ec-reading>summary{font:400 clamp(21px,2.55vw,34px)/1.25 Georgia,serif!important;background:transparent!important;border:0!important;color:#fbe2a9!important}
+.sl-ec-reading>summary::after{visibility:hidden}
+.sl-ec-reader-back{border:0;border-bottom:1px solid #ad8f60;background:transparent;color:#fce0a4;font:600 14px system-ui;min-height:42px;padding:9px 11px;margin:5px 0 14px;cursor:pointer}
+.sl-ec-reading :is(p,li){line-height:1.7}
+.sl-ec-ready :is(.sl-ec-nav a,.sl-ec-hero a,.sl-ec-dots button,.sl-ec-sound,.sl-ec-reader-back):focus-visible{outline:2px solid #ffd88d;outline-offset:3px}
+@media(min-width:1450px){html.sl-ec-ready[data-course-user] #jewelry-catalog{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:980px){html.sl-ec-ready[data-course-user] #jewelry-catalog{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:600px){html.sl-ec-ready[data-course-user] #jewelry-catalog{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.sl-ec-hero{min-height:225px}.sl-ec-hero-copy{max-width:65%;padding:18px}.sl-ec-hero-copy>h2{font-size:27px}.sl-ec-hero img{object-position:70% center}.sl-ec-hero:after{background:linear-gradient(90deg,#130d12e8,#130d12a0 52%,#120d1233)}.sl-ec-dots{gap:4px;bottom:8px;inset-inline-end:8px}.sl-ec-dots button{width:29px;height:29px}.sl-ec-nav a{padding:10px;font-size:12px}.sl-ec-search{gap:7px}.sl-ec-search input{font-size:16px!important}.sl-ec-search output{font-size:12px}html.sl-ec-ready[data-course-user] #jewelry-catalog .jewelry-card>strong{padding:9px;font-size:13px!important;min-height:4.4em}}
+@media(prefers-reduced-motion:reduce){.sl-ec-hero img,.sl-ec-hero img.is-current{animation:none!important;transition:none!important}html.sl-ec-ready[data-course-user] #jewelry-catalog .jewelry-card{transition:none!important}}
+.sl-ec-spark{position:fixed;width:4px;height:4px;pointer-events:none!important;z-index:2147481000;border-radius:50%;background:#ffe59b;box-shadow:0 0 7px 1px #e9b24d;animation:slEcSpark .65s ease-out forwards}
+@keyframes slEcSpark{0%{opacity:.9;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}}
+@media(prefers-reduced-motion:reduce){.sl-ec-spark{display:none!important}}
+@media print{.sl-ec-spark,.sl-ec-hero,.sl-ec-controls,.sl-ec-search,.sl-ec-reader-back{display:none!important}}
+`;
+const $=(tag,cl='',txt='')=>{const e=document.createElement(tag);if(cl)e.className=cl;if(txt)e.textContent=txt;return e};
+let instance;
+function mount({client,state,uid,language='en'}){
+ if(!uid||!client||document.documentElement.dataset.courseUser!==uid||!(state?.admin||state?.access?.includes('jewelry')))return;
+ instance?.hide();
+ const catalog=document.querySelector('#jewelry-catalog');if(!catalog?.parentElement)return;
+ let alive=true,allowed=true,frame=0,slide=0,timer=null,reader=null,ctx=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,sound=true;
+ try{sound=localStorage.getItem('sl-jewelry-editorial-sound')!=='off'}catch{}
+ const root=document.documentElement;
+ const stage=$('section','sl-ec-hero'),copy=$('div','sl-ec-hero-copy'),brand=$('span','','LIGHT OF THE SUN'),heroTitle=$('h2'),jump=$('a'),dots=$('div','sl-ec-dots'),pause=$('button');pause.type='button';jump.href='#catalog';copy.append(brand,heroTitle,jump);
+ const frames=ASSETS.map((src,i)=>{const im=$('img');im.alt='';im.src=BASE+src;im.decoding='async';im.loading=i===0?'eager':'lazy';im.setAttribute('aria-hidden','true');if(i===0)im.classList.add('is-current');stage.append(im);return im});stage.append(copy,dots);
+ const selectors=ASSETS.map((_,i)=>{const b=$('button','',String(i+1));b.type='button';b.setAttribute('aria-label',String(i+1));b.addEventListener('click',()=>{show(i);schedule()});dots.append(b);return b});dots.append(pause);
+ const controls=$('div','sl-ec-controls'),nav=$('nav','sl-ec-nav'),soundButton=$('button','sl-ec-sound');soundButton.type='button';controls.append(nav,soundButton);
+ const searchBox=$('div','sl-ec-search'),search=$('input'),count=$('output');search.type='search';search.autocomplete='off';searchBox.append(search,count);
+ catalog.before(stage,controls,searchBox);
+ const style=$('style');style.textContent=css;document.head.append(style);root.classList.add('sl-ec-ready');
+ const lang=()=>{let k=(root.lang||language||'en').toLowerCase().split('-')[0];if(k==='nb')k='no';return labels[k]||labels.en};
+ const own=()=>root.dataset.courseUser===uid;
+ const visible=()=>alive&&allowed&&own();
+ const overview=()=>!location.hash||location.hash==='#catalog';
+ const tileCards=()=>[...catalog.querySelectorAll(':scope > .jewelry-card')].filter(c=>!c.hidden&&c.querySelector('strong')?.textContent.trim()&&c.getAttribute('href')?.startsWith('#'));
+ const setAudioUI=()=>{soundButton.textContent=sound?'♬':'♪';soundButton.setAttribute('aria-label',lang()[4]);soundButton.setAttribute('aria-pressed',String(sound));soundButton.title=lang()[4];soundButton.style.opacity=sound?'1':'.45'};
+ function chime(){if(!sound||!visible()||window.sunlightMenuTapInstalled)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!ctx)ctx=new A();if(ctx.state==='suspended')ctx.resume().catch(()=>{});const now=ctx.currentTime;const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.045,now+.015);gain.gain.exponentialRampToValueAtTime(.0001,now+.24);gain.connect(ctx.destination);for(const [f,v] of [[1398,1],[2096,.27]]){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(f,now);g.gain.value=v;o.connect(g);g.connect(gain);o.start(now);o.stop(now+.25)}}catch{}}
+ soundButton.addEventListener('click',()=>{sound=!sound;try{localStorage.setItem('sl-jewelry-editorial-sound',sound?'on':'off')}catch{}setAudioUI();if(sound)chime()});
+ function show(i){slide=i;frames.forEach((x,j)=>x.classList.toggle('is-current',j===i));selectors.forEach((x,j)=>x.setAttribute('aria-pressed',String(j===i)))}
+ function schedule(){clearTimeout(timer);timer=null;if(visible()&&overview()&&!paused&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setTimeout(()=>{show((slide+1)%frames.length);schedule()},8500)}
+ function setPause(){stage.classList.toggle('is-paused',paused);pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',lang()[paused?3:2]);pause.setAttribute('aria-pressed',String(paused));schedule()}
+ pause.addEventListener('click',()=>{paused=!paused;setPause()});
+ jump.addEventListener('click',e=>{e.preventDefault();searchBox.scrollIntoView({block:'start',behavior:'smooth'});search.focus({preventScroll:true})});
+ const wallpaper=new URL('../jewelry-wallpapers/',BASE).href;
+ function coverURL(h){if(/gem-|gemstone|care|setting/.test(h))return BASE+ASSETS[1];if(/style|brand|necklace|ring/.test(h))return BASE+ASSETS[0];if(/workshop|filing|wax|diy|software|rhino|pricing|metal|refining|clients/.test(h))return BASE+ASSETS[2];return wallpaper+'diamonds.webp'}
+ function decorate(card){if(card.querySelector(':scope > .sl-ec-cover'))return;const im=$('img'),cover=$('span','sl-ec-cover');im.src=coverURL(card.getAttribute('href')||'');im.alt='';im.loading='lazy';im.decoding='async';im.draggable=false;cover.append(im);card.prepend(cover);}
+ let navSignature='';
+ function rebuild(){
+  if(!visible())return;const l=lang(),cards=tileCards();heroTitle.textContent=(document.querySelector('#heading')?.textContent||'').trim();jump.textContent=l[0]+' ↓';stage.dir=root.dir==='rtl'?'rtl':'ltr';search.placeholder=l[1];search.setAttribute('aria-label',l[1]);nav.setAttribute('aria-label',l[0]);setAudioUI();setPause();
+  const signature=JSON.stringify([l[0],location.hash,cards.map(c=>[c.getAttribute('href'),c.querySelector('strong').textContent.trim()])]);
+  if(signature!==navSignature){navSignature=signature;const prev=nav.scrollLeft;nav.replaceChildren();const all=$('a','',l[0]);all.href='#catalog';if(overview())all.setAttribute('aria-current','page');all.addEventListener('click',()=>{search.value='';filter()});nav.append(all);for(const card of cards){const href=card.getAttribute('href'),label=card.querySelector('strong').textContent.trim(),a=$('a','',label);a.href=href;if(location.hash===href)a.setAttribute('aria-current','page');a.addEventListener('click',e=>{e.preventDefault();card.click()});nav.append(a);decorate(card)}nav.scrollLeft=prev;const active=nav.querySelector('[aria-current=page]');if(active&&nav.scrollWidth>nav.clientWidth){const d=active.offsetLeft-nav.scrollLeft;if(d<0||d+active.offsetWidth>nav.clientWidth)nav.scrollLeft=Math.max(0,active.offsetLeft-8)}}
+  stage.hidden=!overview();searchBox.hidden=!overview();filter();
+ }
+ function filter(){const query=search.value.trim().toLocaleLowerCase(),cards=tileCards();let n=0;for(const c of cards){const match=!query||c.querySelector('strong').textContent.toLocaleLowerCase().includes(query);c.classList.toggle('sl-ec-filtered',!match&&overview());if(match)n++}count.value=n+' / '+cards.length;count.textContent=count.value}
+ search.addEventListener('input',filter);
+ function clearReader(close=false){if(!reader)return;const {detail,parent,back}=reader;reader=null;detail.classList.remove('sl-ec-reading');parent.classList.remove('sl-ec-reader-group');back.remove();if(close&&detail.isConnected)detail.open=false}
+ function openReader(detail){if(!visible()||!detail.open||!detail.isConnected)return;const p=detail.parentElement;if(!p)return;if(reader?.detail===detail)return;clearReader(true);const back=$('button','sl-ec-reader-back','← '+lang()[5]);back.type='button';back.addEventListener('click',()=>{clearReader(true);detail.querySelector('summary')?.scrollIntoView({block:'center',behavior:'smooth'});detail.querySelector('summary')?.focus({preventScroll:true})});p.insertBefore(back,p.firstChild);p.classList.add('sl-ec-reader-group');detail.classList.add('sl-ec-reading');reader={detail,parent:p,back};back.scrollIntoView({block:'start',behavior:'smooth'})}
+ const focusOnClick=e=>{const summary=e.target.closest?.('summary'),detail=summary?.parentElement;if(detail?.matches(LEAF)){requestAnimationFrame(()=>{if(detail.open)openReader(detail);else if(reader?.detail===detail)clearReader(false)})}if(e.isTrusted&&e.target.closest?.('#jewelry-catalog .jewelry-card,.sl-ec-nav a,summary,.sl-ec-reader-back,.sl-ec-hero a,#category-view button,#category-view a[href]'))chime()};
+ function queue(){if(frame)return;frame=requestAnimationFrame(()=>{frame=0;if(reader&&!reader.detail.isConnected)clearReader(false);if(reader)reader.back.textContent='← '+lang()[5];rebuild()})}
+ const observer=new MutationObserver(queue);observer.observe(catalog,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden']});observer.observe(root,{attributes:true,attributeFilter:['lang','dir','data-course-user']});
+ const hash=()=>{clearReader(false);search.value='';rebuild()};const vis=()=>schedule();
+ let lastSpark=0;
+ const sparkle=e=>{if(!visible()||e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(pointer:fine)').matches||performance.now()-lastSpark<42)return;lastSpark=performance.now();requestAnimationFrame(()=>{if(!visible()||document.querySelector('#sl-solar-gold-dust')||document.hidden)return;for(let i=0;i<2;i++){const p=$('span','sl-ec-spark');p.setAttribute('aria-hidden','true');p.style.left=(e.clientX+(Math.random()-.5)*7)+'px';p.style.top=(e.clientY+(Math.random()-.5)*7)+'px';p.style.setProperty('--dx',((Math.random()-.5)*23)+'px');p.style.setProperty('--dy',(8+Math.random()*24)+'px');document.body.append(p);setTimeout(()=>p.remove(),700)}})};
+ document.addEventListener('pointermove',sparkle,{passive:true});
+ window.addEventListener('hashchange',hash);document.addEventListener('visibilitychange',vis);document.addEventListener('click',focusOnClick,true);
+ function hide(){allowed=false;alive=false;clearTimeout(timer);if(frame)cancelAnimationFrame(frame);observer.disconnect();clearReader(false);window.removeEventListener('hashchange',hash);document.removeEventListener('visibilitychange',vis);document.removeEventListener('click',focusOnClick,true);document.removeEventListener('pointermove',sparkle);document.querySelectorAll('.sl-ec-spark').forEach(p=>p.remove());root.classList.remove('sl-ec-ready');stage.remove();controls.remove();searchBox.remove();style.remove();catalog.querySelectorAll('.sl-ec-cover').forEach(e=>e.remove());catalog.querySelectorAll('.sl-ec-filtered').forEach(e=>e.classList.remove('sl-ec-filtered'));try{ctx?.close()}catch{}}
+ instance={hide,sync(st){if(!own()||!(st?.admin||st?.access?.includes('jewelry')))hide();else queue()}};
+ show(0);rebuild();
+}
+window.SLJewelryEditorial={mount,sync(st){instance?.sync(st)},hide(){instance?.hide()}};
+})();
