@@ -36,7 +36,7 @@ try{window.SLJewelryWallpapers?.destroy()}catch(_){}
 document.open();document.write(html);document.close();
 try{const sheet=document.createElement('script');sheet.src='jewelry-wallpapers.js?v=20261229-gold-panorama';document.head.append(sheet)}catch(_){} 
 // Community settings are stored separately under course RLS; no URL is included in public HTML.
-try{const communityScript=document.createElement('script');communityScript.src='jewelry-community.js?v=20261229-2';communityScript.onload=()=>window.SLJewelryCommunity?.mount({client,state,uid,language:code});document.head.append(communityScript)}catch(_){}
+try{const communityScript=document.createElement('script');communityScript.src='jewelry-community.js?v=20261229-3';communityScript.onload=()=>window.SLJewelryCommunity?.mount({client,state,uid,language:code});document.head.append(communityScript)}catch(_){}
 // Supplemental workshop is fetched only after the private-course authorization succeeds.
 try{const workshopScript=document.createElement('script');workshopScript.src='jewelry-workshop.js?v=20261229-1';workshopScript.onload=()=>window.SLJewelryWorkshop?.mount({client,state,uid,language:code});document.head.append(workshopScript)}catch(_){}
 
