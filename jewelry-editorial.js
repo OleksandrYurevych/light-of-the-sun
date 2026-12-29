@@ -168,6 +168,75 @@ html.sl-ec-ready[data-course-user] #jewelry-catalog .jewelry-card>strong:after{c
 @media(max-width:340px){html.sl-ec-ready[data-course-user] #jewelry-catalog{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(prefers-reduced-motion:reduce){html.sl-ec-ready[data-course-user] #jewelry-catalog .jewelry-card :is(.jewelry-card-art,.sl-ec-cover){transition:none!important;transform:none!important}}
 
+/* Persistent VIP medallion navigation. Actual lessons retain their existing private route. */
+html.sl-ec-ready[data-course-user] #jewelry-catalog{display:none!important}
+html.sl-ec-ready[data-course-user] .sl-ec-controls{display:flex;justify-content:flex-end;margin:6px 0 9px}
+html.sl-ec-ready[data-course-user] .sl-ec-nav{
+ display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(9px,1.5vw,20px);
+ overflow:visible!important;border:0!important;align-items:start!important;padding:9px 5px 25px;
+ margin:0 0 14px;scrollbar-width:none
+}
+html.sl-ec-ready[data-course-user] .sl-ec-nav::-webkit-scrollbar{display:none}
+html.sl-ec-ready[data-course-user] .sl-ec-nav a.sl-ec-med-link{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+ gap:9px;padding:6px 2px 12px!important;min-width:0;min-height:0;white-space:normal!important;
+ text-align:center;text-decoration:none!important;border:1px solid transparent!important;border-radius:14px!important;
+ background:transparent!important;color:#f9e2ad!important;font:500 clamp(12px,1.12vw,15px)/1.3 system-ui!important
+}
+.sl-ec-medallion{
+ display:grid;place-items:center;position:relative;
+ width:min(100%,clamp(100px,10.5vw,148px));aspect-ratio:1/1;border-radius:50%;flex:none;
+ border:2px solid #d0a65e;box-shadow:0 0 16px #d8a64d48,inset 0 0 14px #f2bf6455;
+ background:radial-gradient(circle at 39% 22%,#f8f2e4,#cab28c);isolation:isolate;
+ transition:box-shadow .24s ease,transform .23s ease
+}
+.sl-ec-medallion img{display:block;width:100%;height:100%;object-fit:contain;box-sizing:border-box;padding:7%;border-radius:50%;position:absolute;inset:0}
+.sl-ec-medallion img.sl-ec-editorial-photo{padding:0;object-fit:cover;object-position:74% center}
+.sl-ec-medallion .sl-ec-home-sun{font:500 clamp(35px,5vw,68px)/1 Georgia,serif;color:#fff1b2;text-shadow:0 0 13px #e29c27}
+.sl-ec-medallion.sl-ec-home{
+ background:radial-gradient(circle at 35% 20%,#77502d,#281c24 65%,#1b141c);
+ box-shadow:0 0 15px #e9b65f55,inset 0 0 12px #ffcb6555
+}
+.sl-ec-med-label{display:block;overflow-wrap:anywhere;line-height:1.3;min-height:2.6em}
+html.sl-ec-ready[data-course-user] .sl-ec-nav a.sl-ec-med-link:hover .sl-ec-medallion{
+ transform:scale(1.045);box-shadow:0 0 23px #ffd7819f,inset 0 0 12px #e6b95380
+}
+html.sl-ec-ready[data-course-user] .sl-ec-nav a.sl-ec-med-link[aria-current=page] .sl-ec-medallion{
+ border-color:#fff0ac;box-shadow:0 0 0 3px #b98230,0 0 0 7px #f7d2814a,0 0 29px 5px #ffca67b0;
+ transform:scale(1.015)
+}
+.sl-ec-med-link[aria-current=page] .sl-ec-medallion:after{
+ content:'';position:absolute;inset:-8px;border-radius:50%;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle at 15% 15%,#fff9c9 0 1.8px,transparent 3px),radial-gradient(circle at 93% 40%,#ffe7ac 0 1.5px,transparent 3px),radial-gradient(circle at 25% 92%,#fff3a7 0 1.8px,transparent 3px),radial-gradient(circle at 79% 12%,#f9d17f 0 1.5px,transparent 3px);
+ animation:slEcMedGlow 2.8s ease-in-out infinite
+}
+@keyframes slEcMedGlow{0%,100%{opacity:.65;transform:rotate(-6deg) scale(.98)}50%{opacity:1;transform:rotate(8deg) scale(1.04)}}
+html.sl-ec-ready[data-course-user] .sl-ec-nav a.sl-ec-med-link[aria-current=page] .sl-ec-med-label{color:#ffe3a0;font-weight:700}
+html.sl-ec-ready[data-course-user] .sl-ec-nav .sl-ec-filtered{display:none!important}
+html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav{
+ position:sticky;top:4px;z-index:30;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;
+ padding:10px 6px 8px;background:linear-gradient(150deg,#221b24f5,#1a141bf2);border:1px solid #bc92564a!important;
+ border-radius:14px;box-shadow:0 8px 22px #09050a50;backdrop-filter:blur(12px);max-height:43vh;overflow-y:auto!important
+}
+html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav a.sl-ec-med-link{gap:7px;padding:5px 2px 7px!important;font-size:11px!important}
+html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-medallion{width:min(100%,67px)!important}
+html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-home-sun{font-size:33px}
+html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-med-label{min-height:2.6em}
+html.sl-ec-ready[data-course-user].sl-ec-detail :is(#category-view,#sl-jewelry-diy,#sl-jewelry-filing,#sl-jewelry-wax-engraving,#sl-jewelry-care,#sl-jewelry-clients-marketing,#sl-jewelry-pricing,#sl-jewelry-brands){scroll-margin-top:180px}
+@media(max-width:1100px){html.sl-ec-ready[data-course-user] .sl-ec-nav{grid-template-columns:repeat(5,minmax(0,1fr))}html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:850px){html.sl-ec-ready[data-course-user] .sl-ec-nav{grid-template-columns:repeat(4,minmax(0,1fr))}html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:600px){
+ html.sl-ec-ready[data-course-user] .sl-ec-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:9px 3px 15px}
+ html.sl-ec-ready[data-course-user] .sl-ec-nav a.sl-ec-med-link{padding:5px 2px 8px!important;font-size:12px!important;gap:7px}
+ .sl-ec-medallion{width:min(100%,88px)}
+ html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav{display:grid!important;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:87px;gap:3px;overflow-x:auto!important;overflow-y:hidden!important;max-height:none;scroll-snap-type:x proximity;padding:10px 8px 5px}
+ html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav a.sl-ec-med-link{scroll-snap-align:center;min-width:0;max-width:87px;font-size:11px!important}
+ html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-medallion{width:53px!important}
+ html.sl-ec-ready[data-course-user].sl-ec-detail :is(#category-view,#sl-jewelry-diy,#sl-jewelry-filing,#sl-jewelry-wax-engraving,#sl-jewelry-care){scroll-margin-top:125px}
+}
+@media(max-width:340px){html.sl-ec-ready[data-course-user]:not(.sl-ec-detail) .sl-ec-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.sl-ec-med-link[aria-current=page] .sl-ec-medallion:after{animation:none!important}.sl-ec-medallion{transition:none!important}}
+
 `;
 const $=(tag,cl='',txt='')=>{const e=document.createElement(tag);if(cl)e.className=cl;if(txt)e.textContent=txt;return e};
 let instance;
@@ -181,9 +250,9 @@ function mount({client,state,uid,language='en'}){
  const stage=$('section','sl-ec-hero'),copy=$('div','sl-ec-hero-copy'),brand=$('span','','LIGHT OF THE SUN'),heroTitle=$('h2'),jump=$('a'),dots=$('div','sl-ec-dots'),pause=$('button');pause.type='button';jump.href='#catalog';copy.append(brand,heroTitle,jump);
  const frames=ASSETS.map((src,i)=>{const im=$('img');im.alt='';im.src=BASE+src;im.decoding='async';im.loading=i===0?'eager':'lazy';im.setAttribute('aria-hidden','true');if(i===0)im.classList.add('is-current');stage.append(im);return im});stage.append(copy,dots);
  const selectors=ASSETS.map((_,i)=>{const b=$('button','',String(i+1));b.type='button';b.setAttribute('aria-label',String(i+1));b.addEventListener('click',()=>{show(i);schedule()});dots.append(b);return b});dots.append(pause);
- const controls=$('div','sl-ec-controls'),nav=$('nav','sl-ec-nav'),soundButton=$('button','sl-ec-sound');soundButton.type='button';controls.append(nav,soundButton);
+ const controls=$('div','sl-ec-controls'),nav=$('nav','sl-ec-nav'),soundButton=$('button','sl-ec-sound');soundButton.type='button';controls.append(soundButton);
  const searchBox=$('div','sl-ec-search'),search=$('input'),count=$('output');search.type='search';search.autocomplete='off';searchBox.append(search,count);
- catalog.before(stage,controls,searchBox);
+ const firstSection=[...catalog.parentElement.children].find(x=>x===catalog||(x.id||'').startsWith('sl-jewelry-')||x.classList.contains('sl-gem-reference')||x.classList.contains('sl-jstyle'))||catalog;firstSection.before(stage,controls,searchBox,nav);
  const style=$('style');style.textContent=css;document.head.append(style);root.classList.add('sl-ec-ready');
  const lang=()=>{let k=(root.lang||language||'en').toLowerCase().split('-')[0];if(k==='nb')k='no';return labels[k]||labels.en};
  const own=()=>root.dataset.courseUser===uid;
@@ -204,23 +273,39 @@ function mount({client,state,uid,language='en'}){
  let navSignature='';
  function rebuild(){
   if(!visible())return;const l=lang(),cards=tileCards();heroTitle.textContent=(document.querySelector('#heading')?.textContent||'').trim();jump.textContent=l[0]+' ↓';stage.dir=root.dir==='rtl'?'rtl':'ltr';search.placeholder=l[1];search.setAttribute('aria-label',l[1]);nav.setAttribute('aria-label',l[0]);setAudioUI();setPause();
-  const signature=JSON.stringify([l[0],location.hash,cards.map(c=>[c.getAttribute('href'),c.querySelector('strong').textContent.trim()])]);
-  if(signature!==navSignature){navSignature=signature;const prev=nav.scrollLeft;nav.replaceChildren();const all=$('a','',l[0]);all.href='#catalog';if(overview())all.setAttribute('aria-current','page');all.addEventListener('click',()=>{search.value='';filter()});nav.append(all);for(const card of cards){const href=card.getAttribute('href'),label=card.querySelector('strong').textContent.trim(),a=$('a','',label);a.href=href;if(location.hash===href)a.setAttribute('aria-current','page');a.addEventListener('click',e=>{e.preventDefault();card.click()});nav.append(a);decorate(card)}nav.scrollLeft=prev;const active=nav.querySelector('[aria-current=page]');if(active&&nav.scrollWidth>nav.clientWidth){const d=active.offsetLeft-nav.scrollLeft;if(d<0||d+active.offsetWidth>nav.clientWidth)nav.scrollLeft=Math.max(0,active.offsetLeft-8)}}
+  const cardPhoto=c=>{const p=c.querySelector('.jewelry-card-art img');return p?.currentSrc||p?.getAttribute('src')||''};
+  const signature=JSON.stringify([l[0],location.hash,cards.map(c=>[c.getAttribute('href'),c.querySelector('strong').textContent.trim(),cardPhoto(c).startsWith('data:')?'inline:'+cardPhoto(c).length:cardPhoto(c)])]);
+  if(signature!==navSignature){
+   navSignature=signature;const prev=nav.scrollLeft;nav.replaceChildren();
+   const makeMed=(href,label,card)=>{
+    const a=$('a','sl-ec-med-link'),disc=$('span','sl-ec-medallion'),caption=$('span','sl-ec-med-label',label);
+    a.href=href;disc.setAttribute('aria-hidden','true');a.append(disc,caption);
+    if(card){const pic=$('img'),src=cardPhoto(card),fallback=coverURL(href);pic.alt='';pic.src=src||fallback;pic.loading='lazy';pic.decoding='async';pic.draggable=false;if(!src)pic.classList.add('sl-ec-editorial-photo');
+      pic.addEventListener('error',()=>{if(pic.src!==fallback){pic.src=fallback;pic.classList.add('sl-ec-editorial-photo')}},{once:true});disc.append(pic);
+      a.addEventListener('click',ev=>{ev.preventDefault();card.click()})
+    }else{disc.classList.add('sl-ec-home');disc.append($('span','sl-ec-home-sun','☀'));a.addEventListener('click',()=>{search.value='';filter()})}
+    if((!card&&overview())||(card&&location.hash===href))a.setAttribute('aria-current','page');
+    nav.append(a)
+   };
+   makeMed('#catalog',l[0],null);for(const card of cards)makeMed(card.getAttribute('href'),card.querySelector('strong').textContent.trim(),card);
+   nav.scrollLeft=prev;
+   requestAnimationFrame(()=>{const active=nav.querySelector('[aria-current=page]');if(active&&nav.scrollWidth>nav.clientWidth){const d=active.offsetLeft-nav.scrollLeft;if(d<0||d+active.offsetWidth>nav.clientWidth)nav.scrollLeft=Math.max(0,active.offsetLeft-(nav.clientWidth-active.offsetWidth)/2)}if(active&&nav.scrollHeight>nav.clientHeight){const top=active.offsetTop-nav.offsetTop;if(top<nav.scrollTop||top+active.offsetHeight>nav.scrollTop+nav.clientHeight)nav.scrollTop=Math.max(0,top-8)}});
+  }
   root.classList.toggle('sl-ec-detail',!overview());stage.hidden=!overview();searchBox.hidden=!overview();filter();
  }
- function filter(){const query=search.value.trim().toLocaleLowerCase(),cards=tileCards();let n=0;for(const c of cards){const match=!query||c.querySelector('strong').textContent.toLocaleLowerCase().includes(query);c.classList.toggle('sl-ec-filtered',!match&&overview());if(match)n++}count.value=n+' / '+cards.length;count.textContent=count.value}
+ function filter(){const query=search.value.trim().toLocaleLowerCase(),cards=tileCards();let n=0;for(const c of cards){const match=!query||c.querySelector('strong').textContent.toLocaleLowerCase().includes(query);c.classList.toggle('sl-ec-filtered',!match&&overview());const a=[...nav.querySelectorAll('a.sl-ec-med-link')].find(x=>x.getAttribute('href')===c.getAttribute('href'));a?.classList.toggle('sl-ec-filtered',!match&&overview());if(match)n++}count.value=n+' / '+cards.length;count.textContent=count.value}
  search.addEventListener('input',filter);
  function clearReader(close=false){if(!reader)return;const {detail,parent,back}=reader;reader=null;detail.classList.remove('sl-ec-reading');parent.classList.remove('sl-ec-reader-group');back.remove();if(close&&detail.isConnected)detail.open=false}
  function openReader(detail){if(!visible()||!detail.open||!detail.isConnected)return;const p=detail.parentElement;if(!p)return;if(reader?.detail===detail)return;clearReader(true);const back=$('button','sl-ec-reader-back','← '+lang()[5]);back.type='button';back.addEventListener('click',()=>{clearReader(true);detail.querySelector('summary')?.scrollIntoView({block:'center',behavior:'smooth'});detail.querySelector('summary')?.focus({preventScroll:true})});p.insertBefore(back,p.firstChild);p.classList.add('sl-ec-reader-group');detail.classList.add('sl-ec-reading');reader={detail,parent:p,back};back.scrollIntoView({block:'start',behavior:'smooth'})}
  const focusOnClick=e=>{const summary=e.target.closest?.('summary'),detail=summary?.parentElement;if(detail?.matches(LEAF)){requestAnimationFrame(()=>{if(detail.open)openReader(detail);else if(reader?.detail===detail)clearReader(false)})}if(e.isTrusted&&e.target.closest?.('#jewelry-catalog .jewelry-card,.sl-ec-nav a,summary,.sl-ec-reader-back,.sl-ec-hero a,#category-view button,#category-view a[href]'))chime()};
  function queue(){if(frame)return;frame=requestAnimationFrame(()=>{frame=0;if(reader&&!reader.detail.isConnected)clearReader(false);if(reader)reader.back.textContent='← '+lang()[5];rebuild()})}
- const observer=new MutationObserver(queue);observer.observe(catalog,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden']});observer.observe(root,{attributes:true,attributeFilter:['lang','dir','data-course-user']});
+ const observer=new MutationObserver(queue);observer.observe(catalog,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','src']});observer.observe(root,{attributes:true,attributeFilter:['lang','dir','data-course-user']});
  const hash=()=>{clearReader(false);search.value='';rebuild()};const vis=()=>schedule();
  let lastSpark=0;
  const sparkle=e=>{if(!visible()||e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(pointer:fine)').matches||performance.now()-lastSpark<42)return;lastSpark=performance.now();requestAnimationFrame(()=>{if(!visible()||document.querySelector('#sl-solar-gold-dust')||document.hidden)return;for(let i=0;i<2;i++){const p=$('span','sl-ec-spark');p.setAttribute('aria-hidden','true');p.style.left=(e.clientX+(Math.random()-.5)*7)+'px';p.style.top=(e.clientY+(Math.random()-.5)*7)+'px';p.style.setProperty('--dx',((Math.random()-.5)*23)+'px');p.style.setProperty('--dy',(8+Math.random()*24)+'px');document.body.append(p);setTimeout(()=>p.remove(),700)}})};
  document.addEventListener('pointermove',sparkle,{passive:true});
  window.addEventListener('hashchange',hash);document.addEventListener('visibilitychange',vis);document.addEventListener('click',focusOnClick,true);
- function hide(){allowed=false;alive=false;clearTimeout(timer);if(frame)cancelAnimationFrame(frame);observer.disconnect();clearReader(false);window.removeEventListener('hashchange',hash);document.removeEventListener('visibilitychange',vis);document.removeEventListener('click',focusOnClick,true);document.removeEventListener('pointermove',sparkle);document.querySelectorAll('.sl-ec-spark').forEach(p=>p.remove());root.classList.remove('sl-ec-ready','sl-ec-detail');stage.remove();controls.remove();searchBox.remove();style.remove();catalog.querySelectorAll('.sl-ec-cover').forEach(e=>e.remove());catalog.querySelectorAll('.sl-ec-filtered').forEach(e=>e.classList.remove('sl-ec-filtered'));try{ctx?.close()}catch{}}
+ function hide(){allowed=false;alive=false;clearTimeout(timer);if(frame)cancelAnimationFrame(frame);observer.disconnect();clearReader(false);window.removeEventListener('hashchange',hash);document.removeEventListener('visibilitychange',vis);document.removeEventListener('click',focusOnClick,true);document.removeEventListener('pointermove',sparkle);document.querySelectorAll('.sl-ec-spark').forEach(p=>p.remove());root.classList.remove('sl-ec-ready','sl-ec-detail');stage.remove();controls.remove();searchBox.remove();nav.remove();style.remove();catalog.querySelectorAll('.sl-ec-cover').forEach(e=>e.remove());catalog.querySelectorAll('.sl-ec-filtered').forEach(e=>e.classList.remove('sl-ec-filtered'));try{ctx?.close()}catch{}}
  instance={hide,sync(st){if(!own()||!(st?.admin||st?.access?.includes('jewelry')))hide();else queue()}};
  show(0);rebuild();
 }
