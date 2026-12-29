@@ -29,7 +29,8 @@ const client=window.supabase?.createClient('https://dodueoapkduhgwtuanrq.supabas
 let busy=false,loaded=false;
 async function check(){if(busy||loaded)return;busy=true;request.hidden=login.hidden=retry.hidden=true;title.textContent=w[1];status.textContent='';try{if(!client)throw Error('Account service unavailable');const {data:sessionData,error:sessionError}=await client.auth.getSession();if(sessionError)throw sessionError;const u=sessionData.session?.user;if(!u||u.is_anonymous){title.textContent=w[2];status.textContent=w[3];login.hidden=false;return}const {data:state,error}=await client.rpc('sl_course_status');if(error)throw error;if(!(state?.admin||state?.access?.includes('jewelry'))){title.textContent=w[2];status.textContent=state?.requests?.includes('jewelry')?w[6]:w[4];request.hidden=!!state?.requests?.includes('jewelry');retry.hidden=false;return}const res=await client.from('sl_course_content').select('html').eq('course_id','jewelry').single();if(res.error||!res.data?.html)throw res.error||Error('Course content unavailable');
 const uid=u.id;if(!/^[a-f0-9-]{36}$/i.test(uid))throw Error('Invalid session');
-const html=res.data.html.replace(/<html\b/,'<html data-course-user="'+uid+'"');
+// Remove only the course's repetitive own-brand watermark overlay. Keep the access gate, privacy veil and print protection.
+const html=res.data.html.replace(/<html\b/,'<html data-course-user="'+uid+'"').replaceAll('background-image:var(--sl-course-watermark-tile,none)','background-image:none');
 loaded=true;
 window.slCourseLearningClient=client;
 try{window.SLJewelryWallpapers?.destroy()}catch(_){}
