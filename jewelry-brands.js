@@ -3,6 +3,7 @@
 const transient={"en":["Loading…","Could not load. Try again.","Retry"],"ar":["جارٍ التحميل…","تعذّر التحميل. حاول مرة أخرى.","إعادة المحاولة"],"az":["Yüklənir…","Yükləmə alınmadı. Yenidən cəhd edin.","Yenidən cəhd et"],"bg":["Зареждане…","Неуспешно зареждане. Опитайте отново.","Опитайте отново"],"cs":["Načítání…","Načtení se nezdařilo. Zkuste znovu.","Zkusit znovu"],"da":["Indlæser…","Kunne ikke indlæse. Prøv igen.","Prøv igen"],"de":["Wird geladen…","Laden fehlgeschlagen. Bitte erneut versuchen.","Erneut versuchen"],"el":["Φόρτωση…","Αποτυχία φόρτωσης. Προσπαθήστε ξανά.","Επανάληψη"],"es":["Cargando…","No se pudo cargar. Inténtalo de nuevo.","Reintentar"],"et":["Laadimine…","Laadimine ebaõnnestus. Proovi uuesti.","Proovi uuesti"],"fi":["Ladataan…","Lataus epäonnistui. Yritä uudelleen.","Yritä uudelleen"],"fr":["Chargement…","Impossible de charger. Réessayez.","Réessayer"],"hi":["लोड हो रहा है…","लोड नहीं हुआ। फिर प्रयास करें।","पुनः प्रयास"],"hr":["Učitavanje…","Učitavanje nije uspjelo. Pokušajte ponovno.","Pokušaj ponovno"],"hu":["Betöltés…","A betöltés sikertelen. Próbálja újra.","Újrapróbálás"],"hy":["Բեռնվում է…","Չհաջողվեց բեռնել։ Փորձեք կրկին։","Կրկին փորձել"],"id":["Memuat…","Gagal memuat. Coba lagi.","Coba lagi"],"it":["Caricamento…","Caricamento non riuscito. Riprova.","Riprova"],"ja":["読み込み中…","読み込めませんでした。再試行してください。","再試行"],"ka":["იტვირთება…","ჩატვირთვა ვერ მოხერხდა. სცადეთ ისევ.","ხელახლა ცდა"],"kk":["Жүктелуде…","Жүктеу сәтсіз. Қайта көріңіз.","Қайта көру"],"ko":["불러오는 중…","불러오지 못했습니다. 다시 시도하세요.","다시 시도"],"lt":["Įkeliama…","Nepavyko įkelti. Bandykite dar kartą.","Bandyti dar kartą"],"lv":["Ielādē…","Neizdevās ielādēt. Mēģiniet vēlreiz.","Mēģināt vēlreiz"],"ms":["Memuatkan…","Gagal memuatkan. Cuba lagi.","Cuba lagi"],"nl":["Laden…","Laden mislukt. Probeer opnieuw.","Opnieuw proberen"],"no":["Laster…","Kunne ikke laste. Prøv igjen.","Prøv igjen"],"pl":["Wczytywanie…","Nie udało się wczytać. Spróbuj ponownie.","Spróbuj ponownie"],"pt":["A carregar…","Não foi possível carregar. Tente novamente.","Tentar novamente"],"ro":["Se încarcă…","Încărcarea a eșuat. Încearcă din nou.","Reîncearcă"],"ru":["Загрузка…","Не удалось загрузить. Попробуйте ещё раз.","Повторить"],"sk":["Načítava sa…","Načítanie zlyhalo. Skúste znova.","Skúsiť znova"],"sl":["Nalaganje…","Nalaganje ni uspelo. Poskusite znova.","Poskusite znova"],"sr":["Učitavanje…","Učitavanje nije uspelo. Pokušajte ponovo.","Pokušajte ponovo"],"sv":["Laddar…","Laddningen misslyckades. Försök igen.","Försök igen"],"th":["กำลังโหลด…","โหลดไม่สำเร็จ โปรดลองใหม่","ลองอีกครั้ง"],"tr":["Yükleniyor…","Yükleme başarısız. Tekrar deneyin.","Tekrar dene"],"uk":["Завантаження…","Не вдалося завантажити. Спробуйте ще раз.","Повторити"],"vi":["Đang tải…","Không thể tải. Vui lòng thử lại.","Thử lại"],"zh":["加载中…","加载失败，请重试。","重试"]};
 const ids=['cartier','tiffany','bulgari','vancleef','faberge','boucheron','chaumet','chopard','mikimoto','harrywinston','jacob','graff'];
 const extraId='zolotiyvik';
+const expansionIds=["damiani","pomellato","buccellati","dodo","fred","repossi","messika","garrard","asprey","stephenwebster","davidyurman","ippolita","freywille","pandora","carrera"];
 const fields=['title','intro','search','founder','founded','origin','signature','read','website','stores','sources','illustration','noresults'];
 const style=`
 #sl-jewelry-brands{box-sizing:border-box;grid-column:1/-1;margin:14px 0 20px;padding:0;border:1px solid #c7a26899;border-radius:15px;background:linear-gradient(145deg,#2a2028d9,#17151de4);color:#eee2c7;text-align:start;min-width:0;overflow:hidden}
@@ -72,7 +73,7 @@ function mount({client,state,uid,language='en'}){
  const summary=el('summary','','🏛️'),body=el('div','sl-jb-body'),status=el('p'),retry=el('button'),content=el('div');
  status.setAttribute('role','status');status.setAttribute('aria-live','polite');retry.type='button';retry.hidden=true;body.append(status,retry,content);root.append(summary,body);
  const css=el('style');css.textContent=style;document.head.append(css);
- let allowed=false,dead=false,seq=0,kNow='',loaded=false,busy=false,extraLoaded=false,extraBusy=false,lastState=null,query='',ui=null,rows=null,io=null,placementHash=null;
+ let allowed=false,dead=false,seq=0,kNow='',loaded=false,busy=false,extraLoaded=false,extraBusy=false,expansionLoaded=false,expansionBusy=false,lastState=null,query='',ui=null,rows=null,io=null,placementHash=null;
  const opened=new Set(),artCache=new Map(),pending=new Map(),cards=new Map();
  const lang=()=>{let k=String(document.documentElement.lang||language||'en').toLowerCase().split('-')[0];if(k==='nb')k='no';return Object.hasOwn(transient,k)?k:'en'};
  const routeVisible=()=>!location.hash||['#catalog','#brand-stories','#history'].includes(location.hash);
@@ -84,11 +85,11 @@ function mount({client,state,uid,language='en'}){
   if(route==='#brand-stories'){root.open=true;if(moved)setTimeout(()=>{if(allowed&&root.isConnected&&!root.hidden)root.scrollIntoView({block:'start',behavior:'smooth'})},0)}
   if(!root.hidden&&root.open)refreshImages();
  }
- function hide(){seq++;allowed=loaded=busy=extraLoaded=extraBusy=false;kNow='';lastState=null;query='';ui=rows=null;placementHash=null;root.hidden=true;tile.hidden=true;root.open=false;content.replaceChildren();status.textContent='';retry.hidden=true;opened.clear();artCache.clear();pending.clear();cards.clear();io?.disconnect();io=null;root.remove()}
+ function hide(){seq++;allowed=loaded=busy=extraLoaded=extraBusy=expansionLoaded=expansionBusy=false;kNow='';lastState=null;query='';ui=rows=null;placementHash=null;root.hidden=true;tile.hidden=true;root.open=false;content.replaceChildren();status.textContent='';retry.hidden=true;opened.clear();artCache.clear();pending.clear();cards.clear();io?.disconnect();io=null;root.remove()}
  async function ownSession(){const {data:s,error}=await client.auth.getSession();if(error||s?.session?.user?.id!==uid||s.session.user.is_anonymous)throw Error('Access unavailable')}
  async function getArt(id){
   if(!allowed||dead)throw Error('Access unavailable');if(artCache.has(id))return artCache.get(id);if(pending.has(id))return pending.get(id);
-  const token=seq,p=(async()=>{await ownSession();if(token!==seq||dead||!allowed)throw Error('Access unavailable');const r=await client.from(id===extraId?'sl_jewelry_brand_stories_more':'sl_jewelry_brand_stories').select('art_webp_base64').eq('id',id).single();if(r.error||token!==seq||dead||!allowed||!artOK(r.data?.art_webp_base64))throw Error('Illustration unavailable');const src='data:image/webp;base64,'+r.data.art_webp_base64;artCache.set(id,src);return src})().finally(()=>{if(pending.get(id)===p)pending.delete(id)});pending.set(id,p);return p
+  const token=seq,p=(async()=>{await ownSession();if(token!==seq||dead||!allowed)throw Error('Access unavailable');const r=await client.from(id===extraId?'sl_jewelry_brand_stories_more':expansionIds.includes(id)?'sl_jewelry_brand_stories_expansion':'sl_jewelry_brand_stories').select('art_webp_base64').eq('id',id).single();if(r.error||token!==seq||dead||!allowed||!artOK(r.data?.art_webp_base64))throw Error('Illustration unavailable');const src='data:image/webp;base64,'+r.data.art_webp_base64;artCache.set(id,src);return src})().finally(()=>{if(pending.get(id)===p)pending.delete(id)});pending.set(id,p);return p
  }
  async function loadCard(card){
   if(!allowed||dead||!root.open||root.hidden||card.detail.hidden||!card.detail.isConnected||card.ready||card.loading)return;
@@ -128,18 +129,28 @@ function mount({client,state,uid,language='en'}){
   try{await ownSession();if(token!==seq||dead||!allowed)return;
    const r=await client.from('sl_jewelry_brand_stories_more').select('id,position,name,year,website,store,sources,brand:locales->'+k).eq('id',extraId).maybeSingle();
    if(token!==seq||dead||!allowed||!loaded||r.error||!validRow(r.data,extraId,13))return;
-   rows=[...rows.filter(x=>x.id!==extraId),r.data];extraLoaded=true;render();place()
+   rows=[...rows.filter(x=>x.id!==extraId),r.data].sort((a,b)=>a.position-b.position);extraLoaded=true;render();place()
   }catch(_){/* Optional additional brand never blocks the original set. */}
   finally{if(token===seq)extraBusy=false}
  }
+
+ async function loadExpansion(k){
+  if(dead||!allowed||!loaded||expansionLoaded||expansionBusy||k!==kNow)return;const token=seq;expansionBusy=true;
+  try{await ownSession();if(token!==seq||dead||!allowed)return;
+   const r=await client.from('sl_jewelry_brand_stories_expansion').select('id,position,name,year,website,store,sources,brand:locales->'+k).order('position',{ascending:true});
+   if(token!==seq||dead||!allowed||!loaded||r.error||!Array.isArray(r.data)||r.data.length!==expansionIds.length||r.data.some((x,i)=>!validRow(x,expansionIds[i],i+14)))return;
+   rows=[...rows.filter(x=>!expansionIds.includes(x.id)),...r.data].sort((a,b)=>a.position-b.position);expansionLoaded=true;render();place()
+  }catch(_){/* Optional additional set never blocks the existing brand albums. */}
+  finally{if(token===seq)expansionBusy=false}
+ }
  async function sync(next,force=false){
   if(dead)return;if(!(next?.admin||next?.access?.includes('jewelry'))){hide();return}
-  allowed=true;lastState=next;place();const k=lang(),t=transient[k];if(!force&&kNow===k&&(loaded||busy)){if(loaded)loadMore(k);return;}
-  kNow=k;loaded=extraLoaded=extraBusy=false;busy=true;ui=rows=null;const token=++seq;pending.clear();io?.disconnect();io=null;cards.clear();tile.hidden=true;content.replaceChildren();status.textContent=t[0];retry.textContent=t[2];retry.hidden=true;root.hidden=!routeVisible();
+  allowed=true;lastState=next;place();const k=lang(),t=transient[k];if(!force&&kNow===k&&(loaded||busy)){if(loaded){loadMore(k);loadExpansion(k)}return;}
+  kNow=k;loaded=extraLoaded=extraBusy=expansionLoaded=expansionBusy=false;busy=true;ui=rows=null;const token=++seq;pending.clear();io?.disconnect();io=null;cards.clear();tile.hidden=true;content.replaceChildren();status.textContent=t[0];retry.textContent=t[2];retry.hidden=true;root.hidden=!routeVisible();
   try{await ownSession();if(token!==seq||dead||!allowed)return;
    const [a,b]=await Promise.all([client.from('sl_jewelry_brand_story_ui').select('ui:locales->'+k).eq('id',1).maybeSingle(),client.from('sl_jewelry_brand_stories').select('id,position,name,year,website,store,sources,brand:locales->'+k).order('position',{ascending:true})]);
    if(token!==seq||dead||!allowed)return;if(a.error||b.error||!valid(b.data,a.data?.ui))throw Error('Brands unavailable');
-   ui=a.data.ui;rows=b.data;loaded=true;render();place();loadMore(k);
+   ui=a.data.ui;rows=b.data;loaded=true;render();place();loadMore(k);loadExpansion(k);
   }catch(_){if(token===seq&&!dead&&allowed){status.textContent=t[1];retry.hidden=false}}
   finally{if(token===seq)busy=false}
  }

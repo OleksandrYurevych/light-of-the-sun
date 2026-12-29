@@ -89,7 +89,7 @@ try{const communityScript=document.createElement('script');communityScript.src='
 // DIY lesson text and illustrations are loaded only after protected course access.
 try{const diyScript=document.createElement('script');diyScript.src='jewelry-diy.js?v=20261229-3';diyScript.onload=()=>window.SLJewelryDIY?.mount({client,state,uid,language:code});document.head.append(diyScript)}catch(_){}
 // Protected jewellery brand histories and thematic art are loaded only after course authorization.
-try{const brandScript=document.createElement('script');brandScript.src='jewelry-brands.js?v=20261229-1';brandScript.onload=()=>window.SLJewelryBrands?.mount({client,state,uid,language:code});document.head.append(brandScript)}catch(_){}
+try{const brandScript=document.createElement('script');brandScript.src='jewelry-brands.js?v=20261229-2';brandScript.onload=()=>window.SLJewelryBrands?.mount({client,state,uid,language:code});document.head.append(brandScript)}catch(_){}
 // Protected Rhino reference is available in its practical lesson and the original software section.
 try{const rhinoScript=document.createElement('script');rhinoScript.src='jewelry-rhino.js?v=20261229-1';rhinoScript.onload=()=>window.SLJewelryRhino?.mount({client,state,uid,language:code});document.head.append(rhinoScript)}catch(_){}
 // Supplemental workshop is fetched only after the private-course authorization succeeds.
