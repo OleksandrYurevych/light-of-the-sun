@@ -35,6 +35,37 @@ loaded=true;
 window.slCourseLearningClient=client;
 try{window.SLJewelryWallpapers?.destroy()}catch(_){}
 document.open();document.write(html);document.close();
+// Wider desktop course canvas only; mobile and tablet CSS stay unchanged.
+try{const desktopStyle=document.createElement('style');desktopStyle.id='sl-jewelry-desktop-layout';desktopStyle.textContent=`@media(min-width:1100px){
+ html[data-course-user] main{box-sizing:border-box;width:min(calc(100% - 40px),1440px);max-width:none;margin-inline:auto;padding:22px clamp(18px,2.75vw,42px) 42px}
+ html[data-course-user] .jewelry-panel{padding:clamp(22px,2.7vw,42px);min-width:0}
+ html[data-course-user] #jewelry-catalog{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ html[data-course-user] #jewelry-catalog .jewelry-card{min-width:0;min-height:104px;padding:12px}
+ html[data-course-user] #jewelry-catalog .jewelry-card strong{font-size:clamp(14px,1.1vw,17px)}
+ html[data-course-user] .client-scenarios,html[data-course-user] .chain-grid,html[data-course-user] .intro-jewelry-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html[data-course-user] .client-scenarios>*,html[data-course-user] .chain-grid>*,html[data-course-user] .intro-jewelry-grid>*{min-width:0}
+ html[data-course-user] #jewelry-software .program-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html[data-course-user] #jewelry-software #software-core{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-course-user] #sl-jewelry-workshop .sl-jw-list,html[data-course-user] #sl-jewelry-diy .sl-diy-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ html[data-course-user] #sl-jewelry-workshop .sl-jw-list>details[open],html[data-course-user] #sl-jewelry-diy .sl-diy-list>details[open],html[data-course-user] #sl-jewelry-diy .sl-diy-list>.sl-diy-variants[open]{grid-column:1/-1}
+ html[data-course-user] #sl-jewelry-diy .sl-diy-variant-list{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+ html[data-course-user] #sl-jewelry-diy .sl-diy-variant-list>details[open]{grid-column:1/-1}
+ html[data-course-user] #sl-jewelry-workshop .sl-jw-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+ html[data-course-user] #sl-jewelry-workshop .sl-jw-body>figure,html[data-course-user] #sl-jewelry-workshop .sl-jw-body>.sl-jw-intro{grid-column:1/-1}
+ html[data-course-user] #sl-jewelry-workshop .sl-jw-body>figure{width:min(100%,840px);justify-self:center}
+ html[data-course-user] #sl-jewelry-workshop .sl-jw-body>.sl-jw-checklist,html[data-course-user] #sl-jewelry-workshop .sl-jw-body>.sl-jw-warning{min-width:0;margin-block:0}
+ html[data-course-user] #sl-jewelry-workshop .sl-jw-body>.sl-jw-step{min-width:0}
+ html[data-course-user] #sl-jewelry-product-reading>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+ html[data-course-user] #sl-jewelry-product-reading .sl-jw-intro{grid-column:1/-1}
+ html[data-course-user] #sl-jewelry-product-reading .sl-jw-checklist,html[data-course-user] #sl-jewelry-product-reading .sl-jw-warning{margin-block:0;min-width:0}
+ html[data-course-user] #category-view,html[data-course-user] #jewelry-content{min-width:0;max-width:100%}
+}
+@media(min-width:1400px){
+ html[data-course-user] #jewelry-catalog{grid-template-columns:repeat(5,minmax(0,1fr))}
+ html[data-course-user] .chain-grid,html[data-course-user] .intro-jewelry-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ html[data-course-user] #sl-jewelry-workshop .sl-jw-list,html[data-course-user] #sl-jewelry-diy .sl-diy-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}`;document.head.append(desktopStyle)}catch(_){}
+
 try{const sheet=document.createElement('script');sheet.src='jewelry-wallpapers.js?v=20261229-gold-panorama';document.head.append(sheet)}catch(_){} 
 // Community settings are stored separately under course RLS; no URL is included in public HTML.
 try{const communityScript=document.createElement('script');communityScript.src='jewelry-community.js?v=20261229-4';communityScript.onload=()=>window.SLJewelryCommunity?.mount({client,state,uid,language:code});document.head.append(communityScript)}catch(_){}
