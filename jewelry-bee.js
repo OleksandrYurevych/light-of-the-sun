@@ -13,9 +13,9 @@ function mount({client,state,uid}){
  layer.id='sl-jewelry-bee-layer';layer.setAttribute('aria-hidden','true');layer.inert=true;
  bee.id='sl-jewelry-bee';bee.setAttribute('aria-hidden','true');bee.innerHTML=ART;bee.dataset.phase='idle';
  layer.append(bee);document.body.append(layer);
- let alive=true,allowed=true,timer=0,raf=0,run=0,last=null,targetEl=null,pose=null,lastEmit=0;const pollen=new Set();
+ let alive=true,allowed=true,timer=0,raf=0,run=0,last=null,targetEl=null,pose=null,lastEmit=0,visualSize=-1,visualDir=1,visualTilt=0,scrollFrame=0,dialogAt=-Infinity,dialogOpen=false;const pollen=new Set();
  const own=()=>root.dataset.courseUser===uid;
- const pause=()=>!alive||!allowed||!own()||document.hidden||reduced.matches||!!document.querySelector('dialog[open]');
+ const pause=(now=performance.now())=>{if(!alive||!allowed||!own()||document.hidden||reduced.matches)return true;if(now-dialogAt>180){dialogAt=now;dialogOpen=!!document.querySelector('dialog[open]')}return dialogOpen};
  const rand=(a,b)=>a+Math.random()*(b-a);
  const clamp=(v,a,b)=>Math.min(Math.max(v,a),Math.max(a,b));
  const view=()=>({w:window.innerWidth,h:window.innerHeight});
@@ -36,16 +36,16 @@ function mount({client,state,uid}){
   const v=view(),s=Math.min(size(),49),x=pose&&pose.x>v.w/2?s+14:v.w-s-14;
   return {el:null,p:{x,y:clamp(v.h*rand(.24,.53),s+10,v.h-12),s}};
  }
- function place(p,direction,tilt){pose={...p};bee.style.setProperty('--bee-size',p.s.toFixed(1)+'px');bee.style.setProperty('--bee-facing',String(direction));bee.style.setProperty('--bee-tilt',tilt.toFixed(1)+'deg');bee.style.transform='translate3d('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px,0)'}
+ function place(p,direction,tilt){pose={...p};if(Math.abs(p.s-visualSize)>.65){visualSize=p.s;bee.style.setProperty('--bee-size',p.s.toFixed(1)+'px')}if(direction!==visualDir){visualDir=direction;bee.style.setProperty('--bee-facing',String(direction))}if(Math.abs(tilt-visualTilt)>.45||tilt===0&&visualTilt!==0){visualTilt=tilt;bee.style.setProperty('--bee-tilt',tilt.toFixed(1)+'deg')}bee.style.transform='translate3d('+p.x.toFixed(2)+'px,'+p.y.toFixed(2)+'px,0)'}
  function removePollen(p){pollen.delete(p);p.remove()}
- function sparks(p,direction,now){if(now-lastEmit<95)return;lastEmit=now;for(let i=0;i<2;i++){
-  if(pollen.size>=18)removePollen(pollen.values().next().value);
+ function sparks(p,direction,now){if(now-lastEmit<130)return;lastEmit=now;for(let i=0;i<2;i++){
+  if(pollen.size>=12)removePollen(pollen.values().next().value);
   const dot=document.createElement('span');dot.className='sl-jewelry-bee-pollen';dot.setAttribute('aria-hidden','true');
   dot.style.left=(p.x-direction*p.s*.27+rand(-4,4))+'px';dot.style.top=(p.y-p.s*.52+rand(-6,6))+'px';
   dot.style.setProperty('--dx',(-direction*rand(9,22))+'px');dot.style.setProperty('--dy',rand(-4,13)+'px');
   layer.append(dot);pollen.add(dot);dot.addEventListener('animationend',()=>removePollen(dot),{once:true});setTimeout(()=>removePollen(dot),1000)
  }}
- function clear(){run++;clearTimeout(timer);cancelAnimationFrame(raf);timer=0;raf=0;bee.dataset.phase='idle';targetEl=null;for(const p of pollen)p.remove();pollen.clear()}
+ function clear(keepVisible=false){run++;clearTimeout(timer);cancelAnimationFrame(raf);cancelAnimationFrame(scrollFrame);timer=0;raf=0;scrollFrame=0;targetEl=null;if(!keepVisible){bee.dataset.phase='idle';for(const p of pollen)p.remove();pollen.clear()}}
  function schedule(ms){clearTimeout(timer);if(alive&&allowed&&own()&&!document.hidden&&!reduced.matches)timer=setTimeout(fly,ms)}
  const cubic=(a,b,c,d,t)=>{let u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d};
  function fly(){
@@ -53,22 +53,22 @@ function mount({client,state,uid}){
   const goal=pick(),v=view(),b=goal.p,direction=pose?Math.sign(b.x-pose.x)||1:(b.x<v.w/2?1:-1);
   const a=pose?{x:clamp(pose.x,-size(),v.w+size()),y:clamp(pose.y,size(),v.h-4),s:pose.s}:{x:direction===1?-size():v.w+size(),y:clamp(b.y-45,size(),v.h-4),s:b.s};
   targetEl=goal.el;const token=++run;let began=0;
-  const duration=clamp(Math.hypot(b.x-a.x,b.y-a.y)*2.2+650,1200,2750);
+  const duration=clamp(Math.hypot(b.x-a.x,b.y-a.y)*1.65+520,920,2250);
   bee.dataset.phase='flight';lastEmit=0;
-  function tick(now){if(token!==run||pause()){if(token===run){clear();schedule(1600)}return}
+  function tick(now){if(token!==run||pause(now)){if(token===run){clear();schedule(1600)}return}
    if(!began)began=now;const q=clamp((now-began)/duration,0,1),t=q*q*(3-2*q);
-   const live=targetEl&&targetPoint(targetEl);const end=live||b;const dx=end.x-a.x;const ceiling=Math.max(a.s,end.s)+4;
-   const p={x:cubic(a.x,a.x+dx*.28,a.x+dx*.78,end.x,t),y:cubic(a.y,Math.max(ceiling,a.y-70),Math.max(ceiling,end.y-50),end.y,t)+Math.sin(q*Math.PI*5)*Math.sin(q*Math.PI)*5,s:a.s+(end.s-a.s)*t};
-   place(p,direction,Math.sin(q*Math.PI)*9+Math.sin(q*Math.PI*4)*2);sparks(p,direction,now);
+   const end=b,dx=end.x-a.x,ceiling=Math.max(a.s,end.s)+4;
+   const p={x:cubic(a.x,a.x+dx*.28,a.x+dx*.78,end.x,t),y:cubic(a.y,Math.max(ceiling,a.y-70),Math.max(ceiling,end.y-50),end.y,t)+Math.sin(q*Math.PI*3)*Math.sin(q*Math.PI)*2.5,s:a.s+(end.s-a.s)*t};
+   place(p,direction,Math.sin(q*Math.PI)*7+Math.sin(q*Math.PI*3)*1.2);sparks(p,direction,now);
    if(q<1){raf=requestAnimationFrame(tick);return}
-   if(goal.el&&targetPoint(goal.el)){last=goal.el;bee.dataset.phase='landed';place(targetPoint(goal.el),direction,0);schedule(rand(2300,4100))}
-   else{bee.dataset.phase='flight';schedule(rand(600,1100))}
+   const landed=goal.el&&targetPoint(goal.el);if(landed&&Math.hypot(landed.x-b.x,landed.y-b.y)<9){last=goal.el;bee.dataset.phase='landed';place(landed,direction,0);schedule(rand(1900,3200))}
+   else{bee.dataset.phase='flight';schedule(rand(150,350))}
   }
   raf=requestAnimationFrame(tick)
  }
  const visibility=()=>{clear();if(!pause())schedule(700)};
- const route=()=>{clear();pose=null;schedule(700)};
- const scroll=()=>{if(bee.dataset.phase==='landed'&&targetEl){const p=targetPoint(targetEl);if(p)place(p,1,0);else{clear();schedule(500)}}};
+ const route=()=>{clear(!!pose&&!pause());schedule(170)};
+ const scroll=()=>{if(scrollFrame||bee.dataset.phase!=='landed'||!targetEl)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;if(bee.dataset.phase!=='landed'||!targetEl)return;const p=targetPoint(targetEl);if(p)place(p,visualDir,0);else{clear(true);schedule(150)}})};
  document.addEventListener('visibilitychange',visibility);window.addEventListener('hashchange',route);window.addEventListener('scroll',scroll,{passive:true});window.addEventListener('resize',route);reduced.addEventListener?.('change',visibility);
  function hide(){if(!alive)return;alive=false;allowed=false;clear();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('hashchange',route);window.removeEventListener('scroll',scroll);window.removeEventListener('resize',route);reduced.removeEventListener?.('change',visibility);layer.remove();style.remove()}
  instance={hide,sync(st){if(!own()||!(st?.admin||st?.access?.includes('jewelry')))hide()}};
