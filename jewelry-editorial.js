@@ -237,6 +237,30 @@ html.sl-ec-ready[data-course-user].sl-ec-detail :is(#category-view,#sl-jewelry-d
 @media(max-width:340px){html.sl-ec-ready[data-course-user]:not(.sl-ec-detail) .sl-ec-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.sl-ec-med-link[aria-current=page] .sl-ec-medallion:after{animation:none!important}.sl-ec-medallion{transition:none!important}}
 
+/* Keep medallion dimensions consistent between All sections and a selected lesson. */
+html.sl-ec-ready[data-course-user] .sl-ec-nav,
+html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav{
+ grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;padding:10px 6px 12px
+}
+html.sl-ec-ready[data-course-user] .sl-ec-nav a.sl-ec-med-link,
+html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav a.sl-ec-med-link{
+ gap:7px;padding:5px 2px 8px!important;font-size:12px!important
+}
+html.sl-ec-ready[data-course-user] .sl-ec-medallion,
+html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-medallion{
+ width:min(100%,74px)!important
+}
+html.sl-ec-ready[data-course-user] .sl-ec-home-sun,html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-home-sun{font-size:34px}
+@media(max-width:1100px){html.sl-ec-ready[data-course-user] .sl-ec-nav,html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:850px){html.sl-ec-ready[data-course-user] .sl-ec-nav,html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:600px){
+ html.sl-ec-ready[data-course-user] .sl-ec-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:79px;overflow-x:auto!important;overflow-y:hidden!important;gap:4px}
+ html.sl-ec-ready[data-course-user] .sl-ec-nav a.sl-ec-med-link,html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav a.sl-ec-med-link{font-size:11px!important}
+ html.sl-ec-ready[data-course-user] .sl-ec-medallion,html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-medallion{width:min(100%,60px)!important}
+}
+@media(max-width:340px){html.sl-ec-ready[data-course-user]:not(.sl-ec-detail) .sl-ec-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 `;
 const $=(tag,cl='',txt='')=>{const e=document.createElement(tag);if(cl)e.className=cl;if(txt)e.textContent=txt;return e};
 let instance;
