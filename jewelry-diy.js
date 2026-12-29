@@ -128,7 +128,7 @@ function mount({client,state,uid,language='en'}){
           for(let j=0;j<4;j++){
             renderCrop(photos[j],src,j,lesson.steps[j][0],String(probe.naturalWidth)+'/'+String(probe.naturalHeight));
           }
-          artReady=true;message.textContent='';message.hidden=true
+          artReady=true;for(const entry of diagrams){entry.figure.hidden=true;entry.step.classList.remove('sl-diy-has-diagram')}message.textContent='';message.hidden=true
         }catch(e){if(allowed&&!dead&&detail.isConnected){message.hidden=false;message.textContent=t[5];artRetry.hidden=false}}
         finally{artBusy=false}
       }
@@ -149,9 +149,9 @@ function mount({client,state,uid,language='en'}){
         }catch(_){/* Supplemental schematic is optional; the original photo and text are unaffected. */}
         finally{diagramBusy=false}
       }
-      detail.addEventListener('toggle',()=>{if(!detail.isConnected)return;if(detail.open){opened.add(id);load();loadDiagram()}else opened.delete(id)});
-      artRetry.onclick=()=>{load();loadDiagram()};
-      if(opened.has(id)){detail.open=true;load();loadDiagram()}
+      detail.addEventListener('toggle',()=>{if(!detail.isConnected)return;if(detail.open){opened.add(id);load()}else opened.delete(id)});
+      artRetry.onclick=()=>{load()};
+      if(opened.has(id)){detail.open=true;load()}
     }
   }
 

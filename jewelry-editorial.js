@@ -290,6 +290,60 @@ html.sl-ec-ready[data-course-user] .jewelry-panel>.sl-ec-back-nav #course-home-b
 }
 @media(max-width:600px){html.sl-ec-ready[data-course-user] .jewelry-panel>.sl-ec-back-nav{margin:0 0 6px!important}}
 
+/* Unified top controls and a low-profile digital progress rail. */
+html.sl-ec-ready[data-course-user] .jewelry-panel>.sl-ec-back-nav{
+ display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;align-items:center!important;
+ gap:8px!important;min-height:37px!important;margin:0 0 10px!important;overflow:visible!important
+}
+html.sl-ec-ready[data-course-user] .sl-ec-back-nav .sl-jc-toolbar{
+ display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;
+ flex:0 1 auto!important;gap:8px!important;width:auto!important;max-width:100%!important;margin:0!important;min-width:0!important
+}
+html.sl-ec-ready[data-course-user] .sl-ec-back-nav #jewelry-language{margin:0!important;width:auto!important;min-width:0!important;flex:0 1 auto!important}
+html.sl-ec-ready[data-course-user] .sl-ec-back-nav :is(#course-home-back,#jewelry-language > summary,#sl-jewelry-community .sl-jc-link,#sl-project-refresh-button){
+ box-sizing:border-box!important;min-height:36px!important;height:36px!important;padding:6px 12px!important;
+ background:linear-gradient(135deg,#31252be6,#201922f0)!important;color:#f8db9d!important;
+ border:1px solid #c2a061!important;border-radius:999px!important;box-shadow:0 2px 7px #0003;
+ font:500 13px/1.15 system-ui!important;text-decoration:none!important;white-space:nowrap!important
+}
+html.sl-ec-ready[data-course-user] .sl-ec-back-nav #sl-project-refresh-button{
+ width:36px!important;min-width:36px!important;max-width:36px!important;padding:0!important;display:inline-grid!important;place-items:center!important
+}
+html.sl-ec-ready[data-course-user] .sl-ec-back-nav #sl-project-refresh-button span{font-size:19px!important}
+html.sl-ec-ready[data-course-user] .sl-ec-back-nav #jewelry-language>summary{display:flex!important;align-items:center!important;gap:7px!important;min-width:120px!important;max-width:205px!important}
+html.sl-ec-ready[data-course-user] .sl-ec-back-nav #jewelry-language>summary img{width:23px!important;height:16px!important;object-fit:cover;border-radius:2px}
+html.sl-ec-ready[data-course-user] .sl-ec-back-nav #sl-jewelry-community{margin:0!important;flex:0 1 auto!important;max-width:none!important}
+html.sl-ec-ready[data-course-user] .sl-ec-back-nav :is(#course-home-back,#jewelry-language>summary,#sl-jewelry-community .sl-jc-link,#sl-project-refresh-button):hover{background:linear-gradient(135deg,#50392c,#2c2330)!important;box-shadow:0 0 15px #d4a96050}
+html.sl-ec-ready[data-course-user] #jewelry-learning-progress{
+ display:grid!important;grid-template-columns:minmax(140px,1fr) minmax(100px,3fr) max-content!important;
+ grid-template-areas:"heading bar continue" "status status continue";align-items:center!important;
+ column-gap:14px!important;row-gap:4px!important;margin:3px 0 12px!important;padding:8px 12px!important;
+ border:1px solid #b28f5d66!important;border-radius:10px!important;background:linear-gradient(135deg,#26202a99,#201921bd)!important;
+ font:500 12px/1.2 system-ui!important;box-shadow:0 2px 6px #0002
+}
+html.sl-ec-ready[data-course-user] #jewelry-learning-progress>div:first-child{
+ grid-area:heading;gap:8px!important;flex-wrap:nowrap!important;font-size:12px!important;white-space:nowrap!important
+}
+html.sl-ec-ready[data-course-user] #jewelry-learning-progress>div:first-child span{font-variant-numeric:tabular-nums;font-weight:600;color:#efd099}
+html.sl-ec-ready[data-course-user] #jewelry-learning-progress>progress{
+ grid-area:bar;height:5px!important;appearance:none;border:0!important;border-radius:6px;background:#8a755752;
+ overflow:hidden;accent-color:#e2bd70
+}
+html.sl-ec-ready[data-course-user] #jewelry-learning-progress>progress::-webkit-progress-bar{background:#55473c;border-radius:6px}
+html.sl-ec-ready[data-course-user] #jewelry-learning-progress>progress::-webkit-progress-value{background:linear-gradient(90deg,#ad7630,#ffe09a);border-radius:6px;box-shadow:0 0 9px #edc06b80}
+html.sl-ec-ready[data-course-user] #jewelry-learning-progress>progress::-moz-progress-bar{background:linear-gradient(90deg,#ad7630,#ffe09a);border-radius:6px}
+html.sl-ec-ready[data-course-user] #jewelry-learning-progress>.sl-learning-status{grid-area:status;font-size:10px!important;line-height:1.15}
+html.sl-ec-ready[data-course-user] #jewelry-learning-progress>button.sl-learning-button{
+ grid-area:continue;justify-self:end;align-self:center;width:auto!important;max-width:100%!important;
+ min-height:31px!important;height:auto!important;border-radius:999px!important;padding:6px 12px!important;
+ background:linear-gradient(135deg,#eed28c,#b88a43)!important;color:#211821!important;border:1px solid #e1bb74!important;
+ font:600 12px/1.2 system-ui!important;box-shadow:0 2px 7px #0004
+}
+@media(max-width:640px){html.sl-ec-ready[data-course-user] #jewelry-learning-progress{grid-template-columns:minmax(0,1fr) max-content!important;grid-template-areas:"heading continue" "bar continue" "status continue";gap:5px 9px!important;padding:7px 9px!important}html.sl-ec-ready[data-course-user] #jewelry-learning-progress>div:first-child{flex-wrap:wrap!important;font-size:11px!important}html.sl-ec-ready[data-course-user] #jewelry-learning-progress>button.sl-learning-button{max-width:140px!important;font-size:11px!important;min-height:32px!important;padding:5px 9px!important}}
+@media(max-width:410px){html.sl-ec-ready[data-course-user] .sl-ec-back-nav{gap:6px!important}html.sl-ec-ready[data-course-user] .sl-ec-back-nav .sl-jc-toolbar{gap:6px!important}html.sl-ec-ready[data-course-user] .sl-ec-back-nav :is(#course-home-back,#jewelry-language>summary,#sl-jewelry-community .sl-jc-link){font-size:12px!important;padding-inline:8px!important}html.sl-ec-ready[data-course-user] .sl-ec-back-nav #jewelry-language>summary{min-width:95px!important}}
+
+html.sl-ec-ready[data-course-user] .jewelry-category-real-extras details.intro-jewelry-diagram[open]>summary{display:none!important}
+
 `;
 const $=(tag,cl='',txt='')=>{const e=document.createElement(tag);if(cl)e.className=cl;if(txt)e.textContent=txt;return e};
 let instance;
@@ -328,7 +382,7 @@ function mount({client,state,uid,language='en'}){
  function rebuild(){
   if(!visible())return;const l=lang(),cards=tileCards();heroTitle.textContent=(document.querySelector('#heading')?.textContent||'').trim();jump.textContent=l[0]+' ↓';stage.dir=root.dir==='rtl'?'rtl':'ltr';search.placeholder=l[1];search.setAttribute('aria-label',l[1]);nav.setAttribute('aria-label',l[0]);setAudioUI();setPause();
   const cardPhoto=c=>{const p=c.querySelector('.jewelry-card-art img');return p?.currentSrc||p?.getAttribute('src')||''};
-  const signature=JSON.stringify([l[0],location.hash,cards.map(c=>[c.getAttribute('href'),c.querySelector('strong').textContent.trim(),cardPhoto(c).startsWith('data:')?'inline:'+cardPhoto(c).length:cardPhoto(c)])]);
+  const practiceTrigger=catalog.querySelector('.sl-jp-trigger');const signature=JSON.stringify([l[0],location.hash,practiceTrigger?.textContent?.trim()||'',cards.map(c=>[c.getAttribute('href'),c.querySelector('strong').textContent.trim(),cardPhoto(c).startsWith('data:')?'inline:'+cardPhoto(c).length:cardPhoto(c)])]);
   if(signature!==navSignature){
    navSignature=signature;const prev=nav.scrollLeft;nav.replaceChildren();
    const makeMed=(href,label,card)=>{
@@ -342,6 +396,7 @@ function mount({client,state,uid,language='en'}){
     nav.append(a)
    };
    for(const card of cards)makeMed(card.getAttribute('href'),card.querySelector('strong').textContent.trim(),card);
+   if(practiceTrigger&&!practiceTrigger.hidden){const a=$('a','sl-ec-med-link'),disc=$('span','sl-ec-medallion sl-ec-home'),label=$('span','sl-ec-med-label',practiceTrigger.textContent.trim());a.href='#jewelry-test';a.setAttribute('role','button');disc.setAttribute('aria-hidden','true');disc.append($('span','sl-ec-home-sun','✓'));a.append(disc,label);a.onclick=ev=>{ev.preventDefault();practiceTrigger.click()};a.onkeydown=ev=>{if(ev.key===' '){ev.preventDefault();practiceTrigger.click()}};nav.append(a)}
    nav.scrollLeft=prev;
    requestAnimationFrame(()=>{const active=nav.querySelector('[aria-current=page]');if(active&&nav.scrollWidth>nav.clientWidth){const d=active.offsetLeft-nav.scrollLeft;if(d<0||d+active.offsetWidth>nav.clientWidth)nav.scrollLeft=Math.max(0,active.offsetLeft-(nav.clientWidth-active.offsetWidth)/2)}if(active&&nav.scrollHeight>nav.clientHeight){const top=active.offsetTop-nav.offsetTop;if(top<nav.scrollTop||top+active.offsetHeight>nav.scrollTop+nav.clientHeight)nav.scrollTop=Math.max(0,top-8)}});
   }
@@ -353,8 +408,17 @@ function mount({client,state,uid,language='en'}){
  function openReader(detail){if(!visible()||!detail.open||!detail.isConnected)return;const p=detail.parentElement;if(!p)return;if(reader?.detail===detail)return;clearReader(true);const back=$('button','sl-ec-reader-back','← '+lang()[5]);back.type='button';back.addEventListener('click',()=>{clearReader(true);detail.querySelector('summary')?.scrollIntoView({block:'center',behavior:'smooth'});detail.querySelector('summary')?.focus({preventScroll:true})});p.insertBefore(back,p.firstChild);p.classList.add('sl-ec-reader-group');detail.classList.add('sl-ec-reading');reader={detail,parent:p,back};back.scrollIntoView({block:'start',behavior:'smooth'})}
  const focusOnClick=e=>{if(e.isTrusted&&e.target.closest?.('#jewelry-catalog .jewelry-card,.sl-ec-nav a,summary,.sl-ec-reader-back,.sl-ec-hero a,#category-view button,#category-view a[href]'))chime()};
  let openedForRoute=new WeakSet(),contentEpoch='',contentFrame=0;
+ function syncChrome(){
+  const headerNav=document.querySelector('.sl-ec-back-nav');if(headerNav){
+    const languageControl=document.querySelector('#jewelry-language'),toolbar=languageControl?.closest('.sl-jc-toolbar')||languageControl?.closest('.sl-refresh-lang-group')||languageControl;
+    if(toolbar&&!headerNav.contains(toolbar))headerNav.append(toolbar);
+    const refresh=document.querySelector('#sl-project-refresh-button');if(refresh&&!headerNav.contains(refresh)){const back=headerNav.querySelector('#course-home-back');if(back)back.after(refresh);else headerNav.prepend(refresh)}
+  }
+  const progress=document.querySelector('#jewelry-learning-progress');
+  if(progress&&nav.parentElement&&progress.nextElementSibling!==nav)nav.before(progress);
+ }
  function syncContent(){
-  if(!visible())return;const route=location.hash||'#catalog',epoch=route+'|'+(root.lang||language);if(epoch!==contentEpoch){contentEpoch=epoch;openedForRoute=new WeakSet()}
+  if(!visible())return;syncChrome();const route=location.hash||'#catalog',epoch=route+'|'+(root.lang||language);if(epoch!==contentEpoch){contentEpoch=epoch;openedForRoute=new WeakSet()}
   const select=SECTION_ROUTES[route]||'',hosts=[...document.querySelectorAll(SECTION_ROOTS)];
   for(const host of hosts){const chosen=!!select&&host.matches(select);host.classList.toggle('sl-ec-chosen-rubric',chosen);if(!chosen)continue;openSection(host)}
   const category=document.querySelector('#category-view');if(!overview()&&!select&&category&&!category.hidden)openSection(category);
