@@ -278,6 +278,18 @@ html.sl-ec-ready[data-course-user] .sl-ec-chosen-rubric[open]>summary{font-famil
 html.sl-ec-ready[data-course-user] .sl-ec-chosen-rubric[open]>summary:after{opacity:.6}
 html.sl-ec-ready[data-course-user] .sl-ec-chosen-rubric{scroll-margin-top:18px}
 
+/* The Courses for Yourself return link belongs inside the course header. */
+html.sl-ec-ready[data-course-user] .jewelry-panel>.sl-ec-back-nav{
+ display:flex!important;justify-content:flex-start;align-items:center;margin:0 0 8px!important;padding:0!important;
+ min-height:34px;text-align:start
+}
+html.sl-ec-ready[data-course-user] .jewelry-panel>.sl-ec-back-nav #course-home-back{
+ display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:7px 13px;
+ border:1px solid #be9a5c;color:#f6d598;background:#2a1d27b8;border-radius:999px;
+ font:500 13px/1.25 system-ui;text-decoration:none
+}
+@media(max-width:600px){html.sl-ec-ready[data-course-user] .jewelry-panel>.sl-ec-back-nav{margin:0 0 6px!important}}
+
 `;
 const $=(tag,cl='',txt='')=>{const e=document.createElement(tag);if(cl)e.className=cl;if(txt)e.textContent=txt;return e};
 let instance;
@@ -285,6 +297,7 @@ function mount({client,state,uid,language='en'}){
  if(!uid||!client||document.documentElement.dataset.courseUser!==uid||!(state?.admin||state?.access?.includes('jewelry')))return;
  instance?.hide();
  const catalog=document.querySelector('#jewelry-catalog');if(!catalog?.parentElement)return;
+ const panel=catalog.closest('.jewelry-panel'),courseBack=document.querySelector('#course-home-back'),courseBackNav=courseBack?.closest('nav');const previousBackParent=courseBackNav?.parentElement,previousBackNext=courseBackNav?.nextSibling;if(panel&&courseBackNav&&courseBackNav.parentElement!==panel){courseBackNav.classList.add('sl-ec-back-nav');panel.prepend(courseBackNav);}
  let alive=true,allowed=true,frame=0,slide=0,timer=null,reader=null,ctx=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,sound=true;
  try{sound=localStorage.getItem('sl-jewelry-editorial-sound')!=='off'}catch{}
  const root=document.documentElement;
@@ -358,7 +371,7 @@ function mount({client,state,uid,language='en'}){
  const sparkle=e=>{if(!visible()||e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(pointer:fine)').matches||performance.now()-lastSpark<42)return;lastSpark=performance.now();requestAnimationFrame(()=>{if(!visible()||document.querySelector('#sl-solar-gold-dust')||document.hidden)return;for(let i=0;i<2;i++){const p=$('span','sl-ec-spark');p.setAttribute('aria-hidden','true');p.style.left=(e.clientX+(Math.random()-.5)*7)+'px';p.style.top=(e.clientY+(Math.random()-.5)*7)+'px';p.style.setProperty('--dx',((Math.random()-.5)*23)+'px');p.style.setProperty('--dy',(8+Math.random()*24)+'px');document.body.append(p);setTimeout(()=>p.remove(),700)}})};
  document.addEventListener('pointermove',sparkle,{passive:true});
  window.addEventListener('hashchange',hash);document.addEventListener('visibilitychange',vis);document.addEventListener('click',focusOnClick,true);
- function hide(){allowed=false;alive=false;clearTimeout(timer);if(frame)cancelAnimationFrame(frame);observer.disconnect();sectionObserver.disconnect();if(contentFrame)cancelAnimationFrame(contentFrame);document.querySelectorAll('.sl-ec-chosen-rubric').forEach(n=>n.classList.remove('sl-ec-chosen-rubric'));clearReader(false);window.removeEventListener('hashchange',hash);document.removeEventListener('visibilitychange',vis);document.removeEventListener('click',focusOnClick,true);document.removeEventListener('pointermove',sparkle);document.querySelectorAll('.sl-ec-spark').forEach(p=>p.remove());root.classList.remove('sl-ec-ready','sl-ec-detail');stage.remove();controls.remove();searchBox.remove();nav.remove();style.remove();catalog.querySelectorAll('.sl-ec-cover').forEach(e=>e.remove());catalog.querySelectorAll('.sl-ec-filtered').forEach(e=>e.classList.remove('sl-ec-filtered'));try{ctx?.close()}catch{}}
+ function hide(){allowed=false;alive=false;clearTimeout(timer);if(frame)cancelAnimationFrame(frame);observer.disconnect();sectionObserver.disconnect();if(contentFrame)cancelAnimationFrame(contentFrame);document.querySelectorAll('.sl-ec-chosen-rubric').forEach(n=>n.classList.remove('sl-ec-chosen-rubric'));clearReader(false);window.removeEventListener('hashchange',hash);document.removeEventListener('visibilitychange',vis);document.removeEventListener('click',focusOnClick,true);document.removeEventListener('pointermove',sparkle);document.querySelectorAll('.sl-ec-spark').forEach(p=>p.remove());root.classList.remove('sl-ec-ready','sl-ec-detail');if(courseBackNav&&previousBackParent&&courseBackNav.parentElement===panel){courseBackNav.classList.remove('sl-ec-back-nav');previousBackParent.insertBefore(courseBackNav,previousBackNext?.parentElement===previousBackParent?previousBackNext:null)}stage.remove();controls.remove();searchBox.remove();nav.remove();style.remove();catalog.querySelectorAll('.sl-ec-cover').forEach(e=>e.remove());catalog.querySelectorAll('.sl-ec-filtered').forEach(e=>e.classList.remove('sl-ec-filtered'));try{ctx?.close()}catch{}}
  instance={hide,sync(st){if(!own()||!(st?.admin||st?.access?.includes('jewelry')))hide();else queue()}};
  show(0);rebuild();
 }
