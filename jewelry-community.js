@@ -21,6 +21,11 @@ const sheet = `
 #sl-jewelry-community :is(a,button,input,summary):focus-visible{outline:2px solid #fce09d;outline-offset:3px}
 #sl-jewelry-community .sl-jc-status{display:block;min-height:1.2em;font-size:13px;color:#eddbb6}
 @media(max-width:480px){#sl-jewelry-community{padding:13px}#sl-jewelry-community details{padding:10px}}
+#sl-jewelry-community.sl-jc-learner{display:flex;justify-content:center;align-items:center;margin:9px 0;padding:0;background:transparent;border:0;box-shadow:none}
+#sl-jewelry-community.sl-jc-learner .sl-jc-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#sl-jewelry-community.sl-jc-learner .sl-jc-link{width:auto;max-width:100%;min-height:42px;padding:8px 15px;gap:6px;font-size:13px;border-radius:999px;box-shadow:0 4px 12px #0005}
+#sl-jewelry-community.sl-jc-learner .sl-jc-domain{display:none}
+
 `;
 const validHost=/^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?$/i;
 function safeURL(value){
@@ -53,7 +58,7 @@ function mount({client,state,uid,language='en'}){
   const tr=()=>{const k=String(document.documentElement.lang||language).toLowerCase().split('-')[0];return packs[k==='nb'?'no':k]||packs.en};
   function locale(){
     const t=tr();
-    titleText.textContent=row?.published&&row.title?row.title:t[0];link.textContent=t[1]+' ↗';summary.textContent='ADMIN · '+t[2];
+    titleText.textContent=row?.published&&row.title?row.title:t[0];link.textContent=admin?t[1]+' ↗':'💎 '+t[0]+(row?.title?' · '+row.title:'')+' ↗';link.setAttribute('aria-label',t[1]+(row?.title?' · '+row.title:''));summary.textContent='ADMIN · '+t[2];
     nameText.textContent=t[3];nameInput.placeholder=t[0];urlText.textContent=t[4];checkText.textContent=t[5];save.textContent=t[6];
     hiddenText.textContent=t[10];feedback.textContent=statusIndex<0?'':t[statusIndex];
   }
@@ -62,6 +67,7 @@ function mount({client,state,uid,language='en'}){
     preview.hidden=!safe;link.removeAttribute('href');domain.textContent='';
     if(safe){link.href=safe.href;domain.textContent=safe.hostname}
     root.hidden=!allowed||(!admin&&!safe);
+    root.classList.toggle('sl-jc-learner',!admin);
     details.hidden=!admin;
     hiddenText.hidden=!admin||!loaded||!!safe;
     nameInput.disabled=urlInput.disabled=published.disabled=save.disabled=!admin||!loaded||saving;
