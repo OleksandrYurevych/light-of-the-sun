@@ -64,6 +64,23 @@ try{const desktopStyle=document.createElement('style');desktopStyle.id='sl-jewel
  html[data-course-user] #jewelry-catalog{grid-template-columns:repeat(5,minmax(0,1fr))}
  html[data-course-user] .chain-grid,html[data-course-user] .intro-jewelry-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
  html[data-course-user] #sl-jewelry-workshop .sl-jw-list,html[data-course-user] #sl-jewelry-diy .sl-diy-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media screen and (min-width:1100px){
+ html[data-course-user] body.sl-jewelry-wallpaper-ready .jewelry-panel{background:linear-gradient(145deg,rgba(37,25,34,.72),rgba(17,13,25,.78));border:1px solid rgba(224,183,105,.8);box-shadow:0 20px 70px #08060c99,inset 0 1px 0 #ffe6a51a;backdrop-filter:blur(3px) saturate(112%);-webkit-backdrop-filter:blur(3px) saturate(112%)}
+ html[data-course-user] body.sl-jewelry-wallpaper-ready #jewelry-catalog .jewelry-card,
+ html[data-course-user] body.sl-jewelry-wallpaper-ready .program-card,
+ html[data-course-user] body.sl-jewelry-wallpaper-ready .client-scenarios .jewelry-card,
+ html[data-course-user] body.sl-jewelry-wallpaper-ready .intro-jewelry-card,
+ html[data-course-user] body.sl-jewelry-wallpaper-ready .chain-card{background:linear-gradient(145deg,rgba(44,32,44,.58),rgba(20,16,29,.67));border:1px solid rgba(209,174,105,.76);box-shadow:0 4px 15px #0c070b66,inset 0 1px 0 #ffe7af14}
+ html[data-course-user] body.sl-jewelry-wallpaper-ready #jewelry-catalog .jewelry-card:hover,
+ html[data-course-user] body.sl-jewelry-wallpaper-ready .program-card:hover{background:linear-gradient(145deg,rgba(83,53,35,.77),rgba(37,26,37,.78));border-color:#f3cd82}
+ html[data-course-user] body.sl-jewelry-wallpaper-ready #sl-jewelry-workshop,
+ html[data-course-user] body.sl-jewelry-wallpaper-ready #sl-jewelry-diy,
+ html[data-course-user] body.sl-jewelry-wallpaper-ready #sl-jewelry-product-reading,
+ html[data-course-user] body.sl-jewelry-wallpaper-ready #sl-jewelry-rhino{background:linear-gradient(145deg,rgba(35,25,36,.76),rgba(19,16,27,.82));border-color:rgba(220,180,104,.78)}
+ html[data-course-user] body.sl-jewelry-wallpaper-ready #heading,
+ html[data-course-user] body.sl-jewelry-wallpaper-ready .jewelry-panel .brand,
+ html[data-course-user] body.sl-jewelry-wallpaper-ready #category-title{text-shadow:0 2px 7px #08050b,0 0 12px #08050b88}
 }`;document.head.append(desktopStyle)}catch(_){}
 
 try{const sheet=document.createElement('script');sheet.src='jewelry-wallpapers.js?v=20261229-gold-panorama';document.head.append(sheet)}catch(_){} 
@@ -71,6 +88,8 @@ try{const sheet=document.createElement('script');sheet.src='jewelry-wallpapers.j
 try{const communityScript=document.createElement('script');communityScript.src='jewelry-community.js?v=20261229-4';communityScript.onload=()=>window.SLJewelryCommunity?.mount({client,state,uid,language:code});document.head.append(communityScript)}catch(_){}
 // DIY lesson text and illustrations are loaded only after protected course access.
 try{const diyScript=document.createElement('script');diyScript.src='jewelry-diy.js?v=20261229-3';diyScript.onload=()=>window.SLJewelryDIY?.mount({client,state,uid,language:code});document.head.append(diyScript)}catch(_){}
+// Protected Rhino reference is available in its practical lesson and the original software section.
+try{const rhinoScript=document.createElement('script');rhinoScript.src='jewelry-rhino.js?v=20261229-1';rhinoScript.onload=()=>window.SLJewelryRhino?.mount({client,state,uid,language:code});document.head.append(rhinoScript)}catch(_){}
 // Supplemental workshop is fetched only after the private-course authorization succeeds.
 try{const workshopScript=document.createElement('script');workshopScript.src='jewelry-workshop.js?v=20261229-2';workshopScript.onload=()=>window.SLJewelryWorkshop?.mount({client,state,uid,language:code});document.head.append(workshopScript)}catch(_){}
 
@@ -80,9 +99,9 @@ try{const topic=document.createElement("aside");topic.id="sl-jewelry-demand-topi
 if(state?.roles?.includes('teacher')){const note=document.createElement('div');note.setAttribute('role','status');note.style.cssText='margin:12px auto;padding:12px;max-width:900px;border:1px solid #4a9665;border-radius:12px;background:#173525;color:#d0f7d9;text-align:center;font:600 14px/1.4 system-ui';note.textContent=({ru:'🎓 Этот курс доступен вам бесплатно благодаря статусу TEACHER.',uk:'🎓 Цей курс доступний вам безкоштовно завдяки статусу TEACHER.'})[code]||'🎓 This course is available to you free of charge thanks to your TEACHER status.';document.body.prepend(note);}
 
 // Revalidate access on focus and periodically; fail closed on sign-out or revocation.
-const verify=async()=>{try{const {data:s}=await client.auth.getSession();if(s.session?.user?.id!==uid||s.session.user.is_anonymous){window.SLJewelryCommunity?.hide();window.SLJewelryWorkshop?.hide();window.SLJewelryDIY?.hide();location.reload();return}const {data:st,error:err}=await client.rpc('sl_course_status');if(err||!(st?.admin||st?.access?.includes('jewelry'))){window.SLJewelryCommunity?.hide();window.SLJewelryWorkshop?.hide();window.SLJewelryDIY?.hide();location.reload();return}window.SLJewelryCommunity?.sync(st);window.SLJewelryWorkshop?.sync(st);window.SLJewelryDIY?.sync(st)}catch(e){window.SLJewelryCommunity?.hide();window.SLJewelryWorkshop?.hide();window.SLJewelryDIY?.hide();location.reload()}};
+const verify=async()=>{try{const {data:s}=await client.auth.getSession();if(s.session?.user?.id!==uid||s.session.user.is_anonymous){window.SLJewelryCommunity?.hide();window.SLJewelryWorkshop?.hide();window.SLJewelryDIY?.hide();window.SLJewelryRhino?.hide();location.reload();return}const {data:st,error:err}=await client.rpc('sl_course_status');if(err||!(st?.admin||st?.access?.includes('jewelry'))){window.SLJewelryCommunity?.hide();window.SLJewelryWorkshop?.hide();window.SLJewelryDIY?.hide();window.SLJewelryRhino?.hide();location.reload();return}window.SLJewelryCommunity?.sync(st);window.SLJewelryWorkshop?.sync(st);window.SLJewelryDIY?.sync(st);window.SLJewelryRhino?.sync(st)}catch(e){window.SLJewelryCommunity?.hide();window.SLJewelryWorkshop?.hide();window.SLJewelryDIY?.hide();window.SLJewelryRhino?.hide();location.reload()}};
 window.addEventListener('focus',verify);setInterval(verify,60000);
-client.auth.onAuthStateChange((event,session)=>{if(!session||session.user?.id!==uid||session.user.is_anonymous){window.SLJewelryCommunity?.hide();window.SLJewelryWorkshop?.hide();window.SLJewelryDIY?.hide();setTimeout(()=>location.reload(),0)}});
+client.auth.onAuthStateChange((event,session)=>{if(!session||session.user?.id!==uid||session.user.is_anonymous){window.SLJewelryCommunity?.hide();window.SLJewelryWorkshop?.hide();window.SLJewelryDIY?.hide();window.SLJewelryRhino?.hide();setTimeout(()=>location.reload(),0)}});
 }catch(e){title.textContent=w[2];status.textContent=w[9];retry.hidden=false;console.error(e)}finally{busy=false}}
 request.onclick=async()=>{request.disabled=true;try{const {error}=await client.rpc('sl_course_request',{p_course:'jewelry'});if(error)throw error;await check()}catch(e){status.textContent=w[9]}finally{request.disabled=false}};retry.onclick=check;window.addEventListener('focus',check);check();
 })();
