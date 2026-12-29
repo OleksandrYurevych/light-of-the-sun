@@ -1,4 +1,4 @@
-/* Protected realistic image refresh. Exact existing core card mappings; original diagrams retained as optional teaching aids. */
+/* Protected realistic image refresh. Exact existing core card mappings; decorative diagrams hidden only once a corresponding accurate photo has loaded; original source data retained. */
 (()=>{'use strict';
 const table='sl_jewelry_realistic_refresh_art';
 const introIds={rings:['solitaire','band','halo','signet'],earrings:['stud','hoop','drop','ear-cuff'],bracelets:['chain-bracelet','bangle','tennis','open-cuff'],necklaces:['pendant','choker','layered','pearl-strand'],other:['brooch','cufflinks','charm','tie-clip'],gemstones:['diamond','corundum','emerald','amethyst']};
@@ -14,7 +14,7 @@ let instance;
 function mount({client,state,uid}){
  if(!uid||!client||document.documentElement.dataset.courseUser!==uid)return;
  instance?.destroy();const host=document.querySelector('#category-view');if(!host)return;
- const css=document.createElement('style');css.textContent='.sl-real-refresh{min-width:0;margin:8px 0;width:100%;max-width:760px}.sl-real-refresh .jewelry-photo-trigger{width:100%;position:relative;display:block;padding:0}.sl-real-refresh img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;border-radius:10px}.sl-real-refresh .jewelry-photo-zoom{position:absolute;inset-inline-end:8px;bottom:8px}.sl-real-refresh[hidden],.sl-real-old-hidden[hidden]{display:none!important}.sl-real-ai{position:absolute;top:5px;inset-inline-start:5px;background:#17111fcc;color:#f9d99b;font-size:10px;padding:3px 5px;border-radius:4px}.sl-real-extra-hidden[hidden]{display:none!important}.sl-real-optional>summary{cursor:pointer}.sl-real-dialog{max-width:min(96vw,960px);max-height:92vh;color:#f8e1ac;background:#211c27;border:1px solid #d4ad66;border-radius:12px}.sl-real-dialog img{display:block;max-width:100%;max-height:76vh;object-fit:contain}';document.head.append(css);
+ const css=document.createElement('style');css.textContent='.sl-real-refresh{min-width:0;margin:8px 0;width:100%;max-width:760px}.sl-real-refresh .jewelry-photo-trigger{width:100%;position:relative;display:block;padding:0}.sl-real-refresh img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;border-radius:10px}.sl-real-refresh .jewelry-photo-zoom{position:absolute;inset-inline-end:8px;bottom:8px}.sl-real-refresh[hidden],.sl-real-old-hidden[hidden],.sl-real-schematic-hidden[hidden]{display:none!important}.sl-real-ai{position:absolute;top:5px;inset-inline-start:5px;background:#17111fcc;color:#f9d99b;font-size:10px;padding:3px 5px;border-radius:4px}.sl-real-extra-hidden[hidden]{display:none!important}.sl-real-optional>summary{cursor:pointer}.sl-real-dialog{max-width:min(96vw,960px);max-height:92vh;color:#f8e1ac;background:#211c27;border:1px solid #d4ad66;border-radius:12px}.sl-real-dialog img{display:block;max-width:100%;max-height:76vh;object-fit:contain}';document.head.append(css);
  let dead=false,allowed=false,epoch=0,scheduled=false,dialog=null,attempts=new WeakMap(),watched=new WeakSet(),folded=new WeakSet();
  const cache=new Map(),pending=new Map(),hidden=new Map(),wrappers=new Set();
  const own=()=>document.documentElement.dataset.courseUser===uid;
@@ -29,15 +29,19 @@ function mount({client,state,uid}){
  async function ownSession(){const {data:s,error}=await client.auth.getSession();if(error||s?.session?.user?.id!==uid||s.session.user.is_anonymous||!own())throw Error('access')}
  function fetchArt(id){if(!current())return Promise.resolve(null);if(cache.has(id))return Promise.resolve(cache.get(id));if(pending.has(id))return pending.get(id);const gen=epoch;
  const job=(async()=>{await ownSession();if(!active(gen))return null;const r=await client.from(table).select('art_webp_base64').eq('id',id).maybeSingle();if(!active(gen)||r.error||!artOK(r.data?.art_webp_base64))return null;const src='data:image/webp;base64,'+r.data.art_webp_base64;cache.set(id,src);return src})().catch(()=>null).finally(()=>{if(pending.get(id)===job)pending.delete(id)});pending.set(id,job);return job}
+ function restoreHidden(node){const prev=hidden.get(node);if(!prev)return;node.hidden=prev.hidden;node.classList.remove(prev.cls);hidden.delete(node)}
+ function restoreSchematic(card){for(const d of card.querySelectorAll('.sl-real-schematic-hidden'))restoreHidden(d);folded.delete(card)}
  function fold(card,title){if(!current()||folded.has(card)||!photos(card).some(im=>loaded(im)&&(!uncertainExternal.has(attempts.get(card))||ownData(source(im)))))return;
- const existing=[...card.querySelectorAll('details.intro-jewelry-diagram')];for(const d of existing)d.open=false;
+ // Decorative diagrams, including their summary label, are not shown beside a correct real photograph.
+ // Only their display state changes: the original technical drawing/source remains intact.
+ for(const d of card.querySelectorAll('details.intro-jewelry-diagram'))setHidden(d,'sl-real-schematic-hidden');
  const bare=[...card.querySelectorAll('canvas')].filter(c=>!c.closest('details')).map(c=>c.closest('button.chain-visual')||c);
- for(const n of new Set(bare)){if(!n.isConnected)continue;const d=document.createElement('details'),sum=document.createElement('summary');d.className='intro-jewelry-diagram sl-real-optional';sum.textContent=localeLabel(title);n.before(d);d.append(sum,n);wrappers.add(d)}
+ for(const n of new Set(bare))if(n.isConnected)setHidden(n,'sl-real-schematic-hidden');
  folded.add(card)
  }
  function cleanupDuplicate(src,card){if(!src)return;for(const im of host.querySelectorAll('.jewelry-category-real-extras .jewelry-realistic-gallery img')){if(source(im)===src&&!card.contains(im)){const f=im.closest('figure');if(f)setHidden(f,'sl-real-extra-hidden')}}}
- function observeExisting(card,title){const ims=photos(card);for(const im of ims){if(watched.has(im))continue;watched.add(im);im.addEventListener('load',()=>{if(current()&&card.isConnected)refreshCard(card,title)},{once:true})}refreshCard(card,title)}
- function refreshCard(card,title){if(!current()||!card.isConnected)return;const ims=photos(card).filter(loaded);if(!ims.length)return;fold(card,title);
+ function observeExisting(card,title){const ims=photos(card);for(const im of ims){if(im.closest('.sl-real-refresh')||watched.has(im))continue;watched.add(im);im.addEventListener('load',()=>{if(current()&&card.isConnected)refreshCard(card,title)},{once:true});im.addEventListener('error',()=>{Promise.resolve().then(()=>{if(current()&&card.isConnected)refreshCard(card,title)})},{once:true})}refreshCard(card,title)}
+ function refreshCard(card,title){if(!current()||!card.isConnected)return;const ims=photos(card).filter(loaded);if(!ims.length||!ims.some(im=>!uncertainExternal.has(attempts.get(card))||ownData(source(im)))){restoreSchematic(card);return}fold(card,title);
  const embedded=ims.filter(i=>ownData(source(i))&&!i.closest('.sl-real-refresh'));if(!embedded.length)return;
  // Existing locally embedded correct card artwork is preferable to duplicated third-party photographs.
  for(const im of photos(card)){const f=im.closest('figure');if(f&&!ownData(source(im))&&!f.closest('.sl-real-refresh'))setHidden(f,'sl-real-old-hidden')}
@@ -51,7 +55,7 @@ function mount({client,state,uid}){
  const prior=photoFigures(card).filter(f=>!f.classList.contains('sl-real-refresh'));const anchor=prior[0]||card.querySelector('details.intro-jewelry-diagram,canvas,.chain-visual');
  if(anchor)anchor.before(fig);else card.prepend(fig);
  im.addEventListener('load',()=>{if(!active(gen)||!fig.isConnected||!im.naturalWidth)return;fig.hidden=false;for(const f of prior){const old=f.querySelector('img');if(f.isConnected&&!ownData(source(old)))setHidden(f,'sl-real-old-hidden')}fold(card,title);cleanupDuplicate(src,card)},{once:true});
- im.addEventListener('error',()=>fig.remove(),{once:true});im.src=src;
+ im.addEventListener('error',()=>{fig.remove();if(!active(gen)||!card.isConnected)return;for(const f of prior)restoreHidden(f);refreshCard(card,title)},{once:true});im.src=src;
  }
  function handle(card,id,title,embedded){if(!card||!title)return;const prior=attempts.get(card);if(id&&!prior)attempts.set(card,id);observeExisting(card,title);if(!id||prior===id)return;const gen=epoch;
  if(embedded&&ownData(embedded)){install(card,id,title,embedded,gen);return}
