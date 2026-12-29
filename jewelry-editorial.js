@@ -447,7 +447,7 @@ function mount({client,state,uid,language='en'}){
  function rebuild(){
   if(!visible())return;const l=lang(),cards=tileCards();heroTitle.textContent=(document.querySelector('#heading')?.textContent||'').trim();jump.textContent=l[0]+' ↓';stage.dir=root.dir==='rtl'?'rtl':'ltr';nav.setAttribute('aria-label',l[0]);setPause();if(introSkip){introSkip.textContent=l[5]+' ›';introPlay.textContent='▶ '+l[3]}
   const cardPhoto=c=>{const p=c.querySelector('.jewelry-card-art img');return p?.currentSrc||p?.getAttribute('src')||''};
-  const practiceTrigger=catalog.querySelector('.sl-jp-trigger');const signature=JSON.stringify([l[0],location.hash,practiceTrigger?.textContent?.trim()||'',cards.map(c=>[c.getAttribute('href'),c.querySelector('strong').textContent.trim(),cardPhoto(c).startsWith('data:')?'inline:'+cardPhoto(c).length:cardPhoto(c)])]);
+  const practiceTriggers=[...catalog.querySelectorAll('.sl-jp-trigger')].filter(x=>!x.hidden);const signature=JSON.stringify([l[0],location.hash,practiceTriggers.map(x=>[x.classList.contains('jp-final-learning'),x.textContent.trim()]),cards.map(c=>[c.getAttribute('href'),c.querySelector('strong').textContent.trim(),cardPhoto(c).startsWith('data:')?'inline:'+cardPhoto(c).length:cardPhoto(c)])]);
   if(signature!==navSignature){
    navSignature=signature;const prev=nav.scrollLeft;nav.replaceChildren();
    const makeMed=(href,label,card)=>{
@@ -461,7 +461,7 @@ function mount({client,state,uid,language='en'}){
     nav.append(a)
    };
    for(const card of cards)makeMed(card.getAttribute('href'),card.querySelector('strong').textContent.trim(),card);
-   if(practiceTrigger&&!practiceTrigger.hidden){const a=$('a','sl-ec-med-link'),disc=$('span','sl-ec-medallion sl-ec-home'),label=$('span','sl-ec-med-label',practiceTrigger.textContent.trim());a.href='#jewelry-test';a.setAttribute('role','button');disc.setAttribute('aria-hidden','true');disc.append($('span','sl-ec-home-sun','✓'));a.append(disc,label);a.onclick=ev=>{ev.preventDefault();practiceTrigger.click()};a.onkeydown=ev=>{if(ev.key===' '){ev.preventDefault();practiceTrigger.click()}};nav.append(a)}
+   for(const trigger of practiceTriggers){const final=trigger.classList.contains('jp-final-learning'),full=trigger.textContent.trim(),short=final?(full.split('·').at(-1)?.trim()||full):full;const a=$('a','sl-ec-med-link'),disc=$('span','sl-ec-medallion sl-ec-home'),label=$('span','sl-ec-med-label',short);a.href=final?'#jewelry-final-exam':'#jewelry-test';a.setAttribute('role','button');a.setAttribute('aria-label',full);disc.setAttribute('aria-hidden','true');disc.append($('span','sl-ec-home-sun',final?'🎓':'✓'));a.append(disc,label);a.onclick=ev=>{ev.preventDefault();trigger.click()};a.onkeydown=ev=>{if(ev.key===' '){ev.preventDefault();trigger.click()}};nav.append(a)}
    nav.scrollLeft=prev;
    requestAnimationFrame(()=>{const active=nav.querySelector('[aria-current=page]');if(active&&nav.scrollWidth>nav.clientWidth){const d=active.offsetLeft-nav.scrollLeft;if(d<0||d+active.offsetWidth>nav.clientWidth)nav.scrollLeft=Math.max(0,active.offsetLeft-(nav.clientWidth-active.offsetWidth)/2)}if(active&&nav.scrollHeight>nav.clientHeight){const top=active.offsetTop-nav.offsetTop;if(top<nav.scrollTop||top+active.offsetHeight>nav.scrollTop+nav.clientHeight)nav.scrollTop=Math.max(0,top-8)}});
   }
