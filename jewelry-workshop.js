@@ -65,7 +65,7 @@ function mountProducts(client,uid,lang){
   const checklist=element('div','sl-jw-checklist');checklist.append(element('h3','',t[2]));const ul=element('ul');for(const item of data.checklist)ul.append(element('li','',item));checklist.append(ul);article.append(checklist);
   const warning=element('div','sl-jw-warning');warning.append(element('h3','','⚠ '+t[3]),element('p','',data.warning));article.append(warning);
   const refs=Array.isArray(row.sources)?row.sources.filter(s=>s&&str(s.label)&&sourceURL(s.url)):[];
-  if(refs.length){const group=element('div'),ul=element('ul');group.append(element('h3','',t[4]));for(const source of refs){const li=element('li'),a=element('a','',source.label);a.href=sourceURL(source.url);a.rel='noopener noreferrer';a.target='_blank';li.append(a);ul.append(li)}group.append(ul);article.append(group)}
+  if(refs.length){const group=element('div'),ul=element('ul');group.append(element('h3','',t[4]));for(const source of refs){const li=element('li'),a=element('a','',source.label);a.href=sourceURL(source.url);a.rel='noopener noreferrer';a.target='_blank';li.append(a);ul.append(li)}group.append(ul);/* Reference metadata retained, not repeated in lesson view. */}
  }
  async function sync(st,force=false){
   if(dead)return;
@@ -144,7 +144,7 @@ function mount({client,state,uid,language='en'}){
       const checklist=element('div','sl-jw-checklist');checklist.append(element('h3','',t[2]));const ul=element('ul');for(const item of content.checklist)ul.append(element('li','',item));checklist.append(ul);inner.append(checklist);
       const warning=element('div','sl-jw-warning');warning.append(element('h3','','⚠ '+t[3]),element('p','',content.warning));inner.append(warning);
       const sources=Array.isArray(row.sources)?row.sources.filter(s=>s&&str(s.label)&&sourceURL(s.url)):[];
-      if(sources.length){const refs=element('div');refs.append(element('h3','',t[4]));const ul=element('ul');for(const source of sources){const li=element('li');const a=element('a','',source.label);a.href=sourceURL(source.url);a.target='_blank';a.rel='noopener noreferrer';li.append(a);ul.append(li)}refs.append(ul);inner.append(refs)}
+      if(sources.length){const refs=element('div');refs.append(element('h3','',t[4]));const ul=element('ul');for(const source of sources){const li=element('li');const a=element('a','',source.label);a.href=sourceURL(source.url);a.target='_blank';a.rel='noopener noreferrer';li.append(a);ul.append(li)}refs.append(ul);/* Reference metadata retained, not repeated in lesson view. */}
       details.append(inner);list.append(details);
       const load=()=>showArt(id,figure,content.alt,artRetry);
       details.addEventListener('toggle',()=>{if(!details.isConnected)return;if(details.open){open.add(id);load()}else open.delete(id)});

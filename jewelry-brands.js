@@ -116,7 +116,7 @@ function mount({client,state,uid,language='en'}){
    const story=el('div','sl-jb-story');for(const p of b.story)story.append(el('p','',p));
    const buttons=el('div','sl-jb-buttons');for(const [label,value] of [[ui.website,r.website],[ui.stores,r.store]]){const a=link(label,value);if(a)buttons.append(a)}
    const refs=el('ul','sl-jb-sources');for(const value of r.sources){const u=url(value);if(!u)continue;const li=el('li'),a=link(u.hostname.replace(/^www\./,''),value);if(a){li.append(a);refs.append(li)}}
-   detail.append(facts,story,buttons,el('h3','',ui.sources),refs);d.append(header,detail);grid.append(d);
+   detail.append(facts,story,buttons);d.append(header,detail);grid.append(d);
    const card={id:r.id,name:r.name,detail:d,placeholder,ready:false,loading:false,search:normalize([r.name,r.id,r.year,b.country,b.founder,b.specialty,...b.story].join(' '))};cards.set(r.id,card);
    d.addEventListener('toggle',()=>{if(!d.isConnected)return;if(d.open){opened.add(r.id);loadCard(card)}else opened.delete(r.id)});if(opened.has(r.id))d.open=true;
   }

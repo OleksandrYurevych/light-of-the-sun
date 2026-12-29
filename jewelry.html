@@ -36,7 +36,8 @@ window.slCourseLearningClient=client;
 try{window.SLJewelryWallpapers?.destroy()}catch(_){}
 document.open();document.write(html);document.close();
 // Wider desktop course canvas only; mobile and tablet CSS stay unchanged.
-try{const desktopStyle=document.createElement('style');desktopStyle.id='sl-jewelry-desktop-layout';desktopStyle.textContent=`@media(min-width:1100px){
+try{const desktopStyle=document.createElement('style');desktopStyle.id='sl-jewelry-desktop-layout';desktopStyle.textContent=`html[data-course-user] .metal-sources{display:none!important}
+@media(min-width:1100px){
  html[data-course-user] main{box-sizing:border-box;width:min(calc(100% - 40px),1440px);max-width:none;margin-inline:auto;padding:22px clamp(18px,2.75vw,42px) 42px}
  html[data-course-user] .jewelry-panel{padding:clamp(22px,2.7vw,42px);min-width:0}
  html[data-course-user] #jewelry-catalog{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -87,19 +88,19 @@ try{const sheet=document.createElement('script');sheet.src='jewelry-wallpapers.j
 // Community settings are stored separately under course RLS; no URL is included in public HTML.
 try{const communityScript=document.createElement('script');communityScript.src='jewelry-community.js?v=20261229-4';communityScript.onload=()=>window.SLJewelryCommunity?.mount({client,state,uid,language:code});document.head.append(communityScript)}catch(_){}
 // DIY lesson text and illustrations are loaded only after protected course access.
-try{const diyScript=document.createElement('script');diyScript.src='jewelry-diy.js?v=20261229-3';diyScript.onload=()=>window.SLJewelryDIY?.mount({client,state,uid,language:code});document.head.append(diyScript)}catch(_){}
+try{const diyScript=document.createElement('script');diyScript.src='jewelry-diy.js?v=20261229-clean-v1';diyScript.onload=()=>window.SLJewelryDIY?.mount({client,state,uid,language:code});document.head.append(diyScript)}catch(_){}
 // Protected jewelry styling and etiquette guide, 12 illustrated articles.
-try{const styleScript=document.createElement('script');styleScript.src='jewelry-style.js?v=20261229-1';styleScript.onload=()=>window.SLJewelryStyle?.mount({client,state,uid,language:code});document.head.append(styleScript)}catch(_){}
+try{const styleScript=document.createElement('script');styleScript.src='jewelry-style.js?v=20261229-clean-v1';styleScript.onload=()=>window.SLJewelryStyle?.mount({client,state,uid,language:code});document.head.append(styleScript)}catch(_){}
 // Protected gemstone properties, mineral discoveries and laboratory-grown gemstone reference.
-try{const gemScript=document.createElement('script');gemScript.src='jewelry-gems.js?v=20261229-2';gemScript.onload=()=>window.SLJewelryGems?.mount({client,state,uid,language:code});document.head.append(gemScript)}catch(_){}
+try{const gemScript=document.createElement('script');gemScript.src='jewelry-gems.js?v=20261229-clean-v1';gemScript.onload=()=>window.SLJewelryGems?.mount({client,state,uid,language:code});document.head.append(gemScript)}catch(_){}
 // Protected jewellery brand histories and thematic art are loaded only after course authorization.
-try{const brandScript=document.createElement('script');brandScript.src='jewelry-brands.js?v=20261229-2';brandScript.onload=()=>window.SLJewelryBrands?.mount({client,state,uid,language:code});document.head.append(brandScript)}catch(_){}
+try{const brandScript=document.createElement('script');brandScript.src='jewelry-brands.js?v=20261229-clean-v1';brandScript.onload=()=>window.SLJewelryBrands?.mount({client,state,uid,language:code});document.head.append(brandScript)}catch(_){}
 // Protected Rhino reference is available in its practical lesson and the original software section.
-try{const rhinoScript=document.createElement('script');rhinoScript.src='jewelry-rhino.js?v=20261229-1';rhinoScript.onload=()=>window.SLJewelryRhino?.mount({client,state,uid,language:code});document.head.append(rhinoScript)}catch(_){}
+try{const rhinoScript=document.createElement('script');rhinoScript.src='jewelry-rhino.js?v=20261229-clean-v1';rhinoScript.onload=()=>window.SLJewelryRhino?.mount({client,state,uid,language:code});document.head.append(rhinoScript)}catch(_){}
 // Protected workshop equipment checklist and practical buying guides.
-try{const buyingScript=document.createElement('script');buyingScript.src='jewelry-workshop-buying.js?v=20261229-2';buyingScript.onload=()=>window.SLJewelryWorkshopBuying?.mount({client,state,uid,language:code});document.head.append(buyingScript)}catch(_){}
+try{const buyingScript=document.createElement('script');buyingScript.src='jewelry-workshop-buying.js?v=20261229-clean-v1';buyingScript.onload=()=>window.SLJewelryWorkshopBuying?.mount({client,state,uid,language:code});document.head.append(buyingScript)}catch(_){}
 // Supplemental workshop is fetched only after the private-course authorization succeeds.
-try{const workshopScript=document.createElement('script');workshopScript.src='jewelry-workshop.js?v=20261229-2';workshopScript.onload=()=>window.SLJewelryWorkshop?.mount({client,state,uid,language:code});document.head.append(workshopScript)}catch(_){}
+try{const workshopScript=document.createElement('script');workshopScript.src='jewelry-workshop.js?v=20261229-clean-v1';workshopScript.onload=()=>window.SLJewelryWorkshop?.mount({client,state,uid,language:code});document.head.append(workshopScript)}catch(_){}
 
 
 // Public market topic is supplemental; paid lessons, access and the exam remain unchanged.

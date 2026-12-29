@@ -91,7 +91,7 @@ function mount({client,state,uid,language='en'}){
   const tbody=el('tbody');table.append(thead,tbody);
   const note=el('div','sl-rhino-note');note.append(el('p','',ui.note),el('p','',ui.settings));
   const sourceTitle=el('h3','',ui.sources),links=el('ul','sl-rhino-links');for(const [label,url] of sources){const li=el('li'),a=el('a','',label+' ↗');a.href=url;a.rel='noopener noreferrer';a.target='_blank';li.append(a);links.append(li)}
-  content.append(intro,toolbar,count,empty,table,note,sourceTitle,links);
+  content.append(intro,toolbar,count,empty,table,note);
   function draw(){if(!allowed||dead||!data)return;win.setAttribute('aria-pressed',String(os==='win'));mac.setAttribute('aria-pressed',String(os==='mac'));tbody.replaceChildren();
    const terms=normalize(query).split(' ').filter(Boolean);const matching=data.rows.filter(r=>(group==='all'||r[1]===group)&&terms.every(q=>normalize([r[0],r[2],r[3],r[4],data.locale.descriptions[r[0]]].join(' ')).includes(q)));
    count.textContent=matching.length+' / '+data.rows.length;empty.hidden=matching.length!==0;table.hidden=matching.length===0;

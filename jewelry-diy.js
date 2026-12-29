@@ -113,7 +113,7 @@ function mount({client,state,uid,language='en'}){
       const message=el('p'),artRetry=el('button','',t[6]);artRetry.type='button';artRetry.hidden=true;
       const tip=el('aside','sl-diy-tip');tip.append(el('h3','','⚠ '+t[3]),el('p','',lesson.tip));
       inner.append(message,artRetry,tip);
-      if(references[id]){const [label,url]=references[id],p=el('p'),a=el('a','',label+' ↗');a.href=url;a.rel='noopener noreferrer';a.target='_blank';p.append(a);inner.append(p)}
+      if(id==='king-snake'&&references[id]){const [label,url]=references[id],p=el('p'),a=el('a','',label+' ↗');a.href=url;a.rel='noopener noreferrer';a.target='_blank';p.append(a);inner.append(p)}
       container.append(detail);
       let artBusy=false,artReady=false,diagramBusy=false,diagramReady=false;
       async function load(){

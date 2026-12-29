@@ -58,7 +58,7 @@ function mount({client,state,uid,language='en'}){
  }
  function render(rows,k,token){
   const ui=rows[0].pack;label.textContent=ui.title;head.textContent='✨ '+ui.title;tile.hidden=false;msg.textContent='';retry.hidden=true;content.replaceChildren();content.dir=k==='ar'?'rtl':'ltr';content.append(el('p','',ui.intro));
-  const grid=el('div','sl-jstyle-grid'),source=el('div','sl-jstyle-source');content.append(grid,source);source.append(el('strong','',ui.sources));
+  const grid=el('div','sl-jstyle-grid'),source=el('div','sl-jstyle-source');content.append(grid);source.append(el('strong','',ui.sources));
   for (const [i,url] of SOURCES.entries()){const a=el('a','',(i===2?'GIA':i===1?'FDA':'AAP')+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';source.append(a)}
   const images=[];
   for(const row of rows.slice(1)){
