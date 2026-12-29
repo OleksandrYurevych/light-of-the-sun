@@ -4,6 +4,8 @@ const labels={"en":["Do it yourself","Materials","Step","Tip","Loading…","Coul
 const ids=['paracord','leather','macrame','ribbon','beads','keychain','clasps'];
 const variantIds=['king-cobra','fishtail','snake','king-snake','trilobite'];
 const variantNames={"en":"More paracord patterns","ar":"أنماط باراكورد إضافية","az":"Əlavə parakord naxışları","bg":"Още плетки с паракорд","cs":"Další vzory z paracordu","da":"Flere paracordmønstre","de":"Weitere Paracord-Muster","el":"Περισσότερα σχέδια paracord","es":"Más trenzados de paracord","et":"Veel paracord’i mustreid","fi":"Lisää paracord-kuvioita","fr":"Autres tressages en paracorde","hi":"पैराकॉर्ड के और डिज़ाइन","hr":"Još uzoraka od paracorda","hu":"További paracord minták","hy":"Պարակորդի այլ նախշեր","id":"Pola paracord lainnya","it":"Altri intrecci in paracord","ja":"パラコードの追加編み方","ka":"პარაკორდის სხვა ნიმუშები","kk":"Паракордтың басқа өрнектері","ko":"추가 파라코드 매듭 패턴","lt":"Daugiau parakordo raštų","lv":"Citi parakorda pinumi","ms":"Lebih banyak corak paracord","nl":"Meer paracordpatronen","no":"Flere paracordmønstre","pl":"Więcej splotów z paracordu","pt":"Mais trançados em paracord","ro":"Alte împletituri din paracord","ru":"Другие плетения из паракорда","sk":"Ďalšie vzory z paracordu","sl":"Več vzorcev iz paracorda","sr":"Још преплета од паракорда","sv":"Fler paracordmönster","th":"ลายถักพาราคอร์ดเพิ่มเติม","tr":"Diğer paracord örgü desenleri","uk":"Інші плетіння з паракорду","vi":"Thêm kiểu đan paracord","zh":"更多伞绳编织花样"};
+const diagramLabels={"en":"Step diagram","ar":"رسم توضيحي للخطوة","az":"Addımın sxemi","bg":"Схема на стъпката","cs":"Schéma kroku","da":"Trindiagram","de":"Schrittdiagramm","el":"Διάγραμμα βήματος","es":"Diagrama del paso","et":"Sammu skeem","fi":"Vaihekaavio","fr":"Schéma de l’étape","hi":"चरण का आरेख","hr":"Shema koraka","hu":"Lépésábra","hy":"Քայլի սխեմա","id":"Diagram langkah","it":"Schema del passaggio","ja":"手順の図解","ka":"ნაბიჯის სქემა","kk":"Қадам сызбасы","ko":"단계 도식","lt":"Žingsnio schema","lv":"Soļa shēma","ms":"Rajah langkah","nl":"Stapschema","no":"Trinndiagram","pl":"Schemat kroku","pt":"Esquema da etapa","ro":"Schema pasului","ru":"Схема шага","sk":"Schéma kroku","sl":"Shema koraka","sr":"Шема корака","sv":"Stegdiagram","th":"แผนภาพขั้นตอน","tr":"Adım şeması","uk":"Схема кроку","vi":"Sơ đồ bước","zh":"步骤示意图"};
+const diagramCloseLabels={"en":"Close","uk":"Закрити","ru":"Закрыть","pl":"Zamknij","ar":"إغلاق","ka":"დახურვა","hy":"Փակել","ro":"Închide","de":"Schließen","fr":"Fermer","es":"Cerrar","it":"Chiudi","pt":"Fechar","nl":"Sluiten","tr":"Kapat","el":"Κλείσιμο","cs":"Zavřít","sk":"Zavrieť","hu":"Bezárás","bg":"Затвори","sr":"Затвори","hr":"Zatvori","sv":"Stäng","no":"Lukk","da":"Luk","fi":"Sulje","lt":"Uždaryti","lv":"Aizvērt","et":"Sulge","zh":"关闭","ja":"閉じる","ko":"닫기","hi":"बंद करें","sl":"Zapri","az":"Bağla","id":"Tutup","vi":"Đóng","th":"ปิด","kk":"Жабу","ms":"Tutup"};
 const icons=['🪢','🧶','🧵','🎀','📿','🔑','🔗'];
 const references={'king-cobra':['West Coast Paracord','https://www.westcoastparacord.com/two-color-king-cobra-paracord-bracelet-tutorial/'],fishtail:['Paracord Planet','https://www.paracordplanet.com/blog/4-variations-on-the-fishtail-weave/'],snake:['Paracord Guild','https://www.paracordguild.com/snake-knot-paracord-bracelet/'],'king-snake':['YouTube · King Snake','https://www.youtube.com/watch?v=AYZjhnQgCQ4'],trilobite:['Paracord Planet','https://www.paracordplanet.com/trilobite/'],paracord:['Paracord Planet','https://www.paracordplanet.com/blog/how-to-make-your-first-paracord-bracelet/'],beads:['Fire Mountain Gems','https://www.firemountaingems.com/learn/categories/jewelry-medium/bead-stringing/how-tos-on-bead-stringing/A904-video-tutorial-with-instructions.html']};
 const style=`
@@ -23,6 +25,18 @@ const style=`
 #sl-jewelry-diy p{margin:6px 0 12px;color:#eee1c9;font:450 15px/1.6 system-ui,sans-serif;white-space:pre-line}
 #sl-jewelry-diy .sl-diy-step{display:grid;grid-template-columns:minmax(100px,34%) minmax(0,1fr);align-items:start;gap:14px;padding:12px 0;border-top:1px solid #bda06b33}
 #sl-jewelry-diy .sl-diy-step h3{margin-top:1px}
+#sl-jewelry-diy .sl-diy-diagram{grid-column:1 / -1;box-sizing:border-box;display:grid;gap:5px;margin:0;width:min(100%,430px);justify-self:center;min-width:0}
+#sl-jewelry-diy .sl-diy-diagram figcaption{color:#f5d495;text-align:center;font:600 13px/1.4 system-ui,sans-serif}
+#sl-jewelry-diy .sl-diy-diagram-button{display:block;width:100%;padding:0;border-radius:10px;overflow:hidden;background:#17131b;cursor:zoom-in;position:relative}
+#sl-jewelry-diy .sl-diy-diagram-button::after{content:'⊕';display:grid;place-items:center;position:absolute;inset-inline-end:7px;bottom:7px;width:30px;height:30px;border-radius:50%;background:#19131be6;border:1px solid #d9b56b;color:#f9dea4;font:700 23px/1 system-ui}
+#sl-jewelry-diy .sl-diy-diagram-button .sl-diy-photo{border:0;border-radius:8px}
+#sl-jewelry-diy .sl-diy-step-zoom{box-sizing:border-box;width:min(calc(100vw - 20px),780px);max-width:none;max-height:calc(100dvh - 20px);overflow:auto;border:1px solid #d7ad67;border-radius:12px;background:#211b26;color:#f4d18b;padding:10px}
+#sl-jewelry-diy .sl-diy-step-zoom::backdrop{background:#09080ddc}
+#sl-jewelry-diy .sl-diy-step-zoom>header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px}
+#sl-jewelry-diy .sl-diy-step-zoom>header h3{margin:0}
+#sl-jewelry-diy .sl-diy-step-zoom .sl-diy-photo{max-width:100%;max-height:none}
+@media(min-width:900px){#sl-jewelry-diy .sl-diy-step.sl-diy-has-diagram{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.55fr)}#sl-jewelry-diy .sl-diy-step.sl-diy-has-diagram .sl-diy-diagram{grid-column:2;grid-row:1;width:100%}#sl-jewelry-diy .sl-diy-step.sl-diy-has-diagram .sl-diy-text{grid-column:3;grid-row:1}}
+
 #sl-jewelry-diy .sl-diy-photo{border:1px solid #bda06b55;border-radius:10px;position:relative;overflow:hidden;aspect-ratio:4/3;background:#15121a}
 #sl-jewelry-diy .sl-diy-photo img{position:absolute;width:200%;height:200%;max-width:none;max-height:none;object-fit:fill;display:block;pointer-events:none}
 #sl-jewelry-diy .sl-diy-tip{border:1px solid #d7ad67;border-radius:11px;background:#4a301e80;padding:8px 12px}
@@ -50,20 +64,37 @@ function mount({client,state,uid,language='en'}){
   const css=el('style');css.textContent=style;document.head.append(css);
   let allowed=false,dead=false,seq=0,kNow=null,loaded=false,busy=false,lastState=null,variantOpen=false,variantLoaded=false,variantBusy=false,variantGroup=null;
   const opened=new Set(),artCache=new Map(),pending=new Map();
+  let zoomDialog=null;
   const lang=()=>{let k=String(document.documentElement.lang||language||'en').toLowerCase().split('-')[0];if(k==='nb')k='no';return Object.hasOwn(labels,k)?k:'en'};
   function localize(){const t=labels[lang()];heading.textContent='🧵 '+t[0];retry.textContent=t[6]}
-  function hide(){seq++;allowed=loaded=busy=variantOpen=variantLoaded=variantBusy=false;variantGroup=null;kNow=null;lastState=null;root.hidden=true;list.replaceChildren();status.textContent='';retry.hidden=true;outer.open=false;opened.clear();artCache.clear();pending.clear()}
+  function closeZoom(){const old=zoomDialog;if(!old)return;zoomDialog=null;if(old.open&&typeof old.close==='function')old.close();old.remove()}
+  function hide(){allowed=false;closeZoom();seq++;allowed=loaded=busy=variantOpen=variantLoaded=variantBusy=false;variantGroup=null;kNow=null;lastState=null;root.hidden=true;list.replaceChildren();status.textContent='';retry.hidden=true;outer.open=false;opened.clear();artCache.clear();pending.clear()}
   async function ownSession(){const {data,error}=await client.auth.getSession();if(error||data?.session?.user?.id!==uid||data.session.user.is_anonymous)throw Error('Access unavailable')}
-  async function getArt(id){
+  async function getArt(id,diagram=false){
     if(!allowed||dead)throw Error('Access unavailable');
-    if(artCache.has(id))return artCache.get(id);
-    if(pending.has(id))return pending.get(id);
+    const cacheKey=(diagram?'diagram:':'photo:')+id;
+    if(artCache.has(cacheKey))return artCache.get(cacheKey);
+    if(pending.has(cacheKey))return pending.get(cacheKey);
     const ticket=seq,p=(async()=>{await ownSession();
-      const {data,error}=await client.from(variantIds.includes(id)?'sl_jewelry_diy_paracord_variants':'sl_jewelry_diy_lessons').select('art_webp_base64').eq('id',id).single();
+      const {data,error}=await client.from(diagram?'sl_jewelry_diy_step_diagrams':variantIds.includes(id)?'sl_jewelry_diy_paracord_variants':'sl_jewelry_diy_lessons').select('art_webp_base64').eq('id',id).single();
       if(error||!allowed||dead||ticket!==seq||!artOK(data?.art_webp_base64))throw Error('Image unavailable');
-      const src='data:image/webp;base64,'+data.art_webp_base64;artCache.set(id,src);return src
-    })().finally(()=>{if(pending.get(id)===p)pending.delete(id)});
-    pending.set(id,p);return p;
+      const src='data:image/webp;base64,'+data.art_webp_base64;artCache.set(cacheKey,src);return src
+    })().finally(()=>{if(pending.get(cacheKey)===p)pending.delete(cacheKey)});
+    pending.set(cacheKey,p);return p;
+  }
+
+  function renderCrop(target,src,j,alt,ratio){
+    const img=el('img');img.alt=alt;img.src=src;img.decoding='async';img.style.insetInlineStart='auto';img.style.left=j%2?'-100%':'0';img.style.top=j>1?'-100%':'0';target.style.aspectRatio=ratio;target.replaceChildren(img);target.hidden=false;
+  }
+  function showDiagram(src,j,alt,ratio,trigger){
+    if(!allowed||dead)return;
+    closeZoom()
+    const dialog=el('dialog','sl-diy-step-zoom');zoomDialog=dialog;dialog.setAttribute('aria-label',alt);
+    const head=el('header'),title=el('h3','',alt),close=el('button','','×');close.type='button';close.setAttribute('aria-label',diagramCloseLabels[lang()]||diagramCloseLabels.en);head.append(title,close);
+    const cropping=el('div','sl-diy-photo');renderCrop(cropping,src,j,alt,ratio);dialog.append(head,cropping);root.append(dialog);
+    const cleanup=()=>{if(zoomDialog===dialog)zoomDialog=null;dialog.remove();if(allowed&&trigger.isConnected)trigger.focus()};
+    close.onclick=()=>dialog.close();dialog.addEventListener('close',cleanup,{once:true});
+    if(typeof dialog.showModal==='function')dialog.showModal();else{dialog.setAttribute('open','');close.onclick=cleanup}
   }
   function renderCards(rows,k,container){
     const t=labels[k];
@@ -71,18 +102,20 @@ function mount({client,state,uid,language='en'}){
       const id=row.id,lesson=row.lesson,detail=el('details'),summary=el('summary','',(variantIds.includes(id)?'🪢':icons[ids.indexOf(id)])+' '+lesson.title),inner=el('div','sl-diy-inner');
       detail.append(summary,inner);
       inner.append(el('h3','',t[1]),el('p','',lesson.materials));
-      const photos=[];
+      const photos=[],diagrams=[];
       for(let j=0;j<4;j++){
-        const step=el('div','sl-diy-step'),photo=el('div','sl-diy-photo'),body=el('div');
-        photo.hidden=true;photos.push(photo);const label=t[2]+' '+(j+1)+' · '+lesson.steps[j][0];
-        body.append(el('h3','',label),el('p','',lesson.steps[j][1]));step.append(photo,body);inner.append(step)
+        const step=el('div','sl-diy-step'),photo=el('div','sl-diy-photo'),body=el('div','sl-diy-text');
+        const figure=el('figure','sl-diy-diagram'),button=el('button','sl-diy-diagram-button'),crop=el('div','sl-diy-photo'),cap=el('figcaption','','↗ '+diagramLabels[k]);
+        button.type='button';button.append(crop);figure.append(button,cap);figure.hidden=true;diagrams.push({step,figure,button,crop});
+        photo.hidden=true;photos.push(photo);const label=t[2]+' '+(j+1)+' · '+lesson.steps[j][0];button.setAttribute('aria-label',diagramLabels[k]+' · '+lesson.steps[j][0]);
+        body.append(el('h3','',label),el('p','',lesson.steps[j][1]));step.append(photo,body,figure);inner.append(step)
       }
       const message=el('p'),artRetry=el('button','',t[6]);artRetry.type='button';artRetry.hidden=true;
       const tip=el('aside','sl-diy-tip');tip.append(el('h3','','⚠ '+t[3]),el('p','',lesson.tip));
       inner.append(message,artRetry,tip);
       if(references[id]){const [label,url]=references[id],p=el('p'),a=el('a','',label+' ↗');a.href=url;a.rel='noopener noreferrer';a.target='_blank';p.append(a);inner.append(p)}
       container.append(detail);
-      let artBusy=false,artReady=false;
+      let artBusy=false,artReady=false,diagramBusy=false,diagramReady=false;
       async function load(){
         if(artBusy||artReady||!allowed||dead||!detail.isConnected)return;
         artBusy=true;message.textContent=t[4];artRetry.hidden=true;
@@ -91,15 +124,32 @@ function mount({client,state,uid,language='en'}){
           const probe=new Image();probe.src=src;await probe.decode();
           if(!allowed||dead||!detail.isConnected)return;
           for(let j=0;j<4;j++){
-            const img=el('img');img.alt=lesson.steps[j][0];img.src=src;img.decoding='async';img.style.insetInlineStart='auto';img.style.left=j%2?'-100%':'0';img.style.top=j>1?'-100%':'0';photos[j].style.aspectRatio=String(probe.naturalWidth)+'/'+String(probe.naturalHeight);photos[j].replaceChildren(img);photos[j].hidden=false;
+            renderCrop(photos[j],src,j,lesson.steps[j][0],String(probe.naturalWidth)+'/'+String(probe.naturalHeight));
           }
           artReady=true;message.textContent='';message.hidden=true
         }catch(e){if(allowed&&!dead&&detail.isConnected){message.hidden=false;message.textContent=t[5];artRetry.hidden=false}}
         finally{artBusy=false}
       }
-      detail.addEventListener('toggle',()=>{if(!detail.isConnected)return;if(detail.open){opened.add(id);load()}else opened.delete(id)});
-      artRetry.onclick=load;
-      if(opened.has(id)){detail.open=true;load()}
+
+      async function loadDiagram(){
+        if(diagramBusy||diagramReady||!allowed||dead||!detail.isConnected)return;
+        diagramBusy=true;
+        try{
+          const src=await getArt(id,true);if(!allowed||dead||!detail.isConnected)return;
+          const probe=new Image();probe.src=src;await probe.decode();if(!allowed||dead||!detail.isConnected)return;
+          const ratio=String(probe.naturalWidth)+'/'+String(probe.naturalHeight);
+          for(let j=0;j<4;j++){
+            const d=diagrams[j],alt=diagramLabels[k]+' · '+lesson.steps[j][0];
+            renderCrop(d.crop,src,j,alt,ratio);d.button.onclick=()=>showDiagram(src,j,alt,ratio,d.button);
+            d.figure.hidden=false;d.step.classList.add('sl-diy-has-diagram')
+          }
+          diagramReady=true;
+        }catch(_){/* Supplemental schematic is optional; the original photo and text are unaffected. */}
+        finally{diagramBusy=false}
+      }
+      detail.addEventListener('toggle',()=>{if(!detail.isConnected)return;if(detail.open){opened.add(id);load();loadDiagram()}else opened.delete(id)});
+      artRetry.onclick=()=>{load();loadDiagram()};
+      if(opened.has(id)){detail.open=true;load();loadDiagram()}
     }
   }
 
@@ -128,7 +178,7 @@ function mount({client,state,uid,language='en'}){
     if(!(next?.admin||next?.access?.includes('jewelry'))){hide();return}
     lastState=next;allowed=true;localize();root.hidden=false;
     const k=lang();if(!force&&kNow===k&&(loaded||busy)){if(loaded)loadVariants(k);return;}
-    kNow=k;loaded=false;busy=true;variantLoaded=variantBusy=false;variantGroup=null;pending.clear();const token=++seq;list.replaceChildren();status.textContent=labels[k][4];retry.hidden=true;
+    closeZoom();kNow=k;loaded=false;busy=true;variantLoaded=variantBusy=false;variantGroup=null;pending.clear();const token=++seq;list.replaceChildren();status.textContent=labels[k][4];retry.hidden=true;
     try{await ownSession();if(dead||token!==seq||!allowed)return;
       const {data,error}=await client.from('sl_jewelry_diy_lessons').select('id,position,lesson:locales->'+k).order('position',{ascending:true});
       if(dead||token!==seq||!allowed)return;

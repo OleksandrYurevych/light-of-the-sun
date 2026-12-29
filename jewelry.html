@@ -39,7 +39,7 @@ try{const sheet=document.createElement('script');sheet.src='jewelry-wallpapers.j
 // Community settings are stored separately under course RLS; no URL is included in public HTML.
 try{const communityScript=document.createElement('script');communityScript.src='jewelry-community.js?v=20261229-4';communityScript.onload=()=>window.SLJewelryCommunity?.mount({client,state,uid,language:code});document.head.append(communityScript)}catch(_){}
 // DIY lesson text and illustrations are loaded only after protected course access.
-try{const diyScript=document.createElement('script');diyScript.src='jewelry-diy.js?v=20261229-2';diyScript.onload=()=>window.SLJewelryDIY?.mount({client,state,uid,language:code});document.head.append(diyScript)}catch(_){}
+try{const diyScript=document.createElement('script');diyScript.src='jewelry-diy.js?v=20261229-3';diyScript.onload=()=>window.SLJewelryDIY?.mount({client,state,uid,language:code});document.head.append(diyScript)}catch(_){}
 // Supplemental workshop is fetched only after the private-course authorization succeeds.
 try{const workshopScript=document.createElement('script');workshopScript.src='jewelry-workshop.js?v=20261229-2';workshopScript.onload=()=>window.SLJewelryWorkshop?.mount({client,state,uid,language:code});document.head.append(workshopScript)}catch(_){}
 
