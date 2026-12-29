@@ -44,6 +44,8 @@ vi:['Tất cả chuyên mục','Tìm chuyên mục','Tạm dừng hoạt ảnh',
 th:['ทุกหมวด','ค้นหาหมวด','หยุดภาพเคลื่อนไหว','เล่นภาพเคลื่อนไหว','เสียง','กลับไปยังบทเรียน'],
 ms:['Semua bahagian','Cari bahagian','Jeda animasi','Mainkan animasi','Bunyi','Kembali ke pelajaran']
 };
+const SECTION_ROUTES={"#gem-properties":"#sl-gem-properties","#gem-discoveries":"#sl-gem-discoveries","#gem-laboratory":"#sl-gem-laboratory","#brand-stories":"#sl-jewelry-brands","#jewelry-style":"#sl-jewelry-style","#pricing-estimate":"#sl-jewelry-pricing","#clients-marketing":"#sl-jewelry-clients-marketing","#jewelry-wax-engraving":"#sl-jewelry-wax-engraving","#jewelry-filing":"#sl-jewelry-filing","#jewelry-care":"#sl-jewelry-care","#jewelry-diy":"#sl-jewelry-diy","#jewelry-practice":"#sl-jewelry-workshop","#jewelry-demand":"#sl-jewelry-demand-section","#workshop":"#sl-jewelry-buying","#software":"#sl-jewelry-rhino"};
+const SECTION_ROOTS="#sl-gem-properties,#sl-gem-discoveries,#sl-gem-laboratory,#sl-jewelry-brands,#sl-jewelry-style,#sl-jewelry-pricing,#sl-jewelry-clients-marketing,#sl-jewelry-wax-engraving,#sl-jewelry-filing,#sl-jewelry-care,#sl-jewelry-diy,#sl-jewelry-workshop,#sl-jewelry-demand-section,#sl-jewelry-buying,#sl-jewelry-rhino";
 const LEAF='#sl-jewelry-diy .sl-diy-list > details:not(.sl-diy-variants),#sl-jewelry-diy .sl-diy-variant-list > details,#sl-jewelry-workshop .sl-jw-list > details,#sl-jewelry-brands .sl-jb-card,#sl-jewelry-pricing .sl-jp-card,#sl-jewelry-clients-marketing .sl-jcm-card';
 const css=`
 html.sl-ec-ready[data-course-user] main{width:min(100%,1540px)!important;padding:clamp(8px,2vw,28px)!important;max-width:none!important}
@@ -269,6 +271,13 @@ html.sl-ec-ready[data-course-user] .sl-ec-home-sun,html.sl-ec-ready[data-course-
  html.sl-ec-ready[data-course-user] :where(button:disabled,input:disabled,select:disabled,[aria-disabled="true"]){cursor:not-allowed!important}
 }
 
+/* Only the chosen rubric is rendered below the medallion navigation. */
+html.sl-ec-ready[data-course-user] :is(#sl-gem-properties,#sl-gem-discoveries,#sl-gem-laboratory,#sl-jewelry-brands,#sl-jewelry-style,#sl-jewelry-pricing,#sl-jewelry-clients-marketing,#sl-jewelry-wax-engraving,#sl-jewelry-filing,#sl-jewelry-care,#sl-jewelry-diy,#sl-jewelry-workshop,#sl-jewelry-demand-section,#sl-jewelry-buying,#sl-jewelry-rhino):not(.sl-ec-chosen-rubric){display:none!important}
+html.sl-ec-ready[data-course-user]:not(.sl-ec-detail) #category-view{display:none!important}
+html.sl-ec-ready[data-course-user] .sl-ec-chosen-rubric[open]>summary{font-family:Georgia,serif;font-size:clamp(21px,3vw,32px)!important;line-height:1.3}
+html.sl-ec-ready[data-course-user] .sl-ec-chosen-rubric[open]>summary:after{opacity:.6}
+html.sl-ec-ready[data-course-user] .sl-ec-chosen-rubric{scroll-margin-top:18px}
+
 `;
 const $=(tag,cl='',txt='')=>{const e=document.createElement(tag);if(cl)e.className=cl;if(txt)e.textContent=txt;return e};
 let instance;
@@ -279,7 +288,7 @@ function mount({client,state,uid,language='en'}){
  let alive=true,allowed=true,frame=0,slide=0,timer=null,reader=null,ctx=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,sound=true;
  try{sound=localStorage.getItem('sl-jewelry-editorial-sound')!=='off'}catch{}
  const root=document.documentElement;
- const stage=$('section','sl-ec-hero'),copy=$('div','sl-ec-hero-copy'),brand=$('span','','LIGHT OF THE SUN'),heroTitle=$('h2'),jump=$('a'),dots=$('div','sl-ec-dots'),pause=$('button');pause.type='button';jump.href='#catalog';copy.append(brand,heroTitle,jump);
+ const stage=$('section','sl-ec-hero'),copy=$('div','sl-ec-hero-copy'),brand=$('span','','LIGHT OF THE SUN'),heroTitle=$('h2'),jump=$('a'),dots=$('div','sl-ec-dots'),pause=$('button');pause.type='button';jump.href='#catalog';copy.append(brand,heroTitle);
  const frames=ASSETS.map((src,i)=>{const im=$('img');im.alt='';im.src=BASE+src;im.decoding='async';im.loading=i===0?'eager':'lazy';im.setAttribute('aria-hidden','true');if(i===0)im.classList.add('is-current');stage.append(im);return im});stage.append(copy,dots);
  const selectors=ASSETS.map((_,i)=>{const b=$('button','',String(i+1));b.type='button';b.setAttribute('aria-label',String(i+1));b.addEventListener('click',()=>{show(i);schedule()});dots.append(b);return b});dots.append(pause);
  const controls=$('div','sl-ec-controls'),nav=$('nav','sl-ec-nav'),soundButton=$('button','sl-ec-sound');soundButton.type='button';controls.append(soundButton);
@@ -300,7 +309,7 @@ function mount({client,state,uid,language='en'}){
  pause.addEventListener('click',()=>{paused=!paused;setPause()});
  jump.addEventListener('click',e=>{e.preventDefault();searchBox.scrollIntoView({block:'start',behavior:'smooth'});search.focus({preventScroll:true})});
  const wallpaper=new URL('../jewelry-wallpapers/',BASE).href;
- function coverURL(h){if(/gem-|gemstone|care|setting/.test(h))return BASE+ASSETS[1];if(/style|brand|necklace|ring/.test(h))return BASE+ASSETS[0];if(/workshop|filing|wax|diy|software|rhino|pricing|metal|refining|clients/.test(h))return BASE+ASSETS[2];return wallpaper+'diamonds.webp'}
+ function coverURL(h){if(/gem-|gemstone|care|setting/.test(h))return BASE+ASSETS[1];if(/style|brand|necklace|ring/.test(h))return BASE+ASSETS[0];if(/workshop|practice|filing|wax|diy|software|rhino|pricing|metal|refining|clients|demand/.test(h))return BASE+ASSETS[2];return wallpaper+'diamonds.webp'}
  function decorate(card){if(card.querySelector(':scope > .sl-ec-cover'))return;const im=$('img'),cover=$('span','sl-ec-cover');im.src=coverURL(card.getAttribute('href')||'');im.alt='';im.loading='lazy';im.decoding='async';im.draggable=false;cover.append(im);card.prepend(cover);}
  let navSignature='';
  function rebuild(){
@@ -316,20 +325,32 @@ function mount({client,state,uid,language='en'}){
       pic.addEventListener('error',()=>{if(pic.src!==fallback){pic.src=fallback;pic.classList.add('sl-ec-editorial-photo')}},{once:true});disc.append(pic);
       a.addEventListener('click',ev=>{ev.preventDefault();card.click()})
     }else{disc.classList.add('sl-ec-home');disc.append($('span','sl-ec-home-sun','☀'));a.addEventListener('click',()=>{search.value='';filter()})}
-    if((!card&&overview())||(card&&location.hash===href))a.setAttribute('aria-current','page');
+    if(card&&location.hash===href)a.setAttribute('aria-current','page');
     nav.append(a)
    };
-   makeMed('#catalog',l[0],null);for(const card of cards)makeMed(card.getAttribute('href'),card.querySelector('strong').textContent.trim(),card);
+   for(const card of cards)makeMed(card.getAttribute('href'),card.querySelector('strong').textContent.trim(),card);
    nav.scrollLeft=prev;
    requestAnimationFrame(()=>{const active=nav.querySelector('[aria-current=page]');if(active&&nav.scrollWidth>nav.clientWidth){const d=active.offsetLeft-nav.scrollLeft;if(d<0||d+active.offsetWidth>nav.clientWidth)nav.scrollLeft=Math.max(0,active.offsetLeft-(nav.clientWidth-active.offsetWidth)/2)}if(active&&nav.scrollHeight>nav.clientHeight){const top=active.offsetTop-nav.offsetTop;if(top<nav.scrollTop||top+active.offsetHeight>nav.scrollTop+nav.clientHeight)nav.scrollTop=Math.max(0,top-8)}});
   }
-  root.classList.toggle('sl-ec-detail',!overview());stage.hidden=!overview();searchBox.hidden=!overview();filter();
+  root.classList.toggle('sl-ec-detail',!overview());stage.hidden=!overview();searchBox.hidden=!overview();filter();syncContent();
  }
  function filter(){const query=search.value.trim().toLocaleLowerCase(),cards=tileCards();let n=0;for(const c of cards){const match=!query||c.querySelector('strong').textContent.toLocaleLowerCase().includes(query);c.classList.toggle('sl-ec-filtered',!match&&overview());const a=[...nav.querySelectorAll('a.sl-ec-med-link')].find(x=>x.getAttribute('href')===c.getAttribute('href'));a?.classList.toggle('sl-ec-filtered',!match&&overview());if(match)n++}count.value=n+' / '+cards.length;count.textContent=count.value}
  search.addEventListener('input',filter);
  function clearReader(close=false){if(!reader)return;const {detail,parent,back}=reader;reader=null;detail.classList.remove('sl-ec-reading');parent.classList.remove('sl-ec-reader-group');back.remove();if(close&&detail.isConnected)detail.open=false}
  function openReader(detail){if(!visible()||!detail.open||!detail.isConnected)return;const p=detail.parentElement;if(!p)return;if(reader?.detail===detail)return;clearReader(true);const back=$('button','sl-ec-reader-back','← '+lang()[5]);back.type='button';back.addEventListener('click',()=>{clearReader(true);detail.querySelector('summary')?.scrollIntoView({block:'center',behavior:'smooth'});detail.querySelector('summary')?.focus({preventScroll:true})});p.insertBefore(back,p.firstChild);p.classList.add('sl-ec-reader-group');detail.classList.add('sl-ec-reading');reader={detail,parent:p,back};back.scrollIntoView({block:'start',behavior:'smooth'})}
- const focusOnClick=e=>{const summary=e.target.closest?.('summary'),detail=summary?.parentElement;if(detail?.matches(LEAF)){requestAnimationFrame(()=>{if(detail.open)openReader(detail);else if(reader?.detail===detail)clearReader(false)})}if(e.isTrusted&&e.target.closest?.('#jewelry-catalog .jewelry-card,.sl-ec-nav a,summary,.sl-ec-reader-back,.sl-ec-hero a,#category-view button,#category-view a[href]'))chime()};
+ const focusOnClick=e=>{if(e.isTrusted&&e.target.closest?.('#jewelry-catalog .jewelry-card,.sl-ec-nav a,summary,.sl-ec-reader-back,.sl-ec-hero a,#category-view button,#category-view a[href]'))chime()};
+ let openedForRoute=new WeakSet(),contentEpoch='',contentFrame=0;
+ function syncContent(){
+  if(!visible())return;const route=location.hash||'#catalog',epoch=route+'|'+(root.lang||language);if(epoch!==contentEpoch){contentEpoch=epoch;openedForRoute=new WeakSet()}
+  const select=SECTION_ROUTES[route]||'',hosts=[...document.querySelectorAll(SECTION_ROOTS)];
+  for(const host of hosts){const chosen=!!select&&host.matches(select);host.classList.toggle('sl-ec-chosen-rubric',chosen);if(!chosen)continue;openSection(host)}
+  const category=document.querySelector('#category-view');if(!overview()&&!select&&category&&!category.hidden)openSection(category);
+  if(route==='#workshop'||route==='#software'){if(category&&!category.hidden)openSection(category)}
+  if(route==='#jewelry-practice'){const rhino=document.querySelector('#sl-jewelry-rhino');if(rhino&&!rhino.hidden&&rhino.closest('#sl-jewelry-workshop')){rhino.classList.add('sl-ec-chosen-rubric');openSection(rhino)}}
+ }
+ function openSection(host){if(host.hidden)return;const details=[...(host.matches('details')?[host]:[]),...host.querySelectorAll('details')];for(const d of details){if(d.hidden||d.closest('#jewelry-photo-credits,.sl-jp-refs,.sl-ec-reader-back')||openedForRoute.has(d))continue;openedForRoute.add(d);d.open=true}}
+ function queueContent(){if(contentFrame)return;contentFrame=requestAnimationFrame(()=>{contentFrame=0;syncContent()})}
+ const sectionObserver=new MutationObserver(queueContent);sectionObserver.observe(catalog.parentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
  function queue(){if(frame)return;frame=requestAnimationFrame(()=>{frame=0;if(reader&&!reader.detail.isConnected)clearReader(false);if(reader)reader.back.textContent='← '+lang()[5];rebuild()})}
  const observer=new MutationObserver(queue);observer.observe(catalog,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','src']});observer.observe(root,{attributes:true,attributeFilter:['lang','dir','data-course-user']});
  const hash=()=>{clearReader(false);search.value='';rebuild()};const vis=()=>schedule();
@@ -337,7 +358,7 @@ function mount({client,state,uid,language='en'}){
  const sparkle=e=>{if(!visible()||e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(pointer:fine)').matches||performance.now()-lastSpark<42)return;lastSpark=performance.now();requestAnimationFrame(()=>{if(!visible()||document.querySelector('#sl-solar-gold-dust')||document.hidden)return;for(let i=0;i<2;i++){const p=$('span','sl-ec-spark');p.setAttribute('aria-hidden','true');p.style.left=(e.clientX+(Math.random()-.5)*7)+'px';p.style.top=(e.clientY+(Math.random()-.5)*7)+'px';p.style.setProperty('--dx',((Math.random()-.5)*23)+'px');p.style.setProperty('--dy',(8+Math.random()*24)+'px');document.body.append(p);setTimeout(()=>p.remove(),700)}})};
  document.addEventListener('pointermove',sparkle,{passive:true});
  window.addEventListener('hashchange',hash);document.addEventListener('visibilitychange',vis);document.addEventListener('click',focusOnClick,true);
- function hide(){allowed=false;alive=false;clearTimeout(timer);if(frame)cancelAnimationFrame(frame);observer.disconnect();clearReader(false);window.removeEventListener('hashchange',hash);document.removeEventListener('visibilitychange',vis);document.removeEventListener('click',focusOnClick,true);document.removeEventListener('pointermove',sparkle);document.querySelectorAll('.sl-ec-spark').forEach(p=>p.remove());root.classList.remove('sl-ec-ready','sl-ec-detail');stage.remove();controls.remove();searchBox.remove();nav.remove();style.remove();catalog.querySelectorAll('.sl-ec-cover').forEach(e=>e.remove());catalog.querySelectorAll('.sl-ec-filtered').forEach(e=>e.classList.remove('sl-ec-filtered'));try{ctx?.close()}catch{}}
+ function hide(){allowed=false;alive=false;clearTimeout(timer);if(frame)cancelAnimationFrame(frame);observer.disconnect();sectionObserver.disconnect();if(contentFrame)cancelAnimationFrame(contentFrame);document.querySelectorAll('.sl-ec-chosen-rubric').forEach(n=>n.classList.remove('sl-ec-chosen-rubric'));clearReader(false);window.removeEventListener('hashchange',hash);document.removeEventListener('visibilitychange',vis);document.removeEventListener('click',focusOnClick,true);document.removeEventListener('pointermove',sparkle);document.querySelectorAll('.sl-ec-spark').forEach(p=>p.remove());root.classList.remove('sl-ec-ready','sl-ec-detail');stage.remove();controls.remove();searchBox.remove();nav.remove();style.remove();catalog.querySelectorAll('.sl-ec-cover').forEach(e=>e.remove());catalog.querySelectorAll('.sl-ec-filtered').forEach(e=>e.classList.remove('sl-ec-filtered'));try{ctx?.close()}catch{}}
  instance={hide,sync(st){if(!own()||!(st?.admin||st?.access?.includes('jewelry')))hide();else queue()}};
  show(0);rebuild();
 }
