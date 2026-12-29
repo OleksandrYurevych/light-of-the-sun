@@ -214,15 +214,15 @@ html.sl-ec-ready[data-course-user] .sl-ec-nav a.sl-ec-med-link[aria-current=page
 html.sl-ec-ready[data-course-user] .sl-ec-nav a.sl-ec-med-link[aria-current=page] .sl-ec-med-label{color:#ffe3a0;font-weight:700}
 html.sl-ec-ready[data-course-user] .sl-ec-nav .sl-ec-filtered{display:none!important}
 html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav{
- position:sticky;top:4px;z-index:30;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;
+ position:relative;top:auto;z-index:auto;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;
  padding:10px 6px 8px;background:linear-gradient(150deg,#221b24f5,#1a141bf2);border:1px solid #bc92564a!important;
- border-radius:14px;box-shadow:0 8px 22px #09050a50;backdrop-filter:blur(12px);max-height:43vh;overflow-y:auto!important
+ border-radius:14px;box-shadow:0 8px 22px #09050a50;backdrop-filter:blur(12px);max-height:none;overflow-y:visible!important
 }
 html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav a.sl-ec-med-link{gap:7px;padding:5px 2px 7px!important;font-size:11px!important}
 html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-medallion{width:min(100%,67px)!important}
 html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-home-sun{font-size:33px}
 html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-med-label{min-height:2.6em}
-html.sl-ec-ready[data-course-user].sl-ec-detail :is(#category-view,#sl-jewelry-diy,#sl-jewelry-filing,#sl-jewelry-wax-engraving,#sl-jewelry-care,#sl-jewelry-clients-marketing,#sl-jewelry-pricing,#sl-jewelry-brands){scroll-margin-top:180px}
+html.sl-ec-ready[data-course-user].sl-ec-detail :is(#category-view,#sl-jewelry-diy,#sl-jewelry-filing,#sl-jewelry-wax-engraving,#sl-jewelry-care,#sl-jewelry-clients-marketing,#sl-jewelry-pricing,#sl-jewelry-brands){scroll-margin-top:18px}
 @media(max-width:1100px){html.sl-ec-ready[data-course-user] .sl-ec-nav{grid-template-columns:repeat(5,minmax(0,1fr))}html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media(max-width:850px){html.sl-ec-ready[data-course-user] .sl-ec-nav{grid-template-columns:repeat(4,minmax(0,1fr))}html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:600px){
@@ -232,7 +232,7 @@ html.sl-ec-ready[data-course-user].sl-ec-detail :is(#category-view,#sl-jewelry-d
  html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav{display:grid!important;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:87px;gap:3px;overflow-x:auto!important;overflow-y:hidden!important;max-height:none;scroll-snap-type:x proximity;padding:10px 8px 5px}
  html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-nav a.sl-ec-med-link{scroll-snap-align:center;min-width:0;max-width:87px;font-size:11px!important}
  html.sl-ec-ready[data-course-user].sl-ec-detail .sl-ec-medallion{width:53px!important}
- html.sl-ec-ready[data-course-user].sl-ec-detail :is(#category-view,#sl-jewelry-diy,#sl-jewelry-filing,#sl-jewelry-wax-engraving,#sl-jewelry-care){scroll-margin-top:125px}
+ html.sl-ec-ready[data-course-user].sl-ec-detail :is(#category-view,#sl-jewelry-diy,#sl-jewelry-filing,#sl-jewelry-wax-engraving,#sl-jewelry-care){scroll-margin-top:12px}
 }
 @media(max-width:340px){html.sl-ec-ready[data-course-user]:not(.sl-ec-detail) .sl-ec-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.sl-ec-med-link[aria-current=page] .sl-ec-medallion:after{animation:none!important}.sl-ec-medallion{transition:none!important}}
