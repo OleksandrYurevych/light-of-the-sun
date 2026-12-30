@@ -379,5 +379,22 @@ window.addEventListener('storage',event=>{if(event.key===storageKey)apply(event.
 <script defer src="beauty-salon-live.js?v=1"></script>
 <script defer src="beauty-background-rotation.js?v=20261230-rubric30"></script>
 <script defer src="beauty-apk-download.js?v=20261230-desktop1"></script>
+
+<script id="sl-beauty-menu-viewport-20261230">
+(()=>{
+ const picker=document.getElementById('language'),menu=document.getElementById('language-list');
+ if(!picker||!menu)return;
+ function fit(){
+  menu.style.removeProperty('translate');
+  if(!picker.open||!picker.closest('.site-header'))return;
+  const {left,right}=menu.getBoundingClientRect(),width=document.documentElement.clientWidth,gutter=8;
+  const shift=left<gutter?gutter-left:right>width-gutter?width-gutter-right:0;
+  if(shift)menu.style.setProperty('translate',`${shift}px 0`);
+ }
+ picker.addEventListener('toggle',fit);window.addEventListener('resize',fit,{passive:true});
+ if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(fit),header=document.querySelector('.site-header');if(header)observer.observe(header);observer.observe(picker);}
+ fit();
+})();
+</script>
 </body>
 </html>
