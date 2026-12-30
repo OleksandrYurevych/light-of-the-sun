@@ -4,7 +4,7 @@ const table='sl_jewelry_realistic_refresh_art';
 const introIds={rings:['solitaire','band','halo','signet'],earrings:['stud','hoop','drop','ear-cuff'],bracelets:['chain-bracelet','bangle','tennis','open-cuff'],necklaces:['pendant','choker','layered','pearl-strand'],other:['brooch','cufflinks','charm','tie-clip'],gemstones:['diamond','corundum','emerald','amethyst']};
 const introFallback=new Set(['halo','stud','ear-cuff','chain-bracelet','bangle','choker','layered','cufflinks','charm','tie-clip']);
 const chainMap=new Map([['Cable','cable'],['Rolo (Belcher)','rolo'],['Curb','curb'],['Figaro 3+1','figaro'],['Box (Venetian)','box'],['Rope','rope'],['Franco','franco'],['Byzantine','byzantine'],['Snake','snake'],['Herringbone','herringbone'],['Ball (bead)','ball']]);
-const claspMap=new Map([['Box and tongue clasp','box'],['Clip-on earring clasp','clipon'],['Toggle (T-bar)','toggle'],['Lobster clasp','lobster'],['Butterfly friction back','butterfly'],['Threaded screw back','screwback'],['French hook ear wire','frenchhook'],['Spring ring','spring-ring']]);
+const claspMap=new Map([["Lobster clasp","lobster"],["Spring ring","spring-ring"],["Box and tongue clasp","box"],["Toggle (T-bar)","toggle"],["S-hook clasp","s-hook"],["Fishhook clasp","fishhook"],["Screw barrel clasp","barrel"],["Magnetic clasp","magnetic"],["Multi-strand slide clasp","slide"],["Fold-over clasp","foldover"],["Leverback (English lock)","leverback"],["Hoop latch-back","latchback"],["Hinged huggie clasp","huggie"],["Butterfly friction back","butterfly"],["Threaded screw back","screwback"],["Omega / French clip","omega"],["French hook ear wire","frenchhook"],["Kidney wire clasp","kidney"],["Clip-on earring clasp","clipon"],["Figure-eight safety catch","figure8"]]);
 const workshopNew=new Set([1,2,3,5,6,7]),refiningNew=new Set([0,2,3]);
 const uncertainExternal=new Set(['chain-herringbone','clasp-screwback','clasp-butterfly','clasp-spring-ring','clasp-frenchhook','clasp-clipon']);
 const artOK=x=>typeof x==='string'&&x.length>=100&&x.length<=800000&&x.length%4===0&&/^UklGR[A-Za-z0-9+/]+={0,2}$/.test(x);
@@ -31,7 +31,7 @@ function mount({client,state,uid}){
  const job=(async()=>{await ownSession();if(!active(gen))return null;const r=await client.from(table).select('art_webp_base64').eq('id',id).maybeSingle();if(!active(gen)||r.error||!artOK(r.data?.art_webp_base64))return null;const src='data:image/webp;base64,'+r.data.art_webp_base64;cache.set(id,src);return src})().catch(()=>null).finally(()=>{if(pending.get(id)===job)pending.delete(id)});pending.set(id,job);return job}
  function restoreHidden(node){const prev=hidden.get(node);if(!prev)return;node.hidden=prev.hidden;node.classList.remove(prev.cls);hidden.delete(node)}
  function restoreSchematic(card){for(const d of card.querySelectorAll('.sl-real-schematic-hidden'))restoreHidden(d);folded.delete(card)}
- function fold(card,title){if(!current()||folded.has(card)||!photos(card).some(im=>loaded(im)&&(!uncertainExternal.has(attempts.get(card))||ownData(source(im)))))return;
+ function fold(card,title){if(card.classList.contains('clasp-card')||card.classList.contains('setting-card')){restoreSchematic(card);return}if(!current()||folded.has(card)||!photos(card).some(im=>loaded(im)&&(!uncertainExternal.has(attempts.get(card))||ownData(source(im)))))return;
  // Decorative diagrams, including their summary label, are not shown beside a correct real photograph.
  // Only their display state changes: the original technical drawing/source remains intact.
  for(const d of card.querySelectorAll('details.intro-jewelry-diagram'))setHidden(d,'sl-real-schematic-hidden');
@@ -48,7 +48,7 @@ function mount({client,state,uid}){
  const seen=new Set();for(const im of embedded){const src=source(im);if(seen.has(src)){const f=im.closest('figure');if(f)setHidden(f,'sl-real-old-hidden')}seen.add(src);cleanupDuplicate(src,card)}
  }
  function fallbackDialog(src,title){if(!current())return;if(!dialog){dialog=document.createElement('dialog');dialog.className='sl-real-dialog';const close=document.createElement('button'),h=document.createElement('h3'),im=document.createElement('img');close.type='button';close.textContent='×';close.setAttribute('aria-label','×');close.onclick=()=>dialog.close();dialog.append(close,h,im);dialog.addEventListener('close',()=>im.removeAttribute('src'));document.body.append(dialog)}dialog.querySelector('h3').textContent=title;const im=dialog.querySelector('img');im.src=src;im.alt=title;if(!dialog.open)dialog.showModal()}
- function install(card,id,title,src,gen){if(!active(gen)||!card.isConnected||card.querySelector('.sl-real-refresh')||!ownData(src))return;
+ function install(card,id,title,src,gen){if(!active(gen)||!card.isConnected||card.querySelector('.sl-real-refresh')||!ownData(src)||(id.startsWith('clasp-')&&location.hash!=='#clasps'))return;
  const existing=photos(card).find(im=>source(im)===src);if(existing){observeExisting(card,title);return}
  const fig=document.createElement('figure'),btn=document.createElement('button'),im=document.createElement('img'),zoom=document.createElement('span'),ai=document.createElement('span');fig.className='intro-jewelry-photo sl-real-refresh';fig.dataset.artId=id;fig.hidden=true;btn.type='button';btn.className='jewelry-photo-trigger';btn.setAttribute('aria-label',title);im.alt=title;im.decoding='async';im.loading='eager';im.draggable=false;zoom.className='jewelry-photo-zoom';zoom.textContent='+';zoom.setAttribute('aria-hidden','true');ai.className='sl-real-ai';ai.textContent='AI';ai.setAttribute('aria-hidden','true');btn.append(im,zoom,ai);fig.append(btn);
  btn.onclick=()=>{if(!current())return;if(typeof window.openJewelryVisual==='function')window.openJewelryVisual(btn);else fallbackDialog(src,title)};
@@ -60,8 +60,8 @@ function mount({client,state,uid}){
  function handle(card,id,title,embedded){if(!card||!title)return;const prior=attempts.get(card);if(id&&!prior)attempts.set(card,id);observeExisting(card,title);if(!id||prior===id)return;const gen=epoch;
  if(embedded&&ownData(embedded)){install(card,id,title,embedded,gen);return}
  // Prefer correct existing protected photo over unnecessary replacement.
- if(photos(card).some(im=>loaded(im)&&ownData(source(im))))return;
- fetchArt(id).then(src=>{if(src)install(card,id,title,src,gen)})
+ if(!id.startsWith('clasp-')&&photos(card).some(im=>loaded(im)&&ownData(source(im))))return;
+ fetchArt(id).then(src=>{if(src)install(card,id,title,src,gen);else attempts.delete(card)})
  }
  function scan(){scheduled=false;if(!current())return;for(const n of hidden.keys())if(!n.isConnected)hidden.delete(n);for(const d of wrappers)if(!d.isConnected)wrappers.delete(d);const k=location.hash.slice(1);
  // Each current DOM card is regenerated by the core renderer on language/search change.
@@ -77,7 +77,7 @@ function mount({client,state,uid}){
  for(const f of host.querySelectorAll('.sl-real-refresh')){f.querySelector('img')?.removeAttribute('src');f.remove()}
  for(const [node,prev] of hidden){if(node.isConnected){node.hidden=prev.hidden;node.classList.remove(prev.cls)}}hidden.clear();
  for(const d of wrappers){if(d.isConnected){const n=[...d.children].find(x=>x.tagName!=='SUMMARY');if(n)d.before(n);d.remove()}}wrappers.clear();attempts=new WeakMap();watched=new WeakSet();folded=new WeakSet();cache.clear();pending.clear()}
- function sync(st){if(dead)return;if(!own()||!(st?.admin||st?.access?.includes('jewelry'))){hide();return}allowed=true;schedule()}
+ function sync(st){if(dead)return;if(!own()||!(st?.admin||st?.access?.includes('jewelry')||st?.roles?.includes('teacher'))){hide();return}allowed=true;schedule()}
  const observer=new MutationObserver(schedule);observer.observe(host,{childList:true,subtree:true});const langObserver=new MutationObserver(()=>{if(!own())hide();else schedule()});langObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-course-user']});window.addEventListener('hashchange',schedule);
  instance={sync,hide,destroy(){hide();dead=true;observer.disconnect();langObserver.disconnect();window.removeEventListener('hashchange',schedule);dialog?.remove();css.remove()}};sync(state)
 }
