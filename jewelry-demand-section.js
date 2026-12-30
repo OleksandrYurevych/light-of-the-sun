@@ -27,6 +27,17 @@ const css=`
 #sl-jewelry-demand-section .sl-dm-sources{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0 4px;font-size:13px}
 #sl-jewelry-demand-section .sl-dm-sources a{color:#ddbd8a;text-decoration:underline}
 @media(max-width:860px){#sl-jewelry-demand-section .sl-dm-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#sl-jewelry-demand-section .sl-dm-visuals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+#sl-jewelry-demand-section .sl-dm-visual{min-width:0;border:1px solid #c4a06a66;border-radius:10px;padding:12px;background:#2b2128}
+#sl-jewelry-demand-section .sl-dm-visual h3{font-size:15px;line-height:1.35;min-height:2.7em;margin:0 0 10px;color:#f5d79e}
+#sl-jewelry-demand-section .sl-dm-visual figure{position:relative;margin:0;min-height:90px;background:#231922;border-radius:7px;overflow:hidden}
+#sl-jewelry-demand-section .sl-dm-visual img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+#sl-jewelry-demand-section .sl-dm-visual figure:after{content:'AI';position:absolute;top:6px;inset-inline-end:6px;border-radius:6px;padding:2px 7px;background:#171017dc;color:#f5d79e;font-size:12px}
+#sl-jewelry-demand-section .sl-dm-visual p{font-size:.93rem;line-height:1.5;margin:10px 0 0}
+#sl-jewelry-demand-section .sl-dm-visuals[hidden]{display:none!important}
+@media(max-width:700px){#sl-jewelry-demand-section .sl-dm-visuals{grid-template-columns:1fr}#sl-jewelry-demand-section .sl-dm-visual h3{min-height:0}}
+
 @media(max-width:520px){#sl-jewelry-demand-section .sl-dm-metrics,#sl-jewelry-demand-section .sl-dm-fields,#sl-jewelry-demand-section .sl-dm-rates{grid-template-columns:1fr}#sl-jewelry-demand-section .sl-dm-bar-row{grid-template-columns:65px minmax(0,1fr) 70px;gap:7px}}
 `;
 const el=(tag,cl='',txt='')=>{const n=document.createElement(tag);if(cl)n.className=cl;if(txt)n.textContent=txt;return n};
@@ -42,18 +53,37 @@ function mount({client,state,uid,language='en',locales,employment}){
  const tile=el('a','jewelry-card sl-dm-tile'),icon=el('span','symbol','📊'),tileLabel=el('strong');tile.href='#jewelry-demand';icon.setAttribute('aria-hidden','true');tile.append(icon,tileLabel);cat.append(tile);
  const root=el('section');root.id='sl-jewelry-demand-section';root.hidden=true;cat.after(root);
  const style=el('style');style.textContent=css;document.head.append(style);
- let allowed=true,dead=false,lastLang='',saved=['','',''];
+ let allowed=true,dead=false,lastLang='',saved=['','',''],visualHost=null,visualSeq=0,visualKey='',visualObserver=null;
  const own=()=>document.documentElement.dataset.courseUser===uid,lang=()=>{let k=(document.documentElement.lang||language||'en').toLowerCase().split('-')[0];if(k==='nb')k='no';return Object.hasOwn(L,k)?k:'en'};
+ function clearVisuals(){
+ visualSeq++;visualKey='';visualObserver?.disconnect();visualObserver=null;
+ if(visualHost){for(const img of visualHost.querySelectorAll('img'))img.removeAttribute('src');visualHost.replaceChildren();visualHost.hidden=true}
+ }
+ const eligible=token=>!dead&&allowed&&own()&&location.hash==='#jewelry-demand'&&!root.hidden&&token===visualSeq;
+ async function ownSession(){const r=await client.auth.getSession();if(r.error||r.data?.session?.user?.id!==uid||r.data?.session?.user?.is_anonymous)throw Error('Access unavailable')}
+ const artOK=v=>typeof v==='string'&&v.length>=100&&v.length<=800000&&v.length%4===0&&/^UklGR[A-Za-z0-9+/]+={0,2}$/.test(v);
+ async function loadVisualCard(figure,id,alt,token){if(!eligible(token)||!figure.isConnected||figure.dataset.loading)return;figure.dataset.loading='1';try{await ownSession();if(!eligible(token)||!figure.isConnected)return;const r=await client.from('sl_jewelry_demand_visual').select('id,art_webp_base64').eq('id',id).maybeSingle();if(!eligible(token)||!figure.isConnected||r.error||r.data?.id!==id||!artOK(r.data?.art_webp_base64))return;const img=el('img');img.alt=alt+' · AI';img.loading='lazy';img.decoding='async';img.src='data:image/webp;base64,'+r.data.art_webp_base64;figure.append(img)}catch(_){} }
+ async function loadVisuals(){
+ if(dead||!allowed||!own()||root.hidden||location.hash!=='#jewelry-demand'||!visualHost)return;
+ const k=lang();if(visualKey===k)return;clearVisuals();visualKey=k;const token=visualSeq,host=visualHost;
+ try{await ownSession();if(!eligible(token))return;const r=await client.from('sl_jewelry_demand_visual').select('id,pack:locales->'+k).order('id',{ascending:true});
+ if(!eligible(token)||!host.isConnected||r.error||!Array.isArray(r.data)||r.data.length!==3||r.data.some((row,i)=>row.id!==i+1||!Array.isArray(row.pack)||row.pack.length!==2||row.pack.some(x=>typeof x!=='string'||!x.trim())))throw Error('Visual lesson unavailable');
+ const records=new Map();for(const row of r.data){const [title,body]=row.pack,card=el('article','sl-dm-visual'),figure=el('figure');card.append(el('h3','',title),figure);if(row.id===1)card.append(el('p','',body));host.append(card);records.set(figure,{id:row.id,title})}
+ host.hidden=false;
+ if(typeof IntersectionObserver==='function'){visualObserver=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting&&eligible(token)){const rec=records.get(e.target);if(rec){visualObserver?.unobserve(e.target);loadVisualCard(e.target,rec.id,rec.title,token)}}}},{rootMargin:'160px'});for(const f of records.keys())visualObserver.observe(f)}
+ else for(const [f,rec] of records)loadVisualCard(f,rec.id,rec.title,token)
+ }catch(_){if(eligible(token))visualKey=''}
+ }
  function render(){
  if(dead||!allowed||!own())return;
  const k=lang(),d=L[k];tileLabel.textContent=d[0];tile.hidden=false;
- if(lastLang===k)return;lastLang=k;root.replaceChildren();root.dir=k==='ar'?'rtl':'ltr';
+ if(lastLang===k)return;clearVisuals();lastLang=k;root.replaceChildren();root.dir=k==='ar'?'rtl':'ltr';
  const title=el('h2','',d[0]),lead=el('p','',d[1]),metrics=el('div','sl-dm-metrics');root.append(title,lead,metrics);
  const num=new Intl.NumberFormat(k,{maximumFractionDigits:1});
  for(const [v,n,period] of [['≈ US$130B',d[2],'2026/01–09 · +15%'],[num.format(313)+' t',d[3],'Q3 2026 · −17%'],[num.format(3700),d[4],'2025–2035 · USA'],['−3%',E[k]||E.en,'2025–2035 · USA']]){
   const card=el('article','sl-dm-metric');card.append(el('strong','sl-dm-num',v),el('span','',n),el('small','sl-dm-period',period));metrics.append(card)
  }
- const chart=el('section','sl-dm-panel'),ch=el('h3','',d[3]);chart.append(ch);for(const [year,value,percent] of [['2025 Q3',376.4,100],['2026 Q3',312.9,83.13]]){const row=el('div','sl-dm-bar-row'),track=el('span','sl-dm-track'),bar=el('span','sl-dm-bar');bar.style.width=percent+'%';bar.setAttribute('aria-hidden','true');track.append(bar);row.append(el('span','',year),track,el('strong','',num.format(value)+' t'));chart.append(row)}root.append(chart);
+ const chart=el('section','sl-dm-panel'),ch=el('h3','',d[3]);chart.append(ch);for(const [year,value,percent] of [['2025 Q3',376.4,100],['2026 Q3',312.9,83.13]]){const row=el('div','sl-dm-bar-row'),track=el('span','sl-dm-track'),bar=el('span','sl-dm-bar');bar.style.width=percent+'%';bar.setAttribute('aria-hidden','true');track.append(bar);row.append(el('span','',year),track,el('strong','',num.format(value)+' t'));chart.append(row)}root.append(chart);visualHost=el('div','sl-dm-visuals');visualHost.hidden=true;root.append(visualHost);
  const info=el('section','sl-dm-panel'),links=el('div','sl-dm-links');info.append(el('p','',d[5]),el('p','',d[6]),links,el('p','',d[7]));
  for(const [flag,geo,q] of trends){const u=new URL('https://trends.google.com/trends/explore');u.searchParams.set('date','today 5-y');if(geo)u.searchParams.set('geo',geo);u.searchParams.set('q',q);links.append(link(flag+' Google Trends',u.href,'sl-dm-link'))}root.append(info);
  const calculator=el('section','sl-dm-panel'),fields=el('div','sl-dm-fields'),error=el('div','sl-dm-error'),rates=el('div','sl-dm-rates');error.setAttribute('aria-live','polite');calculator.append(el('h3','',d[8]+' → '+d[9]+' → '+d[10]),el('p','',d[11]),fields,error,rates);
@@ -63,12 +93,12 @@ function mount({client,state,uid,language='en',locales,employment}){
  inputs.forEach(i=>i.addEventListener('input',calculate));calculate();root.append(calculator);
  const sources=el('footer','sl-dm-sources');srcs.forEach(([n,u])=>sources.append(link(n,u)));root.append(sources);
  }
- function place(){if(dead||!allowed||!own())return;root.hidden=location.hash!=='#jewelry-demand';if(!root.hidden){cat.hidden=true;const cv=document.querySelector('#category-view');if(cv)cv.hidden=true}}
+ function place(){if(dead||!allowed||!own())return;root.hidden=location.hash!=='#jewelry-demand';if(!root.hidden){cat.hidden=true;const cv=document.querySelector('#category-view');if(cv)cv.hidden=true;loadVisuals()}else if(visualKey)clearVisuals()}
  function route(){render();place();if(!root.hidden)root.scrollIntoView({block:'start',behavior:'smooth'})}
  window.addEventListener('hashchange',route);
  tile.addEventListener('click',ev=>{if(!allowed){ev.preventDefault();return}if(location.hash==='#jewelry-demand'){ev.preventDefault();route()}});
  const obs=new MutationObserver(()=>{if(!own()){hide();return}render();place()});obs.observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-course-user']});
- function hide(){if(dead)return;dead=true;allowed=false;window.removeEventListener('hashchange',route);obs.disconnect();tile.remove();root.remove();style.remove()}
+ function hide(){if(dead)return;clearVisuals();dead=true;allowed=false;window.removeEventListener('hashchange',route);obs.disconnect();tile.remove();root.remove();style.remove()}
  instance={hide,sync(st){if(!own()||!(st?.admin||st?.access?.includes('jewelry')))hide();else{render();place()}}};
  render();place()
 }
