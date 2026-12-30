@@ -34,7 +34,7 @@ const style=`
 `;
 function urlState(open,section='lessons'){try{const u=new URL(location.href);if(open){u.searchParams.set('course','nails');if(section==='lessons')u.searchParams.delete('section');else u.searchParams.set('section',section);if(section!=='designs')u.searchParams.delete('design')}else if(u.searchParams.get('course')==='nails'){u.searchParams.delete('course');u.searchParams.delete('section');u.searchParams.delete('design')}history.replaceState(history.state,'',u.toString())}catch(_){}}
 function requested(){try{return new URL(location.href).searchParams.get('course')==='nails'}catch(_){return false}}
-function requestedSection(){try{const s=new URL(location.href).searchParams.get('section');return ['designs','printer','equipment','samples','procedures','errors'].includes(s)?s:'lessons'}catch(_){return 'lessons'}}
+function requestedSection(){try{const s=new URL(location.href).searchParams.get('section');return ['designs','printer','equipment','samples','procedures','errors','practice','terms'].includes(s)?s:'lessons'}catch(_){return 'lessons'}}
 function mount({card,grid,reading,lang,title,backLabel,note}){
  if(!card||!grid||!reading)return;
  const l=Object.hasOwn(lessons,lang)?lang:'en',w=labels[l],rows=lessons[l];
@@ -54,6 +54,7 @@ function mount({card,grid,reading,lang,title,backLabel,note}){
    else if(which==='equipment'){active=window.SLBeautyNailEquipment.mount({host,lang:l})}
    else if(which==='samples'){active=window.SLBeautyNailSamplePortfolio.mount({host,lang:l})}
    else if(which==='procedures'){renderProProcedures()}
+   else if(['practice','terms'].includes(which)&&window.SLBeautyProfessional?.has('nails')){active=window.SLBeautyProfessional.mount({host,lang:l,course:'nails',section:which})}
    else if(which==='errors'&&window.SLBeautyErrors?.has('nails')){active=window.SLBeautyErrors.mount({host,lang:l,course:'nails'})}
    else renderLessons();
  }
@@ -62,7 +63,7 @@ function mount({card,grid,reading,lang,title,backLabel,note}){
    const initial=requestedSection();grid.hidden=true;open.setAttribute('aria-expanded','true');
    panel=create('section','sl-nail-atlas');panel.id='sl-nail-atlas';panel.setAttribute('aria-label',title);
    const back=create('button','sl-nail-back','← '+backLabel);back.type='button';back.onclick=hide;panel.append(back,create('h3','',title),create('p','sl-nail-count',w[1]));reading.append(panel);learning=window.SLBeautyNailLearning?.mount({host:panel,lang:l,total:rows.length+6});
-   const tabs=create('nav','sl-nail-tabs');tabs.setAttribute('aria-label',title);buttons=new Map();const entries=[['lessons',w[1]]];const pro=window.SLBeautyNailProProcedures?.data?.[l]||window.SLBeautyNailProProcedures?.data?.en;if(pro?.cards?.length)entries.push(['procedures',pro.title+' · '+pro.cards.length]);if(window.SLBeautyNailDesignCatalog?.mount)entries.push(['designs',window.SLBeautyNailDesignCatalog.title(l)]);if(window.SLBeautyNailPrinter?.mount)entries.push(['printer',window.SLBeautyNailPrinter.title(l)]);if(window.SLBeautyNailEquipment?.mount)entries.push(['equipment',window.SLBeautyNailEquipment.title(l)]);if(window.SLBeautyNailSamplePortfolio?.mount)entries.push(['samples',window.SLBeautyNailSamplePortfolio.title(l)]);if(window.SLBeautyErrors?.has('nails'))entries.push(['errors',window.SLBeautyErrors.title(l)+' · '+window.SLBeautyErrors.count]);
+   const tabs=create('nav','sl-nail-tabs');tabs.setAttribute('aria-label',title);buttons=new Map();const entries=[['lessons',w[1]]];const pro=window.SLBeautyNailProProcedures?.data?.[l]||window.SLBeautyNailProProcedures?.data?.en;if(pro?.cards?.length)entries.push(['procedures',pro.title+' · '+pro.cards.length]);if(window.SLBeautyNailDesignCatalog?.mount)entries.push(['designs',window.SLBeautyNailDesignCatalog.title(l)]);if(window.SLBeautyNailPrinter?.mount)entries.push(['printer',window.SLBeautyNailPrinter.title(l)]);if(window.SLBeautyNailEquipment?.mount)entries.push(['equipment',window.SLBeautyNailEquipment.title(l)]);if(window.SLBeautyNailSamplePortfolio?.mount)entries.push(['samples',window.SLBeautyNailSamplePortfolio.title(l)]);if(window.SLBeautyErrors?.has('nails'))entries.push(['errors',window.SLBeautyErrors.title(l)+' · '+window.SLBeautyErrors.count]);if(window.SLBeautyProfessional?.has('nails'))for(const key of ['practice','terms'])entries.push([key,window.SLBeautyProfessional.title(l,key)+' · '+window.SLBeautyProfessional.count('nails',key)]);
    for(const [key,label] of entries){const b=create('button','',label);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>selectSection(key);tabs.append(b);buttons.set(key,b)}panel.append(tabs);
    host=create('div','sl-nail-tab-content');panel.append(host);const last=create('button','sl-nail-back','← '+backLabel);last.type='button';last.onclick=hide;last.style.marginTop='14px';panel.append(last);selectSection(initial);
    if(move){try{panel.scrollIntoView({block:'start',behavior:'smooth'});back.focus({preventScroll:true})}catch(_){}}
