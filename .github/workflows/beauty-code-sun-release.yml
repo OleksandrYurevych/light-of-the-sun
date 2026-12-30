@@ -1,0 +1,41 @@
+name: Publish Beauty Code Sun APK
+on:
+  push:
+    paths:
+      - 'beauty-apk-download/v1.0.0/manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: beauty-code-sun-release-1-0-0
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: beauty-apk-download/v1.0.0
+      - name: Reassemble and verify the signed APK
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          root=pathlib.Path('beauty-apk-download/v1.0.0')
+          m=json.loads((root/'manifest.json').read_text())
+          assert m['sha256']=='7b7cec1e788a6b06429cc9a702a5e272d74515dce7273dda386b05f4adabf280'
+          assert m['size']==71449485
+          target=pathlib.Path('Beauty_Code_Sun_1.0.0.apk')
+          with target.open('wb') as out:
+              for p in m['parts']:
+                  assert p['name'].startswith('part-') and p['name'].endswith('.bin') and '/' not in p['name']
+                  b=(root/p['name']).read_bytes()
+                  assert len(b)==p['size'] and hashlib.sha256(b).hexdigest()==p['sha256']
+                  out.write(b)
+          assert target.stat().st_size==m['size'] and hashlib.sha256(target.read_bytes()).hexdigest()==m['sha256']
+          PY
+      - name: Publish verified APK asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create beauty-code-sun-v1.0.0 Beauty_Code_Sun_1.0.0.apk --target "$GITHUB_SHA" --title 'Beauty Code Sun 1.0.0' --notes 'Signed Android APK. Offline library: 12 courses, 306 lessons, 40 languages. Account and certificates require internet. SHA-256: 7b7cec1e788a6b06429cc9a702a5e272d74515dce7273dda386b05f4adabf280' --latest=false
