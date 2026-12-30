@@ -37,7 +37,7 @@ const style=`
 #sl-jewelry-pricing .sl-jp-card{min-width:0;box-sizing:border-box;margin:0;border:1px solid #c7a26888;border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#362b37b0,#18151fdf)}
 #sl-jewelry-pricing .sl-jp-card[open]{grid-column:1/-1}
 #sl-jewelry-pricing .sl-jp-card>summary{display:grid;grid-template-columns:1fr 26px;align-items:center;gap:6px;list-style:none;cursor:pointer;padding:10px;color:#f3d18a;font:700 15px/1.4 system-ui,sans-serif}
-#sl-jewelry-pricing .sl-jp-card .sl-jp-cover{grid-column:1/-1;margin:0;border:1px solid #b8975755;border-radius:9px;background:#1a1621;overflow:hidden}
+#sl-jewelry-pricing .sl-jp-card>summary>span{grid-column:1;grid-row:1}#sl-jewelry-pricing .sl-jp-card>summary::after{grid-column:2;grid-row:1}#sl-jewelry-pricing .sl-jp-card .sl-jp-cover{grid-column:1/-1;grid-row:2;margin:0;border:1px solid #b8975755;border-radius:9px;background:#1a1621;overflow:hidden}
 #sl-jewelry-pricing .sl-jp-cover img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
 #sl-jewelry-pricing .sl-jp-cover .sl-jp-placeholder{display:grid;place-items:center;aspect-ratio:3/2;color:#d8af5d;font-size:29px}
 #sl-jewelry-pricing .sl-jp-cover figcaption{color:#d6c19c;font:500 11px/1.4 system-ui,sans-serif;padding:4px 8px;text-align:center}
@@ -137,7 +137,7 @@ function mount({client,state,uid,language='en'}){
   if(typeof IntersectionObserver==='function')io=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){const c=cards.get(e.target.dataset.pricing);if(c)loadCard(c)}},{rootMargin:'160px'});
   const intro=el('p','',ui.intro),calcHost=el('div'),grid=el('div','sl-jp-cards');content.append(intro,calcHost,grid);renderCalculator(calcHost,ui);
   for(const id of cardIds){const c=locale.cards[id],detail=el('details','sl-jp-card');detail.dataset.pricing=id;
-    const header=el('summary'),figure=el('figure','sl-jp-cover'),placeholder=el('div','sl-jp-placeholder','💎'),caption=el('figcaption','',ui.illustration+' · AI');placeholder.setAttribute('aria-hidden','true');figure.append(placeholder,caption);header.append(figure,el('span','',c.title));const inside=el('div','sl-jp-card-body');inside.append(el('p','',c.body));detail.append(header,inside);grid.append(detail);const rec={id,detail,placeholder,loading:false,ready:false};cards.set(id,rec);detail.addEventListener('toggle',()=>{if(!detail.isConnected)return;if(detail.open){cardOpen.add(id);loadCard(rec)}else cardOpen.delete(id)});detail.open=cardOpen.has(id)}
+    const header=el('summary'),figure=el('figure','sl-jp-cover'),placeholder=el('div','sl-jp-placeholder','💎'),caption=el('figcaption','',ui.illustration+' · AI');placeholder.setAttribute('aria-hidden','true');figure.append(placeholder,caption);header.append(el('span','',c.title),figure);const inside=el('div','sl-jp-card-body');inside.append(el('p','',c.body));detail.append(header,inside);grid.append(detail);const rec={id,detail,placeholder,loading:false,ready:false};cards.set(id,rec);detail.addEventListener('toggle',()=>{if(!detail.isConnected)return;if(detail.open){cardOpen.add(id);loadCard(rec)}else cardOpen.delete(id)});detail.open=cardOpen.has(id)}
   const links=el('ul','sl-jp-links');for(const [label,url] of sources){const li=el('li'),a=el('a','',label+' ↗');a.href=url;a.rel='noopener noreferrer';a.target='_blank';li.append(a);links.append(li)}const refs=el('details','sl-jp-refs');refs.append(el('summary','',ui.sources),links);content.append(refs);refreshArt()
  }
  async function sync(next,force=false){
