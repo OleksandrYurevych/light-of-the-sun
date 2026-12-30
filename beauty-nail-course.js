@@ -34,32 +34,34 @@ const style=`
 `;
 function urlState(open,section='lessons'){try{const u=new URL(location.href);if(open){u.searchParams.set('course','nails');if(section==='lessons')u.searchParams.delete('section');else u.searchParams.set('section',section);if(section!=='designs')u.searchParams.delete('design')}else if(u.searchParams.get('course')==='nails'){u.searchParams.delete('course');u.searchParams.delete('section');u.searchParams.delete('design')}history.replaceState(history.state,'',u.toString())}catch(_){}}
 function requested(){try{return new URL(location.href).searchParams.get('course')==='nails'}catch(_){return false}}
-function requestedSection(){try{const s=new URL(location.href).searchParams.get('section');return s==='designs'||s==='printer'?s:'lessons'}catch(_){return 'lessons'}}
+function requestedSection(){try{const s=new URL(location.href).searchParams.get('section');return ['designs','printer','equipment','samples'].includes(s)?s:'lessons'}catch(_){return 'lessons'}}
 function mount({card,grid,reading,lang,title,backLabel,note}){
  if(!card||!grid||!reading)return;
  const l=Object.hasOwn(lessons,lang)?lang:'en',w=labels[l],rows=lessons[l];
  if(!document.getElementById('sl-nail-atlas-style')){const s=create('style');s.id='sl-nail-atlas-style';s.textContent=style;document.head.append(s)}
  if(note)note.textContent=w[1];
  const open=create('button','sl-nail-open',w[0]+' ↗');open.type='button';open.setAttribute('aria-expanded','false');open.setAttribute('aria-controls','sl-nail-atlas');card.append(open);
- let panel,active=null,host=null,buttons=new Map();
- function cleanup(){if(active?.destroy)try{active.destroy()}catch(_){};if(host)window.SLBeautyNailPrinter?.clear?.(host);active=null;host?.replaceChildren()}
- function hide(){if(!panel)return;cleanup();panel.remove();panel=null;grid.hidden=false;open.setAttribute('aria-expanded','false');urlState(false);open.focus({preventScroll:true});try{open.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}}
- function renderLessons(){   const list=create('div','sl-nail-grid');rows.forEach(([name,body],i)=>{const a=create('article');a.append(create('h4','',String(i+1).padStart(2,'0')+' · '+name));const f=create('figure'),im=create('img');im.alt=name;im.loading='lazy';im.decoding='async';im.width=358;im.height=358;im.src='data:image/webp;base64,'+art[i];f.append(im,create('figcaption','',w[3]));a.append(f,create('p','',body));const ref=create('div','sl-nail-refs');ref.append(create('span','',w[2]+':'));for(const j of refsByLesson[i]){const x=create('a','',refs[j][0]+' ↗');x.href=refs[j][1];x.target='_blank';x.rel='noopener noreferrer';ref.append(x)}a.append(ref);list.append(a)}); host.append(list)}
+ let panel,active=null,host=null,buttons=new Map(),learning=null;
+ function cleanup(){learning?.register([]);if(active?.destroy)try{active.destroy()}catch(_){};if(host)window.SLBeautyNailPrinter?.clear?.(host);active=null;host?.replaceChildren()}
+ function hide(){if(!panel)return;cleanup();learning?.destroy();learning=null;panel.remove();panel=null;grid.hidden=false;open.setAttribute('aria-expanded','false');urlState(false);open.focus({preventScroll:true});try{open.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}}
+ function renderLessons(){   const list=create('div','sl-nail-grid');rows.forEach(([name,body],i)=>{const a=create('article');a.append(create('h4','',String(i+1).padStart(2,'0')+' · '+name));const f=create('figure'),im=create('img');im.alt=name;im.loading='lazy';im.decoding='async';im.width=358;im.height=358;im.src='data:image/webp;base64,'+art[i];f.append(im,create('figcaption','',w[3]));a.append(f,create('p','',body));list.append(a)}); host.append(list);learning?.register(list.children,0)}
  function selectSection(which){
    if(!buttons.has(which))which='lessons';
    cleanup();urlState(true,which);for(const [key,btn] of buttons)btn.setAttribute('aria-pressed',String(which===key));
    if(which==='designs'){active=window.SLBeautyNailDesignCatalog.mount({host,lang:l})}
-   else if(which==='printer'){active=window.SLBeautyNailPrinter.mount({host,lang:l})}
+   else if(which==='printer'){active=window.SLBeautyNailPrinter.mount({host,lang:l});learning?.register(host.querySelectorAll('.sl-nail-printer .sl-np-grid > article'),12)}
+   else if(which==='equipment'){active=window.SLBeautyNailEquipment.mount({host,lang:l})}
+   else if(which==='samples'){active=window.SLBeautyNailSamplePortfolio.mount({host,lang:l})}
    else renderLessons();
  }
  function show(move=true){
    if(panel||!card.isConnected)return;
    const initial=requestedSection();grid.hidden=true;open.setAttribute('aria-expanded','true');
    panel=create('section','sl-nail-atlas');panel.id='sl-nail-atlas';panel.setAttribute('aria-label',title);
-   const back=create('button','sl-nail-back','← '+backLabel);back.type='button';back.onclick=hide;panel.append(back,create('h3','',title),create('p','sl-nail-count',w[1]));
-   const tabs=create('nav','sl-nail-tabs');tabs.setAttribute('aria-label',title);buttons=new Map();const entries=[['lessons',w[1]]];if(window.SLBeautyNailDesignCatalog?.mount)entries.push(['designs',window.SLBeautyNailDesignCatalog.title(l)]);if(window.SLBeautyNailPrinter?.mount)entries.push(['printer',window.SLBeautyNailPrinter.title(l)]);
+   const back=create('button','sl-nail-back','← '+backLabel);back.type='button';back.onclick=hide;panel.append(back,create('h3','',title),create('p','sl-nail-count',w[1]));reading.append(panel);learning=window.SLBeautyNailLearning?.mount({host:panel,lang:l});
+   const tabs=create('nav','sl-nail-tabs');tabs.setAttribute('aria-label',title);buttons=new Map();const entries=[['lessons',w[1]]];if(window.SLBeautyNailDesignCatalog?.mount)entries.push(['designs',window.SLBeautyNailDesignCatalog.title(l)]);if(window.SLBeautyNailPrinter?.mount)entries.push(['printer',window.SLBeautyNailPrinter.title(l)]);if(window.SLBeautyNailEquipment?.mount)entries.push(['equipment',window.SLBeautyNailEquipment.title(l)]);if(window.SLBeautyNailSamplePortfolio?.mount)entries.push(['samples',window.SLBeautyNailSamplePortfolio.title(l)]);
    for(const [key,label] of entries){const b=create('button','',label);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>selectSection(key);tabs.append(b);buttons.set(key,b)}panel.append(tabs);
-   host=create('div','sl-nail-tab-content');panel.append(host);const last=create('button','sl-nail-back','← '+backLabel);last.type='button';last.onclick=hide;last.style.marginTop='14px';panel.append(last);reading.append(panel);selectSection(initial);
+   host=create('div','sl-nail-tab-content');panel.append(host);const last=create('button','sl-nail-back','← '+backLabel);last.type='button';last.onclick=hide;last.style.marginTop='14px';panel.append(last);selectSection(initial);
    if(move){try{panel.scrollIntoView({block:'start',behavior:'smooth'});back.focus({preventScroll:true})}catch(_){}}
  }
  open.addEventListener('click',()=>show());if(requested())show(false);
