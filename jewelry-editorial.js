@@ -387,6 +387,13 @@ html.sl-ec-ready[data-course-user] #jewelry-learning-progress>button.sl-learning
 @media(max-width:640px){html.sl-ec-ready[data-course-user] #jewelry-learning-progress{grid-template-columns:minmax(0,1fr) max-content!important;grid-template-areas:"heading continue" "bar continue" "status continue";gap:5px 9px!important;padding:7px 9px!important}html.sl-ec-ready[data-course-user] #jewelry-learning-progress>div:first-child{flex-wrap:wrap!important;font-size:11px!important}html.sl-ec-ready[data-course-user] #jewelry-learning-progress>button.sl-learning-button{max-width:140px!important;font-size:11px!important;min-height:32px!important;padding:5px 9px!important}}
 @media(max-width:410px){html.sl-ec-ready[data-course-user] .sl-ec-back-nav{gap:6px!important}html.sl-ec-ready[data-course-user] .sl-ec-back-nav .sl-jc-toolbar{gap:6px!important}html.sl-ec-ready[data-course-user] .sl-ec-back-nav :is(#course-home-back,#jewelry-language>summary,#sl-jewelry-community .sl-jc-link){font-size:12px!important;padding-inline:8px!important}html.sl-ec-ready[data-course-user] .sl-ec-back-nav #jewelry-language>summary{min-width:95px!important}}
 
+/* Keep chain identity above the realistic image; description remains below. */
+html.sl-ec-ready[data-course-user] #chain-panel .chain-card{display:flex!important;flex-direction:column!important}
+html.sl-ec-ready[data-course-user] #chain-panel .chain-card>.chain-info{display:contents!important}
+html.sl-ec-ready[data-course-user] #chain-panel .chain-card>.chain-info>h3{order:-3!important;padding:12px 12px 3px!important}
+html.sl-ec-ready[data-course-user] #chain-panel .chain-card>.chain-info>.chain-international{order:-2!important;padding:0 12px 4px!important}
+html.sl-ec-ready[data-course-user] #chain-panel .chain-card>.chain-info>p{order:2!important;padding:0 12px 12px!important;margin-top:8px!important}
+
 /* Mobile: all five header controls stay in a single row, with accessible full labels. */
 @media(max-width:760px){
  html.sl-ec-ready[data-course-user] .jewelry-panel>.sl-ec-back-nav{flex-wrap:nowrap!important;gap:5px!important;justify-content:flex-start!important;min-height:40px!important;min-width:0!important;width:100%!important}
