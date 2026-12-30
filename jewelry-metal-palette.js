@@ -96,3 +96,53 @@ function mount({client,state,uid,language='en'}={}){
 }
 window.SLJewelryMetalPalette={mount,sync(st){instance?.sync(st)},hide(){instance?.hide()}};
 })();
+
+/* Protected practical metal atlas: fineness calculation and material examples. */
+(()=>{'use strict';
+const previous=window.SLJewelryMetalPalette;
+const table='sl_jewelry_metal_atlas';
+const languages=new Set(['en','uk','ru','pl','de','fr','es','it','pt','nl','ro','cs','sk','hu','bg','sr','hr','sl','el','tr','sv','no','da','fi','et','lv','lt','ka','hy','az','kk','zh','ja','ko','ar','hi','id','vi','th','ms']);
+const routes=new Set(['precious-metals','other-metals']);
+const make=(tag,cls='',txt='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e};
+const artOK=s=>typeof s==='string'&&s.length>=100&&s.length<=800000&&s.length%4===0&&/^UklGR[A-Za-z0-9+/]+={0,2}$/.test(s);
+let instance;
+function mount({client,state,uid,language='en'}={}){
+ instance?.destroy();instance=null;
+ const panel=document.getElementById('metal-panel');if(!panel||!client||!uid||document.documentElement.dataset.courseUser!==uid)return;
+ const css=make('style');css.textContent='.sl-metal-atlas{margin:18px 0;text-align:start;padding:14px;border:1px solid #b48a48;border-radius:14px;background:#211b29;color:#f2e4c8;min-width:0}.sl-metal-atlas h3,.sl-metal-atlas h4{color:#f8d486;margin:0 0 8px;overflow-wrap:anywhere}.sl-ma-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.sl-ma-card{display:flex;flex-direction:column;gap:8px;background:#2c2431;border:1px solid #a98448;border-radius:12px;padding:12px;min-width:0}.sl-ma-card h4{font-size:clamp(15px,2vw,20px)}.sl-ma-card p{margin:0;color:#e3d5bb}.sl-ma-art{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;display:block;background:#19151f}.sl-ma-art:not([src]){visibility:hidden}.sl-ma-card figure{position:relative;margin:0;min-width:0}.sl-ma-ai{position:absolute;left:5px;top:5px;background:#1b1321dd;color:#ffe2a8;padding:3px 5px;border-radius:5px;font-size:11px}.sl-ma-mass{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.sl-ma-mass input{width:min(100%,170px);background:#15111d;color:#ffe8b7;border:1px solid #bd9658;border-radius:8px;padding:9px;font:inherit}.sl-ma-fines{display:flex;flex-wrap:wrap;gap:6px}.sl-ma-fines button{border:1px solid #bd9658;border-radius:8px;background:#19151f;color:#f9d58b;padding:6px 8px;cursor:pointer;font:inherit}.sl-ma-fines button[aria-pressed=true]{color:#271b16;background:#f1cc7d;font-weight:700}.sl-ma-card output{font-weight:700;color:#ffe2a8;direction:ltr}.sl-ma-card button:focus-visible,.sl-ma-mass input:focus-visible{outline:2px solid #ffe4a3;outline-offset:2px}.sl-ma-ref{margin-top:12px;overflow-wrap:anywhere;font-size:13px}.sl-ma-ref a{display:block}@media(max-width:500px){.sl-ma-grid{grid-template-columns:minmax(0,1fr)}}';document.head.append(css);
+ let dead=false,allowed=false,epoch=0,scheduled=false,root=null,observer=null,renderKey='',mass='10',records=new Map(),pending=new Map();const selected=new Map();
+ const own=()=>document.documentElement.dataset.courseUser===uid;
+ const active=g=>!dead&&allowed&&own()&&epoch===g;
+ const route=()=>location.hash.slice(1);
+ const lang=()=>{const l=(document.documentElement.lang||language).toLowerCase().split('-')[0];return languages.has(l)?l:'en'};
+ function clear(){epoch++;observer?.disconnect();observer=null;if(root){for(const i of root.querySelectorAll('img'))i.removeAttribute('src');root.remove()}root=null;renderKey='';records.clear();pending.clear()}
+ function hide(){allowed=false;mass='10';selected.clear();clear()}
+ async function ownSession(){const {data,error}=await client.auth.getSession();if(error||data?.session?.user?.id!==uid||data.session.user.is_anonymous||!own())throw Error('access')}
+ async function loadArt(id,node,g){if(!active(g)||!node.isConnected)return;try{let src=records.get(id);if(!src){if(!pending.has(id)){const job=(async()=>{await ownSession();if(!active(g))return null;const r=await client.from(table).select('art_webp_base64').eq('id',id).maybeSingle();return !r.error&&artOK(r.data?.art_webp_base64)?'data:image/webp;base64,'+r.data.art_webp_base64:null})();pending.set(id,job)}src=await pending.get(id);if(active(g)){pending.delete(id);if(src)records.set(id,src)}}if(active(g)&&node.isConnected&&src)node.src=src}catch(_){if(active(g))pending.delete(id)}}
+ function compute(m,f){const v=Number(m);return m.trim()!==''&&Number.isFinite(v)&&v>=0&&v<=1000000?v*f/1000:null}
+ async function render(){
+  scheduled=false;if(!allowed||!own()||dead)return;
+  const k=route();if(!routes.has(k)||panel.hidden){if(root||renderKey)clear();return}
+  const l=lang(),key=k+'|'+l;if(renderKey===key)return;clear();renderKey=key;const g=epoch;
+  try{await ownSession();if(!active(g)||route()!==k)return;const r=await client.from(table).select('id,position,symbol,fineness,lesson:locales->'+l+',meta:ui->'+l+',source_urls').eq('route',k).order('position');if(!active(g)||route()!==k||lang()!==l)return;if(r.error||!Array.isArray(r.data)||r.data.length!==(k==='precious-metals'?4:8))throw Error('content');
+  const rows=r.data,t=rows.find(x=>x.meta?.heading)?.meta;if(!t||rows.some(x=>!x.lesson?.title))throw Error('locale');
+  root=make('section','sl-metal-atlas');root.dir=l==='ar'?'rtl':'ltr';root.append(make('h3','',t.heading),make('p','',t.notice));
+  const grid=make('div','sl-ma-grid'),outputs=[];let input;
+  const update=()=>{const nf=new Intl.NumberFormat(l,{maximumFractionDigits:4});for(const {out,row,buttons} of outputs){const f=selected.get(row.id)||row.fineness[0],v=compute(mass,f);out.textContent=v===null?'—':nf.format(v)+' g';buttons.forEach(({b,n})=>b.setAttribute('aria-pressed',String(n===f)))}};
+  if(k==='precious-metals'){const label=make('label','sl-ma-mass',t.mass);input=make('input');input.type='number';input.inputMode='decimal';input.min='0';input.max='1000000';input.step='any';input.value=mass;input.addEventListener('input',()=>{mass=input.value;update()});label.append(input);root.append(label)}
+  observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){observer?.unobserve(e.target);void loadArt(e.target.dataset.art,e.target,g)}},{rootMargin:'180px'}):null;
+  const lazy=[];for(const row of rows){const card=make('article','sl-ma-card');card.append(make('h4','',row.lesson.title+(row.symbol?' · '+row.symbol:'')));
+  const fig=make('figure'),img=make('img','sl-ma-art'),badge=make('span','sl-ma-ai','AI');img.alt=row.lesson.title;img.loading='lazy';img.decoding='async';img.dataset.art=row.id;badge.setAttribute('aria-hidden','true');fig.append(img,badge);card.append(fig);lazy.push(img);
+  if(row.lesson.note)card.append(make('p','',row.lesson.note));
+  if(row.fineness?.length){card.append(make('p','',t.fineness));const bs=make('div','sl-ma-fines'),buttons=[];for(const n of row.fineness){const b=make('button','',String(n));b.type='button';b.onclick=()=>{selected.set(row.id,n);update()};buttons.push({b,n});bs.append(b)}const out=make('output','');card.append(bs,make('p','',t.result),out);outputs.push({out,row,buttons})}grid.append(card)}
+  root.append(grid);const refs=make('details','sl-ma-ref');refs.append(make('summary','',t.sources));for(const url of new Set(rows.flatMap(r=>r.source_urls||[]))){if(typeof url!=='string'||!url.startsWith('https://'))continue;const a=make('a','',new URL(url).hostname);a.href=url;a.target='_blank';a.rel='noopener noreferrer';refs.append(a)}root.append(refs);panel.append(root);update();
+  for(const im of lazy){if(observer)observer.observe(im);else void loadArt(im.dataset.art,im,g)}
+  }catch(_){if(active(g))clear()}
+ }
+ function schedule(){if(!allowed||dead||scheduled)return;scheduled=true;Promise.resolve().then(render)}
+ function sync(st){if(dead)return;if(!own()||!(st?.admin||st?.access?.includes('jewelry')||st?.roles?.includes('teacher'))){hide();return}allowed=true;schedule()}
+ const mo=new MutationObserver(()=>{if(!own())hide();else schedule()});mo.observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-course-user']});mo.observe(panel,{attributes:true,attributeFilter:['hidden']});window.addEventListener('hashchange',schedule);
+ instance={sync,hide,destroy(){hide();dead=true;mo.disconnect();window.removeEventListener('hashchange',schedule);css.remove()}};sync(state)
+}
+window.SLJewelryMetalPalette={mount(opts){previous?.mount(opts);mount(opts)},sync(st){previous?.sync(st);instance?.sync(st)},hide(){previous?.hide();instance?.hide()}};
+})();
