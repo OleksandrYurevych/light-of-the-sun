@@ -34,7 +34,7 @@ function mount({host,lang}={}){
  if(!document.getElementById('sl-nail-printer-style')){const s=create('style');s.id='sl-nail-printer-style';s.textContent=style;document.head.append(s)}
  const panel=create('section','sl-nail-printer');panel.lang=k;panel.dir=['ar','he','fa','ur'].includes(k)?'rtl':'ltr';panel.setAttribute('aria-label',p.title);
  panel.append(create('h3','',p.title));const grid=create('div','sl-np-grid');
- p.cards.forEach(([name,body],i)=>{const a=create('article');a.append(create('h4','',String(i+1).padStart(2,'0')+' · '+name));const f=create('figure'),im=create('img');im.alt=name;im.loading='lazy';im.decoding='async';im.width=440;im.height=440;im.src='data:image/webp;base64,'+art[i];f.append(im,create('figcaption','',p.caption));a.append(f,create('p','',body));const links=create('div','sl-np-refs');const used=new Set();for(const j of refByCard[i]){const [label,url]=refs[j];if(used.has(url))continue;used.add(url);const x=create('a','',label+' ↗');x.href=url;x.target='_blank';x.rel='noopener noreferrer';x.setAttribute('aria-label',label+' · '+name);links.append(x)}a.append(links);grid.append(a)});
+ p.cards.forEach(([name,body],i)=>{const a=create('article');a.append(create('h4','',String(i+1).padStart(2,'0')+' · '+name));const f=create('figure'),im=create('img');im.alt=name;im.loading='lazy';im.decoding='async';im.width=440;im.height=440;im.src='data:image/webp;base64,'+art[i];f.append(im,create('figcaption','',p.caption));a.append(f,create('p','',body));grid.append(a)});
  panel.append(grid);host.append(panel);return panel
 }
 window.SLBeautyNailPrinter={title,mount,clear,locales:Object.freeze(Object.keys(lessons))};
