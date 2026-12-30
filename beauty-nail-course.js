@@ -21,33 +21,45 @@ const style=`
 .sl-nail-atlas h3{font:700 clamp(21px,4vw,30px)/1.25 system-ui;margin:10px 0 5px;color:#ffe8f0;overflow-wrap:anywhere}
 .sl-nail-atlas .sl-nail-count{color:#eab6c8;font-size:14px;margin:0 0 16px}
 .sl-nail-atlas .sl-nail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.sl-nail-atlas article{min-width:0;border:1px solid #a76a83;border-radius:12px;background:#381e30;padding:13px}
-.sl-nail-atlas h4{font-size:clamp(16px,2vw,19px);line-height:1.3;color:#ffdfeb;margin:0 0 10px}
-.sl-nail-atlas figure{margin:0 0 10px}.sl-nail-atlas img{display:block;width:100%;max-width:440px;height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:10px;margin:auto}
-.sl-nail-atlas figcaption{font-size:11px;color:#e2a9c0;text-align:center;margin:4px 0 0}
-.sl-nail-atlas p{font:400 14px/1.65 system-ui;color:#fce6ee;margin:0;overflow-wrap:anywhere}
+.sl-nail-atlas .sl-nail-grid>article{min-width:0;border:1px solid #a76a83;border-radius:12px;background:#381e30;padding:13px}
+.sl-nail-atlas .sl-nail-grid>article>h4{font-size:clamp(16px,2vw,19px);line-height:1.3;color:#ffdfeb;margin:0 0 10px}
+.sl-nail-atlas .sl-nail-grid figure{margin:0 0 10px}.sl-nail-atlas .sl-nail-grid img{display:block;width:100%;max-width:440px;height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:10px;margin:auto}
+.sl-nail-atlas .sl-nail-grid figcaption{font-size:11px;color:#e2a9c0;text-align:center;margin:4px 0 0}
+.sl-nail-atlas .sl-nail-grid p{font:400 14px/1.65 system-ui;color:#fce6ee;margin:0;overflow-wrap:anywhere}
 .sl-nail-atlas .sl-nail-refs{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;font:500 11px/1.3 system-ui;color:#dfa2bd}
 .sl-nail-atlas .sl-nail-refs a{color:#ffd3e4;text-decoration:underline}
 .sl-nail-atlas .sl-nail-back,.sl-nail-open{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:8px 14px;border:1px solid #e2a8be;border-radius:999px;background:#70304f;color:#fff1f6;cursor:pointer;font:600 13px/1.25 system-ui;text-align:center;white-space:normal}
 .sl-nail-open{width:100%;margin-top:9px}.sl-nail-back:focus-visible,.sl-nail-open:focus-visible{outline:2px solid #fff1f6;outline-offset:2px}
-@media(max-width:640px){.sl-nail-atlas .sl-nail-grid{grid-template-columns:minmax(0,1fr)}.sl-nail-atlas{padding:12px}.sl-nail-atlas article{padding:11px}}
+.sl-nail-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 16px}.sl-nail-tabs button{flex:1 1 130px;min-height:40px;white-space:normal;border:1px solid #bc7b97;border-radius:11px;background:#4b2439;color:#ffe8f0;padding:7px 12px;cursor:pointer;font:600 13px/1.3 system-ui}.sl-nail-tabs button[aria-pressed=true]{background:linear-gradient(135deg,#f5b7ce,#c481a1);color:#341429;border-color:#ffe0ec}.sl-nail-tabs button:focus-visible{outline:2px solid #fff1f6;outline-offset:2px}@media(max-width:640px){.sl-nail-atlas .sl-nail-grid{grid-template-columns:minmax(0,1fr)}.sl-nail-atlas{padding:12px}.sl-nail-atlas .sl-nail-grid>article{padding:11px}}
 `;
-function urlState(open){try{const u=new URL(location.href);if(open)u.searchParams.set('course','nails');else if(u.searchParams.get('course')==='nails')u.searchParams.delete('course');history.replaceState(history.state,'',u.toString())}catch(_){}}
+function urlState(open,section='lessons'){try{const u=new URL(location.href);if(open){u.searchParams.set('course','nails');if(section==='lessons')u.searchParams.delete('section');else u.searchParams.set('section',section);if(section!=='designs')u.searchParams.delete('design')}else if(u.searchParams.get('course')==='nails'){u.searchParams.delete('course');u.searchParams.delete('section');u.searchParams.delete('design')}history.replaceState(history.state,'',u.toString())}catch(_){}}
 function requested(){try{return new URL(location.href).searchParams.get('course')==='nails'}catch(_){return false}}
+function requestedSection(){try{const s=new URL(location.href).searchParams.get('section');return s==='designs'||s==='printer'?s:'lessons'}catch(_){return 'lessons'}}
 function mount({card,grid,reading,lang,title,backLabel,note}){
  if(!card||!grid||!reading)return;
  const l=Object.hasOwn(lessons,lang)?lang:'en',w=labels[l],rows=lessons[l];
  if(!document.getElementById('sl-nail-atlas-style')){const s=create('style');s.id='sl-nail-atlas-style';s.textContent=style;document.head.append(s)}
  if(note)note.textContent=w[1];
  const open=create('button','sl-nail-open',w[0]+' ↗');open.type='button';open.setAttribute('aria-expanded','false');open.setAttribute('aria-controls','sl-nail-atlas');card.append(open);
- let panel;
- function hide(){if(!panel)return;panel.remove();panel=null;grid.hidden=false;open.setAttribute('aria-expanded','false');urlState(false);open.focus({preventScroll:true});try{open.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}}
+ let panel,active=null,host=null,buttons=new Map();
+ function cleanup(){if(active?.destroy)try{active.destroy()}catch(_){};if(host)window.SLBeautyNailPrinter?.clear?.(host);active=null;host?.replaceChildren()}
+ function hide(){if(!panel)return;cleanup();panel.remove();panel=null;grid.hidden=false;open.setAttribute('aria-expanded','false');urlState(false);open.focus({preventScroll:true});try{open.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}}
+ function renderLessons(){   const list=create('div','sl-nail-grid');rows.forEach(([name,body],i)=>{const a=create('article');a.append(create('h4','',String(i+1).padStart(2,'0')+' · '+name));const f=create('figure'),im=create('img');im.alt=name;im.loading='lazy';im.decoding='async';im.width=358;im.height=358;im.src='data:image/webp;base64,'+art[i];f.append(im,create('figcaption','',w[3]));a.append(f,create('p','',body));const ref=create('div','sl-nail-refs');ref.append(create('span','',w[2]+':'));for(const j of refsByLesson[i]){const x=create('a','',refs[j][0]+' ↗');x.href=refs[j][1];x.target='_blank';x.rel='noopener noreferrer';ref.append(x)}a.append(ref);list.append(a)}); host.append(list)}
+ function selectSection(which){
+   if(!buttons.has(which))which='lessons';
+   cleanup();urlState(true,which);for(const [key,btn] of buttons)btn.setAttribute('aria-pressed',String(which===key));
+   if(which==='designs'){active=window.SLBeautyNailDesignCatalog.mount({host,lang:l})}
+   else if(which==='printer'){active=window.SLBeautyNailPrinter.mount({host,lang:l})}
+   else renderLessons();
+ }
  function show(move=true){
    if(panel||!card.isConnected)return;
-   grid.hidden=true;open.setAttribute('aria-expanded','true');urlState(true);
+   const initial=requestedSection();grid.hidden=true;open.setAttribute('aria-expanded','true');
    panel=create('section','sl-nail-atlas');panel.id='sl-nail-atlas';panel.setAttribute('aria-label',title);
    const back=create('button','sl-nail-back','← '+backLabel);back.type='button';back.onclick=hide;panel.append(back,create('h3','',title),create('p','sl-nail-count',w[1]));
-   const list=create('div','sl-nail-grid');rows.forEach(([name,body],i)=>{const a=create('article');a.append(create('h4','',String(i+1).padStart(2,'0')+' · '+name));const f=create('figure'),im=create('img');im.alt=name;im.loading='lazy';im.decoding='async';im.width=358;im.height=358;im.src='data:image/webp;base64,'+art[i];f.append(im,create('figcaption','',w[3]));a.append(f,create('p','',body));const ref=create('div','sl-nail-refs');ref.append(create('span','',w[2]+':'));for(const j of refsByLesson[i]){const x=create('a','',refs[j][0]+' ↗');x.href=refs[j][1];x.target='_blank';x.rel='noopener noreferrer';ref.append(x)}a.append(ref);list.append(a)});panel.append(list);const last=create('button','sl-nail-back','← '+backLabel);last.type='button';last.onclick=hide;last.style.marginTop='14px';panel.append(last);reading.append(panel);
+   const tabs=create('nav','sl-nail-tabs');tabs.setAttribute('aria-label',title);buttons=new Map();const entries=[['lessons',w[1]]];if(window.SLBeautyNailDesignCatalog?.mount)entries.push(['designs',window.SLBeautyNailDesignCatalog.title(l)]);if(window.SLBeautyNailPrinter?.mount)entries.push(['printer',window.SLBeautyNailPrinter.title(l)]);
+   for(const [key,label] of entries){const b=create('button','',label);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>selectSection(key);tabs.append(b);buttons.set(key,b)}panel.append(tabs);
+   host=create('div','sl-nail-tab-content');panel.append(host);const last=create('button','sl-nail-back','← '+backLabel);last.type='button';last.onclick=hide;last.style.marginTop='14px';panel.append(last);reading.append(panel);selectSection(initial);
    if(move){try{panel.scrollIntoView({block:'start',behavior:'smooth'});back.focus({preventScroll:true})}catch(_){}}
  }
  open.addEventListener('click',()=>show());if(requested())show(false);
