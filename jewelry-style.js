@@ -19,7 +19,7 @@ const css=`
 .sl-jstyle-figure{margin:0}
 .sl-jstyle-figure figcaption{font-size:11px;color:#e5c88d;padding:7px 14px 0}
 .sl-jstyle-card-text{padding:14px}
-.sl-jstyle-card h3{margin:0 0 9px;font:700 18px/1.3 system-ui;color:#f6d38d}
+.sl-jstyle-card h3{margin:0;padding:13px 14px;font:700 18px/1.3 system-ui;color:#f6d38d}
 .sl-jstyle p{font:450 15px/1.65 system-ui;white-space:normal;overflow-wrap:anywhere;margin:0 0 10px;color:#eee2c7}
 .sl-jstyle-source{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sl-jstyle-source a{font-size:13px;color:#efd093;border:1px solid #c7a26877;padding:8px 11px;border-radius:9px;text-decoration:none}
@@ -63,8 +63,9 @@ function mount({client,state,uid,language='en'}){
   const images=[];
   for(const row of rows.slice(1)){
    const article=el('article','sl-jstyle-card'),figure=el('figure','sl-jstyle-figure'),img=el('img'),caption=el('figcaption','',ui.illustration+' · AI'),copy=el('div','sl-jstyle-card-text');
-   img.alt=row.pack.title+' — '+ui.illustration;img.loading='lazy';img.decoding='async';figure.hidden=true;figure.append(img,caption);copy.append(el('h3','',row.pack.title),el('p','',row.pack.body));article.append(figure,copy);grid.append(article);images.push({article,img,id:row.id});
+   img.alt=row.pack.title+' — '+ui.illustration;img.loading='lazy';img.decoding='async';figure.hidden=true;figure.append(img,caption);copy.append(el('p','',row.pack.body));article.append(el('h3','',row.pack.title),figure,copy);grid.append(article);images.push({article,img,id:row.id});
   }
+  content.append(source);
   if('IntersectionObserver' in window){const map=new Map(images.map(x=>[x.article,x]));imageObserver=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){const x=map.get(e.target);imageObserver?.unobserve(e.target);if(x)getImage(x.img,x.id,token)}},{rootMargin:'180px'});images.forEach(x=>imageObserver.observe(x.article))}else images.forEach(x=>getImage(x.img,x.id,token));
  }
  async function sync(st,force=false){if(dead)return;if(!own()||!(st?.admin||st?.access?.includes('jewelry'))){hide();return}allowed=true;lastState=st;place();const k=lang(),t=STATUS[k];if(!force&&k===kNow&&(loaded||busy))return;kNow=k;loaded=false;busy=true;const token=++seq;clearArt();content.replaceChildren();tile.hidden=true;msg.textContent=t[0];retry.textContent=t[2];retry.hidden=true;
