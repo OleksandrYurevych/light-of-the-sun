@@ -20,8 +20,9 @@ function mount({host,lang ,total}={}){
  const wrap=el('section','sl-nail-learning'),progressBox=el('div','sl-nail-progress'),line=el('div'),count=el('span','','0 / '+TOTAL),bar=el('progress'),status=el('small','',w[6]);bar.max=TOTAL;bar.value=0;bar.setAttribute('aria-label',w[0]);status.setAttribute('role','status');line.append(el('strong','',w[0]),count);progressBox.append(line,bar,status);
  const gear=el('details','sl-nail-gear'),summary=el('summary','','⚙'),settings=el('div','sl-nail-settings');summary.title=w[5];summary.setAttribute('aria-label',w[5]);gear.append(summary,settings);
  const insta=el('a','sl-nail-insta','Instagram ↗');insta.href='https://www.instagram.com/elis_cosmetology_/';insta.target='_blank';insta.rel='noopener noreferrer';insta.title='Elis BeautyCode · @elis_cosmetology_';
+ const facebook=el('a','sl-nail-insta','Facebook ↗');facebook.href='https://www.facebook.com/groups/beautycodesun';facebook.target='_blank';facebook.rel='noopener noreferrer';facebook.title='Beauty Code Sun · Facebook';const socialLinks=el('div','sl-beauty-social-links');socialLinks.style.cssText='display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap;max-width:100%';socialLinks.append(insta,facebook);
  const issue=el('button','sl-nail-learning-action',w[8]);issue.type='button';issue.hidden=true;
- const certHost=el('div','sl-nail-certificate-host');certHost.hidden=true;wrap.append(progressBox,gear,insta,issue,certHost);host.append(wrap);
+ const certHost=el('div','sl-nail-certificate-host');certHost.hidden=true;wrap.append(progressBox,gear,socialLinks,issue,certHost);host.append(wrap);
  let client=null,uid=null,dead=false,epoch=0,loading=true,state=null,accountError=false,busy=new Set(),marks=new Map(),draft={first:'',last:''},localeDraft=null,certMount=null,authSub=null,observer=null;
  function validState(x){return x&&[LEGACY_TOTAL,EXPANDED_TOTAL].includes(x.total)&&Array.isArray(x.completed)&&x.completed.every(i=>Number.isInteger(i)&&i>=1&&i<=x.total)}
  function clearCert(){if(certMount?.destroy)try{certMount.destroy()}catch(_){}certMount=null;certHost.replaceChildren();certHost.hidden=true}
