@@ -109,14 +109,14 @@ function mount({client,state,uid,language='en'}){
   for(const r of rows){
    const b=r.brand,d=el('details','sl-jb-card');d.dataset.brand=r.id;
    const header=el('summary'),namebar=el('div','sl-jb-name'),name=el('strong','',r.name),year=el('span','sl-jb-year',String(r.year));namebar.append(name,year);
-   const figure=el('figure','sl-jb-photo'),placeholder=el('div','sl-jb-img-placeholder','💎'),cap=el('figcaption','',ui.illustration);placeholder.setAttribute('aria-hidden','true');figure.append(placeholder,cap);
+   const figure=el('figure','sl-jb-photo'),placeholder=el('div','sl-jb-img-placeholder','💎'),cap=el('figcaption','',ui.illustration+' · AI');placeholder.setAttribute('aria-hidden','true');figure.append(placeholder,cap);
    header.append(namebar,figure,el('div','sl-jb-origin',b.country),el('div','sl-jb-read',ui.read));
    const detail=el('div','sl-jb-detail'),facts=el('dl');
    for(const [k,v] of [['founder',b.founder],['founded',String(r.year)],['origin',b.country],['signature',b.specialty]]){const group=el('div',k==='signature'?'sl-jb-signature':'');group.append(el('dt','',ui[k]),el('dd','',v));facts.append(group)}
    const story=el('div','sl-jb-story');for(const p of b.story)story.append(el('p','',p));
    const buttons=el('div','sl-jb-buttons');for(const [label,value] of [[ui.website,r.website],[ui.stores,r.store]]){const a=link(label,value);if(a)buttons.append(a)}
    const refs=el('ul','sl-jb-sources');for(const value of r.sources){const u=url(value);if(!u)continue;const li=el('li'),a=link(u.hostname.replace(/^www\./,''),value);if(a){li.append(a);refs.append(li)}}
-   detail.append(facts,story,buttons);d.append(header,detail);grid.append(d);
+   detail.append(facts,story,buttons);if(refs.childElementCount){const refhead=el('strong','',ui.sources);detail.append(refhead,refs)}d.append(header,detail);grid.append(d);
    const card={id:r.id,name:r.name,detail:d,placeholder,ready:false,loading:false,search:normalize([r.name,r.id,r.year,b.country,b.founder,b.specialty,...b.story].join(' '))};cards.set(r.id,card);
    d.addEventListener('toggle',()=>{if(!d.isConnected)return;if(d.open){opened.add(r.id);loadCard(card)}else opened.delete(r.id)});if(opened.has(r.id))d.open=true;
   }
