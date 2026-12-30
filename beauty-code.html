@@ -233,7 +233,7 @@ function appendBeautySearch(reading,ids,w,content){
  },180);});
 }
 function beautyTopicTitle(w,content,id){return id===18?content[4]:id===19?content[5]:id===20?(beautyCourseLabels[code]||beautyCourseLabels.en)[0]:id===21?(beautySurgeryLabels[code]||beautySurgeryLabels.en)[0]:w[id];}
-function beautyTopicIds(audienceValue,ageValue){if(ageValue==='child')return[8,9,10,17];if(ageValue==='teen')return[8,9,10,11,18,17];return[8,9,10,11,18,...(audienceValue==='women'?[12,13]:[13,12]),14,21,15,19,16,17,20];}
+function beautyTopicIds(audienceValue,ageValue){if(ageValue==='child')return[8,9,10,17];if(ageValue==='teen')return[8,9,10,11,18,17];return[20,8,9,10,11,18,...(audienceValue==='women'?[12,13]:[13,12]),14,21,15,19,16,17];}
 
 async function resolveBeautyFavorite(key,ids,w,content,selectedLang,selectedAge){
  const parts=String(key).split(':'),type=parts[0],a=Number(parts[1]),b=Number(parts[2]);
