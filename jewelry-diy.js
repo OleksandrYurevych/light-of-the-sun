@@ -24,7 +24,8 @@ const style=`
 #sl-jewelry-diy h3{margin:10px 0 5px;font:700 16px/1.35 system-ui,sans-serif;color:#f4d18b}
 #sl-jewelry-diy p{margin:6px 0 12px;color:#eee1c9;font:450 15px/1.6 system-ui,sans-serif;white-space:pre-line}
 #sl-jewelry-diy .sl-diy-step{display:grid;grid-template-columns:minmax(100px,34%) minmax(0,1fr);align-items:start;gap:14px;padding:12px 0;border-top:1px solid #bda06b33}
-#sl-jewelry-diy .sl-diy-step h3{margin-top:1px}
+#sl-jewelry-diy .sl-diy-step>h3{grid-column:1 / -1;margin:0 0 2px}
+#sl-jewelry-diy .sl-diy-step .sl-diy-text p{margin-top:0}
 #sl-jewelry-diy .sl-diy-diagram{grid-column:1 / -1;box-sizing:border-box;display:grid;gap:5px;margin:0;width:min(100%,430px);justify-self:center;min-width:0}
 #sl-jewelry-diy .sl-diy-diagram figcaption{color:#f5d495;text-align:center;font:600 13px/1.4 system-ui,sans-serif}
 #sl-jewelry-diy .sl-diy-diagram-button{display:block;width:100%;padding:0;border-radius:10px;overflow:hidden;background:#17131b;cursor:zoom-in;position:relative}
@@ -35,7 +36,7 @@ const style=`
 #sl-jewelry-diy .sl-diy-step-zoom>header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px}
 #sl-jewelry-diy .sl-diy-step-zoom>header h3{margin:0}
 #sl-jewelry-diy .sl-diy-step-zoom .sl-diy-photo{max-width:100%;max-height:none}
-@media(min-width:900px){#sl-jewelry-diy .sl-diy-step.sl-diy-has-diagram{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.55fr)}#sl-jewelry-diy .sl-diy-step.sl-diy-has-diagram .sl-diy-diagram{grid-column:2;grid-row:1;width:100%}#sl-jewelry-diy .sl-diy-step.sl-diy-has-diagram .sl-diy-text{grid-column:3;grid-row:1}}
+@media(min-width:900px){#sl-jewelry-diy .sl-diy-step.sl-diy-has-diagram{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.55fr)}#sl-jewelry-diy .sl-diy-step.sl-diy-has-diagram .sl-diy-diagram{grid-column:2;grid-row:2;width:100%}#sl-jewelry-diy .sl-diy-step.sl-diy-has-diagram .sl-diy-text{grid-column:3;grid-row:2}}
 
 #sl-jewelry-diy .sl-diy-photo{border:1px solid #bda06b55;border-radius:10px;position:relative;overflow:hidden;aspect-ratio:4/3;background:#15121a}
 #sl-jewelry-diy .sl-diy-photo img{position:absolute;width:200%;height:200%;max-width:none;max-height:none;object-fit:fill;display:block;pointer-events:none}
@@ -108,9 +109,9 @@ function mount({client,state,uid,language='en'}){
       for(let j=0;j<4;j++){
         const step=el('div','sl-diy-step'),photo=el('div','sl-diy-photo'),body=el('div','sl-diy-text');
         const figure=el('figure','sl-diy-diagram'),button=el('button','sl-diy-diagram-button'),crop=el('div','sl-diy-photo'),cap=el('figcaption','','↗ '+diagramLabels[k]);
-        button.type='button';button.append(crop);figure.append(button,cap);figure.hidden=true;diagrams.push({step,figure,button,crop});
+        button.type='button';button.append(crop);figure.append(cap,button);figure.hidden=true;diagrams.push({step,figure,button,crop});
         photo.hidden=true;photos.push(photo);const label=t[2]+' '+(j+1)+' · '+lesson.steps[j][0];button.setAttribute('aria-label',diagramLabels[k]+' · '+lesson.steps[j][0]);
-        body.append(el('h3','',label),el('p','',lesson.steps[j][1]));step.append(photo,body,figure);inner.append(step)
+        body.append(el('p','',lesson.steps[j][1]));step.append(el('h3','',label),photo,body,figure);inner.append(step)
       }
       const message=el('p'),artRetry=el('button','',t[6]);artRetry.type='button';artRetry.hidden=true;
       const tip=el('aside','sl-diy-tip');tip.append(el('h3','','⚠ '+t[3]),el('p','',lesson.tip));
@@ -128,7 +129,7 @@ function mount({client,state,uid,language='en'}){
           for(let j=0;j<4;j++){
             renderCrop(photos[j],src,j,lesson.steps[j][0],String(probe.naturalWidth)+'/'+String(probe.naturalHeight));
           }
-          artReady=true;for(const entry of diagrams){entry.figure.hidden=true;entry.step.classList.remove('sl-diy-has-diagram')}message.textContent='';message.hidden=true
+          artReady=true;message.textContent='';message.hidden=true
         }catch(e){if(allowed&&!dead&&detail.isConnected){message.hidden=false;message.textContent=t[5];artRetry.hidden=false}}
         finally{artBusy=false}
       }
@@ -149,9 +150,9 @@ function mount({client,state,uid,language='en'}){
         }catch(_){/* Supplemental schematic is optional; the original photo and text are unaffected. */}
         finally{diagramBusy=false}
       }
-      detail.addEventListener('toggle',()=>{if(!detail.isConnected)return;if(detail.open){opened.add(id);load()}else opened.delete(id)});
-      artRetry.onclick=()=>{load()};
-      if(opened.has(id)){detail.open=true;load()}
+      detail.addEventListener('toggle',()=>{if(!detail.isConnected)return;if(detail.open){opened.add(id);load();loadDiagram()}else opened.delete(id)});
+      artRetry.onclick=()=>{load();loadDiagram()};
+      if(opened.has(id)){detail.open=true;load();loadDiagram()}
     }
   }
 
