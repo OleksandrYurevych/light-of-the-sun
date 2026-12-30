@@ -26,7 +26,7 @@ const style=`
 .sl-nail-atlas .sl-nail-grid figure{margin:0 0 10px}.sl-nail-atlas .sl-nail-grid img{display:block;width:100%;max-width:440px;height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:10px;margin:auto}
 .sl-nail-atlas .sl-nail-grid figcaption{font-size:11px;color:#e2a9c0;text-align:center;margin:4px 0 0}
 .sl-nail-atlas .sl-nail-grid p{font:400 14px/1.65 system-ui;color:#fce6ee;margin:0;overflow-wrap:anywhere}
-.sl-nail-atlas .sl-nail-refs{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;font:500 11px/1.3 system-ui;color:#dfa2bd}
+.sl-nail-pro-grid ol{margin:0;padding-inline-start:1.45em;font:400 14px/1.6 system-ui;color:#fce6ee;overflow-wrap:anywhere}.sl-nail-pro-grid li+li{margin-top:6px}.sl-nail-atlas .sl-nail-pro-grid .sl-nail-pro-safety{margin-top:11px;border-inline-start:2px solid #d7b36b;padding-inline-start:9px;color:#ffe0b6}.sl-nail-atlas .sl-nail-refs{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;font:500 11px/1.3 system-ui;color:#dfa2bd}
 .sl-nail-atlas .sl-nail-refs a{color:#ffd3e4;text-decoration:underline}
 .sl-nail-atlas .sl-nail-back,.sl-nail-open{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:8px 14px;border:1px solid #e2a8be;border-radius:999px;background:#70304f;color:#fff1f6;cursor:pointer;font:600 13px/1.25 system-ui;text-align:center;white-space:normal}
 .sl-nail-open{width:100%;margin-top:9px}.sl-nail-back:focus-visible,.sl-nail-open:focus-visible{outline:2px solid #fff1f6;outline-offset:2px}
@@ -34,7 +34,7 @@ const style=`
 `;
 function urlState(open,section='lessons'){try{const u=new URL(location.href);if(open){u.searchParams.set('course','nails');if(section==='lessons')u.searchParams.delete('section');else u.searchParams.set('section',section);if(section!=='designs')u.searchParams.delete('design')}else if(u.searchParams.get('course')==='nails'){u.searchParams.delete('course');u.searchParams.delete('section');u.searchParams.delete('design')}history.replaceState(history.state,'',u.toString())}catch(_){}}
 function requested(){try{return new URL(location.href).searchParams.get('course')==='nails'}catch(_){return false}}
-function requestedSection(){try{const s=new URL(location.href).searchParams.get('section');return ['designs','printer','equipment','samples'].includes(s)?s:'lessons'}catch(_){return 'lessons'}}
+function requestedSection(){try{const s=new URL(location.href).searchParams.get('section');return ['designs','printer','equipment','samples','procedures'].includes(s)?s:'lessons'}catch(_){return 'lessons'}}
 function mount({card,grid,reading,lang,title,backLabel,note}){
  if(!card||!grid||!reading)return;
  const l=Object.hasOwn(lessons,lang)?lang:'en',w=labels[l],rows=lessons[l];
@@ -45,6 +45,7 @@ function mount({card,grid,reading,lang,title,backLabel,note}){
  function cleanup(){learning?.register([]);if(active?.destroy)try{active.destroy()}catch(_){};if(host)window.SLBeautyNailPrinter?.clear?.(host);active=null;host?.replaceChildren()}
  function hide(){if(!panel)return;cleanup();learning?.destroy();learning=null;panel.remove();panel=null;grid.hidden=false;open.setAttribute('aria-expanded','false');urlState(false);open.focus({preventScroll:true});try{open.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}}
  function renderLessons(){   const list=create('div','sl-nail-grid');rows.forEach(([name,body],i)=>{const a=create('article');a.append(create('h4','',String(i+1).padStart(2,'0')+' · '+name));const f=create('figure'),im=create('img');im.alt=name;im.loading='lazy';im.decoding='async';im.width=358;im.height=358;im.src='data:image/webp;base64,'+art[i];f.append(im,create('figcaption','',w[3]));a.append(f,create('p','',body));list.append(a)}); host.append(list);learning?.register(list.children,0)}
+ function renderProProcedures(){const source=window.SLBeautyNailProProcedures,data=source?.data?.[l]||source?.data?.en;if(!data||!Array.isArray(data.cards)||!Array.isArray(source.art)||source.art.length!==data.cards.length)return;const list=create('div','sl-nail-grid sl-nail-pro-grid');data.cards.forEach((row,i)=>{const [name,...parts]=row.split('|'),steps=parts.slice(0,6),safe=parts[6],item=create('article'),figure=create('figure'),img=create('img');img.alt=name;img.loading='lazy';img.decoding='async';img.width=420;img.height=420;img.src='data:image/webp;base64,'+source.art[i];figure.append(img);const ol=create('ol');steps.forEach(step=>ol.append(create('li','',step)));item.append(create('h4','',String(i+1).padStart(2,'0')+' · '+name),figure,ol);if(safe)item.append(create('p','sl-nail-pro-safety',safe));list.append(item)});host.append(list)}
  function selectSection(which){
    if(!buttons.has(which))which='lessons';
    cleanup();urlState(true,which);for(const [key,btn] of buttons)btn.setAttribute('aria-pressed',String(which===key));
@@ -52,6 +53,7 @@ function mount({card,grid,reading,lang,title,backLabel,note}){
    else if(which==='printer'){active=window.SLBeautyNailPrinter.mount({host,lang:l});learning?.register(host.querySelectorAll('.sl-nail-printer .sl-np-grid > article'),12)}
    else if(which==='equipment'){active=window.SLBeautyNailEquipment.mount({host,lang:l})}
    else if(which==='samples'){active=window.SLBeautyNailSamplePortfolio.mount({host,lang:l})}
+   else if(which==='procedures'){renderProProcedures()}
    else renderLessons();
  }
  function show(move=true){
@@ -59,7 +61,7 @@ function mount({card,grid,reading,lang,title,backLabel,note}){
    const initial=requestedSection();grid.hidden=true;open.setAttribute('aria-expanded','true');
    panel=create('section','sl-nail-atlas');panel.id='sl-nail-atlas';panel.setAttribute('aria-label',title);
    const back=create('button','sl-nail-back','← '+backLabel);back.type='button';back.onclick=hide;panel.append(back,create('h3','',title),create('p','sl-nail-count',w[1]));reading.append(panel);learning=window.SLBeautyNailLearning?.mount({host:panel,lang:l});
-   const tabs=create('nav','sl-nail-tabs');tabs.setAttribute('aria-label',title);buttons=new Map();const entries=[['lessons',w[1]]];if(window.SLBeautyNailDesignCatalog?.mount)entries.push(['designs',window.SLBeautyNailDesignCatalog.title(l)]);if(window.SLBeautyNailPrinter?.mount)entries.push(['printer',window.SLBeautyNailPrinter.title(l)]);if(window.SLBeautyNailEquipment?.mount)entries.push(['equipment',window.SLBeautyNailEquipment.title(l)]);if(window.SLBeautyNailSamplePortfolio?.mount)entries.push(['samples',window.SLBeautyNailSamplePortfolio.title(l)]);
+   const tabs=create('nav','sl-nail-tabs');tabs.setAttribute('aria-label',title);buttons=new Map();const entries=[['lessons',w[1]]];const pro=window.SLBeautyNailProProcedures?.data?.[l]||window.SLBeautyNailProProcedures?.data?.en;if(pro?.cards?.length)entries.push(['procedures',pro.title+' · '+pro.cards.length]);if(window.SLBeautyNailDesignCatalog?.mount)entries.push(['designs',window.SLBeautyNailDesignCatalog.title(l)]);if(window.SLBeautyNailPrinter?.mount)entries.push(['printer',window.SLBeautyNailPrinter.title(l)]);if(window.SLBeautyNailEquipment?.mount)entries.push(['equipment',window.SLBeautyNailEquipment.title(l)]);if(window.SLBeautyNailSamplePortfolio?.mount)entries.push(['samples',window.SLBeautyNailSamplePortfolio.title(l)]);
    for(const [key,label] of entries){const b=create('button','',label);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>selectSection(key);tabs.append(b);buttons.set(key,b)}panel.append(tabs);
    host=create('div','sl-nail-tab-content');panel.append(host);const last=create('button','sl-nail-back','← '+backLabel);last.type='button';last.onclick=hide;last.style.marginTop='14px';panel.append(last);selectSection(initial);
    if(move){try{panel.scrollIntoView({block:'start',behavior:'smooth'});back.focus({preventScroll:true})}catch(_){}}
