@@ -387,6 +387,31 @@ html.sl-ec-ready[data-course-user] #jewelry-learning-progress>button.sl-learning
 @media(max-width:640px){html.sl-ec-ready[data-course-user] #jewelry-learning-progress{grid-template-columns:minmax(0,1fr) max-content!important;grid-template-areas:"heading continue" "bar continue" "status continue";gap:5px 9px!important;padding:7px 9px!important}html.sl-ec-ready[data-course-user] #jewelry-learning-progress>div:first-child{flex-wrap:wrap!important;font-size:11px!important}html.sl-ec-ready[data-course-user] #jewelry-learning-progress>button.sl-learning-button{max-width:140px!important;font-size:11px!important;min-height:32px!important;padding:5px 9px!important}}
 @media(max-width:410px){html.sl-ec-ready[data-course-user] .sl-ec-back-nav{gap:6px!important}html.sl-ec-ready[data-course-user] .sl-ec-back-nav .sl-jc-toolbar{gap:6px!important}html.sl-ec-ready[data-course-user] .sl-ec-back-nav :is(#course-home-back,#jewelry-language>summary,#sl-jewelry-community .sl-jc-link){font-size:12px!important;padding-inline:8px!important}html.sl-ec-ready[data-course-user] .sl-ec-back-nav #jewelry-language>summary{min-width:95px!important}}
 
+/* Mobile: all five header controls stay in a single row, with accessible full labels. */
+@media(max-width:760px){
+ html.sl-ec-ready[data-course-user] .jewelry-panel>.sl-ec-back-nav{flex-wrap:nowrap!important;gap:5px!important;justify-content:flex-start!important;min-height:40px!important;min-width:0!important;width:100%!important}
+ html.sl-ec-ready[data-course-user] .sl-ec-back-nav :is(#course-home-back,#sl-project-refresh-button,.sl-ec-settings>summary){display:inline-grid!important;place-items:center!important;box-sizing:border-box!important;flex:0 0 40px!important;min-width:40px!important;width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;border-radius:50%!important}
+ html.sl-ec-ready[data-course-user] .sl-ec-back-nav #course-home-back{font-size:0!important;gap:0!important}
+ html.sl-ec-ready[data-course-user] .sl-ec-back-nav #course-home-back::before{content:"←";font:600 21px/1 system-ui}
+ html[dir=rtl].sl-ec-ready[data-course-user] .sl-ec-back-nav #course-home-back::before{content:"→"}
+ html.sl-ec-ready[data-course-user] .sl-ec-back-nav #sl-project-refresh-button span{font-size:21px!important}
+ html.sl-ec-ready[data-course-user] .sl-ec-back-nav .sl-ec-settings>summary{font-size:23px!important}
+ html.sl-ec-ready[data-course-user] .sl-ec-back-nav :is(.sl-jc-toolbar,.sl-refresh-lang-group){display:flex!important;flex:1 1 0!important;min-width:0!important;width:auto!important;max-width:none!important;gap:5px!important;align-items:center!important;margin:0!important}
+ html.sl-ec-ready[data-course-user] .sl-ec-back-nav #jewelry-language{flex:0 0 52px!important;min-width:52px!important;width:52px!important;max-width:52px!important}
+ html.sl-ec-ready[data-course-user] .sl-ec-back-nav #jewelry-language>summary{box-sizing:border-box!important;min-width:52px!important;width:52px!important;max-width:52px!important;min-height:40px!important;height:40px!important;padding:0 6px!important;justify-content:center!important;gap:4px!important}
+ html.sl-ec-ready[data-course-user] .sl-ec-back-nav #jewelry-language-name{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important}
+ html.sl-ec-ready[data-course-user] .sl-ec-back-nav #jewelry-language>summary img{flex:none!important;width:23px!important;height:16px!important}
+ html.sl-ec-ready[data-course-user] .sl-ec-back-nav #sl-jewelry-community:not(.sl-jc-empty){flex:1 1 0!important;min-width:0!important;max-width:none!important}
+ html.sl-ec-ready[data-course-user] .sl-ec-back-nav #sl-jewelry-community .sl-jc-link{display:block!important;box-sizing:border-box!important;width:100%!important;min-height:40px!important;height:40px!important;padding:0 7px!important;font:500 11px/38px system-ui!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:center!important}
+ html.sl-ec-ready[data-course-user] .sl-ec-back-nav #jewelry-language .jewelry-language-menu{min-inline-size:min(210px,calc(100vw - 48px))!important;max-inline-size:calc(100vw - 48px)!important;inset-inline-start:auto!important;inset-inline-end:0!important}
+}
+@media(max-width:350px){
+ html.sl-ec-ready[data-course-user] .jewelry-panel>.sl-ec-back-nav,html.sl-ec-ready[data-course-user] .sl-ec-back-nav :is(.sl-jc-toolbar,.sl-refresh-lang-group){gap:4px!important}
+ html.sl-ec-ready[data-course-user] .sl-ec-back-nav :is(#course-home-back,#sl-project-refresh-button,.sl-ec-settings>summary){flex-basis:36px!important;width:36px!important;min-width:36px!important;max-width:36px!important}
+ html.sl-ec-ready[data-course-user] .sl-ec-back-nav #jewelry-language{flex-basis:46px!important;min-width:46px!important;width:46px!important;max-width:46px!important}
+ html.sl-ec-ready[data-course-user] .sl-ec-back-nav #jewelry-language>summary{min-width:46px!important;width:46px!important;max-width:46px!important;padding-inline:4px!important}
+}
+
 html.sl-ec-ready[data-course-user] .jewelry-category-real-extras details.intro-jewelry-diagram[open]>summary{display:none!important}
 
 `;
