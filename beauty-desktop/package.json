@@ -1,0 +1,52 @@
+{
+  "name": "beauty-code-sun",
+  "version": "1.0.0",
+  "description": "Beauty Code Sun — offline beauty education library",
+  "author": "Light of the Sun",
+  "main": "main.cjs",
+  "private": true,
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "org.lightofthesun.beautycodesun",
+    "productName": "Beauty Code Sun",
+    "asar": true,
+    "files": [
+      "main.cjs",
+      "package.json",
+      "www/**/*",
+      "icon.png"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "."
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png",
+      "artifactName": "Beauty_Code_Sun_1.0.0_Windows_${arch}.${ext}",
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Beauty Code Sun",
+      "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "icon.png",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "notarize": false,
+      "category": "public.app-category.education",
+      "artifactName": "Beauty_Code_Sun_1.0.0_macOS_${arch}.${ext}"
+    },
+    "publish": null
+  }
+}

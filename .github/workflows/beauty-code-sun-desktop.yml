@@ -1,0 +1,114 @@
+name: Build and publish Beauty Code Sun desktop
+on:
+  push:
+    paths:
+      - 'beauty-desktop/**'
+      - '.github/workflows/beauty-code-sun-desktop.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: beauty-code-sun-desktop-1-0-0
+  cancel-in-progress: false
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            platform: win
+            arch: x64
+          - os: macos-15
+            platform: mac
+            arch: arm64
+          - os: macos-15-intel
+            platform: mac
+            arch: x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: beauty-desktop
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: |
+            beauty-desktop
+            beauty-apk-download/v1.0.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Extract and verify offline library
+        run: python3 extract.py
+        shell: bash
+      - name: Prepare app icon
+        shell: bash
+        run: |
+          python3 -m pip install pillow
+          python3 -c "from PIL import Image; im=Image.open('icon.png').convert('RGBA'); im.resize((1024,1024),Image.Resampling.LANCZOS).save('icon.png')"
+      - name: Install pinned build dependencies
+        run: npm install --no-audit --no-fund
+      - name: Package desktop installer
+        run: npx electron-builder --${{ matrix.platform }} --${{ matrix.arch }} --publish never
+      - name: Test installed Windows app
+        if: matrix.platform == 'win'
+        shell: pwsh
+        run: |
+          $env:BEAUTY_QA_FILE = Join-Path $PWD 'qa.json'
+          $installer = Get-ChildItem dist -Filter '*.exe' | Select-Object -First 1
+          if (!$installer) { throw 'Installer missing' }
+          $p=Start-Process -FilePath $installer.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installer failed: $($p.ExitCode)" }
+          $app = Join-Path $env:LOCALAPPDATA 'Programs\Beauty Code Sun\Beauty Code Sun.exe'
+          if (!(Test-Path $app)) { $app = (Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Programs') -Recurse -Filter 'Beauty Code Sun.exe' | Select-Object -First 1).FullName }
+          if (!(Test-Path $app)) { throw 'Installed executable not found' }
+          $p=Start-Process -FilePath $app -ArgumentList '--beauty-smoke' -Wait -PassThru
+          if (Test-Path 'qa.json.error') { Get-Content 'qa.json.error' }
+          if ($p.ExitCode -ne 0 -or !(Test-Path 'qa.json')) { throw 'Smoke test failed' }
+          Get-Content qa.json
+      - name: Test macOS packaged app
+        if: matrix.platform == 'mac'
+        shell: bash
+        run: |
+          export BEAUTY_QA_FILE="$PWD/qa.json"
+          APP="$(find dist -type d -name 'Beauty Code Sun.app' -print -quit)"
+          test -n "$APP"
+          codesign --verify --deep --strict "$APP"
+          "$APP/Contents/MacOS/Beauty Code Sun" --beauty-smoke || { cat qa.json.error 2>/dev/null || true; exit 1; }
+          cat qa.json
+          hdiutil verify dist/*.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.platform }}-${{ matrix.arch }}
+          path: |
+            beauty-desktop/dist/Beauty_Code_Sun_1.0.0_*.exe
+            beauty-desktop/dist/Beauty_Code_Sun_1.0.0_*.dmg
+            beauty-desktop/qa.json
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: desktop-*
+          path: assets
+      - name: Collect installers and checksums
+        run: |
+          mkdir release
+          find assets -type f \( -name '*.exe' -o -name '*.dmg' \) -exec cp {} release/ \;
+          test "$(find release -type f | wc -l)" -eq 3
+          for d in assets/desktop-*; do cp "$(find "$d" -name qa.json -print -quit)" "release/qa-${d##*/}.json"; done
+          cd release
+          sha256sum *.exe *.dmg > SHA256SUMS.txt
+      - name: Publish verified desktop installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create beauty-code-sun-desktop-v1.0.0 release/* --repo "${{ github.repository }}" --target "$GITHUB_SHA" --title "Beauty Code Sun Desktop 1.0.0" --notes "Offline library: 12 courses, 306 lessons, 40 languages. Account and certificates require internet. Windows x64 installer and macOS Apple Silicon/Intel disk images. Windows installer is not Authenticode signed; macOS builds use ad-hoc signing and are not Apple-notarized. See SHA256SUMS.txt." --latest=false
