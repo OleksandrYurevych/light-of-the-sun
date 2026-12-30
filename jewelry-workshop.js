@@ -141,7 +141,7 @@ function mount({client,state,uid,language='en'}){
       const details=element('details');details.dataset.lesson=id;
       const summary=element('summary');const icon=element('span','sl-jw-icon',icons[index]);icon.setAttribute('aria-hidden','true');summary.append(icon,element('span','',content.title));details.append(summary);
       const inner=element('div','sl-jw-body');inner.append(element('p','sl-jw-intro',content.intro));
-      const figure=element('figure');const imageStatus=element('div','sl-jw-art-action',t[5]);const artRetry=element('button','',t[7]);artRetry.type='button';artRetry.hidden=true;const caption=element('figcaption','',t[8]+' · '+content.alt);figure.append(imageStatus,artRetry,caption);inner.append(figure);
+      const figure=element('figure');const imageStatus=element('div','sl-jw-art-action',t[5]);const artRetry=element('button','',t[7]);artRetry.type='button';artRetry.hidden=true;const caption=element('figcaption','',t[8]+' · '+content.alt);figure.append(caption,imageStatus,artRetry);inner.append(figure);
       for(const s of content.sections){const step=element('div','sl-jw-step');step.append(element('h3','',s.heading),element('p','',s.text));inner.append(step)}
       const checklist=element('div','sl-jw-checklist');checklist.append(element('h3','',t[2]));const ul=element('ul');for(const item of content.checklist)ul.append(element('li','',item));checklist.append(ul);inner.append(checklist);
       const warning=element('div','sl-jw-warning');warning.append(element('h3','','⚠ '+t[3]),element('p','',content.warning));inner.append(warning);
