@@ -217,7 +217,7 @@ function appendBeautyCatalog(reading,id,w,selectedLang,selectedAge){
    if(!Array.isArray(pair)||pair.length!==2||pair.some(x=>typeof x!=='string'))continue;
    const card=document.createElement('article');card.className='beauty-product-card';const title=document.createElement('h4'),body=document.createElement('p');title.textContent=pair[0];body.textContent=pair[1];const imageCell=beautyImageCell(id,index);appendBeautyIllustration(card,imageCell,pair[0]);card.append(title,body);beautyCardActions?.attachCard(card,{id:"item:"+id+":"+index,title:pair[0],description:pair[1],imageCell},selectedLang);list.append(card);
   }
-  if(beautyCatalogSources[id]){const links=document.createElement('div');links.className='beauty-sources';for(const[label,url]of beautyCatalogSources[id]){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';links.append(a)}reading.append(links);}
+  
  });
 }
 function appendBeautySearch(reading,ids,w,content){
@@ -299,7 +299,7 @@ function renderTopics(jumpToRubrics=false){
   else if(id===15){appendBeautySearch(reading,ids,w,content);const grid=document.createElement('div');grid.className='beauty-catalog-index';for(const topic of [8,9,10,11,18,12,13,19,14,21,16]){if(!ids.includes(topic))continue;const b=document.createElement('button');b.type='button';b.className='beauty-topic';b.textContent=icons[topic]+' '+beautyTopicTitle(w,content,topic);b.addEventListener('click',()=>show(topic));grid.append(b);}reading.append(grid);}
   else{
    if(id>=8&&id<=11||!beautyCatalogFor(id)){const p=document.createElement('p');p.textContent=id>=8&&id<=11?content[id-8]:locale.words[3];reading.append(p);}
-   if(beautySources[id]){const links=document.createElement('div');links.className='beauty-sources';for(const[label,url]of beautySources[id]){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';links.append(a)}reading.append(links);}
+   
    if(id===21){const p=document.createElement('p');p.textContent=(beautySurgeryLabels[code]||beautySurgeryLabels.en)[1];reading.append(p);}
    appendBeautyCatalog(reading,id,w,code,age.value);
   }
