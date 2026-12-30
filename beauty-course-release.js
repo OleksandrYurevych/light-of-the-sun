@@ -1,2 +1,1 @@
-/* Only fully verified and activated courses appear in the catalogue. */
-window.SLBeautyCourseRelease={};
+window.SLBeautyCourseRelease={"hygiene":"20261230-hygiene1"};
