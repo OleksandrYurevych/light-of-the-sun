@@ -1,11 +1,11 @@
-/* Hairdressing PRO: 10 lessons, 65 reference cards, 25 style-specific six-step haircut algorithms, 40 languages. */
+/* Hairdressing PRO: 10 lessons, 69 reference cards, 25 style-specific six-step haircut algorithms, 40 languages. */
 window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
  "en": {
   "ui": [
    "Lessons",
    "Reference",
    "How to",
-   "10 lessons · 65 reference cards"
+   "10 lessons · 69 reference cards"
   ],
   "lesson": [
    "Hair and consultation|Identify the shaft, cuticle and scalp.|Assess texture, density and past treatments.|Agree on the goal; defer service for scalp wounds.",
@@ -84,7 +84,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Natural temples & sideburns|Soft tapered temple balance; 1. Comb sideburns in natural growth and agree length; 2. Refine with longer guard or scissors-over-comb on mannequin; 3. Compare left and right visually with head upright; Keep shears away from ears and eyes",
    "Squared temples & sideburns|Defined straight line; 1. Agree sideburn end height and mark both sides; 2. Refine straight perimeter using guarded tool on mannequin; 3. Compare heights and retain natural hairline; Avoid razor on skin in basic training",
    "Center and side partings|Shape choice and directional fall; 1. Find natural growth and existing part on dry hair; 2. Compare center and side part with tail comb before cutting guide; 3. Confirm final part and check balance from front; Avoid tight pulling, start with clean comb",
-   "Final cross-check|Verify silhouette and client comfort; 1. Stand mannequin upright and inspect front, profiles and rear; 2. Cross-check guides, neckline and temples in mirror before small corrections; 3. Record chosen lengths, maintenance and sanitation; Do not chase minor differences by repeatedly cutting, verify before removing more"
+   "Final cross-check|Verify silhouette and client comfort; 1. Stand mannequin upright and inspect front, profiles and rear; 2. Cross-check guides, neckline and temples in mirror before small corrections; 3. Record chosen lengths, maintenance and sanitation; Do not chase minor differences by repeatedly cutting, verify before removing more",
+   "Angled temples and sideburns|Diagonal outline; 1. Agree slant and height on both sides; 2. Comb hair naturally and refine diagonal on mannequin with guarded tool; 3. Compare mirrored angles and remove only stray hairs; No razor near skin, avoid eyes and ears.",
+   "Tapered temples|Soft gradient without hard edge; 1. Choose transition height and suitable longer guard; 2. Blend downward with intermediate guards according to maker; 3. Check both temples in mirror without pressing tool; Keep away from irritated skin.",
+   "Deep diagonal side part|Asymmetric directional fall; 1. Find natural growth on dry hair; 2. Draw diagonal line from temple toward crown with tail comb; 3. Sweep both sides and verify balance; Do not pull hair or scratch scalp.",
+   "Zigzag part|Decorative alternating scalp line; 1. Detangle dry hair gently; 2. With clean tail comb trace small alternating diagonal sections; 3. Separate hair to either side and check pattern; Avoid scratching scalp, no cutting."
   ]
  },
  "uk": {
@@ -92,7 +96,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Уроки",
    "Довідник",
    "Як виконувати",
-   "10 уроків · 65 карток"
+   "10 уроків · 69 карток"
   ],
   "lesson": [
    "Волосся й консультація|Розрізняйте стрижень, кутикулу й шкіру голови.|Оцініть текстуру, густоту й попередні процедури.|Узгодьте мету; відкладіть послугу за наявності ран.",
@@ -171,7 +175,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Природні скроні й бакенбарди|М'який плавний баланс скронь; 1. Розчешіть бакенбарди за ростом і узгодьте довжину; 2. Підправте довгою насадкою або ножицями над гребінцем на манекені; 3. Візуально порівняйте ліво і право з вертикальною головою; Тримайте ножиці подалі від вух і очей",
    "Квадратні скроні й бакенбарди|Чітка пряма лінія; 1. Узгодьте висоту кінців бакенбардів і позначте боки; 2. Оформіть прямий контур на манекені інструментом з насадкою; 3. Порівняйте висоту і збережіть природну лінію росту; У базовій практиці не використовуйте бритву на шкірі",
    "Центральний і бічний проділи|Вибір форми і напрям падіння; 1. На сухому волоссі визначте природний ріст і наявний проділ; 2. Гребінцем із хвостиком порівняйте центральний і бічний проділи до контрольної; 3. Підтвердьте остаточний проділ та перевірте баланс спереду; Не тягніть сильно, використовуйте чистий гребінець",
-   "Підсумкова перехресна перевірка|Перевірка силуету і комфорту клієнта; 1. Поставте манекен вертикально, огляньте спереду, збоку і ззаду; 2. Звірте контрольні, окантовку й скроні в дзеркалі перед малими корекціями; 3. Запишіть вибрані довжини, догляд і виконайте санітарну обробку; Не виправляйте дрібні розбіжності повторними зрізами без перевірки"
+   "Підсумкова перехресна перевірка|Перевірка силуету і комфорту клієнта; 1. Поставте манекен вертикально, огляньте спереду, збоку і ззаду; 2. Звірте контрольні, окантовку й скроні в дзеркалі перед малими корекціями; 3. Запишіть вибрані довжини, догляд і виконайте санітарну обробку; Не виправляйте дрібні розбіжності повторними зрізами без перевірки",
+   "Косі скроні й бакенбарди|Діагональна окантовка; 1. Узгодьте нахил і висоту з обох боків; 2. Розчешіть за ростом і на манекені оформіть діагональ інструментом з насадкою; 3. Звірте дзеркальні кути й видаліть лише зайві волоски; Не використовуйте бритву на шкірі, уникайте очей і вух.",
+   "Плавні скроні|М'який перехід без різкої межі; 1. Оберіть висоту переходу й відповідну довгу насадку; 2. Поступово з'єднуйте довжини вниз проміжними насадками за виробником; 3. Звірте обидві скроні у дзеркалі без натиску; Не торкайтеся подразненої шкіри.",
+   "Глибокий діагональний проділ|Асиметричний напрям падіння; 1. Знайдіть природний ріст сухого волосся; 2. Гребінцем з хвостиком проведіть діагональ від скроні до маківки; 3. Укладіть обидва боки й перевірте баланс; Не тягніть волосся і не дряпайте шкіру.",
+   "Зигзагоподібний проділ|Декоративна ламана лінія; 1. М'яко розчешіть сухе волосся; 2. Чистим гребінцем із хвостиком проведіть малі почергові діагоналі; 3. Розділіть волосся обабіч і перевірте рисунок; Не дряпайте шкіру голови, не стрижіть."
   ]
  },
  "ru": {
@@ -179,7 +187,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Уроки",
    "Справочник",
    "Как выполнять",
-   "10 уроков · 65 карточек"
+   "10 уроков · 69 карточек"
   ],
   "lesson": [
    "Волосы и консультация|Различайте стержень, кутикулу и кожу головы.|Оцените текстуру, густоту и прошлые процедуры.|Согласуйте цель; при ранах кожи отложите услугу.",
@@ -258,7 +266,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Естественные виски и бакенбарды|Мягкий плавный баланс висков; 1. Расчешите бакенбарды по росту и согласуйте длину; 2. Подправьте длинной насадкой или ножницами над расчёской на манекене; 3. Визуально сравните левую и правую стороны с вертикальной головой; Держите ножницы вдали от ушей и глаз",
    "Квадратные виски и бакенбарды|Чёткая прямая линия; 1. Согласуйте высоту концов бакенбардов и отметьте обе стороны; 2. Оформите прямой контур на манекене инструментом с насадкой; 3. Сравните высоты и сохраните естественную линию роста; В базовой практике не используйте бритву на коже",
    "Центральный и боковой проборы|Выбор формы и направления падения; 1. На сухих волосах определите естественный рост и текущий пробор; 2. Расчёской с хвостиком сравните центральный и боковой проборы до создания направляющей; 3. Подтвердите окончательный пробор и проверьте баланс спереди; Не тяните сильно, начните с чистой расчёски",
-   "Итоговая перекрёстная проверка|Проверка силуэта и комфорта клиента; 1. Расположите манекен вертикально, осмотрите спереди, сбоку и сзади; 2. Сверьте направляющие, окантовку и виски в зеркале до небольших коррекций; 3. Запишите выбранные длины, рекомендации по уходу и выполните санитарную обработку; Не исправляйте мелкие различия повторными срезами без проверки"
+   "Итоговая перекрёстная проверка|Проверка силуэта и комфорта клиента; 1. Расположите манекен вертикально, осмотрите спереди, сбоку и сзади; 2. Сверьте направляющие, окантовку и виски в зеркале до небольших коррекций; 3. Запишите выбранные длины, рекомендации по уходу и выполните санитарную обработку; Не исправляйте мелкие различия повторными срезами без проверки",
+   "Косые виски и бакенбарды|Диагональная окантовка; 1. Согласуйте наклон и высоту с обеих сторон; 2. Расчешите по росту и на манекене оформите диагональ инструментом с насадкой; 3. Сверьте зеркальные углы и удалите лишь выбившиеся волоски; Не применяйте бритву на коже, избегайте глаз и ушей.",
+   "Плавные виски (taper)|Мягкий переход без резкой границы; 1. Выберите высоту перехода и подходящую длинную насадку; 2. Плавно соединяйте длины вниз промежуточными насадками по инструкции производителя; 3. Сверьте оба виска в зеркале без давления машинкой; Не касайтесь раздражённой кожи.",
+   "Глубокий диагональный пробор|Асимметричное направление падения; 1. Найдите естественный рост сухих волос; 2. Расчёской с хвостиком проведите диагональ от виска к макушке; 3. Уложите обе стороны и проверьте баланс; Не тяните волосы и не царапайте кожу.",
+   "Зигзагообразный пробор|Декоративная ломаная линия; 1. Мягко расчешите сухие волосы; 2. Чистой расчёской с хвостиком проведите маленькие попеременные диагонали; 3. Разделите волосы по обе стороны и проверьте рисунок; Не царапайте кожу головы, не стригите."
   ]
  },
  "ka": {
@@ -266,7 +278,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "გაკვეთილები",
    "ცნობარი",
    "შესრულების წესი",
-   "10 გაკვეთილი · 65 საცნობარო ბარათი"
+   "10 გაკვეთილი · 69 საცნობარო ბარათი"
   ],
   "lesson": [
    "თმა და კონსულტაცია|განასხვავეთ თმის ღერი, კუტიკულა და თავის კანი.|შეაფასეთ ტექსტურა, სიმჭიდროვე და წინა პროცედურები.|შეათანხმეთ მიზანი; ჭრილობისას გადადეთ მომსახურება.",
@@ -345,7 +357,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "ბუნებრივი საფეთქლები და ბაკენბარდები|რბილი დაბალანსებული გადასვლა; 1. ბაკენბარდები ზრდის მიმართულებით ჩამოვარცხნეთ და სიგრძე შეათანხმეთ; 2. მანეკენზე გრძელი საცმით ან სავარცხელზე მაკრატლით გაასწორეთ; 3. გამართულ თავზე მარცხენა და მარჯვენა შეადარეთ; მაკრატელი ყურებსა და თვალებს მოაშორეთ",
    "სწორკუთხა საფეთქლები და ბაკენბარდები|გამოკვეთილი სწორი ხაზი; 1. ბაკენბარდების ბოლოების სიმაღლე შეათანხმეთ და ორივე მხარეს მონიშნეთ; 2. მანეკენზე დაცული ხელსაწყოთი სწორი კონტური გაასწორეთ; 3. სიმაღლეები შეადარეთ და ბუნებრივი თმის ხაზი შეინარჩუნეთ; საბაზისო ვარჯიშზე საპარსი კანზე არ გამოიყენოთ",
    "შუა და გვერდითი გაყოფა|ფორმის არჩევა და დაცემის მიმართულება; 1. მშრალ თმაზე ბუნებრივი ზრდა და არსებული გაყოფა იპოვეთ; 2. მანამდე შეადარეთ შუა და გვერდითი გაყოფა კუდიანი სავარცხლით; 3. საბოლოო გაყოფა დაადასტურეთ და წინა ბალანსი შეამოწმეთ; ძლიერ არ დაჭიმოთ, სუფთა სავარცხლით დაიწყეთ",
-   "საბოლოო შემოწმება|ფორმა და კლიენტის კომფორტი; 1. მანეკენი გამართულად დააყენეთ და წინიდან, გვერდებიდან და უკნიდან შეხედეთ; 2. მცირე კორექციამდე სარკეში მიმმართველები, კეფა და საფეთქლები გადაამოწმეთ; 3. ჩაიწერეთ სიგრძეები, მოვლა და სანიტარია; მცირე განსხვავებების გამო განმეორებით ნუ შეჭრით, კიდევ მოცილებამდე შეამოწმეთ"
+   "საბოლოო შემოწმება|ფორმა და კლიენტის კომფორტი; 1. მანეკენი გამართულად დააყენეთ და წინიდან, გვერდებიდან და უკნიდან შეხედეთ; 2. მცირე კორექციამდე სარკეში მიმმართველები, კეფა და საფეთქლები გადაამოწმეთ; 3. ჩაიწერეთ სიგრძეები, მოვლა და სანიტარია; მცირე განსხვავებების გამო განმეორებით ნუ შეჭრით, კიდევ მოცილებამდე შეამოწმეთ",
+   "დახრილი საფეთქლები და ბაკენბარდები|დიაგონალური კონტური; 1. შეათანხმეთ ორივე მხარის დახრა და სიმაღლე; 2. დაივარცხნეთ ბუნებრივი მიმართულებით და მანეკენზე დაამუშავეთ დიაგონალი დამცავი ხელსაწყოთი; 3. შეადარეთ სარკისებრი კუთხეები და მოაშორეთ მხოლოდ ზედმეტი ღერები; კანზე სამართებელი არ გამოიყენოთ, მოარიდეთ თვალებსა და ყურებს.",
+   "თანდათან შევიწროებული საფეთქლები|რბილი გადასვლა მკვეთრი ხაზის გარეშე; 1. აირჩიეთ გადასვლის სიმაღლე და შესაბამისი გრძელი თავაკი; 2. შუალედური თავაკებით მწარმოებლის მითითებით შეაერთეთ ქვემოთ; 3. სარკეში შეამოწმეთ ორივე მხარე ხელსაწყოზე ზეწოლის გარეშე; მოერიდეთ გაღიზიანებულ კანს.",
+   "ღრმა დიაგონალური გვერდითი გაყოფა|ასიმეტრიული დაცემის მიმართულება; 1. მშრალ თმაზე იპოვეთ ზრდის ბუნებრივი მიმართულება; 2. წვეტიანი სავარცხლით გაავლეთ დიაგონალი საფეთქლიდან თხემამდე; 3. დაივარცხნეთ ორივე მხარე და შეამოწმეთ ბალანსი; არ მოქაჩოთ თმა და არ დაკაწროთ თავის კანი.",
+   "ზიგზაგის გაყოფა|დეკორატიული მონაცვლეობითი ხაზი; 1. მშრალი თმა ნაზად დაივარცხნეთ; 2. სუფთა წვეტიანი სავარცხლით მონაცვლეობით გაავლეთ პატარა დიაგონალები; 3. თმა ორ მხარეს გაყავით და შეამოწმეთ ნახაზი; არ დაკაწროთ თავის კანი და არ შეჭრათ."
   ]
  },
  "ar": {
@@ -353,7 +369,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "الدروس",
    "المراجع",
    "طريقة العمل",
-   "10 دروس · 65 بطاقة مرجعية"
+   "10 دروس · 69 بطاقة مرجعية"
   ],
   "lesson": [
    "الشعر والاستشارة|ميّز ساق الشعرة والقشيرة وفروة الرأس.|قيّم الملمس والكثافة والمعالجات السابقة.|اتفق على الهدف وأجّل الخدمة عند وجود جروح.",
@@ -432,7 +448,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "صدغان وسوالف طبيعية|توازن صدغين متدرج ناعم; 1. مشطي السوالف باتجاه النمو واتفقا على الطول; 2. هذبي بمشط أطول أو مقص فوق مشط على رأس التدريب; 3. قارني اليمين واليسار والرأس مستقيم; أبعدي المقص عن الأذنين والعينين",
    "صدغان وسوالف مربعة|خط مستقيم محدد; 1. اتفقا على ارتفاع نهايتي السوالف وحددي الجانبين; 2. هذبي المحيط المستقيم بأداة محمية على رأس التدريب; 3. قارني الارتفاعين وحافظي على خط الشعر الطبيعي; لا تستخدمي شفرة على الجلد في التدريب الأساسي",
    "فرق أوسط وجانبي|اختيار الشكل واتجاه السقوط; 1. حددي نمو الشعر الطبيعي والفرق الموجود على شعر جاف; 2. قارني الفرق الأوسط والجانبي بمشط ذيل قبل دليل القص; 3. أكدي الفرق النهائي وافحصي التوازن من الأمام; تجنبي الشد وابدئي بمشط نظيف",
-   "فحص نهائي متقاطع|التحقق من الشكل وراحة العميل; 1. ضعي رأس التدريب مستقيماً وافحصي الأمام والجوانب والخلف; 2. راجعي الأدلة والقفا والصدغين في المرآة قبل تصحيحات صغيرة; 3. سجلي الأطوال والصيانة والنظافة; لا تلاحقي اختلافات صغيرة بتكرار القص وتحققي قبل إزالة المزيد"
+   "فحص نهائي متقاطع|التحقق من الشكل وراحة العميل; 1. ضعي رأس التدريب مستقيماً وافحصي الأمام والجوانب والخلف; 2. راجعي الأدلة والقفا والصدغين في المرآة قبل تصحيحات صغيرة; 3. سجلي الأطوال والصيانة والنظافة; لا تلاحقي اختلافات صغيرة بتكرار القص وتحققي قبل إزالة المزيد",
+   "الصدغان والسوالف المائلة|محيط قطري; 1. اتفق على الميل والارتفاع في الجانبين; 2. مشط حسب النمو وشكل القطر على رأس تدريبي بأداة ذات واقٍ; 3. قارن الزاويتين في المرآة وأزل الشعر المتناثر فقط; لا تستخدم شفرة على الجلد وتجنب العينين والأذنين.",
+   "الصدغان المتدرجان|انتقال ناعم بلا حد حاد; 1. اختر ارتفاع التدرج ومشط ماكينة أطول مناسبًا; 2. ادمج إلى الأسفل بأمشاط وسطية حسب الشركة المصنعة; 3. افحص الصدغين في المرآة بلا ضغط; تجنب الجلد المتهيج.",
+   "فرق جانبي قطري عميق|سقوط اتجاهي غير متماثل; 1. حدد اتجاه النمو الطبيعي في الشعر الجاف; 2. ارسم قطرًا من الصدغ إلى القمة بمشط ذي ذيل; 3. صفف الجانبين وتحقق من التوازن; لا تشد الشعر أو تخدش الفروة.",
+   "فرق متعرج|خط زخرفي متناوب; 1. فك تشابك الشعر الجاف برفق; 2. ارسم أقطارًا صغيرة متناوبة بمشط ذيل نظيف; 3. افصل الشعر إلى الجانبين وتحقق من النمط; لا تخدش الفروة ولا تقص."
   ]
  },
  "hy": {
@@ -440,7 +460,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Դասեր",
    "Տեղեկատու",
    "Ինչպես անել",
-   "10 դաս · 65 տեղեկատու քարտ"
+   "10 դաս · 69 տեղեկատու քարտ"
   ],
   "lesson": [
    "Մազեր և խորհրդատվություն|Տարբերակեք մազի ցողունը, կուտիկուլան և գլխամաշկը։|Գնահատեք կառուցվածքը, խտությունը և նախորդ մշակումները։|Համաձայնեցրեք նպատակը, վերքերի դեպքում հետաձգեք։",
@@ -519,7 +539,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Բնական քունք և բակենբարդ|Փափուկ հավասարակշռված նեղացում; 1. Բնական աճով սանրեք և համաձայնեցրեք երկարությունը; 2. Մանեկենի վրա երկար գլխիկով կամ մկրատ-սանրով ուղղեք; 3. Ուղիղ գլխով համեմատեք ձախն ու աջը; Մկրատը հեռու պահեք ականջներից և աչքերից",
    "Ուղիղ քունք և բակենբարդ|Հստակ ուղիղ գիծ; 1. Համաձայնեցրեք ծայրերի բարձրությունը և նշեք երկու կողմը; 2. Մանեկենի վրա պաշտպանիչ գլխիկով ուղղեք եզրը; 3. Համեմատեք բարձրությունն ու պահեք բնական մազագիծը; Սկզբնական ուսուցման ժամանակ սափրիչը մաշկին մի կիրառեք",
    "Կենտրոնական և կողային բաժանում|Ձևի ընտրություն և անկման ուղղություն; 1. Չոր մազերին գտեք բնական աճն ու առկա բաժանումը; 2. Կտրման ուղեցույցից առաջ պոչավոր սանրով համեմատեք կենտրոնական ու կողային բաժանումը; 3. Հաստատեք վերջնական բաժանումը և դիմացից ստուգեք հավասարակշռությունը; Մի ձգեք ուժեղ, սկսեք մաքուր սանրով",
-   "Վերջնական խաչաձև ստուգում|Ստուգել սիլուետն ու հաճախորդի հարմարավետությունը; 1. Մանեկենը ուղիղ դրեք և նայեք դիմացից, կողքերից և ետևից; 2. Փոքր ուղղումից առաջ հայելու մեջ ստուգեք ուղեցույցները, պարանոցագիծն ու քունքերը; 3. Գրանցեք երկարությունները, խնամքն ու սանիտարիան; Մի կրկնեք կտրումը փոքր տարբերությունների պատճառով, ավելին հեռացնելուց առաջ ստուգեք"
+   "Վերջնական խաչաձև ստուգում|Ստուգել սիլուետն ու հաճախորդի հարմարավետությունը; 1. Մանեկենը ուղիղ դրեք և նայեք դիմացից, կողքերից և ետևից; 2. Փոքր ուղղումից առաջ հայելու մեջ ստուգեք ուղեցույցները, պարանոցագիծն ու քունքերը; 3. Գրանցեք երկարությունները, խնամքն ու սանիտարիան; Մի կրկնեք կտրումը փոքր տարբերությունների պատճառով, ավելին հեռացնելուց առաջ ստուգեք",
+   "Թեք քունքային եզրեր և այտամազեր|Անկյունագծային եզրագիծ; 1. Համաձայնեցրեք երկու կողմերի թեքությունն ու բարձրությունը; 2. Սանրեք բնական ուղղությամբ և մանեկենի վրա պաշտպանված գործիքով ձևավորեք անկյունագիծը; 3. Համեմատեք հայելային անկյունները և հեռացրեք միայն դուրս եկած մազերը; Մի կիրառեք ածելի մաշկի վրա, խուսափեք աչքերից և ականջներից։",
+   "Աստիճանավոր քունքային եզրեր|Մեղմ անցում առանց կտրուկ եզրի; 1. Ընտրեք անցման բարձրությունն ու համապատասխան երկար գլխիկը; 2. Միջանկյալ գլխիկներով միացրեք ներքև՝ ըստ արտադրողի հրահանգի; 3. Հայելու մեջ ստուգեք երկու քունքերը առանց ճնշման; Խուսափեք գրգռված մաշկից։",
+   "Խորը անկյունագծային կողային բաժանում|Ասիմետրիկ անկման ուղղություն; 1. Չոր մազերի վրա գտեք բնական աճի ուղղությունը; 2. Պոչավոր սանրով քունքից դեպի գագաթ անկյունագիծ անցկացրեք; 3. Սանրեք երկու կողմերը և ստուգեք հավասարակշռությունը; Մի քաշեք մազերը և մի քերծեք գլխամաշկը։",
+   "Զիգզագ բաժանում|Զարդային հերթափոխվող գիծ; 1. Նրբորեն սանրեք չոր մազերը; 2. Մաքուր պոչավոր սանրով անցկացրեք փոքր հերթափոխվող անկյունագծեր; 3. Մազերը բաժանեք երկու կողմի և ստուգեք նախշը; Մի քերծեք գլխամաշկը և մի կտրեք։"
   ]
  },
  "pl": {
@@ -527,7 +551,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Lekcje",
    "Poradnik",
    "Jak wykonać",
-   "10 lekcji · 65 kart referencyjnych"
+   "10 lekcji · 69 kart referencyjnych"
   ],
   "lesson": [
    "Włos i konsultacja|Rozróżnij łodygę, osłonkę i skórę głowy.|Oceń teksturę, gęstość i wcześniejsze zabiegi.|Uzgodnij cel; odłóż usługę przy ranach.",
@@ -606,7 +630,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Naturalne skronie i baki|Miękka cieniowana równowaga; 1. Uczesz baki zgodnie ze wzrostem, ustal długość; 2. Popraw dłuższą nasadką lub nożyczkami nad grzebieniem na główce; 3. Porównaj lewą i prawą stronę z głową prosto; Nożyczki z dala od uszu i oczu",
    "Kwadratowe skronie i baki|Wyraźna prosta linia; 1. Ustal wysokość końca baków i oznacz obie strony; 2. Prosty obrys na główce osłoniętym narzędziem; 3. Porównaj wysokości i zachowaj naturalną linię; W podstawowym szkoleniu bez brzytwy na skórze",
    "Przedziałek środkowy i boczny|Wybór kształtu i kierunku opadania; 1. Znajdź naturalny wzrost i przedziałek na suchych włosach; 2. Porównaj przedziałki grzebieniem szpikulcem przed wyznaczeniem prowadnicy; 3. Potwierdź przedziałek i równowagę od przodu; Nie ciągnij mocno, użyj czystego grzebienia",
-   "Kontrola końcowa|Sprawdź sylwetkę i komfort; 1. Ustaw główkę prosto, obejrzyj przód, profile i tył; 2. Sprawdź prowadnice, kark i skronie w lustrze przed korektami; 3. Zapisz długości, pielęgnację i dezynfekcję; Nie ścigaj drobnych różnic powtarzanym cięciem, najpierw sprawdź"
+   "Kontrola końcowa|Sprawdź sylwetkę i komfort; 1. Ustaw główkę prosto, obejrzyj przód, profile i tył; 2. Sprawdź prowadnice, kark i skronie w lustrze przed korektami; 3. Zapisz długości, pielęgnację i dezynfekcję; Nie ścigaj drobnych różnic powtarzanym cięciem, najpierw sprawdź",
+   "Skośne skronie i baki|Kontur ukośny; 1. Uzgodnij nachylenie i wysokość obu stron; 2. Czesz zgodnie z wzrostem i wyznacz skos na manekinie osłoniętym narzędziem; 3. Sprawdź lustrzane kąty, usuń jedynie odstające włosy; Nie używaj brzytwy na skórze, omijaj oczy i uszy.",
+   "Cieniowane skronie|Łagodne przejście bez ostrej krawędzi; 1. Wybierz wysokość przejścia i dłuższą nasadkę; 2. Łącz długości w dół nasadkami pośrednimi według producenta; 3. Sprawdź obie skronie w lustrze bez nacisku; Omijaj podrażnioną skórę.",
+   "Głęboki ukośny przedziałek|Asymetryczny kierunek opadu; 1. Oceń naturalny wzrost suchych włosów; 2. Wyznacz skos od skroni do korony grzebieniem ze szpikulcem; 3. Ułóż obie strony i sprawdź balans; Nie ciągnij włosów i nie drap skóry.",
+   "Przedziałek zygzak|Dekoracyjna łamana linia; 1. Delikatnie rozczesz suche włosy; 2. Czystym grzebieniem ze szpikulcem wyznacz małe naprzemienne przekątne; 3. Rozdziel włosy po obu stronach i sprawdź wzór; Nie drap skóry, nie tnij."
   ]
  },
  "ro": {
@@ -614,7 +642,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Lecții",
    "Referințe",
    "Cum se face",
-   "10 lecții · 65 fișe de referință"
+   "10 lecții · 69 fișe de referință"
   ],
   "lesson": [
    "Părul și consultația|Identifică tija, cuticula și scalpul.|Evaluează textura, densitatea și tratamentele anterioare.|Stabilește obiectivul; amână dacă există răni.",
@@ -693,7 +721,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Tâmple și perciuni naturale|Echilibru moale estompat; 1. Piaptănă perciunii după creștere și stabilește lungimea; 2. Rafinează cu pieptene lung sau foarfecă peste pieptene pe manechin; 3. Compară stânga-dreapta cu capul drept; Foarfeca departe de urechi și ochi",
    "Tâmple și perciuni pătrate|Linie dreaptă definită; 1. Stabilește înălțimea perciunilor și marchează ambele părți; 2. Rafinează perimetrul drept pe manechin cu instrument protejat; 3. Compară înălțimile și păstrează linia naturală; Evită lama pe piele în instruirea de bază",
    "Cărare centrală și laterală|Alegerea formei și căderii; 1. Identifică creșterea naturală și cărarea pe păr uscat; 2. Compară cărările cu pieptene cu coadă înaintea ghidului; 3. Confirmă cărarea finală și echilibrul frontal; Evită tragerea strânsă, folosește pieptene curat",
-   "Verificare finală|Confirmă silueta și confortul; 1. Manechin drept, inspectează fața, profilurile și spatele; 2. Verifică ghiduri, ceafă și tâmple în oglindă înainte de mici corecții; 3. Notează lungimi, întreținere și igienă; Nu urmări diferențe mici prin tăieri repetate, verifică întâi"
+   "Verificare finală|Confirmă silueta și confortul; 1. Manechin drept, inspectează fața, profilurile și spatele; 2. Verifică ghiduri, ceafă și tâmple în oglindă înainte de mici corecții; 3. Notează lungimi, întreținere și igienă; Nu urmări diferențe mici prin tăieri repetate, verifică întâi",
+   "Tâmple și perciuni oblici|Contur diagonal; 1. Stabilește înclinarea și înălțimea ambelor laturi; 2. Piaptănă natural și trasează diagonala pe manechin cu unealtă protejată; 3. Verifică unghiurile simetrice, îndepărtează doar firele rebele; Fără lamă pe piele, evită ochii și urechile.",
+   "Tâmple estompate|Tranziție moale fără margine dură; 1. Alege înălțimea tranziției și distanțier lung potrivit; 2. Îmbină în jos cu distanțiere intermediare conform producătorului; 3. Verifică ambele tâmple în oglindă fără apăsare; Evită pielea iritată.",
+   "Cărare laterală diagonală adâncă|Cădere asimetrică direcțională; 1. Identifică creșterea naturală pe păr uscat; 2. Trasează diagonala de la tâmplă la creștet cu pieptene cu coadă; 3. Aranjează ambele laturi și verifică echilibrul; Nu trage și nu zgâria scalpul.",
+   "Cărare zigzag|Linie decorativă alternativă; 1. Descurcă delicat părul uscat; 2. Cu pieptene curat cu coadă trasează diagonale mici alternante; 3. Separă părul de ambele părți și verifică modelul; Nu zgâria scalpul și nu tunde."
   ]
  },
  "de": {
@@ -701,7 +733,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Lektionen",
    "Nachschlagewerk",
    "Anleitung",
-   "10 Lektionen · 65 Referenzkarten"
+   "10 Lektionen · 69 Referenzkarten"
   ],
   "lesson": [
    "Haar und Beratung|Haarschaft, Schuppenschicht und Kopfhaut unterscheiden.|Struktur, Dichte und Vorbehandlungen prüfen.|Ziel vereinbaren; bei Wunden verschieben.",
@@ -780,7 +812,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Natürliche Schläfen & Koteletten|Weiche auslaufende Balance; 1. Koteletten natürlich kämmen, Länge abstimmen; 2. Mit längerem Aufsatz oder Schere-über-Kamm am Übungskopf verfeinern; 3. Links und rechts bei aufrechtem Kopf vergleichen; Schere von Ohren und Augen fernhalten",
    "Eckige Schläfen & Koteletten|Definierte gerade Linie; 1. Endhöhe der Koteletten abstimmen und beidseits markieren; 2. Geraden Umfang am Übungskopf mit geschütztem Werkzeug verfeinern; 3. Höhen vergleichen, natürlichen Ansatz erhalten; Keine Rasierklinge auf Haut im Grundtraining",
    "Mittel- und Seitenscheitel|Formwahl und Fallrichtung; 1. Natürlichen Wuchs und Scheitel im trockenen Haar finden; 2. Mittel- und Seitenscheitel mit Stielkamm vor Leitlinie vergleichen; 3. Endscheitel bestätigen, Frontbalance prüfen; Nicht straff ziehen, sauberen Kamm nutzen",
-   "Abschlusskontrolle|Silhouette und Komfort prüfen; 1. Übungskopf aufrecht, Front, Profile und Rücken ansehen; 2. Leitlinien, Nacken und Schläfen im Spiegel vor kleinen Korrekturen prüfen; 3. Längen, Pflege und Hygiene dokumentieren; Kleine Unterschiede nicht durch wiederholtes Schneiden verfolgen, erst prüfen"
+   "Abschlusskontrolle|Silhouette und Komfort prüfen; 1. Übungskopf aufrecht, Front, Profile und Rücken ansehen; 2. Leitlinien, Nacken und Schläfen im Spiegel vor kleinen Korrekturen prüfen; 3. Längen, Pflege und Hygiene dokumentieren; Kleine Unterschiede nicht durch wiederholtes Schneiden verfolgen, erst prüfen",
+   "Schräge Schläfen und Koteletten|Diagonale Kontur; 1. Neigung und Höhe beider Seiten vereinbaren; 2. Natürlich kämmen und Diagonale am Übungskopf mit geschütztem Gerät formen; 3. Spiegelgleiche Winkel prüfen, nur abstehende Haare entfernen; Kein Rasierer an Haut, Augen und Ohren meiden.",
+   "Verjüngte Schläfen|Weicher Verlauf ohne harte Kante; 1. Übergangshöhe und passenden längeren Aufsatz wählen; 2. Mit Zwischenaufsätzen nach Hersteller nach unten verblenden; 3. Beide Schläfen im Spiegel ohne Gerätedruck prüfen; Gereizte Haut meiden.",
+   "Tiefer diagonaler Seitenscheitel|Asymmetrischer Fall; 1. Natürliche Wuchsrichtung am trockenen Haar bestimmen; 2. Mit Stielkamm Diagonale von Schläfe zur Krone ziehen; 3. Beide Seiten ausrichten und Balance prüfen; Nicht ziehen oder Kopfhaut kratzen.",
+   "Zickzackscheitel|Dekorative wechselnde Linie; 1. Trockenes Haar sanft entwirren; 2. Mit sauberem Stielkamm kleine wechselnde Diagonalen ziehen; 3. Haar zu beiden Seiten trennen und Muster prüfen; Kopfhaut nicht kratzen, nicht schneiden."
   ]
  },
  "fr": {
@@ -788,7 +824,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Leçons",
    "Références",
    "Mode d'emploi",
-   "10 leçons · 65 fiches de référence"
+   "10 leçons · 69 fiches de référence"
   ],
   "lesson": [
    "Cheveux et consultation|Distinguer tige, cuticule et cuir chevelu.|Évaluer texture, densité et traitements antérieurs.|Convenir du résultat; reporter en cas de plaies.",
@@ -867,7 +903,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Tempes et pattes naturelles|Équilibre dégradé doux; 1. Peigner pattes selon pousse, convenir longueur; 2. Affiner sabot long ou ciseaux-peigne sur tête d'exercice; 3. Comparer gauche-droite tête droite; Garder ciseaux loin des oreilles et yeux",
    "Tempes et pattes carrées|Ligne droite définie; 1. Convenir hauteur finale et marquer les deux côtés; 2. Affiner contour droit avec outil protégé sur tête d'exercice; 3. Comparer hauteurs et préserver implantation naturelle; Pas de rasoir sur peau en formation de base",
    "Raie centrale et latérale|Choix forme et orientation; 1. Repérer pousse naturelle et raie sur cheveux secs; 2. Comparer raies au peigne à queue avant guide; 3. Confirmer raie finale et équilibre frontal; Éviter traction, utiliser peigne propre",
-   "Contrôle final|Vérifier silhouette et confort; 1. Placer tête d'exercice droite, inspecter face, profils, dos; 2. Vérifier guides, nuque et tempes au miroir avant petites corrections; 3. Noter longueurs, entretien et hygiène; Ne pas recouper sans cesse pour petites différences, vérifier d'abord"
+   "Contrôle final|Vérifier silhouette et confort; 1. Placer tête d'exercice droite, inspecter face, profils, dos; 2. Vérifier guides, nuque et tempes au miroir avant petites corrections; 3. Noter longueurs, entretien et hygiène; Ne pas recouper sans cesse pour petites différences, vérifier d'abord",
+   "Tempes et pattes obliques|Contour diagonal; 1. Convenir de l'inclinaison et de la hauteur des deux côtés; 2. Peigner dans le sens naturel et tracer la diagonale sur mannequin avec outil protégé; 3. Vérifier les angles symétriques et retirer seulement les cheveux isolés; Pas de rasoir sur la peau, éviter yeux et oreilles.",
+   "Tempes dégradées|Transition douce sans bord marqué; 1. Choisir hauteur et sabot long adapté; 2. Fondre vers le bas avec sabots intermédiaires selon fabricant; 3. Vérifier les deux tempes au miroir sans appuyer; Éviter peau irritée.",
+   "Raie latérale diagonale profonde|Chute directionnelle asymétrique; 1. Repérer implantation naturelle sur cheveux secs; 2. Tracer la diagonale de la tempe au sommet avec peigne à queue; 3. Coiffer des deux côtés et vérifier l'équilibre; Ne pas tirer ni griffer le cuir chevelu.",
+   "Raie zigzag|Ligne décorative alternée; 1. Démêler doucement cheveux secs; 2. Tracer de petites diagonales alternées avec peigne à queue propre; 3. Séparer de chaque côté et vérifier le motif; Ne pas griffer le cuir chevelu ni couper."
   ]
  },
  "es": {
@@ -875,7 +915,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Lecciones",
    "Referencias",
    "Cómo hacerlo",
-   "10 lecciones · 65 fichas de referencia"
+   "10 lecciones · 69 fichas de referencia"
   ],
   "lesson": [
    "Cabello y consulta|Distinguir tallo, cutícula y cuero cabelludo.|Evaluar textura, densidad y tratamientos anteriores.|Acordar el objetivo; aplazar si hay heridas.",
@@ -954,7 +994,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Sienes y patillas naturales|Equilibrio suave degradado; 1. Peinar patillas según crecimiento y acordar longitud; 2. Refinar con guía larga o tijera sobre peine en maniquí; 3. Comparar izquierda y derecha con cabeza erguida; Tijeras lejos de orejas y ojos",
    "Sienes y patillas cuadradas|Línea recta definida; 1. Acordar altura final y marcar ambos lados; 2. Refinar perímetro recto con herramienta protegida en maniquí; 3. Comparar alturas y conservar nacimiento natural; Evitar navaja sobre piel en formación básica",
    "Raya central y lateral|Elección de forma y caída; 1. Encontrar crecimiento natural y raya en cabello seco; 2. Comparar raya central y lateral con peine de cola antes de guía; 3. Confirmar raya final y equilibrio frontal; Evitar tirar, usar peine limpio",
-   "Comprobación final|Verificar silueta y comodidad; 1. Maniquí erguido, inspeccionar frente, perfiles y parte trasera; 2. Revisar guías, nuca y sienes al espejo antes de ajustes pequeños; 3. Registrar longitudes, mantenimiento y saneamiento; No buscar pequeñas diferencias cortando repetidamente, comprobar primero"
+   "Comprobación final|Verificar silueta y comodidad; 1. Maniquí erguido, inspeccionar frente, perfiles y parte trasera; 2. Revisar guías, nuca y sienes al espejo antes de ajustes pequeños; 3. Registrar longitudes, mantenimiento y saneamiento; No buscar pequeñas diferencias cortando repetidamente, comprobar primero",
+   "Sienes y patillas oblicuas|Contorno diagonal; 1. Acordar inclinación y altura de ambos lados; 2. Peinar según crecimiento y trazar diagonal en maniquí con herramienta protegida; 3. Verificar ángulos simétricos y retirar solo cabellos sueltos; Sin navaja sobre piel, evitar ojos y orejas.",
+   "Sienes degradadas|Transición suave sin borde duro; 1. Elegir altura y guía larga adecuada; 2. Difuminar hacia abajo con guías intermedias según fabricante; 3. Comprobar ambas sienes al espejo sin presionar; Evitar piel irritada.",
+   "Raya lateral diagonal profunda|Caída direccional asimétrica; 1. Identificar crecimiento natural en cabello seco; 2. Trazar diagonal desde sien a coronilla con peine de cola; 3. Peinar ambos lados y comprobar equilibrio; No tirar ni rascar cuero cabelludo.",
+   "Raya zigzag|Línea decorativa alterna; 1. Desenredar suavemente cabello seco; 2. Trazar diagonales pequeñas alternas con peine de cola limpio; 3. Separar cabello a ambos lados y revisar dibujo; No rascar cuero cabelludo ni cortar."
   ]
  },
  "it": {
@@ -962,7 +1006,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Lezioni",
    "Schede",
    "Come fare",
-   "10 lezioni · 65 schede di riferimento"
+   "10 lezioni · 69 schede di riferimento"
   ],
   "lesson": [
    "Capello e consultazione|Distinguere fusto, cuticola e cuoio capelluto.|Valutare struttura, densità e trattamenti precedenti.|Concordare l'obiettivo; rinviare in caso di ferite.",
@@ -1041,7 +1085,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Tempie e basette naturali|Equilibrio morbido sfumato; 1. Pettina basette secondo crescita e concorda lunghezza; 2. Rifinisci rialzo lungo o forbici su pettine sul manichino; 3. Confronta sinistra e destra a testa eretta; Forbici lontane da orecchie e occhi",
    "Tempie e basette quadrate|Linea diritta definita; 1. Concorda altezza fine basette e marca entrambi i lati; 2. Rifinisci contorno dritto con strumento protetto sul manichino; 3. Confronta altezze e conserva attaccatura naturale; Niente rasoio sulla pelle nella formazione base",
    "Riga centrale e laterale|Scelta della forma e direzione di caduta; 1. Trova crescita naturale e riga sui capelli asciutti; 2. Confronta riga centrale e laterale con pettine a coda prima della guida; 3. Conferma riga finale e equilibrio frontale; Evita trazione forte, usa pettine pulito",
-   "Controllo finale|Verifica silhouette e comfort; 1. Manichino eretto, controlla fronte, profili e retro; 2. Ricontrolla guide, nuca e tempie allo specchio prima delle piccole correzioni; 3. Registra lunghezze, manutenzione e sanificazione; Non inseguire differenze minime con tagli ripetuti, verifica prima"
+   "Controllo finale|Verifica silhouette e comfort; 1. Manichino eretto, controlla fronte, profili e retro; 2. Ricontrolla guide, nuca e tempie allo specchio prima delle piccole correzioni; 3. Registra lunghezze, manutenzione e sanificazione; Non inseguire differenze minime con tagli ripetuti, verifica prima",
+   "Tempie e basette oblique|Contorno diagonale; 1. Concordare inclinazione e altezza sui due lati; 2. Pettinare naturalmente e rifinire diagonale su manichino con strumento protetto; 3. Verificare angoli speculari e rimuovere solo capelli ribelli; Non usare rasoio sulla pelle, evitare occhi e orecchie.",
+   "Tempie sfumate|Transizione morbida senza bordo netto; 1. Scegliere altezza e distanziatore lungo adatto; 2. Sfumare verso il basso con distanziatori intermedi secondo produttore; 3. Controllare entrambe le tempie allo specchio senza premere; Evitare pelle irritata.",
+   "Riga laterale diagonale profonda|Caduta direzionale asimmetrica; 1. Identificare crescita naturale su capelli asciutti; 2. Tracciare diagonale da tempia a sommità con pettine a coda; 3. Acconciare entrambi i lati e verificare equilibrio; Non tirare né graffiare il cuoio capelluto.",
+   "Riga a zigzag|Linea decorativa alternata; 1. Districare delicatamente capelli asciutti; 2. Con pettine a coda pulito tracciare piccole diagonali alternate; 3. Separare capelli ai due lati e verificare motivo; Non graffiare la cute e non tagliare."
   ]
  },
  "pt": {
@@ -1049,7 +1097,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Lições",
    "Referências",
    "Como fazer",
-   "10 lições · 65 fichas de referência"
+   "10 lições · 69 fichas de referência"
   ],
   "lesson": [
    "Cabelo e consulta|Identificar haste, cutícula e couro cabeludo.|Avaliar textura, densidade e tratamentos anteriores.|Combinar objetivo; adiar se houver feridas.",
@@ -1128,7 +1176,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Têmporas e costeletas naturais|Equilíbrio suave degradado; 1. Penteie costeletas na direção natural e combine comprimento; 2. Refine com pente longo ou tesoura sobre pente no manequim; 3. Compare esquerda e direita com cabeça ereta; Tesouras longe de orelhas e olhos",
    "Têmporas e costeletas quadradas|Linha reta definida; 1. Combine altura final da costeleta e marque ambos os lados; 2. Refine contorno reto com ferramenta protegida no manequim; 3. Compare alturas e preserve linha natural; Evite navalha na pele no treinamento básico",
    "Risca central e lateral|Escolha de forma e direção de queda; 1. Localize crescimento natural e risca no cabelo seco; 2. Compare riscas com pente de cabo antes da guia; 3. Confirme risca final e equilíbrio frontal; Evite puxar forte, use pente limpo",
-   "Conferência final|Verifique silhueta e conforto; 1. Manequim ereto, examine frente, perfis e traseira; 2. Confira guias, nuca e têmporas no espelho antes de pequenas correções; 3. Registre comprimentos, manutenção e higienização; Não persiga diferenças mínimas cortando repetidamente, confira antes"
+   "Conferência final|Verifique silhueta e conforto; 1. Manequim ereto, examine frente, perfis e traseira; 2. Confira guias, nuca e têmporas no espelho antes de pequenas correções; 3. Registre comprimentos, manutenção e higienização; Não persiga diferenças mínimas cortando repetidamente, confira antes",
+   "Têmporas e patilhas oblíquas|Contorno diagonal; 1. Acordar inclinação e altura dos dois lados; 2. Pentear pelo crescimento e traçar diagonal no manequim com ferramenta protegida; 3. Verificar ângulos simétricos e retirar apenas fios soltos; Não usar lâmina na pele, evitar olhos e orelhas.",
+   "Têmporas esbatidas|Transição suave sem linha dura; 1. Escolher altura e pente longo adequado; 2. Esbater para baixo com pentes intermédios segundo fabricante; 3. Verificar as duas têmporas no espelho sem pressionar; Evitar pele irritada.",
+   "Risca lateral diagonal profunda|Queda direcional assimétrica; 1. Identificar crescimento natural no cabelo seco; 2. Traçar diagonal da têmpora ao topo com pente de cabo; 3. Pentear os dois lados e verificar equilíbrio; Não puxar nem arranhar o couro cabeludo.",
+   "Risca em ziguezague|Linha decorativa alternada; 1. Desembaraçar suavemente cabelo seco; 2. Com pente de cabo limpo traçar pequenas diagonais alternadas; 3. Separar cabelo dos dois lados e verificar padrão; Não arranhar o couro cabeludo nem cortar."
   ]
  },
  "nl": {
@@ -1136,7 +1188,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Lessen",
    "Naslag",
    "Werkwijze",
-   "10 lessen · 65 naslagkaarten"
+   "10 lessen · 69 naslagkaarten"
   ],
   "lesson": [
    "Haar en advies|Onderscheid haarschacht, schubbenlaag en hoofdhuid.|Beoordeel textuur, dichtheid en eerdere behandelingen.|Spreek doel af; stel uit bij wondjes.",
@@ -1215,7 +1267,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Natuurlijke slapen en bakkebaarden|Zachte uitlopende slapenbalans; 1. Kam bakkebaarden in natuurlijke groei, spreek lengte af; 2. Verfijn langere kam of schaar-over-kam op oefenhoofd; 3. Vergelijk links-rechts met hoofd rechtop; Schaar weg van oren en ogen",
    "Rechte slapen en bakkebaarden|Duidelijke rechte lijn; 1. Spreek eindhoogte en markeer beide zijden; 2. Verfijn rechte omtrek met beschermd gereedschap op oefenhoofd; 3. Vergelijk hoogtes, behoud natuurlijke haarlijn; Geen scheermes op huid bij basistraining",
    "Midden- en zijscheiding|Vormkeuze en valrichting; 1. Zoek natuurlijke groei en bestaande scheiding op droog haar; 2. Vergelijk midden- en zijscheiding met puntkam vóór leidraad; 3. Bevestig eindscheiding, controleer balans voor; Niet strak trekken, schone kam",
-   "Eindcontrole|Verifieer silhouet en comfort; 1. Zet oefenhoofd rechtop, inspecteer voor, profielen en achter; 2. Controleer leidraden, nek en slapen in spiegel vóór kleine correcties; 3. Noteer lengtes, onderhoud en hygiëne; Jaag kleine verschillen niet na door herhaald knippen, controleer eerst"
+   "Eindcontrole|Verifieer silhouet en comfort; 1. Zet oefenhoofd rechtop, inspecteer voor, profielen en achter; 2. Controleer leidraden, nek en slapen in spiegel vóór kleine correcties; 3. Noteer lengtes, onderhoud en hygiëne; Jaag kleine verschillen niet na door herhaald knippen, controleer eerst",
+   "Schuine slapen en bakkebaarden|Diagonale omtrek; 1. Spreek helling en hoogte aan beide zijden af; 2. Kam natuurlijk en maak diagonaal op oefenhoofd met beschermd gereedschap; 3. Controleer spiegelgelijke hoeken, verwijder alleen losse haren; Geen scheermes op huid, vermijd ogen en oren.",
+   "Geleidelijk vervaagde slapen|Zachte overgang zonder harde rand; 1. Kies overgangshoogte en geschikte langere opzetkam; 2. Blend omlaag met tussenkammen volgens fabrikant; 3. Controleer beide slapen in spiegel zonder druk; Vermijd geïrriteerde huid.",
+   "Diepe diagonale zijscheiding|Asymmetrische valrichting; 1. Bepaal natuurlijke groei op droog haar; 2. Trek diagonaal van slaap naar kruin met puntkam; 3. Kam beide kanten en controleer balans; Niet trekken of hoofdhuid krassen.",
+   "Zigzagscheiding|Decoratieve afwisselende lijn; 1. Ontwar droog haar voorzichtig; 2. Trek kleine afwisselende diagonalen met schone puntkam; 3. Scheid haar naar beide kanten en controleer patroon; Hoofdhuid niet krassen en niet knippen."
   ]
  },
  "sv": {
@@ -1223,7 +1279,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Lektioner",
    "Referenser",
    "Så gör du",
-   "10 lektioner · 65 referenskort"
+   "10 lektioner · 69 referenskort"
   ],
   "lesson": [
    "Hår och konsultation|Skilj hårstrå, fjällskikt och hårbotten.|Bedöm struktur, täthet och tidigare behandlingar.|Enas om målet; avstå vid sår.",
@@ -1302,7 +1358,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Naturliga tinningar och polisonger|Mjuk avsmalnande balans; 1. Kamma polisonger i naturlig riktning och bestäm längd; 2. Förfina med längre kam eller sax över kam på övningshuvud; 3. Jämför vänster och höger med huvudet upprätt; Håll sax från öron och ögon",
    "Raka tinningar och polisonger|Definierad rak linje; 1. Bestäm polisongslutets höjd, markera båda sidor; 2. Förfina rak kontur med skyddat verktyg på övningshuvud; 3. Jämför höjder och behåll naturligt hårfäste; Undvik rakblad på hud i grundträning",
    "Mitt- och sidbena|Formval och fallriktning; 1. Hitta naturlig växt och befintlig bena på torrt hår; 2. Jämför mitt- och sidbena med pinnkam före guide; 3. Bekräfta slutlig bena och balans framifrån; Undvik hårt drag, börja med ren kam",
-   "Slutkontroll|Verifiera silhuett och komfort; 1. Ställ övningshuvud upprätt, granska fram, profiler och bak; 2. Kontrollera guider, nacke och tinningar i spegel före små justeringar; 3. Notera längder, underhåll och hygien; Jaga inte små skillnader med upprepade klipp, kontrollera först"
+   "Slutkontroll|Verifiera silhuett och komfort; 1. Ställ övningshuvud upprätt, granska fram, profiler och bak; 2. Kontrollera guider, nacke och tinningar i spegel före små justeringar; 3. Notera längder, underhåll och hygien; Jaga inte små skillnader med upprepade klipp, kontrollera först",
+   "Sneda tinningar och polisonger|Diagonal kontur; 1. Enas om lutning och höjd på båda sidor; 2. Kamma naturligt och forma diagonal på dockhuvud med skyddat verktyg; 3. Kontrollera spegelvända vinklar och ta endast lösa hår; Ingen rakhyvel på hud, undvik ögon och öron.",
+   "Avsmalnande tinningar|Mjuk övergång utan hård kant; 1. Välj övergångshöjd och lämplig längre distanskam; 2. Tona nedåt med mellankammar enligt tillverkare; 3. Kontrollera båda tinningarna i spegel utan tryck; Undvik irriterad hud.",
+   "Djup diagonal sidbena|Asymmetrisk fallriktning; 1. Hitta naturlig växt på torrt hår; 2. Dra diagonal från tinning till hjässa med pinnkam; 3. Kamma båda sidor och kontrollera balans; Dra inte i hår eller repa hårbotten.",
+   "Sicksackbena|Dekorativ växlande linje; 1. Red ut torrt hår försiktigt; 2. Dra små växlande diagonaler med ren pinnkam; 3. Dela håret åt båda sidor och kontrollera mönster; Repa inte hårbotten och klipp inte."
   ]
  },
  "no": {
@@ -1310,7 +1370,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Leksjoner",
    "Referanser",
    "Slik gjør du",
-   "10 leksjoner · 65 referanser"
+   "10 leksjoner · 69 referanser"
   ],
   "lesson": [
    "Hår og konsultasjon|Skill hårskaft, skjellag og hodebunn.|Vurder tekstur, tetthet og tidligere behandlinger.|Avtal målet; utsett ved sår.",
@@ -1389,7 +1449,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Naturlige tinninger og kinnskjegg|Myk avsmalnet balanse; 1. Gre kinnskjegg naturlig og avtal lengde; 2. Juster med lengre kam eller saks over kam på dukke; 3. Sammenlign venstre og høyre med hodet rett; Hold saks unna ører og øyne",
    "Firkantede tinninger og kinnskjegg|Definert rett linje; 1. Avtal endehøyde på kinnskjegg og marker begge sider; 2. Juster rett kant med beskyttet verktøy på dukke; 3. Sammenlign høyder og behold naturlig hårfeste; Unngå barberblad på hud i grunntrening",
    "Midt- og sideskill|Formvalg og fallretning; 1. Finn naturlig vekst og eksisterende skill i tørt hår; 2. Sammenlign midt- og sideskill med spisskam før guide kuttes; 3. Bekreft endelig skill og sjekk balanse forfra; Unngå stramt drag, bruk ren kam",
-   "Sluttkontroll|Bekreft silhuett og kundekomfort; 1. Sett dukke rett og inspiser front, profiler og bakpart; 2. Kryssjekk guider, nakkelinje og tinninger i speil før små rettelser; 3. Noter valgte lengder, pleie og rengjøring; Ikke jag små forskjeller med gjentatte klipp, sjekk før mer fjernes"
+   "Sluttkontroll|Bekreft silhuett og kundekomfort; 1. Sett dukke rett og inspiser front, profiler og bakpart; 2. Kryssjekk guider, nakkelinje og tinninger i speil før små rettelser; 3. Noter valgte lengder, pleie og rengjøring; Ikke jag små forskjeller med gjentatte klipp, sjekk før mer fjernes",
+   "Skrå tinninger og kinnskjegg|Diagonal kant; 1. Avtal helning og høyde på begge sider; 2. Gre naturlig og form diagonal på dukke med beskyttet verktøy; 3. Sjekk speilvendte vinkler, fjern bare løse hår; Ikke barberblad på hud, unngå øyne og ører.",
+   "Avsmalnende tinninger|Myk overgang uten hard kant; 1. Velg overgangshøyde og egnet lengre avstandskam; 2. Blend ned med mellomkammer etter produsent; 3. Sjekk begge tinninger i speil uten press; Unngå irritert hud.",
+   "Dyp diagonal sideskill|Asymmetrisk fallretning; 1. Finn naturlig vekst på tørt hår; 2. Trekk diagonal fra tinning til krone med spisskam; 3. Gre begge sider og sjekk balanse; Ikke dra eller rip hodebunnen.",
+   "Sikksakkskill|Dekorativ vekslende linje; 1. Gre tørt hår forsiktig; 2. Trekk små vekslende diagonaler med ren spisskam; 3. Del håret til begge sider og sjekk mønster; Ikke rip hodebunnen eller klipp."
   ]
  },
  "da": {
@@ -1397,7 +1461,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Lektioner",
    "Referencer",
    "Sådan gør du",
-   "10 lektioner · 65 referencer"
+   "10 lektioner · 69 referencer"
   ],
   "lesson": [
    "Hår og konsultation|Skeln mellem hårskaft, skællag og hovedbund.|Vurder struktur, tæthed og tidligere behandlinger.|Aftal mål; udsæt ved sår.",
@@ -1476,7 +1540,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Naturlige tindinger og bakkenbarter|Blød afsmalnet balance; 1. Red bakkenbarter naturligt og aftal længde; 2. Finjustér med længere kam eller saks over kam på dukke; 3. Sammenlign venstre og højre med hoved oprejst; Hold saks væk fra ører og øjne",
    "Firkantede tindinger og bakkenbarter|Defineret lige linje; 1. Aftal endehøjde på bakkenbarter og markér sider; 2. Finjustér lige kant med beskyttet redskab på dukke; 3. Sammenlign højder og bevar naturlig hårlinje; Undgå barberblad på hud i grundtræning",
    "Midter- og sideskilninger|Formvalg og faldretning; 1. Find naturlig vækst og eksisterende skilning i tørt hår; 2. Sammenlign midter- og sideskilning med spidskam før guide klippes; 3. Bekræft endelig skilning og tjek balance forfra; Undgå stramt træk, brug ren kam",
-   "Slutkontrol|Bekræft silhuet og komfort; 1. Sæt dukke oprejst, inspicér front, profiler og bagpart; 2. Krydstjek guider, nakke og tindinger i spejl før små rettelser; 3. Notér længder, pleje og rengøring; Jag ikke små forskelle med gentagne klip, tjek før mere fjernes"
+   "Slutkontrol|Bekræft silhuet og komfort; 1. Sæt dukke oprejst, inspicér front, profiler og bagpart; 2. Krydstjek guider, nakke og tindinger i spejl før små rettelser; 3. Notér længder, pleje og rengøring; Jag ikke små forskelle med gentagne klip, tjek før mere fjernes",
+   "Skrå tindinger og bakkenbarter|Diagonal kant; 1. Aftal hældning og højde på begge sider; 2. Red naturligt og form diagonal på dukke med beskyttet værktøj; 3. Tjek spejlsymmetriske vinkler og fjern kun løse hår; Ingen barberblad på hud, undgå øjne og ører.",
+   "Afsmalnende tindinger|Blød overgang uden hård kant; 1. Vælg overgangshøjde og passende længere afstandskam; 2. Blend nedad med mellemkamme efter producent; 3. Tjek begge tindinger i spejl uden pres; Undgå irriteret hud.",
+   "Dyb diagonal sideskilning|Asymmetrisk faldretning; 1. Find naturlig vækst på tørt hår; 2. Træk diagonal fra tinding til krone med spidskam; 3. Red begge sider og tjek balance; Træk ikke eller rids hovedbund.",
+   "Zigzag-skilning|Dekorativ skiftende linje; 1. Red tørt hår blidt; 2. Træk små skiftende diagonaler med ren spidskam; 3. Del hår til begge sider og tjek mønster; Rids ikke hovedbund og klip ikke."
   ]
  },
  "fi": {
@@ -1484,7 +1552,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Oppitunnit",
    "Viitteet",
    "Työohje",
-   "10 oppituntia · 65 viitettä"
+   "10 oppituntia · 69 viitettä"
   ],
   "lesson": [
    "Hius ja konsultaatio|Tunnista hiusvarsi, suomukerros ja hiuspohja.|Arvioi rakenne, tiheys ja aiemmat käsittelyt.|Sovi tavoite; siirrä palvelua haavojen vuoksi.",
@@ -1563,7 +1631,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Luonnolliset ohimot ja pulisongit|Pehmeä kapeneva tasapaino; 1. Kampaa pulisongit luonnollisesti ja sovi pituus; 2. Viimeistele pidemmällä kammalla tai saksikampatekniikalla harjoituspäällä; 3. Vertaa vasenta ja oikeaa pää suorassa; Pidä sakset poissa korvista ja silmistä",
    "Kulmikkaat ohimot ja pulisongit|Selkeä suora raja; 1. Sovi pulisongin päätekorkeus ja merkitse sivut; 2. Viimeistele suora reuna suojatulla työvälineellä harjoituspäällä; 3. Vertaa korkeuksia ja säilytä luonnollinen hiusraja; Vältä partaterää iholla perusharjoittelussa",
    "Keski- ja sivujakaukset|Muodon valinta ja laskusuunta; 1. Etsi luonnollinen kasvu ja nykyinen jakaus kuivasta hiuksesta; 2. Vertaa keski- ja sivujakausta piikkikammalla ennen ohjaimen leikkausta; 3. Vahvista lopullinen jakaus ja tarkista edestä; Vältä tiukkaa vetoa, käytä puhdasta kampaa",
-   "Lopullinen ristiintarkistus|Siluetin ja mukavuuden tarkistus; 1. Aseta harjoituspää suoraksi, tarkista edestä, sivuilta ja takaa; 2. Ristiintarkista ohjaimet, niskalinja ja ohimot peilistä ennen pieniä korjauksia; 3. Kirjaa pituudet, hoito ja puhdista työvälineet; Älä jahtaa pieniä eroja toistuvin leikkauksin, varmista ennen lisäleikkausta"
+   "Lopullinen ristiintarkistus|Siluetin ja mukavuuden tarkistus; 1. Aseta harjoituspää suoraksi, tarkista edestä, sivuilta ja takaa; 2. Ristiintarkista ohjaimet, niskalinja ja ohimot peilistä ennen pieniä korjauksia; 3. Kirjaa pituudet, hoito ja puhdista työvälineet; Älä jahtaa pieniä eroja toistuvin leikkauksin, varmista ennen lisäleikkausta",
+   "Vinot ohimot ja pulisongit|Diagonaalinen rajaus; 1. Sovi kallistus ja korkeus molemmin puolin; 2. Kampaa luonnollisesti ja muotoile diagonaali harjoituspäällä suojatulla välineellä; 3. Tarkista peilikuvakulmat ja poista vain irtokarvat; Ei partaterää iholle, vältä silmiä ja korvia.",
+   "Kapenevat ohimot|Pehmeä siirtymä ilman jyrkkää reunaa; 1. Valitse siirtymän korkeus ja sopiva pidempi ohjauskampa; 2. Häivytä alaspäin välikammoilla valmistajan mukaan; 3. Tarkista ohimot peilistä painamatta välinettä; Vältä ärtynyttä ihoa.",
+   "Syvä vino sivujakaus|Epäsymmetrinen laskusuunta; 1. Etsi luonnollinen kasvusuunta kuivasta hiuksesta; 2. Vedä vino jakaus ohimolta päälaelle piikkikammalla; 3. Kampaa molemmat puolet ja tarkista tasapaino; Älä vedä tai naarmuta hiuspohjaa.",
+   "Siksak-jakaus|Koristeellinen vuorotteleva linja; 1. Selvitä kuivat hiukset hellästi; 2. Piirrä pienet vuorottelevat diagonaalit puhtaalla piikkikammalla; 3. Jaa hiukset molemmille puolille ja tarkista kuvio; Älä naarmuta hiuspohjaa äläkä leikkaa."
   ]
  },
  "cs": {
@@ -1571,7 +1643,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Lekce",
    "Přehled",
    "Postup",
-   "10 lekcí · 65 referenčních karet"
+   "10 lekcí · 69 referenčních karet"
   ],
   "lesson": [
    "Vlasy a konzultace|Rozlište vlasový stvol, kutikulu a pokožku.|Posuďte strukturu, hustotu a dřívější zákroky.|Dohodněte cíl; při ranách službu odložte.",
@@ -1650,7 +1722,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Přirozené spánky a kotlety|Měkká vyvážená linie; 1. Učešte kotlety po směru růstu a dohodněte délku; 2. Na figuríně upravte delším nástavcem či nůžkami přes hřeben; 3. Porovnejte obě strany při vzpřímené hlavě; Nůžky mimo uši a oči",
    "Hranaté spánky a kotlety|Výrazná rovná linie; 1. Dohodněte výšku konců a označte obě strany; 2. Upravte rovný obvod nástrojem s ochranou na figuríně; 3. Porovnejte výšky a zachovejte přírodní linii; V základech nepoužívejte břitvu na kůži",
    "Středová a boční pěšinka|Volba tvaru a směru spádu; 1. Na suchých vlasech určete růst a stávající pěšinku; 2. Před střihem vodítka porovnejte pěšinky špičatým hřebenem; 3. Potvrďte konečnou pěšinku a zepředu zkontrolujte vyvážení; Netahejte silně, začněte čistým hřebenem",
-   "Závěrečná křížová kontrola|Ověření obrysu a pohodlí klienta; 1. Postavte figurínu vzpřímeně a prohlédněte předek, profily a zadní část; 2. Než drobně upravíte, v zrcadle zkontrolujte vodítka, týl a spánky; 3. Zaznamenejte délky, údržbu a sanitaci; Neřešte malé rozdíly opakovaným střihem, zkontrolujte před dalším zkrácením"
+   "Závěrečná křížová kontrola|Ověření obrysu a pohodlí klienta; 1. Postavte figurínu vzpřímeně a prohlédněte předek, profily a zadní část; 2. Než drobně upravíte, v zrcadle zkontrolujte vodítka, týl a spánky; 3. Zaznamenejte délky, údržbu a sanitaci; Neřešte malé rozdíly opakovaným střihem, zkontrolujte před dalším zkrácením",
+   "Šikmé spánky a kotlety|Diagonální obrys; 1. Dohodněte sklon a výšku obou stran; 2. Češte přirozeně a vytvořte diagonálu na figuríně chráněným nástrojem; 3. Ověřte zrcadlové úhly a odstraňte jen vyčnívající vlasy; Bez břitvy na kůži, mimo oči a uši.",
+   "Zužující se spánky|Měkký přechod bez ostré hrany; 1. Zvolte výšku přechodu a vhodný delší nástavec; 2. Spojujte délky směrem dolů mezilehlými nástavci podle výrobce; 3. Zkontrolujte spánky v zrcadle bez tlaku; Vyhněte se podrážděné kůži.",
+   "Hluboká diagonální pěšinka|Asymetrický spád; 1. Najděte přirozený růst na suchých vlasech; 2. Špičatým hřebenem veďte diagonálu od spánku k vršku; 3. Upravte obě strany a zkontrolujte rovnováhu; Netahejte a neškrábejte pokožku.",
+   "Cikcak pěšinka|Ozdobná střídavá linie; 1. Jemně rozčešte suché vlasy; 2. Čistým špičatým hřebenem vyznačte malé střídavé diagonály; 3. Rozdělte vlasy na obě strany a zkontrolujte vzor; Neškrábejte pokožku a nestříhejte."
   ]
  },
  "sk": {
@@ -1658,7 +1734,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Lekcie",
    "Prehľad",
    "Postup",
-   "10 lekcií · 65 referenčných kariet"
+   "10 lekcií · 69 referenčných kariet"
   ],
   "lesson": [
    "Vlasy a konzultácia|Rozlíšte stvol, kutikulu a pokožku hlavy.|Posúďte štruktúru, hustotu a predchádzajúce zákroky.|Dohodnite cieľ; pri ranách službu odložte.",
@@ -1737,7 +1813,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Prirodzené spánky a bokombrady|Mäkké vyvážené zúženie; 1. Učešte bokombrady po smere rastu a dohodnite dĺžku; 2. Na figuríne upravte dlhším nadstavcom alebo nožnicami cez hrebeň; 3. Porovnajte obe strany pri vzpriamenej hlave; Nožnice mimo uší a očí",
    "Hranaté spánky a bokombrady|Výrazná rovná línia; 1. Dohodnite výšku koncov, označte obe strany; 2. Na figuríne upravte rovný obvod chráneným nástrojom; 3. Porovnajte výšky a zachovajte prirodzenú líniu; Pri základnom nácviku nepoužívajte britvu na pokožke",
    "Stredová a bočná cestička|Voľba tvaru a smeru spádu; 1. Na suchých vlasoch určte rast a existujúcu cestičku; 2. Špicatým hrebeňom porovnajte cestičky pred strihom vodidla; 3. Potvrďte cestičku a overte vyváženie spredu; Neťahajte silno, začnite čistým hrebeňom",
-   "Záverečná krížová kontrola|Overenie siluety a pohodlia klienta; 1. Postavte figurínu vzpriamene, prezrite predok, profily a zadnú časť; 2. Pred malými úpravami v zrkadle skontrolujte vodidlá, zátylok a spánky; 3. Zaznamenajte dĺžky, údržbu a sanitáciu; Neriešte malé rozdiely opakovaným strihom, overte pred ďalším skrátením"
+   "Záverečná krížová kontrola|Overenie siluety a pohodlia klienta; 1. Postavte figurínu vzpriamene, prezrite predok, profily a zadnú časť; 2. Pred malými úpravami v zrkadle skontrolujte vodidlá, zátylok a spánky; 3. Zaznamenajte dĺžky, údržbu a sanitáciu; Neriešte malé rozdiely opakovaným strihom, overte pred ďalším skrátením",
+   "Šikmé spánky a kotlety|Diagonálny obrys; 1. Dohodnite sklon a výšku oboch strán; 2. Češte prirodzene a vytvorte diagonálu na figuríne chráneným nástrojom; 3. Overte zrkadlové uhly a odstráňte iba vyčnievajúce vlasy; Bez britvy na koži, mimo očí a uší.",
+   "Zužujúce sa spánky|Mäkký prechod bez ostrej hrany; 1. Zvoľte výšku prechodu a vhodný dlhší nadstavec; 2. Spájajte dĺžky nadol medzistupňami podľa výrobcu; 3. Skontrolujte spánky v zrkadle bez tlaku; Vyhnite sa podráždenej koži.",
+   "Hlboká diagonálna cestička|Asymetrický spád; 1. Nájdite prirodzený rast na suchých vlasoch; 2. Špicatým hrebeňom veďte diagonálu od spánku k vrchu; 3. Upravte obe strany a overte rovnováhu; Neťahajte a neškriabte pokožku.",
+   "Cikcak cestička|Ozdobná striedavá línia; 1. Jemne rozčešte suché vlasy; 2. Čistým špicatým hrebeňom vytvorte malé striedavé diagonály; 3. Rozdeľte vlasy na obe strany a skontrolujte vzor; Neškriabte pokožku a nestrihajte."
   ]
  },
  "hu": {
@@ -1745,7 +1825,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Leckék",
    "Útmutató",
    "Elkészítés",
-   "10 lecke · 65 referenciakártya"
+   "10 lecke · 69 referenciakártya"
   ],
   "lesson": [
    "Haj és konzultáció|Különböztesd meg a hajszálat, kutikulát és fejbőrt.|Mérd fel a szerkezetet, sűrűséget és korábbi kezeléseket.|Egyeztesd a célt; seb esetén halaszd el.",
@@ -1824,7 +1904,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Természetes halánték és pajesz|Lágy fokozatos halántékegyensúly; 1. Fésüld a pajeszt természetes növekedésben és egyezzetek meg a hosszban; 2. Finomíts hosszabb toldóval vagy olló-fésűvel a babafejen; 3. Egyenes fejjel vizuálisan hasonlítsd össze két oldalt; Olló távol a fülektől és szemtől",
    "Szögletes halánték és pajesz|Határozott egyenes vonal; 1. Egyezzetek meg a pajesz magasságában és jelöld mindkét oldalt; 2. Babafejen védett eszközzel igazítsd az egyenes kontúrt; 3. Hasonlítsd össze a magasságokat, tartsd a természetes hajvonalat; Alapgyakorlásnál ne használj borotvát bőrön",
    "Közép- és oldalválaszték|Forma és esésirány választása; 1. Száraz hajon keresd a növést és meglévő választékot; 2. A vezető vágása előtt stílfésűvel hasonlítsd össze a közép- és oldalválasztékot; 3. Erősítsd meg a végső választékot és ellenőrizd elölről; Kerüld az erős húzást, kezdj tiszta fésűvel",
-   "Végső keresztellenőrzés|Sziluett és ügyfélkomfort ellenőrzése; 1. Állítsd a babafejet egyenesen és vizsgáld elölről, oldalról, hátulról; 2. Kisebb korrekció előtt tükörben ellenőrizd a vezetőket, tarkót, halántékot; 3. Jegyezd fel a hosszakat, ápolást és fertőtlenítést; Apró eltérések miatt ne vágj újra ismételten, előbb ellenőrizz"
+   "Végső keresztellenőrzés|Sziluett és ügyfélkomfort ellenőrzése; 1. Állítsd a babafejet egyenesen és vizsgáld elölről, oldalról, hátulról; 2. Kisebb korrekció előtt tükörben ellenőrizd a vezetőket, tarkót, halántékot; 3. Jegyezd fel a hosszakat, ápolást és fertőtlenítést; Apró eltérések miatt ne vágj újra ismételten, előbb ellenőrizz",
+   "Ferde halánték és pajesz|Átlós kontúr; 1. Egyeztess dőlést és magasságot mindkét oldalon; 2. Fésülj természetesen és alakíts átlót babafejen védett eszközzel; 3. Ellenőrizd a tükörszimmetriát, csak kiálló szálakat távolíts el; Ne használj borotvát bőrön, kerüld a szemet és fület.",
+   "Fokozatos halánték|Lágy átmenet éles határ nélkül; 1. Válassz átmeneti magasságot és megfelelő hosszabb toldatot; 2. Halas lefelé köztes toldatokkal a gyártó szerint; 3. Ellenőrizd mindkét halántékot tükörben nyomás nélkül; Kerüld az irritált bőrt.",
+   "Mély átlós oldalválaszték|Aszimmetrikus esésirány; 1. Keresd a természetes növekedést száraz hajon; 2. Tűfésűvel húzz átlót a halántéktól a fejtetőig; 3. Rendezd mindkét oldalt, ellenőrizd az egyensúlyt; Ne húzd a hajat és ne karcold a fejbőrt.",
+   "Cikcakk választék|Díszítő váltakozó vonal; 1. Bontsd ki óvatosan a száraz hajat; 2. Tiszta tűfésűvel húzz kis váltakozó átlókat; 3. Válaszd szét a hajat és ellenőrizd a mintát; Ne karcold a fejbőrt és ne vágj."
   ]
  },
  "bg": {
@@ -1832,7 +1916,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Уроци",
    "Справочник",
    "Как се прави",
-   "10 урока · 65 справочни карти"
+   "10 урока · 69 справочни карти"
   ],
   "lesson": [
    "Коса и консултация|Разграничете стъбло, кутикула и скалп.|Оценете текстура, гъстота и предишни процедури.|Уточнете целта; отложете при рани.",
@@ -1911,7 +1995,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Естествени слепоочия и бакенбарди|Мек стеснен баланс; 1. Срешете бакенбардите по растежа и уточнете дължината; 2. Оформете с по-дълга приставка или ножица върху гребен на манекен; 3. Сравнете ляво и дясно с изправена глава; Дръжте ножицата далеч от уши и очи",
    "Квадратни слепоочия и бакенбарди|Ясна права линия; 1. Уточнете височината на краищата и маркирайте двете страни; 2. Оформете прав контур с предпазен инструмент на манекен; 3. Сравнете височините и запазете естествената линия; Не ползвайте бръснач върху кожа в базово обучение",
    "Среден и страничен път|Избор на форма и посока; 1. Открийте естествения растеж и път на суха коса; 2. Сравнете среден и страничен път с гребен с опашка преди рязане на водач; 3. Потвърдете финалния път и баланса отпред; Не дърпайте силно, започнете с чист гребен",
-   "Финална кръстосана проверка|Потвърдете силуета и комфорта; 1. Изправете манекена и проверете отпред, в профил и отзад; 2. Проверете водачи, тил и слепоочия в огледало преди малки корекции; 3. Запишете дължини, поддръжка и санитарна обработка; Не преследвайте дребни разлики с повторно рязане, проверявайте преди още скъсяване"
+   "Финална кръстосана проверка|Потвърдете силуета и комфорта; 1. Изправете манекена и проверете отпред, в профил и отзад; 2. Проверете водачи, тил и слепоочия в огледало преди малки корекции; 3. Запишете дължини, поддръжка и санитарна обработка; Не преследвайте дребни разлики с повторно рязане, проверявайте преди още скъсяване",
+   "Коси слепоочия и бакенбарди|Диагонален контур; 1. Уточнете наклон и височина от двете страни; 2. Срешете естествено и оформете диагонал на манекен със защитен инструмент; 3. Проверете огледални ъгли, отстранете само стърчащи косми; Без бръснач върху кожа, пазете очи и уши.",
+   "Плавни слепоочия|Мек преход без рязка граница; 1. Изберете височина и подходяща дълга приставка; 2. Слейте надолу с междинни приставки според производителя; 3. Проверете двете слепоочия в огледало без натиск; Избягвайте раздразнена кожа.",
+   "Дълбок диагонален страничен път|Асиметрично падане; 1. Намерете естествения растеж на суха коса; 2. Начертайте диагонал от слепоочието към темето с гребен с опашка; 3. Оформете двете страни и проверете баланса; Не дърпайте и не драскайте скалпа.",
+   "Зигзагообразен път|Декоративна редуваща се линия; 1. Разрешете внимателно сухата коса; 2. С чист гребен с опашка начертайте малки редуващи се диагонали; 3. Разделете косата и проверете шарката; Не драскайте скалпа и не подстригвайте."
   ]
  },
  "el": {
@@ -1919,7 +2007,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Μαθήματα",
    "Αναφορές",
    "Εκτέλεση",
-   "10 μαθήματα · 65 κάρτες αναφοράς"
+   "10 μαθήματα · 69 κάρτες αναφοράς"
   ],
   "lesson": [
    "Μαλλιά και συμβουλή|Ξεχωρίστε στέλεχος, περιτρίχιο και τριχωτό.|Εκτιμήστε υφή, πυκνότητα και προηγούμενες εργασίες.|Συμφωνήστε στόχο· αναβάλετε αν υπάρχουν πληγές.",
@@ -1998,7 +2086,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Φυσικοί κρόταφοι και φαβορίτες|Απαλή ισορροπία κροτάφων; 1. Χτενίστε φαβορίτες κατά φύτρωση, συμφωνήστε μήκος; 2. Διορθώστε με μακρύτερο χτενάκι ή ψαλίδι πάνω από χτένα στην κούκλα; 3. Συγκρίνετε πλευρές με όρθιο κεφάλι; Ψαλίδι μακριά από αυτιά και μάτια",
    "Τετράγωνοι κρόταφοι και φαβορίτες|Καθορισμένη ευθεία γραμμή; 1. Συμφωνήστε ύψος άκρων, σημειώστε και τις δύο πλευρές; 2. Διορθώστε ευθεία περίμετρο στην κούκλα με προστατευμένο εργαλείο; 3. Συγκρίνετε ύψη και διατηρήστε φυσική γραμμή; Όχι ξυράφι στο δέρμα στη βασική εξάσκηση",
    "Μεσαία και πλαϊνή χωρίστρα|Επιλογή σχήματος και πτώσης; 1. Βρείτε φυσική φύτρωση και υπάρχουσα χωρίστρα σε στεγνά μαλλιά; 2. Συγκρίνετε μέση και πλάγια με χτένα με ουρά πριν κόψετε οδηγό; 3. Επιβεβαιώστε τελική χωρίστρα και ισορροπία μπροστά; Όχι έντονο τράβηγμα, καθαρή χτένα",
-   "Τελικός σταυρωτός έλεγχος|Επαλήθευση σχήματος και άνεσης; 1. Στήστε κούκλα όρθια και δείτε μπροστά, πλάγια και πίσω; 2. Ελέγξτε οδηγούς, αυχένα και κροτάφους στον καθρέφτη πριν μικρές διορθώσεις; 3. Καταγράψτε μήκη, συντήρηση και απολύμανση; Μην διορθώνετε μικροδιαφορές με επανειλημμένο κόψιμο, ελέγξτε πριν αφαιρέσετε άλλο"
+   "Τελικός σταυρωτός έλεγχος|Επαλήθευση σχήματος και άνεσης; 1. Στήστε κούκλα όρθια και δείτε μπροστά, πλάγια και πίσω; 2. Ελέγξτε οδηγούς, αυχένα και κροτάφους στον καθρέφτη πριν μικρές διορθώσεις; 3. Καταγράψτε μήκη, συντήρηση και απολύμανση; Μην διορθώνετε μικροδιαφορές με επανειλημμένο κόψιμο, ελέγξτε πριν αφαιρέσετε άλλο",
+   "Λοξοί κρόταφοι και φαβορίτες|Διαγώνιο περίγραμμα; 1. Συμφωνήστε κλίση και ύψος και στις δύο πλευρές; 2. Χτενίστε φυσικά και σχηματίστε διαγώνιο σε κούκλα με προστατευμένο εργαλείο; 3. Ελέγξτε κατοπτρικές γωνίες και αφαιρέστε μόνο τρίχες που εξέχουν; Όχι ξυράφι στο δέρμα, αποφύγετε μάτια και αυτιά.",
+   "Σβησμένοι κρόταφοι|Απαλή μετάβαση χωρίς έντονο όριο; 1. Επιλέξτε ύψος μετάβασης και κατάλληλη μακρύτερη χτένα μηχανής; 2. Σβήστε προς τα κάτω με ενδιάμεσες χτένες σύμφωνα με κατασκευαστή; 3. Ελέγξτε και τους δύο κροτάφους στον καθρέφτη χωρίς πίεση; Αποφύγετε ερεθισμένο δέρμα.",
+   "Βαθιά διαγώνια πλαϊνή χωρίστρα|Ασύμμετρη κατεύθυνση πτώσης; 1. Βρείτε φυσική ανάπτυξη σε στεγνά μαλλιά; 2. Χαράξτε διαγώνιο από κρόταφο προς κορυφή με χτένα ουράς; 3. Χτενίστε τις δύο πλευρές και ελέγξτε ισορροπία; Μην τραβάτε ή ξύνετε το τριχωτό.",
+   "Ζιγκ-ζαγκ χωρίστρα|Διακοσμητική εναλλασσόμενη γραμμή; 1. Ξεμπερδέψτε απαλά στεγνά μαλλιά; 2. Με καθαρή χτένα ουράς χαράξτε μικρές εναλλασσόμενες διαγώνιες; 3. Χωρίστε μαλλιά στις δύο πλευρές και ελέγξτε το μοτίβο; Μην ξύνετε το τριχωτό και μην κόβετε."
   ]
  },
  "tr": {
@@ -2006,7 +2098,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Dersler",
    "Başvuru",
    "Uygulama",
-   "10 ders · 65 referans kartı"
+   "10 ders · 69 referans kartı"
   ],
   "lesson": [
    "Saç ve danışma|Saç gövdesi, kütikül ve saç derisini ayırt edin.|Doku, yoğunluk ve önceki işlemleri değerlendirin.|Hedefi belirleyin; yara varsa işlemi erteleyin.",
@@ -2085,7 +2177,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Doğal şakak ve favoriler|Yumuşak incelen denge; 1. Favorileri doğal yönde tarayın, uzunluğu kararlaştırın; 2. Mankende uzun tarak veya makas-tarakla düzeltin; 3. Baş dikken sol ve sağı karşılaştırın; Makası kulak ve gözden uzak tutun",
    "Kare şakak ve favoriler|Belirgin düz çizgi; 1. Favori uç yüksekliğini kararlaştırıp iki tarafı işaretleyin; 2. Mankende korumalı aletle düz çevreyi düzeltin; 3. Yükseklikleri karşılaştırıp doğal saç çizgisini koruyun; Temel eğitimde ciltte jilet kullanmayın",
    "Orta ve yan ayrımlar|Şekil ve düşüş yönü seçimi; 1. Kuru saçta doğal uzama ve mevcut ayrımı bulun; 2. Kılavuzu kesmeden kuyruklu tarakla orta ve yan ayrımı karşılaştırın; 3. Son ayrımı doğrulayıp önden dengeyi kontrol edin; Sıkı çekmeyin, temiz tarakla başlayın",
-   "Son çapraz kontrol|Siluet ve müşteri konforu; 1. Mankeni dik tutup ön, yan ve arkayı inceleyin; 2. Küçük düzeltmeden önce aynada kılavuz, ense ve şakakları kontrol edin; 3. Seçilen boyları, bakım ve temizliği kaydedin; Ufak farklar için tekrar tekrar kesmeyin, daha fazla almadan doğrulayın"
+   "Son çapraz kontrol|Siluet ve müşteri konforu; 1. Mankeni dik tutup ön, yan ve arkayı inceleyin; 2. Küçük düzeltmeden önce aynada kılavuz, ense ve şakakları kontrol edin; 3. Seçilen boyları, bakım ve temizliği kaydedin; Ufak farklar için tekrar tekrar kesmeyin, daha fazla almadan doğrulayın",
+   "Eğimli şakaklar ve favoriler|Çapraz hat; 1. İki tarafta eğim ve yüksekliği belirleyin; 2. Doğal yönde tarayın, korumalı araçla mankende çapraz hattı düzeltin; 3. Aynadaki açıları karşılaştırın, yalnızca dağınık telleri alın; Ciltte jilet kullanmayın, göz ve kulaktan kaçının.",
+   "Geçişli şakaklar|Keskin hat olmadan yumuşak geçiş; 1. Geçiş yüksekliği ve uygun uzun tarağı seçin; 2. Üreticiye göre ara taraklarla aşağı doğru geçişi yumuşatın; 3. Bastırmadan aynada iki şakağı kontrol edin; Tahrişli ciltten kaçının.",
+   "Derin çapraz yan ayrım|Asimetrik düşüş yönü; 1. Kuru saçta doğal büyümeyi bulun; 2. Kuyruklu tarakla şakaktan tepeye çapraz çizgi oluşturun; 3. İki tarafı tarayıp dengeyi kontrol edin; Saçı çekmeyin, deriyi çizmeyin.",
+   "Zikzak ayrım|Dekoratif dönüşümlü çizgi; 1. Kuru saçı nazikçe açın; 2. Temiz kuyruklu tarakla küçük çaprazları dönüşümlü çizin; 3. Saçı iki tarafa ayırıp deseni kontrol edin; Saç derisini çizmeyin ve kesmeyin."
   ]
  },
  "he": {
@@ -2093,7 +2189,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "שיעורים",
    "מדריך",
    "אופן ביצוע",
-   "10 שיעורים · 65 כרטיסי עיון"
+   "10 שיעורים · 69 כרטיסי עיון"
   ],
   "lesson": [
    "שיער וייעוץ|הבחינו בין סיב השיער, הקוטיקולה והקרקפת.|העריכו מרקם, צפיפות וטיפולים קודמים.|סכמו יעד; דחו טיפול כשיש פצעים.",
@@ -2172,7 +2268,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "רקות ופאות טבעיות|איזון רקות רך ומדורג; 1. סרקו פאות בכיוון הצמיחה והסכימו על אורך; 2. עדנו במסרק ארוך או מספריים מעל מסרק בראש אימון; 3. השוו שמאל וימין בראש זקוף; הרחיקו מספריים מאוזניים ועיניים",
    "רקות ופאות מרובעות|קו ישר מודגש; 1. הסכימו על גובה קצות הפאות וסמנו שני צדדים; 2. עדנו קו ישר בכלי מוגן בראש אימון; 3. השוו גבהים ושמרו קו שיער טבעי; הימנעו מסכין גילוח על עור באימון בסיסי",
    "שביל מרכזי וצדי|בחירת צורה וכיוון נפילה; 1. מצאו צמיחה טבעית ושביל קיים בשיער יבש; 2. השוו שביל מרכזי וצדי במסרק זנב לפני קו חיתוך; 3. אשרו שביל סופי ובדקו איזון מלפנים; הימנעו ממשיכה חזקה והתחילו במסרק נקי",
-   "בדיקה צולבת סופית|וידוא צללית ונוחות לקוח; 1. העמידו ראש אימון זקוף ובדקו חזית, צדדים ועורף; 2. בדקו מנחים, עורף ורקות במראה לפני תיקונים קטנים; 3. תעדו אורכים, תחזוקה וניקיון; אל תרדפו אחר הבדלים קטנים בגזירות חוזרות, בדקו לפני הסרת שיער נוסף"
+   "בדיקה צולבת סופית|וידוא צללית ונוחות לקוח; 1. העמידו ראש אימון זקוף ובדקו חזית, צדדים ועורף; 2. בדקו מנחים, עורף ורקות במראה לפני תיקונים קטנים; 3. תעדו אורכים, תחזוקה וניקיון; אל תרדפו אחר הבדלים קטנים בגזירות חוזרות, בדקו לפני הסרת שיער נוסף",
+   "רקות ופאות אלכסוניות|קו אלכסוני; 1. סכמו נטייה וגובה בשני הצדדים; 2. סרקו בכיוון טבעי ועצבו אלכסון בבובה עם כלי מוגן; 3. בדקו זוויות מראה והסירו רק שערות בולטות; בלי תער על העור, הימנעו מעיניים ואוזניים.",
+   "רקות מדורגות|מעבר רך ללא גבול חד; 1. בחרו גובה מעבר ומסרק מכונה ארוך מתאים; 2. טשטשו כלפי מטה עם מסרקי ביניים לפי היצרן; 3. בדקו את שתי הרקות במראה בלי ללחוץ; הימנעו מעור מגורה.",
+   "שביל צד עמוק אלכסוני|נפילה כיוונית א-סימטרית; 1. מצאו צמיחה טבעית בשיער יבש; 2. צרו אלכסון מהרקה לקודקוד במסרק זנב; 3. סרקו את שני הצדדים ובדקו איזון; אל תמשכו או תשרטו קרקפת.",
+   "שביל זיגזג|קו דקורטיבי מתחלף; 1. התירו קשרים בעדינות בשיער יבש; 2. במסרק זנב נקי צרו אלכסונים קטנים לסירוגין; 3. חלקו שיער לצדדים ובדקו דוגמה; אל תשרטו קרקפת ואל תחתכו."
   ]
  },
  "fa": {
@@ -2180,7 +2280,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "درس‌ها",
    "راهنما",
    "روش انجام",
-   "۱۰ درس · ۶۵ کارت مرجع"
+   "۱۰ درس · ۶۹ کارت مرجع"
   ],
   "lesson": [
    "مو و مشاوره|ساقه، کوتیکول و پوست سر را تشخیص دهید.|بافت، تراکم و خدمات قبلی را ارزیابی کنید.|هدف را توافق کنید؛ در صورت زخم خدمات را به تعویق بیندازید.",
@@ -2259,7 +2359,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "شقیقه و خط ریش طبیعی|تعادل نرم تدریجی; 1. خط ریش را در رشد طبیعی شانه و طول را توافق کنید; 2. روی مانکن با شانه بلند یا قیچی روی شانه اصلاح کنید; 3. چپ راست را با سر صاف مقایسه کنید; قیچی دور از گوش و چشم",
    "شقیقه و خط ریش مربعی|خط صاف مشخص; 1. ارتفاع پایان خط ریش را توافق و هر دو سمت علامت بزنید; 2. روی مانکن با ابزار گارددار محیط صاف را اصلاح کنید; 3. ارتفاع‌ها را مقایسه و خط طبیعی را حفظ کنید; در آموزش پایه تیغ روی پوست نزنید",
    "فرق وسط و کنار|انتخاب شکل و جهت ریزش; 1. رشد طبیعی و فرق موجود را روی موی خشک پیدا کنید; 2. فرق وسط و کنار را با شانه دم‌دار پیش از راهنما مقایسه کنید; 3. فرق نهایی را تأیید و تعادل را از جلو ببینید; نکشید و با شانه تمیز شروع کنید",
-   "کنترل نهایی متقاطع|تأیید فرم و آسایش مشتری; 1. مانکن را صاف قرار دهید و جلو، طرفین و عقب را بررسی کنید; 2. پیش از اصلاح کوچک، راهنما، گردن و شقیقه را در آینه بررسی کنید; 3. طول انتخابی، نگهداری و بهداشت را ثبت کنید; به خاطر تفاوت جزئی مکرر نبرید، قبل از برداشتن بیشتر تأیید کنید"
+   "کنترل نهایی متقاطع|تأیید فرم و آسایش مشتری; 1. مانکن را صاف قرار دهید و جلو، طرفین و عقب را بررسی کنید; 2. پیش از اصلاح کوچک، راهنما، گردن و شقیقه را در آینه بررسی کنید; 3. طول انتخابی، نگهداری و بهداشت را ثبت کنید; به خاطر تفاوت جزئی مکرر نبرید، قبل از برداشتن بیشتر تأیید کنید",
+   "شقیقه و خط ریش مورب|کانتور قطری; 1. شیب و ارتفاع دو طرف را توافق کنید; 2. در جهت رشد شانه کنید و مورب را روی مانکن با ابزار محافظ‌دار ایجاد کنید; 3. زاویه‌های قرینه را بررسی و فقط موهای اضافی را بردارید; تیغ روی پوست نکشید، از چشم و گوش دوری کنید.",
+   "شقیقه تدریجی|انتقال نرم بدون مرز تیز; 1. ارتفاع انتقال و شانه بلند مناسب را انتخاب کنید; 2. با شانه‌های میانی طبق سازنده به سمت پایین محو کنید; 3. دو شقیقه را بدون فشار ابزار در آینه بررسی کنید; از پوست ملتهب دوری کنید.",
+   "فرق کنار عمیق مورب|افت جهت‌دار نامتقارن; 1. رشد طبیعی را روی موی خشک بیابید; 2. با شانه دم‌دار خط موربی از شقیقه تا تاج بکشید; 3. دو طرف را مرتب کرده و تعادل را بررسی کنید; مو را نکشید و پوست سر را نخراشید.",
+   "فرق زیگزاگ|خط تزئینی متناوب; 1. موی خشک را آرام باز کنید; 2. با شانه دم‌دار تمیز قطرهای کوچک متناوب رسم کنید; 3. مو را دو طرف جدا و الگو را بررسی کنید; پوست سر را نخراشید و کوتاه نکنید."
   ]
  },
  "az": {
@@ -2267,7 +2371,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Dərslər",
    "Məlumat",
    "Necə etməli",
-   "10 dərs · 65 arayış kartı"
+   "10 dərs · 69 arayış kartı"
   ],
   "lesson": [
    "Saç və məsləhət|Saç gövdəsi, kutikula və baş dərisini ayırd edin.|Tekstura, sıxlıq və əvvəlki prosedurları qiymətləndirin.|Məqsədi razılaşdırın; yara olduqda təxirə salın.",
@@ -2346,7 +2450,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Təbii gicgah və bakenbard|Yumşaq tədrici gicgah balansı; 1. Bakenbardları təbii uzanmaya görə darayıb uzunluğu razılaşdırın; 2. Manekendə uzun başlıq və ya daraq üzərində qayçı ilə düzəldin; 3. Baş dik sol və sağı müqayisə edin; Qayçını qulaqdan və gözdən uzaq tutun",
    "Kvadrat gicgah və bakenbard|Müəyyən düz xətt; 1. Bakenbard ucu hündürlüyünü razılaşdırın və iki yanı qeyd edin; 2. Manekendə qorunan alətlə düz konturu düzəldin; 3. Hündürlükləri müqayisə edin, təbii saç xəttini saxlayın; Əsas məşqdə dəriyə ülgüc istifadə etməyin",
    "Orta və yan ayrımlar|Forma və düşüş istiqaməti; 1. Quru saçda təbii uzanma və ayrımı tapın; 2. Kəsim bələdçisindən əvvəl quyruqlu daraqla orta və yan ayrımı müqayisə edin; 3. Son ayrımı təsdiqləyin və öndən balansı yoxlayın; Sərt dartmayın, təmiz daraqla başlayın",
-   "Son çarpaz yoxlama|Forma və müştəri rahatlığını yoxlama; 1. Manekeni dik qoyub ön, yan və arxanı yoxlayın; 2. Kiçik düzəlişdən əvvəl bələdçi, ənsə və gicgahı güzgüdə çarpaz yoxlayın; 3. Uzunluqları, qulluq və sanitariyanı qeyd edin; Kiçik fərqləri təkrar kəsməklə qovmayın, daha çıxarmadan yoxlayın"
+   "Son çarpaz yoxlama|Forma və müştəri rahatlığını yoxlama; 1. Manekeni dik qoyub ön, yan və arxanı yoxlayın; 2. Kiçik düzəlişdən əvvəl bələdçi, ənsə və gicgahı güzgüdə çarpaz yoxlayın; 3. Uzunluqları, qulluq və sanitariyanı qeyd edin; Kiçik fərqləri təkrar kəsməklə qovmayın, daha çıxarmadan yoxlayın",
+   "Maili gicgahlar və bakenbardlar|Diaqonal kontur; 1. Hər iki tərəfdə meyl və hündürlüyü razılaşdırın; 2. Təbii istiqamətdə darayın, qoruyuculu alətlə manekendə diaqonalı qurun; 3. Güzgüdə bucaqları müqayisə edib yalnız çıxan tükləri alın; Dəridə ülgüc istifadə etməyin, göz və qulaqdan uzaq olun.",
+   "Keçidli gicgahlar|Sərt sərhədsiz yumşaq keçid; 1. Keçid hündürlüyü və uyğun uzun daraq seçin; 2. İstehsalçıya görə ara daraqlarla aşağıya doğru birləşdirin; 3. Güzgüdə iki gicgahı təzyiqsiz yoxlayın; Qıcıqlanmış dəridən qaçın.",
+   "Dərin diaqonal yan ayrım|Asimmetrik düşüş istiqaməti; 1. Quru saçda təbii böyüməni müəyyənləşdirin; 2. Quyruqlu daraqla gicgahdan təpəyə diaqonal çəkin; 3. Hər iki tərəfi darayın və tarazlığı yoxlayın; Saçı dartmayın və baş dərisini cızmayın.",
+   "Ziqzaq ayrım|Dekorativ növbəli xətt; 1. Quru saçı yumşaq açın; 2. Təmiz quyruqlu daraqla kiçik növbəli diaqonallar yaradın; 3. Saçı iki tərəfə ayırıb naxışı yoxlayın; Baş dərisini cızmayın və kəsməyin."
   ]
  },
  "kk": {
@@ -2354,7 +2462,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Сабақтар",
    "Анықтамалық",
    "Орындау әдісі",
-   "10 сабақ · 65 анықтамалық карточка"
+   "10 сабақ · 69 анықтамалық карточка"
   ],
   "lesson": [
    "Шаш және кеңес|Шаш өзегін, кутикуланы және бас терісін ажыратыңыз.|Құрылымын, қалыңдығын және бұрынғы өңдеулерді бағалаңыз.|Мақсатты келісіңіз; жара болса кейінге қалдырыңыз.",
@@ -2433,7 +2541,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Табиғи самай мен жақсақал|Жұмсақ біртіндеп теңестірілген самай; 1. Жақсақалды табиғи өсуімен тарап ұзындығын келісіңіз; 2. Манекенде ұзын саптамамен не тарақ үстінде қайшымен түзетіңіз; 3. Бас тік сол мен оңды салыстырыңыз; Қайшыны құлақ пен көзден алыс ұстаңыз",
    "Төртбұрыш самай мен жақсақал|Айқын түзу сызық; 1. Жақсақал ұшының биіктігін келісіп екі жақты белгілеңіз; 2. Манекенде қорғалған құралмен түзу контурды түзетіңіз; 3. Биіктіктерді салыстырып табиғи шаш сызығын сақтаңыз; Бастапқы жаттығуда ұстараны теріге қолданбаңыз",
    "Орта және жан айыр|Пішін мен түсу бағытын таңдау; 1. Құрғақ шашта табиғи өсу мен бар айырды табыңыз; 2. Кесім бағыттауышына дейін құйрықты тарақпен орта және жан айырды салыстырыңыз; 3. Соңғы айырды растап алдыңғы теңдігін тексеріңіз; Қатты тартпаңыз, таза тарақтан бастаңыз",
-   "Соңғы айқас тексеру|Силуэт және клиент жайлығын тексеру; 1. Манекенді тік қойып алдыңғы, жан және артқыны тексеріңіз; 2. Шағын түзету алдында айнада бағыттауыш, желке және самайды айқас тексеріңіз; 3. Таңдалған ұзындық, күтім және санитарияны жазыңыз; Кішкене айырмашылықты қайта-қайта кесіп қумаңыз, тағы алудан бұрын тексеріңіз"
+   "Соңғы айқас тексеру|Силуэт және клиент жайлығын тексеру; 1. Манекенді тік қойып алдыңғы, жан және артқыны тексеріңіз; 2. Шағын түзету алдында айнада бағыттауыш, желке және самайды айқас тексеріңіз; 3. Таңдалған ұзындық, күтім және санитарияны жазыңыз; Кішкене айырмашылықты қайта-қайта кесіп қумаңыз, тағы алудан бұрын тексеріңіз",
+   "Қиғаш самай және бакенбард|Диагональ контур; 1. Екі жақтың көлбеуі мен биіктігін келісіңіз; 2. Табиғи бағытта тарап, қорғанышты құралмен манекенде диагональ жасаңыз; 3. Айнадағы бұрыштарды салыстырып тек артық шашты алыңыз; Теріге ұстара қолданбаңыз, көз бен құлақтан алыс ұстаңыз.",
+   "Біртіндеп қысқаратын самай|Қатты шекарасыз жұмсақ көшу; 1. Көшу биіктігі мен лайықты ұзын саптаманы таңдаңыз; 2. Өндірушіге сай аралық саптамалармен төмен қарай жұмсартыңыз; 3. Екі самайды айнада қысымсыз тексеріңіз; Тітіркенген теріден аулақ болыңыз.",
+   "Терең диагональ бүйір айырым|Асимметриялы түсу бағыты; 1. Құрғақ шаштың табиғи өсуін табыңыз; 2. Ұшты тарақпен самайдан төбеге диагональ сызық жүргізіңіз; 3. Екі жақты тарап, тепе-теңдікті тексеріңіз; Шашты тартпаңыз, бас терісін тырнамаңыз.",
+   "Зигзаг айырым|Сәндік кезектесетін сызық; 1. Құрғақ шашты ақырын тараңыз; 2. Таза ұшты тарақпен шағын кезектесетін диагональдар жасаңыз; 3. Шашты екі жаққа бөліп, өрнекті тексеріңіз; Бас терісін тырнамаңыз, қимаңыз."
   ]
  },
  "zh": {
@@ -2441,7 +2553,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "课程",
    "参考卡",
    "操作方法",
-   "10节课 · 65张参考卡"
+   "10节课 · 69张参考卡"
   ],
   "lesson": [
    "头发与咨询|识别毛干、毛小皮与头皮。|评估发质、密度及以往处理。|商定目标；头皮有伤口应推迟服务。",
@@ -2520,7 +2632,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "自然鬓角与鬓发|柔和渐变的鬓角平衡; 1. 按自然生长梳鬓发并确认长度; 2. 在头模用长档或剪刀推梳细修; 3. 头直立目视比较左右; 剪刀远离耳目",
    "方形鬓角与鬓发|明确直线; 1. 确认鬓发末端高度并标两侧; 2. 头模上用带限位工具修直轮廓; 3. 比较高度，保留自然发际线; 基础训练不在皮肤使用剃刀",
    "中分及侧分|选择形状和下垂方向; 1. 干发上寻找自然生长及现有分线; 2. 剪切导向前用尖尾梳比较中分侧分; 3. 确认最终分线，从前查平衡; 勿紧拉，用干净梳开始",
-   "最终交叉检查|验证轮廓与顾客舒适; 1. 头模直立，检查前面、侧面和后面; 2. 小修前镜中交叉检查导向、颈线和鬓角; 3. 记录长度选择、维护及卫生; 避免为细微差异反复剪，确认后才再去除"
+   "最终交叉检查|验证轮廓与顾客舒适; 1. 头模直立，检查前面、侧面和后面; 2. 小修前镜中交叉检查导向、颈线和鬓角; 3. 记录长度选择、维护及卫生; 避免为细微差异反复剪，确认后才再去除",
+   "斜角鬓角与鬓须|斜线轮廓; 1. 确定两侧斜度和高度; 2. 自然梳理并在模特头用带护具工具修整斜线; 3. 镜中比较对称角度，仅去除杂毛; 皮肤上不用剃刀，避开眼睛耳朵。",
+   "渐变鬓角|无生硬边缘的柔和过渡; 1. 选定过渡高度及合适的较长限位梳; 2. 按厂家说明用中间限位梳向下渐变; 3. 不按压工具，在镜中检查两侧; 避开发炎皮肤。",
+   "深斜侧分|不对称垂落方向; 1. 在干发上找到自然生长方向; 2. 用尖尾梳从鬓角到头顶画斜线; 3. 梳理两侧并检查平衡; 不要牵拉头发或刮伤头皮。",
+   "锯齿分线|交替装饰线; 1. 轻柔梳开干发打结; 2. 用干净尖尾梳画小型交替斜线; 3. 将头发分向两侧并检查图案; 不刮伤头皮，不需剪发。"
   ]
  },
  "ja": {
@@ -2528,7 +2644,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "レッスン",
    "参考カード",
    "手順",
-   "10レッスン · 65参考カード"
+   "10レッスン · 69参考カード"
   ],
   "lesson": [
    "毛髪とカウンセリング|毛幹、キューティクル、頭皮を区別する。|髪質、密度、過去の施術を確認する。|目標を合意し、傷がある場合は延期する。",
@@ -2607,7 +2723,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "自然なこめかみともみあげ|柔らかく段階的なバランス; 1. 自然な生え方にとかし長さを合意; 2. マネキンで長いガードまたはシザーオーバーコームで整える; 3. 頭を直立させ左右を比較; はさみは耳と目から離す",
    "四角いこめかみともみあげ|明確な直線; 1. もみあげ末端の高さを合意して両側を記す; 2. マネキンでガード付き器具により直線外周を整える; 3. 高さを比較し自然な生え際を維持; 基礎練習で肌にかみそりを使わない",
    "センター分けとサイド分け|形と毛流れの選択; 1. 乾いた髪で自然な生え方と既存分け目を確認; 2. カットガイド前にテールコームで中央と横を比較; 3. 最終分け目を確認し前からバランスを見る; 強く引っ張らず清潔なコームから開始",
-   "最終クロスチェック|シルエットと快適さ確認; 1. マネキンを直立させ正面、側面、後ろを確認; 2. 小修正前に鏡でガイド、襟足、こめかみをクロスチェック; 3. 選んだ長さ、手入れ、衛生を記録; 小さな違いを繰り返し切らず、さらに除く前に確認"
+   "最終クロスチェック|シルエットと快適さ確認; 1. マネキンを直立させ正面、側面、後ろを確認; 2. 小修正前に鏡でガイド、襟足、こめかみをクロスチェック; 3. 選んだ長さ、手入れ、衛生を記録; 小さな違いを繰り返し切らず、さらに除く前に確認",
+   "斜めのこめかみ・もみあげ|斜めの輪郭; 1. 両側の傾きと高さを合意する; 2. 自然な方向にとかし、ガード付きの器具で練習用頭部の斜線を整える; 3. 鏡で角度を比較し、飛び出た毛だけ除く; 皮膚にカミソリを使わず、目と耳を避ける。",
+   "テーパーのこめかみ|硬い境界のない滑らかな移行; 1. 移行の高さと適切な長めのガードを選ぶ; 2. メーカーの説明に従い中間のガードで下方へぼかす; 3. 器具を押さず鏡で両側を確認する; 刺激のある皮膚を避ける。",
+   "深い斜めサイドパート|非対称の落ち方; 1. 乾いた髪で自然な生え方を確認する; 2. テールコームでこめかみから頭頂へ斜めの線を描く; 3. 両側を整えバランスを確認する; 引っ張らず頭皮を傷つけない。",
+   "ジグザグの分け目|交互の装飾ライン; 1. 乾いた髪を優しくほぐす; 2. 清潔なテールコームで小さな斜線を交互に描く; 3. 左右に髪を分けて模様を確認する; 頭皮を傷つけず切らない。"
   ]
  },
  "ko": {
@@ -2615,7 +2735,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "수업",
    "참고 카드",
    "실행 방법",
-   "수업 10개 · 참고 카드 65개"
+   "수업 10개 · 참고 카드 69개"
   ],
   "lesson": [
    "모발과 상담|모간, 큐티클, 두피를 구분합니다.|질감, 밀도, 이전 시술을 평가합니다.|목표를 합의하고 상처가 있으면 연기합니다.",
@@ -2694,7 +2814,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "자연 관자 및 구레나룻|부드러운 테이퍼 균형; 1. 구레나룻 성장 방향으로 빗고 길이 합의; 2. 마네킹에서 긴 가드 또는 가위 빗 위 정리; 3. 머리 세워 왼쪽 오른쪽 비교; 가위는 귀와 눈에서 멀리",
    "사각 관자 및 구레나룻|뚜렷한 직선; 1. 구레나룻 끝 높이 합의, 양쪽 표시; 2. 마네킹에서 가드 도구로 직선 외곽 정리; 3. 높이 비교하고 자연 헤어라인 보존; 기초 훈련에서 피부 면도칼 사용 금지",
    "중앙 및 옆 가르마|형태 선택과 낙하 방향; 1. 건조 모발 자연 성장과 기존 가르마 찾기; 2. 컷 가이드 전 꼬리빗으로 중앙 및 옆 가르마 비교; 3. 최종 가르마 확인, 앞에서 균형 확인; 강하게 당기지 말고 깨끗한 빗 사용",
-   "최종 교차 확인|형태와 고객 편안함 검증; 1. 마네킹 세우고 앞, 양옆, 뒤 점검; 2. 작은 수정 전에 거울로 가이드, 목덜미, 관자 교차 확인; 3. 선택 길이, 관리, 위생 기록; 작은 차이를 반복 절단으로 쫓지 말고 더 제거 전 확인"
+   "최종 교차 확인|형태와 고객 편안함 검증; 1. 마네킹 세우고 앞, 양옆, 뒤 점검; 2. 작은 수정 전에 거울로 가이드, 목덜미, 관자 교차 확인; 3. 선택 길이, 관리, 위생 기록; 작은 차이를 반복 절단으로 쫓지 말고 더 제거 전 확인",
+   "사선 관자와 구레나룻|대각선 윤곽; 1. 양쪽 각도와 높이를 합의합니다; 2. 자연스럽게 빗고 보호 가드 도구로 마네킹의 사선을 정리합니다; 3. 거울에서 각도를 비교하고 튀어나온 모발만 제거합니다; 피부에 면도날 사용 금지, 눈과 귀를 피합니다.",
+   "테이퍼 관자|딱딱한 경계 없는 부드러운 전환; 1. 전환 높이와 적합한 긴 가드를 고릅니다; 2. 제조사 지침에 따라 중간 가드로 아래 방향 블렌딩합니다; 3. 누르지 않고 거울로 양쪽 관자를 확인합니다; 자극된 피부를 피합니다.",
+   "깊은 사선 옆 가르마|비대칭 모발 방향; 1. 마른 모발의 자연 성장 방향을 찾습니다; 2. 꼬리빗으로 관자에서 정수리까지 사선을 그립니다; 3. 양쪽을 빗고 균형을 확인합니다; 모발을 당기거나 두피를 긁지 않습니다.",
+   "지그재그 가르마|교차 장식 선; 1. 마른 머리 엉킴을 부드럽게 풉니다; 2. 깨끗한 꼬리빗으로 작은 사선을 교대로 그립니다; 3. 머리카락을 양쪽으로 나눠 무늬를 확인합니다; 두피를 긁거나 자르지 않습니다."
   ]
  },
  "hi": {
@@ -2702,7 +2826,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "पाठ",
    "संदर्भ कार्ड",
    "कैसे करें",
-   "10 पाठ · 65 संदर्भ कार्ड"
+   "10 पाठ · 69 संदर्भ कार्ड"
   ],
   "lesson": [
    "बाल और परामर्श|बाल की डंडी, क्यूटिकल और सिर की त्वचा पहचानें।|बनावट, घनत्व और पिछले उपचार जाँचें।|लक्ष्य तय करें; घाव होने पर सेवा टालें।",
@@ -2781,7 +2905,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "प्राकृतिक कनपटी और साइडबर्न|मुलायम टेपर संतुलन; 1. प्राकृतिक वृद्धि में साइडबर्न कंघी और लंबाई तय; 2. मैनिकिन पर लंबा गार्ड या कैंची-कंघी से सुधारें; 3. सिर सीधा रखकर बाएँ दाएँ तुलना; कैंची कान-आँख से दूर",
    "चौकोर कनपटी और साइडबर्न|स्पष्ट सीधी रेखा; 1. साइडबर्न अंत ऊँचाई तय और दोनों ओर चिन्हित; 2. मैनिकिन पर गार्ड औजार से सीधी बाहरी रेखा सुधारें; 3. ऊँचाई मिलाएँ और प्राकृतिक हेयरलाइन रखें; मूल प्रशिक्षण में त्वचा पर रेजर नहीं",
    "मध्य और बगल की माँग|आकार व गिरावट दिशा चयन; 1. सूखे बाल में प्राकृतिक वृद्धि और मौजूदा माँग खोजें; 2. कट गाइड से पहले टेल कंघी से मध्य और बगल माँग तुलना; 3. अंतिम माँग पुष्टि और आगे से संतुलन देखें; जोर न खींचें, साफ कंघी से शुरू करें",
-   "अंतिम क्रॉस-चेक|आकार और ग्राहक आराम सत्यापित करें; 1. मैनिकिन सीधा रखकर आगे, बगल और पीछे देखें; 2. छोटे सुधार से पहले दर्पण में गाइड, नेकलाइन और कनपटी क्रॉस-चेक; 3. लंबाई, रखरखाव और सफाई दर्ज करें; छोटे फर्क के पीछे बार-बार न काटें, और हटाने से पहले जाँचें"
+   "अंतिम क्रॉस-चेक|आकार और ग्राहक आराम सत्यापित करें; 1. मैनिकिन सीधा रखकर आगे, बगल और पीछे देखें; 2. छोटे सुधार से पहले दर्पण में गाइड, नेकलाइन और कनपटी क्रॉस-चेक; 3. लंबाई, रखरखाव और सफाई दर्ज करें; छोटे फर्क के पीछे बार-बार न काटें, और हटाने से पहले जाँचें",
+   "तिरछे टेंपल और साइडबर्न|तिरछी आउटलाइन; 1. दोनों तरफ ढलान और ऊँचाई तय करें; 2. प्राकृतिक वृद्धि में कंघी करें और गार्ड वाले औज़ार से मैनिकिन पर तिरछी लाइन बनाएँ; 3. आईने में कोण मिलाएँ और केवल बाहर निकले बाल हटाएँ; त्वचा पर रेज़र नहीं, आँखों और कानों से बचें।",
+   "टेपर टेंपल|कड़ी सीमा के बिना नरम ट्रांज़िशन; 1. ट्रांज़िशन की ऊँचाई और उपयुक्त लंबा गार्ड चुनें; 2. निर्माता अनुसार बीच के गार्ड से नीचे की ओर ब्लेंड करें; 3. बिना दबाव आईने में दोनों टेंपल जाँचें; इरिटेट त्वचा से बचें।",
+   "गहरा तिरछा साइड पार्ट|असममित बाल गिरावट; 1. सूखे बालों में प्राकृतिक वृद्धि पहचानें; 2. टेल कंघी से टेंपल से क्राउन तक तिरछी लाइन बनाएँ; 3. दोनों तरफ कंघी करें और संतुलन जाँचें; बाल न खींचें या सिर की त्वचा न खुरचें।",
+   "ज़िगज़ैग पार्ट|सजावटी बारी-बारी लाइन; 1. सूखे बाल धीरे सुलझाएँ; 2. साफ टेल कंघी से छोटे बारी-बारी तिरछे हिस्से बनाएँ; 3. बाल दोनों तरफ अलग कर पैटर्न जाँचें; सिर की त्वचा न खुरचें, न काटें।"
   ]
  },
  "bn": {
@@ -2789,7 +2917,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "পাঠ",
    "তথ্যসূত্র",
    "করণপদ্ধতি",
-   "১০ পাঠ · ৬৫ তথ্য কার্ড"
+   "১০ পাঠ · ৬৯ তথ্য কার্ড"
   ],
   "lesson": [
    "চুল ও পরামর্শ|চুলের দণ্ড, কিউটিকল ও মাথার ত্বক চিনুন।|গঠন, ঘনত্ব ও পূর্বের প্রক্রিয়া যাচাই করুন।|লক্ষ্য ঠিক করুন; ক্ষত থাকলে পিছিয়ে দিন।",
@@ -2868,7 +2996,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "প্রাকৃতিক টেম্পল ও সাইডবার্ন|নরম টেপার ভারসাম্য; 1. প্রাকৃতিক বৃদ্ধিতে সাইডবার্ন আঁচড়ে দৈর্ঘ্য ঠিক; 2. ম্যানিকিনে লম্বা গার্ড বা চিরুনি-কাঁচি দিয়ে ঠিক করুন; 3. মাথা সোজা রেখে বাম ও ডান তুলনা; কাঁচি কান ও চোখ থেকে দূরে",
    "বর্গাকার টেম্পল ও সাইডবার্ন|স্পষ্ট সোজা রেখা; 1. সাইডবার্ন শেষের উচ্চতা ঠিক ও দুই পাশে চিহ্নিত; 2. ম্যানিকিনে গার্ডযুক্ত যন্ত্র দিয়ে সোজা পরিধি ঠিক করুন; 3. উচ্চতা তুলনা ও প্রাকৃতিক হেয়ারলাইন রাখুন; প্রাথমিক প্রশিক্ষণে ত্বকে রেজর ব্যবহার নয়",
    "মাঝ ও পাশের সিঁথি|আকার ও পড়ার দিক নির্বাচন; 1. শুকনো চুলে প্রাকৃতিক বৃদ্ধি ও বর্তমান সিঁথি খুঁজুন; 2. কাট গাইডের আগে টেল চিরুনিতে মাঝ ও পাশের সিঁথি তুলনা; 3. চূড়ান্ত সিঁথি ঠিক ও সামনের ভারসাম্য দেখুন; শক্ত টান নয়, পরিষ্কার চিরুনি ব্যবহার",
-   "চূড়ান্ত ক্রস-চেক|আকার ও গ্রাহক আরাম যাচাই; 1. ম্যানিকিন সোজা রেখে সামনে, পাশে ও পেছনে পরখ; 2. ছোট সংশোধনের আগে আয়নায় গাইড, নেকলাইন ও টেম্পল ক্রস-চেক; 3. দৈর্ঘ্য, রক্ষণাবেক্ষণ ও স্যানিটেশন লিখুন; ছোট পার্থক্যের জন্য বারবার কাটবেন না, আরও সরানোর আগে দেখুন"
+   "চূড়ান্ত ক্রস-চেক|আকার ও গ্রাহক আরাম যাচাই; 1. ম্যানিকিন সোজা রেখে সামনে, পাশে ও পেছনে পরখ; 2. ছোট সংশোধনের আগে আয়নায় গাইড, নেকলাইন ও টেম্পল ক্রস-চেক; 3. দৈর্ঘ্য, রক্ষণাবেক্ষণ ও স্যানিটেশন লিখুন; ছোট পার্থক্যের জন্য বারবার কাটবেন না, আরও সরানোর আগে দেখুন",
+   "তির্যক টেম্পল ও সাইডবার্ন|তির্যক রেখা; 1. দুই পাশের ঢাল ও উচ্চতা ঠিক করুন; 2. স্বাভাবিকভাবে আঁচড়ে গার্ডযুক্ত যন্ত্রে ম্যানিকিনের তির্যক রেখা গড়ুন; 3. আয়নায় কোণ মিলিয়ে শুধু বেরিয়ে থাকা চুল সরান; ত্বকে রেজর নয়, চোখ ও কান এড়ান।",
+   "ক্রমশ ছোট টেম্পল|কঠিন রেখা ছাড়া নরম পরিবর্তন; 1. পরিবর্তনের উচ্চতা ও উপযুক্ত বড় গার্ড বাছুন; 2. নির্মাতার নির্দেশমতো মাঝারি গার্ড দিয়ে নিচের দিকে মেশান; 3. চাপ না দিয়ে আয়নায় দুই টেম্পল যাচাই করুন; জ্বালাযুক্ত ত্বক এড়ান।",
+   "গভীর তির্যক সাইড পার্ট|অসম চুল পড়ার দিক; 1. শুকনো চুলের স্বাভাবিক বৃদ্ধির দিক দেখুন; 2. টেল চিরুনি দিয়ে টেম্পল থেকে ক্রাউন পর্যন্ত তির্যক রেখা টানুন; 3. দুই পাশ আঁচড়ে ভারসাম্য যাচাই করুন; চুল টানবেন না, মাথার ত্বক আঁচড়াবেন না।",
+   "জিগজ্যাগ পার্ট|সাজসজ্জার পর্যায়ক্রমিক রেখা; 1. শুকনো চুল আলতো করে জট ছাড়ান; 2. পরিষ্কার টেল চিরুনি দিয়ে ছোট পর্যায়ক্রমিক তির্যক রেখা আঁকুন; 3. চুল দুই পাশে ভাগ করে নকশা যাচাই করুন; মাথার ত্বক আঁচড়াবেন না, কাটবেন না।"
   ]
  },
  "ur": {
@@ -2876,7 +3008,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "اسباق",
    "حوالہ کارڈ",
    "طریقہ کار",
-   "10 اسباق · 65 حوالہ کارڈ"
+   "10 اسباق · 69 حوالہ کارڈ"
   ],
   "lesson": [
    "بال اور مشاورت|بال کی ڈنڈی، کیوٹیکل اور سر کی جلد پہچانیں۔|ساخت، گھناپن اور سابقہ عمل کا جائزہ لیں۔|مقصد طے کریں؛ زخم ہوں تو خدمت مؤخر کریں۔",
@@ -2955,7 +3087,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "قدرتی کنپٹیاں اور سائیڈ برن|نرم ٹیپر توازن; 1. قدرتی بڑھوتری میں سائیڈ برن کنگھی اور لمبائی طے; 2. مینکن پر لمبا گارڈ یا قینچی کنگھی سے درست; 3. سر سیدھا رکھ کر بائیں دائیں ملائیں; قینچی کان اور آنکھوں سے دور",
    "مربع کنپٹیاں اور سائیڈ برن|واضح سیدھی لکیر; 1. سائیڈ برن کے آخری سرے کی اونچائی طے، دونوں نشان; 2. مینکن پر گارڈ والے آلے سے سیدھی بیرونی لکیر درست; 3. اونچائیاں ملائیں اور قدرتی ہیئر لائن رکھیں; بنیادی مشق میں جلد پر استرا نہ لگائیں",
    "درمیانی اور بغل مانگ|شکل اور گراؤ کی سمت چننا; 1. خشک بال میں قدرتی بڑھوتری اور موجودہ مانگ تلاش; 2. کٹ گائیڈ سے پہلے ٹیل کنگھی سے وسط اور بغل مانگ موازنہ; 3. حتمی مانگ منظور اور سامنے سے توازن چیک; سخت کھینچاؤ نہیں، صاف کنگھی شروع",
-   "آخری کراس چیک|خاکہ اور گاہک کا آرام جانچنا; 1. مینکن سیدھا رکھ کر سامنے، اطراف اور پیچھے دیکھیں; 2. چھوٹی اصلاح پہلے آئینہ میں گائیڈ، نیک لائن اور کنپٹی کراس چیک; 3. منتخب لمبائیاں، دیکھ بھال اور صفائی درج; معمولی فرق پر بار بار نہ کاٹیں، مزید ہٹانے سے پہلے تصدیق"
+   "آخری کراس چیک|خاکہ اور گاہک کا آرام جانچنا; 1. مینکن سیدھا رکھ کر سامنے، اطراف اور پیچھے دیکھیں; 2. چھوٹی اصلاح پہلے آئینہ میں گائیڈ، نیک لائن اور کنپٹی کراس چیک; 3. منتخب لمبائیاں، دیکھ بھال اور صفائی درج; معمولی فرق پر بار بار نہ کاٹیں، مزید ہٹانے سے پہلے تصدیق",
+   "ترچھی کنپٹیاں اور سائیڈ برنز|ترچھی حد; 1. دونوں طرف ڈھلوان اور اونچائی طے کریں; 2. قدرتی سمت کنگھی کریں اور محافظ والے آلے سے پُتلے پر ترچھی لکیر بنائیں; 3. آئینے میں زاویے ملائیں اور صرف باہر نکلے بال ہٹائیں; جلد پر استرا نہ لگائیں، آنکھوں اور کانوں سے بچیں۔",
+   "تدریجی کنپٹیاں|سخت لکیر کے بغیر نرم منتقلی; 1. منتقلی کی اونچائی اور موزوں لمبا گارڈ منتخب کریں; 2. بنانے والے کی ہدایت مطابق درمیانی گارڈ سے نیچے ملائیں; 3. بغیر دباؤ آئینے میں دونوں کنپٹیاں جانچیں; خراش زدہ جلد سے بچیں۔",
+   "گہری ترچھی سائیڈ مانگ|غیر متناسب گراؤ کی سمت; 1. خشک بالوں میں قدرتی بڑھوتری دیکھیں; 2. دم والی کنگھی سے کنپٹی سے تاج تک ترچھی لکیر بنائیں; 3. دونوں اطراف سنواریں اور توازن دیکھیں; بال نہ کھینچیں اور جلد نہ کھرچیں۔",
+   "زگ زیگ مانگ|سجاوٹی متبادل لکیر; 1. خشک بال نرمی سے سلجھائیں; 2. صاف دم والی کنگھی سے چھوٹی متبادل ترچھی لکیریں کھینچیں; 3. بال دونوں اطراف بانٹیں اور نقش جانچیں; سر کی جلد نہ کھرچیں اور نہ کاٹیں۔"
   ]
  },
  "id": {
@@ -2963,7 +3099,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Pelajaran",
    "Referensi",
    "Cara melakukan",
-   "10 pelajaran · 65 kartu referensi"
+   "10 pelajaran · 69 kartu referensi"
   ],
   "lesson": [
    "Rambut dan konsultasi|Kenali batang, kutikula, dan kulit kepala.|Nilai tekstur, kepadatan, dan perawatan sebelumnya.|Sepakati tujuan; tunda jika ada luka.",
@@ -3042,7 +3178,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Pelipis dan cambang alami|Keseimbangan pelipis meruncing lembut; 1. Sisir cambang searah pertumbuhan, sepakati panjang; 2. Rapikan dengan pelindung panjang atau gunting-di-atas-sisir pada manekin; 3. Bandingkan kiri kanan dengan kepala tegak; Jauhkan gunting dari telinga dan mata",
    "Pelipis dan cambang persegi|Garis lurus tegas; 1. Sepakati tinggi ujung cambang dan tandai dua sisi; 2. Rapikan keliling lurus pada manekin dengan alat berpelindung; 3. Bandingkan ketinggian, pertahankan garis alami; Hindari pisau cukur pada kulit di pelatihan dasar",
    "Belahan tengah dan samping|Pilihan bentuk dan arah jatuh; 1. Temukan pertumbuhan alami dan belahan pada rambut kering; 2. Bandingkan belahan dengan sisir ekor sebelum memotong panduan; 3. Konfirmasi belahan akhir dan cek keseimbangan depan; Hindari menarik kuat, mulai dengan sisir bersih",
-   "Pemeriksaan silang akhir|Verifikasi siluet dan kenyamanan klien; 1. Tegakkan manekin dan periksa depan, profil dan belakang; 2. Cek panduan, garis tengkuk dan pelipis di cermin sebelum koreksi kecil; 3. Catat panjang, perawatan dan sanitasi; Jangan mengejar perbedaan kecil dengan berulang memotong, cek sebelum memotong lagi"
+   "Pemeriksaan silang akhir|Verifikasi siluet dan kenyamanan klien; 1. Tegakkan manekin dan periksa depan, profil dan belakang; 2. Cek panduan, garis tengkuk dan pelipis di cermin sebelum koreksi kecil; 3. Catat panjang, perawatan dan sanitasi; Jangan mengejar perbedaan kecil dengan berulang memotong, cek sebelum memotong lagi",
+   "Pelipis dan cambang miring|Kontur diagonal; 1. Sepakati kemiringan dan tinggi kedua sisi; 2. Sisir alami lalu bentuk diagonal pada manekin dengan alat berpelindung; 3. Bandingkan sudut di cermin, buang hanya rambut yang mencuat; Jangan gunakan pisau cukur pada kulit, hindari mata dan telinga.",
+   "Pelipis bertahap|Transisi lembut tanpa batas tegas; 1. Pilih tinggi transisi dan pelindung lebih panjang yang sesuai; 2. Baur ke bawah menggunakan pelindung menengah sesuai produsen; 3. Periksa kedua pelipis di cermin tanpa menekan; Hindari kulit teriritasi.",
+   "Belahan samping diagonal dalam|Arah jatuh asimetris; 1. Kenali pertumbuhan alami pada rambut kering; 2. Buat garis diagonal dari pelipis ke mahkota dengan sisir ekor; 3. Sisir kedua sisi dan periksa keseimbangan; Jangan menarik rambut atau menggaruk kulit kepala.",
+   "Belahan zigzag|Garis dekoratif bergantian; 1. Urai rambut kering dengan lembut; 2. Gambar diagonal kecil bergantian memakai sisir ekor bersih; 3. Pisahkan rambut di kedua sisi dan periksa pola; Jangan menggaruk kulit kepala atau memotong."
   ]
  },
  "vi": {
@@ -3050,7 +3190,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Bài học",
    "Tham khảo",
    "Cách thực hiện",
-   "10 bài học · 65 thẻ tham khảo"
+   "10 bài học · 69 thẻ tham khảo"
   ],
   "lesson": [
    "Tóc và tư vấn|Phân biệt thân tóc, lớp biểu bì và da đầu.|Đánh giá kết cấu, mật độ và xử lý trước đây.|Thống nhất mục tiêu; hoãn nếu có vết thương.",
@@ -3129,7 +3269,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Thái dương và mai tự nhiên|Độ thuôn mềm cân đối; 1. Chải mai theo hướng mọc và thống nhất độ dài; 2. Chỉnh với cữ dài hơn hoặc kéo trên lược trên đầu tập; 3. So trái phải khi đầu thẳng; Giữ kéo xa tai và mắt",
    "Thái dương và mai vuông|Đường thẳng rõ; 1. Thống nhất độ cao cuối mai và đánh dấu hai bên; 2. Chỉnh viền thẳng bằng dụng cụ có bảo vệ trên đầu tập; 3. So độ cao và giữ đường tóc tự nhiên; Không dùng dao cạo trên da khi tập cơ bản",
    "Ngôi giữa và ngôi bên|Chọn hình dáng và hướng rơi; 1. Tìm hướng mọc và ngôi tự nhiên trên tóc khô; 2. So ngôi giữa và bên bằng lược đuôi trước cắt đường dẫn; 3. Xác nhận ngôi cuối và cân đối từ trước; Tránh kéo căng, bắt đầu lược sạch",
-   "Kiểm tra chéo cuối|Xác minh dáng và sự thoải mái; 1. Để đầu tập thẳng, quan sát trước, nghiêng và sau; 2. So đường dẫn, gáy và thái dương trong gương trước chỉnh nhỏ; 3. Ghi độ dài, duy trì và vệ sinh; Không sửa sai khác nhỏ bằng cắt lặp lại, kiểm tra trước khi cắt thêm"
+   "Kiểm tra chéo cuối|Xác minh dáng và sự thoải mái; 1. Để đầu tập thẳng, quan sát trước, nghiêng và sau; 2. So đường dẫn, gáy và thái dương trong gương trước chỉnh nhỏ; 3. Ghi độ dài, duy trì và vệ sinh; Không sửa sai khác nhỏ bằng cắt lặp lại, kiểm tra trước khi cắt thêm",
+   "Mai và tóc mai vát chéo|Đường viền chéo; 1. Thống nhất độ nghiêng và chiều cao hai bên; 2. Chải tóc tự nhiên và tạo đường chéo trên đầu ma-nơ-canh bằng dụng cụ có cữ; 3. So sánh góc trong gương và chỉ loại sợi thừa; Không dùng dao cạo trên da, tránh mắt tai.",
+   "Mai tỉa chuyển độ|Chuyển mềm không có ranh giới cứng; 1. Chọn chiều cao chuyển tiếp và cữ dài phù hợp; 2. Tạo chuyển độ xuống bằng cữ trung gian theo nhà sản xuất; 3. So hai bên trong gương không ép dụng cụ; Tránh da kích ứng.",
+   "Ngôi lệch chéo sâu|Hướng rơi bất đối xứng; 1. Tìm hướng mọc tự nhiên trên tóc khô; 2. Dùng lược đuôi nhọn kẻ đường chéo từ thái dương lên đỉnh; 3. Chải hai bên và kiểm tra cân bằng; Không kéo tóc hoặc cào da đầu.",
+   "Ngôi zíc zắc|Đường trang trí xen kẽ; 1. Gỡ rối nhẹ tóc khô; 2. Dùng lược đuôi nhọn sạch tạo các đường chéo nhỏ xen kẽ; 3. Chia tóc sang hai bên và kiểm tra họa tiết; Không cào da đầu, không cắt."
   ]
  },
  "th": {
@@ -3137,7 +3281,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "บทเรียน",
    "ข้อมูลอ้างอิง",
    "วิธีทำ",
-   "10 บทเรียน · 65 บัตรอ้างอิง"
+   "10 บทเรียน · 69 บัตรอ้างอิง"
   ],
   "lesson": [
    "เส้นผมและการปรึกษา|แยกแกนเส้นผม เกล็ดผม และหนังศีรษะ|ประเมินลักษณะ ความหนาแน่น และการทำเคมีก่อนหน้า|ตกลงเป้าหมาย หากมีแผลให้เลื่อนบริการ",
@@ -3216,7 +3360,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "ขมับและจอนธรรมชาติ|สมดุลขมับไล่นุ่ม; 1. หวีจอนตามการงอกและตกลงความยาว; 2. เก็บด้วยหวีรองยาวหรือกรรไกรเหนือหวีบนหัวฝึก; 3. เทียบซ้ายขวาเมื่อศีรษะตั้งตรง; กรรไกรห่างหูและตา",
    "ขมับและจอนเหลี่ยม|เส้นตรงชัด; 1. ตกลงระดับปลายจอนและทำเครื่องหมายสองข้าง; 2. เก็บแนวตรงด้วยเครื่องมือมีการ์ดบนหัวฝึก; 3. เทียบระดับและรักษาแนวผมธรรมชาติ; ไม่ใช้มีดโกนกับผิวในขั้นฝึกพื้นฐาน",
    "แสกกลางและแสกข้าง|เลือกทรงและทิศการตก; 1. ค้นหาทิศการงอกและแสกเดิมบนผมแห้ง; 2. เทียบแสกกลางและข้างด้วยหวีปลายแหลมก่อนตัดแนวนำ; 3. ยืนยันแสกสุดท้ายและตรวจสมดุลด้านหน้า; ไม่ดึงตึง เริ่มด้วยหวีสะอาด",
-   "ตรวจไขว้ขั้นสุดท้าย|ยืนยันรูปทรงและความสบายลูกค้า; 1. ตั้งหัวฝึกตรง ตรวจหน้า ด้านข้างและหลัง; 2. ตรวจแนวนำ ท้ายทอยและขมับในกระจกก่อนแก้เล็กน้อย; 3. บันทึกความยาว การดูแลและการทำความสะอาด; ไม่ไล่แก้จุดต่างเล็ก ๆ ด้วยการตัดซ้ำ ตรวจให้แน่ใจก่อนตัดเพิ่ม"
+   "ตรวจไขว้ขั้นสุดท้าย|ยืนยันรูปทรงและความสบายลูกค้า; 1. ตั้งหัวฝึกตรง ตรวจหน้า ด้านข้างและหลัง; 2. ตรวจแนวนำ ท้ายทอยและขมับในกระจกก่อนแก้เล็กน้อย; 3. บันทึกความยาว การดูแลและการทำความสะอาด; ไม่ไล่แก้จุดต่างเล็ก ๆ ด้วยการตัดซ้ำ ตรวจให้แน่ใจก่อนตัดเพิ่ม",
+   "จอนและขมับเฉียง|ขอบแนวทแยง; 1. ตกลงความเอียงและความสูงทั้งสองข้าง; 2. หวีตามแนวธรรมชาติและแต่งเส้นทแยงบนหุ่นด้วยอุปกรณ์มีที่รอง; 3. เทียบมุมในกระจกและเอาเฉพาะเส้นที่โผล่ออก; ไม่ใช้มีดโกนบนผิว ระวังดวงตาและหู",
+   "ขมับไล่ระดับ|เปลี่ยนระดับอย่างนุ่มไม่มีขอบแข็ง; 1. เลือกความสูงช่วงเปลี่ยนและหวีรองยาวที่เหมาะ; 2. ไล่ระดับลงด้วยหวีรองขนาดกลางตามผู้ผลิต; 3. ตรวจขมับทั้งสองในกระจกโดยไม่กดเครื่องมือ; หลีกเลี่ยงผิวระคายเคือง",
+   "แสกข้างลึกแนวเฉียง|ทิศทางการตกไม่สมมาตร; 1. หาทิศทางการงอกธรรมชาติบนผมแห้ง; 2. ใช้หวีหางลากเส้นเฉียงจากขมับสู่กระหม่อม; 3. หวีทั้งสองด้านและตรวจสมดุล; อย่าดึงผมหรือขูดหนังศีรษะ",
+   "แสกซิกแซก|เส้นตกแต่งสลับทิศ; 1. สางผมแห้งเบา ๆ; 2. ใช้หวีหางสะอาดลากเส้นทแยงเล็ก ๆ สลับด้าน; 3. แบ่งผมทั้งสองข้างและตรวจรูปแบบ; อย่าขูดหนังศีรษะหรือใช้กรรไกร"
   ]
  },
  "fil": {
@@ -3224,7 +3372,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Mga aralin",
    "Sanggunian",
    "Paraan",
-   "10 aralin · 65 reference card"
+   "10 aralin · 69 reference card"
   ],
   "lesson": [
    "Buhok at konsultasyon|Kilalanin ang hibla, kutikula at anit.|Suriin ang tekstura, kapal at dating paggamot.|Pagkasunduan ang layunin; ipagpaliban kung may sugat.",
@@ -3303,7 +3451,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Natural temples at sideburns|Malambot na tapered temple balance; 1. Suklayin ang sideburns ayon sa tubo at pagkaisahan ang haba; 2. Ayusin gamit ang longer guard o scissors-over-comb sa mannequin; 3. Ihambing ang kaliwa at kanan habang tuwid ang ulo; Ilayo ang gunting sa tainga at mata",
    "Squared temples at sideburns|Tiyak na tuwid na linya; 1. Pagkaisahan ang taas ng dulo ng sideburns, markahan ang dalawang gilid; 2. Ayusin ang tuwid na perimeter gamit ang guarded tool sa mannequin; 3. Ihambing ang taas at panatilihin ang natural hairline; Huwag mag-razor sa balat sa basic training",
    "Center at side partings|Pagpili ng hugis at direksyon ng buhok; 1. Hanapin ang natural na tubo at existing part sa tuyong buhok; 2. Ihambing ang center at side part gamit ang tail comb bago putulin ang guide; 3. Kumpirmahin ang final part at balanse mula sa harap; Iwasan ang mahigpit na paghila, magsimula sa malinis na suklay",
-   "Final cross-check|Suriin ang silhouette at ginhawa ng kliyente; 1. Patayuin nang tuwid ang mannequin, tingnan ang harap, profile at likod; 2. I-cross-check ang guide, neckline at temples sa salamin bago maliit na correction; 3. Itala ang napiling haba, maintenance at sanitation; Huwag paulit-ulit na gupitin para sa maliliit na diperensya, suriin bago magbawas pa"
+   "Final cross-check|Suriin ang silhouette at ginhawa ng kliyente; 1. Patayuin nang tuwid ang mannequin, tingnan ang harap, profile at likod; 2. I-cross-check ang guide, neckline at temples sa salamin bago maliit na correction; 3. Itala ang napiling haba, maintenance at sanitation; Huwag paulit-ulit na gupitin para sa maliliit na diperensya, suriin bago magbawas pa",
+   "Pahilis na sentido at sideburn|Diyagonal na gilid; 1. Pagkasunduan ang hilig at taas sa magkabilang panig; 2. Suklayin sa natural na direksiyon at hubugin ang diyagonal sa mannequin gamit ang protektadong kagamitan; 3. Ihambing ang anggulo sa salamin, alisin lamang ang nakausling buhok; Huwag gumamit ng labaha sa balat, iwasan ang mata at tainga.",
+   "Unti-unting pinaikling sentido|Malambot na transition na walang matigas na gilid; 1. Piliin ang taas ng transition at angkop na mas mahabang guard; 2. I-blend pababa gamit ang intermediate guards ayon sa manufacturer; 3. Suriin ang parehong sentido sa salamin nang hindi pinipisil ang tool; Iwasan ang iritadong balat.",
+   "Malalim na pahilis na side part|Asimetrikong bagsak; 1. Tukuyin ang natural na tubo ng tuyong buhok; 2. Gumuhit ng diyagonal mula sentido hanggang tuktok gamit ang tail comb; 3. Suklayin ang dalawang panig at suriin ang balanse; Huwag hilahin ang buhok o gasgasin ang anit.",
+   "Zigzag na hati|Dekorasyong salit-salitang linya; 1. Dahan-dahang suklayin ang tuyong buhok; 2. Gamit ang malinis na tail comb, gumuhit ng maliliit na salit-salitang diyagonal; 3. Hatiin sa magkabilang panig at tingnan ang pattern; Huwag gasgasin ang anit o gumupit."
   ]
  },
  "sw": {
@@ -3311,7 +3463,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Masomo",
    "Marejeo",
    "Jinsi ya kufanya",
-   "Masomo 10 · kadi 65 za marejeo"
+   "Masomo 10 · kadi 69 za marejeo"
   ],
   "lesson": [
    "Nywele na ushauri|Tambua shina la nywele, kutikula na ngozi ya kichwa.|Tathmini muundo, msongamano na matibabu ya awali.|Kubalianeni lengo; ahirisha ikiwa kuna vidonda.",
@@ -3390,7 +3542,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Mahekalu na sideburns asilia|Uwiano laini wa mahekalu; 1. Chana sideburns kwa ukuaji wa asili na kubaliana urefu; 2. Rekebisha kwa kichanuo kirefu au mkasi juu ya kichana kwenye kichwa cha mafunzo; 3. Linganisha kushoto na kulia kichwa kikiwa wima; Weka mkasi mbali na masikio na macho",
    "Mahekalu na sideburns za mraba|Laini nyoofu iliyobainika; 1. Kubali urefu wa ncha za sideburns na alama pande zote; 2. Rekebisha ukingo nyoofu kwa kifaa kilicholindwa kwenye kichwa cha mafunzo; 3. Linganisha urefu na hifadhi laini asilia ya nywele; Epuka wembe kwenye ngozi katika mafunzo ya msingi",
    "Mgawanyo katikati na pembeni|Chaguo la umbo na mwelekeo wa anguko; 1. Tambua ukuaji asilia na mgawanyo uliopo kwenye nywele kavu; 2. Linganisha mgawanyo wa kati na upande kwa kichana chenye mkia kabla ya kukata mwongozo; 3. Thibitisha mgawanyo wa mwisho na kagua uwiano kutoka mbele; Epuka kuvuta kwa nguvu, anza na kichana safi",
-   "Ukaguzi wa mwisho wa pande mbalimbali|Thibitisha umbo na faraja ya mteja; 1. Weka kichwa cha mafunzo wima, kagua mbele, pande na nyuma; 2. Kagua miongozo, kisogo na mahekalu katika kioo kabla ya marekebisho madogo; 3. Andika urefu uliochaguliwa, matunzo na usafi; Usifukuze tofauti ndogo kwa kukata tena na tena, hakikisha kabla ya kuondoa zaidi"
+   "Ukaguzi wa mwisho wa pande mbalimbali|Thibitisha umbo na faraja ya mteja; 1. Weka kichwa cha mafunzo wima, kagua mbele, pande na nyuma; 2. Kagua miongozo, kisogo na mahekalu katika kioo kabla ya marekebisho madogo; 3. Andika urefu uliochaguliwa, matunzo na usafi; Usifukuze tofauti ndogo kwa kukata tena na tena, hakikisha kabla ya kuondoa zaidi",
+   "Mahekalu na ndevu za pembeni zilizopinda|Ukingo wa mshazari; 1. Kubalianeni mwinamo na urefu wa pande zote; 2. Chana kufuata ukuaji na unda mshazari kwenye kichwa bandia kwa chombo chenye kinga; 3. Linganisha pembe kwenye kioo na ondoa nywele chache zinazojitokeza; Usitumie wembe kwenye ngozi, epuka macho na masikio.",
+   "Mahekalu yanayopungua taratibu|Mpito laini bila ukingo mkali; 1. Chagua urefu wa mpito na kinga ndefu inayofaa; 2. Changanya chini kwa kinga za kati kufuata mtengenezaji; 3. Kagua mahekalu yote kwenye kioo bila kushinikiza; Epuka ngozi iliyowashwa.",
+   "Mgawanyo wa pembeni wa mshazari wenye kina|Mporomoko usiolingana; 1. Tambua ukuaji asili kwenye nywele kavu; 2. Chora mshazari kutoka hekaluni hadi utosi kwa kichana chenye mkia; 3. Chana pande zote na kagua usawa; Usivute nywele wala kukwaruza ngozi.",
+   "Mgawanyo wa zigzag|Mstari wa mapambo unaobadilika; 1. Chana nywele kavu kwa upole; 2. Kwa kichana safi chenye mkia chora mishazari midogo inayobadilika; 3. Gawa nywele pande zote na hakiki muundo; Usikwaruze ngozi ya kichwa wala kukata."
   ]
  },
  "sr": {
@@ -3398,7 +3554,7 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Lekcije",
    "Priručnik",
    "Postupak",
-   "10 лекција · 65 референтних картица"
+   "10 лекција · 69 референтних картица"
   ],
   "lesson": [
    "Kosa i konsultacija|Razlikujte vlas, kutikulu i kožu glave.|Procenite teksturu, gustinu i prethodne tretmane.|Dogovorite cilj; odložite ako postoje rane.",
@@ -3477,7 +3633,11 @@ window.SLBeautyCourseContent ||= {};window.SLBeautyCourseContent.hairdressing={
    "Природне слепоочнице и зулуфи|Мек сужени баланс слепоочница; 1. Очешљајте зулуфе по расту и договорите дужину; 2. Дотерајте дужим наставком или маказама преко чешља на лутки; 3. Упоредите лево и десно са усправном главом; Маказе даље од ушију и очију",
    "Квадратне слепоочнице и зулуфи|Одређена права линија; 1. Договорите висину краја зулуфа и означите обе стране; 2. Дотерајте прав обод заштићеним алатом на лутки; 3. Упоредите висине и сачувајте природну линију; Не користите бријач на кожи у основној обуци",
    "Средњи и бочни раздељак|Избор облика и смера пада; 1. Пронађите природни раст и раздељак на сувој коси; 2. Упоредите средњи и бочни раздељак чешљем са репом пре реза водича; 3. Потврдите финални раздељак и баланс спреда; Избегните јако повлачење, почните чистим чешљем",
-   "Завршна унакрсна провера|Потврдите силуету и удобност клијента; 1. Поставите лутку усправно, прегледајте предњи, бочни и задњи део; 2. У огледалу проверите водиче, потиљак и слепоочнице пре ситних корекција; 3. Забележите дужине, одржавање и санацију; Не јурите ситне разлике поновним резањем, проверите пре додатног скраћивања"
+   "Завршна унакрсна провера|Потврдите силуету и удобност клијента; 1. Поставите лутку усправно, прегледајте предњи, бочни и задњи део; 2. У огледалу проверите водиче, потиљак и слепоочнице пре ситних корекција; 3. Забележите дужине, одржавање и санацију; Не јурите ситне разлике поновним резањем, проверите пре додатног скраћивања",
+   "Kose slepoočnice i zulufi|Dijagonalni obris; 1. Dogovorite nagib i visinu obe strane; 2. Češljajte prirodno i oblikujte dijagonalu na lutki zaštićenim alatom; 3. Proverite uglove u ogledalu, uklonite samo štrčeće vlasi; Bez britve na koži, izbegavajte oči i uši.",
+   "Postepene slepoočnice|Mek prelaz bez oštre ivice; 1. Izaberite visinu prelaza i odgovarajući duži nastavak; 2. Prelazite naniže srednjim nastavcima prema proizvođaču; 3. Proverite obe slepoočnice u ogledalu bez pritiska; Izbegavajte iritiranu kožu.",
+   "Duboki dijagonalni bočni razdeljak|Asimetričan smer pada; 1. Nađite prirodan rast na suvoj kosi; 2. Povucite dijagonalu od slepoočnice do temena češljem s repom; 3. Očešljajte obe strane i proverite balans; Ne vucite kosu niti grebite teme.",
+   "Cikcak razdeljak|Dekorativna naizmenična linija; 1. Nežno raščešljajte suvu kosu; 2. Čistim češljem s repom povucite male naizmenične dijagonale; 3. Razdvojite kosu na obe strane i proverite šaru; Ne grebite teme i ne šišajte."
   ]
  }
 };
