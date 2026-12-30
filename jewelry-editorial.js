@@ -478,6 +478,11 @@ function mount({client,state,uid,language='en'}){
  document.addEventListener('pointermove',hoverRubric,{capture:true,passive:true});
  document.addEventListener('wheel',quietHover,{capture:true,passive:true});document.addEventListener('scroll',quietHover,{capture:true,passive:true});document.addEventListener('touchmove',quietHover,{capture:true,passive:true});
 
+ function show(i){slide=i;frames.forEach((x,j)=>x.classList.toggle('is-current',j===i))}
+ function schedule(){clearTimeout(timer);timer=null;if(!mobileIntro&&visible()&&overview()&&!paused&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setTimeout(()=>{show((slide+1)%frames.length);schedule()},10000)}
+ function setPause(){stage.classList.toggle('is-paused',paused);pause.textContent=(paused?'▶ ':'Ⅱ ')+lang()[paused?3:2];pause.setAttribute('aria-label',lang()[paused?3:2]);pause.setAttribute('aria-pressed',String(paused));schedule()}
+ pause.addEventListener('click',()=>{paused=!paused;setPause()});
+ jump.addEventListener('click',e=>{e.preventDefault();nav.scrollIntoView({block:'start',behavior:'smooth'});nav.querySelector('a')?.focus({preventScroll:true})});
  const wallpaper=new URL('../jewelry-wallpapers/',BASE).href;
  function coverURL(h){if(/gem-|gemstone|care|setting/.test(h))return BASE+COVER_FALLBACKS[1];if(/style|brand|necklace|ring/.test(h))return BASE+COVER_FALLBACKS[0];if(/workshop|practice|filing|wax|diy|software|rhino|pricing|metal|refining|clients|demand/.test(h))return BASE+COVER_FALLBACKS[2];return wallpaper+'diamonds.webp'}
  function decorate(card){if(card.querySelector(':scope > .sl-ec-cover'))return;const im=$('img'),cover=$('span','sl-ec-cover');im.src=coverURL(card.getAttribute('href')||'');im.alt='';im.loading='lazy';im.decoding='async';im.draggable=false;cover.append(im);card.prepend(cover);}
