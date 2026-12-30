@@ -9,7 +9,7 @@ permissions:
   contents: read
 concurrency:
   group: beauty-code-sun-desktop-1-0-0
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   build:
     strategy:
@@ -41,14 +41,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Extract and verify offline library
-        run: python3 extract.py
+        run: python extract.py
         shell: bash
       - name: Prepare app icon
         shell: bash
         run: |
-          python3 -m pip install pillow
-          python3 -c "from PIL import Image; im=Image.open('icon.png').convert('RGBA'); im.resize((1024,1024),Image.Resampling.LANCZOS).save('icon.png')"
+          python -m pip install pillow
+          python -c "from PIL import Image; from pathlib import Path; Path('build-resources').mkdir(exist_ok=True); im=Image.open('icon.png').convert('RGBA'); im.resize((1024,1024),Image.Resampling.LANCZOS).save('build-resources/icon.png')"
       - name: Install pinned build dependencies
         run: npm install --no-audit --no-fund
       - name: Package desktop installer

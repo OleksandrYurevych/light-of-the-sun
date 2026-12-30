@@ -28,7 +28,7 @@ async function smoke(){
     if(total!==(course==='nails'?31:25))throw Error('Lesson count: '+course);
     await execute("document.querySelector('.sl-offline-mark').click()");
     if(await execute("JSON.parse(localStorage.getItem('sl-beauty-offline-progress-v1:"+course+"')).length")!==1)throw Error('Progress not saved');
-    await win.reload();await wait("!!document.querySelector('.sl-offline-mark')");
+    await win.loadURL(ORIGIN+PREFIX+'beauty-code.html?lang=ru&course='+course+'&section=lessons&offline-check=1');await wait("!!document.querySelector('.sl-offline-mark')");
     if(await execute("document.querySelector('.sl-offline-mark').getAttribute('aria-pressed')")!=='true')throw Error('Progress not retained');
     await execute("[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Практические задания')).click()");
     await wait("document.querySelectorAll('.sl-professional-root article').length==="+practices);
