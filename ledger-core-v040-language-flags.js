@@ -183,18 +183,25 @@ $('print').onclick=()=>{if(makeReport())window.print()};
 const PAGE_W=1240,PAGE_H=1754,REPORT_MARGIN=64;
 function canvasBlob(canvas,type='image/png',quality){return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image export failed')),type,quality))}
 function wrapCanvasText(ctx,value,maxWidth){
- const lines=[];let line='';for(const char of Array.from(String(value).replace(/[\r\n]+/g,' '))){if(line&&ctx.measureText(line+char).width>maxWidth){lines.push(line.trimEnd());line=char.trimStart()}else line+=char}if(line||!lines.length)lines.push(line);return lines
+ const normalized=String(value).replace(/[\r\n]+/g,' '),segments=(s,granularity)=>{try{return Array.from(new Intl.Segmenter(lang,{granularity}).segment(s),x=>x.segment)}catch{return granularity==='word'?(s.match(/\s+|\S+/g)||[]):Array.from(s)}};
+ const lines=[];let line='';
+ for(let part of segments(normalized,'word')){if(!line)part=part.trimStart();if(!part)continue;
+  if(line&&ctx.measureText(line+part).width>maxWidth){lines.push(line.trimEnd());line='';part=part.trimStart()}
+  if(ctx.measureText(part).width<=maxWidth){line+=part;continue}
+  for(const char of segments(part,'grapheme')){if(line&&ctx.measureText(line+char).width>maxWidth){lines.push(line.trimEnd());line=char.trimStart()}else line+=char}
+ }
+ if(line||!lines.length)lines.push(line.trimEnd());return lines
 }
-function* reportCanvases(s){
+function* reportCanvases(s,pixelScale=1){
  const M=REPORT_MARGIN,W=PAGE_W,H=PAGE_H,cols=[M,460,700,940,W-M], bodyEnd=H-100;
  let canvas,ctx,y,page=0;
  const ink='#211a15',muted='#665d53',gold='#9c712a',line='#d9d0bf';
- function font(size=26,weight=400){ctx.font=weight+' '+size+'px Arial, system-ui, sans-serif'}
- function text(value,x,baseline,{size=26,weight=400,color=ink,align='left',maxWidth}={}){font(size,weight);ctx.fillStyle=color;ctx.textAlign=align;if(maxWidth)ctx.fillText(String(value),x,baseline,maxWidth);else ctx.fillText(String(value),x,baseline)}
+ function font(size=26,weight=400){ctx.font=weight+' '+size+'px Arial, system-ui, "Noto Sans", "Noto Sans Arabic", "Noto Sans Devanagari", sans-serif'}
+ function text(value,x,baseline,{size=26,weight=400,color=ink,align='left',maxWidth}={}){const v=String(value);font(size,weight);ctx.fillStyle=color;ctx.textAlign=align;if(maxWidth){const width=ctx.measureText(v).width;if(width>maxWidth)font(Math.max(16,Math.floor(size*maxWidth/width)),weight);if(ctx.measureText(v).width>maxWidth)ctx.fillText(v,x,baseline,maxWidth);else ctx.fillText(v,x,baseline)}else ctx.fillText(v,x,baseline)}
  function rule(y0){ctx.strokeStyle=line;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(M,y0);ctx.lineTo(W-M,y0);ctx.stroke()}
  function box(x,y0,w,h){ctx.fillStyle='#f8f5ed';ctx.fillRect(x,y0,w,h);ctx.strokeStyle=line;ctx.strokeRect(x,y0,w,h)}
- function newPage(){canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');ctx.direction=lang==='ar'?'rtl':'ltr';ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);page++;
-  ctx.fillStyle='#edb648';ctx.beginPath();ctx.arc(W/2-152,65,15,0,Math.PI*2);ctx.fill();text('LIGHT OF THE SUN',W/2,75,{size:31,weight:700,align:'center',color:gold,maxWidth:310});text(t('report'),W/2,128,{size:37,weight:700,align:'center',maxWidth:W-2*M});text(localDate(s.first)+' — '+localDate(s.last)+' · '+s.c,W/2,171,{size:27,align:'center',color:muted,maxWidth:W-2*M});
+ function newPage(){canvas=document.createElement('canvas');canvas.width=Math.round(W*pixelScale);canvas.height=Math.round(H*pixelScale);ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');ctx.scale(canvas.width/W,canvas.height/H);ctx.direction=lang==='ar'?'rtl':'ltr';ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);page++;
+  const brand='LIGHT OF THE SUN',sunR=14,sunGap=15;ctx.save();ctx.direction='ltr';font(31,700);const brandW=ctx.measureText(brand).width,brandLeft=(W-(sunR*2+sunGap+brandW))/2;ctx.fillStyle='#edb648';ctx.beginPath();ctx.arc(brandLeft+sunR,65,sunR,0,Math.PI*2);ctx.fill();text(brand,brandLeft+sunR*2+sunGap,75,{size:31,weight:700,align:'left',color:gold});ctx.restore();text(t('report'),W/2,128,{size:37,weight:700,align:'center',maxWidth:W-2*M});text(localDate(s.first)+' — '+localDate(s.last)+' · '+s.c,W/2,171,{size:27,align:'center',color:muted,maxWidth:W-2*M});
   const fields=[['opening',s.opening],['income',s.income],['expense',s.expense],['balance',s.balance]],cardW=(W-2*M-18)/2;
   fields.forEach(([key,amount],i)=>{const x=M+(i%2)*(cardW+18),top=202+Math.floor(i/2)*90;box(x,top,cardW,78);text(t(key),x+15,top+25,{size:21,color:muted,maxWidth:cardW-30});text(money(amount,s.c),x+15,top+58,{size:27,weight:700,color:key==='income'?'#116c36':key==='expense'?'#a12832':gold,maxWidth:cardW-30})});
   y=404;ctx.fillStyle='#f1e9d9';ctx.fillRect(M,y,W-2*M,47);const labels=['date','income','expense','balance'];labels.forEach((k,i)=>text(t(k),i===0?cols[i]+12:(cols[i]+cols[i+1])/2,y+31,{size:23,weight:700,color:gold,align:i===0?'left':'center',maxWidth:cols[i+1]-cols[i]-20}));y+=47;rule(y)
@@ -245,34 +252,39 @@ function zipStored(files){
  return new Blob([...parts,...central,end],{type:'application/zip'})
 }
 
-function* monthlyCanvases(s){for(const g of s.groups)yield* reportCanvases({...g,name:s.name,created:s.created})}
+function* monthlyCanvases(s,pixelScale=1){for(const g of s.groups)yield* reportCanvases({...g,name:s.name,created:s.created},pixelScale)}
 function reportFileBase(s){return 'Light-of-the-Sun-'+s.first.slice(0,7)+'-'+s.c}
 function dataURLBlob(url){const parts=url.split(',');if(!parts[0]?.startsWith('data:image/png;base64')||!parts[1])throw Error('Invalid PNG');const data=atob(parts[1]),bytes=new Uint8Array(data.length);for(let i=0;i<data.length;i++)bytes[i]=data.charCodeAt(i);return new Blob([bytes],{type:'image/png'})}
 function compactReportImage(s){
- const pages=[];let total=0,output;
+ const heights=[];let total=0,output;
  try{
-  for(const canvas of monthlyCanvases(s)){const h=canvas.reportUsedHeight||PAGE_H;pages.push({canvas,h});total+=h+12;if(total>14500||pages.length>14){const e=Error('Report too long for a single image');e.code='LONG_REPORT';throw e}}
-  if(!pages.length)throw Error('No pages');
-  const scale=Math.min(1,8192/total,Math.sqrt(10000000/(PAGE_W*total)));
-  if(scale<0.55){const e=Error('Report too long for a readable image');e.code='LONG_REPORT';throw e}
-  output=document.createElement('canvas');output.width=Math.max(1,Math.floor(PAGE_W*scale));output.height=Math.ceil(total*scale);const ctx=output.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
-  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,output.width,output.height);let y=0;
-  for(const {canvas,h} of pages){const dh=Math.ceil(h*scale);ctx.drawImage(canvas,0,0,PAGE_W,h,0,Math.round(y*scale),output.width,dh);y+=h+12}
+  // Measure layout at logical resolution; release each page before rendering the next.
+  for(const canvas of monthlyCanvases(s)){const h=canvas.reportUsedHeight||PAGE_H;canvas.width=0;heights.push(h);total+=h+(heights.length>1?12:0);if(total>8192||heights.length>14){const e=Error('Report too long for a single image');e.code='LONG_REPORT';throw e}}
+  if(!heights.length)throw Error('No pages');
+  // High-resolution PNG when the report fits; never shrink small text below its native resolution.
+  const factor=Math.min(2,8192/total,Math.sqrt(10000000/(PAGE_W*total)));
+  const scale=factor>=2?2:factor>=1.5?1.5:factor>=1?1:0;
+  if(!scale){const e=Error('Report too long for a readable image');e.code='LONG_REPORT';throw e}
+  output=document.createElement('canvas');output.width=Math.round(PAGE_W*scale);output.height=Math.ceil(total*scale);const ctx=output.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,output.width,output.height);let y=0,i=0;
+  for(const canvas of monthlyCanvases(s,scale)){try{const h=heights[i++],dh=Math.round(h*scale);if(!h)throw Error('Layout changed');ctx.drawImage(canvas,0,0,canvas.width,dh,0,Math.round(y*scale),output.width,dh);y+=h+12}finally{canvas.width=0}}
+  if(i!==heights.length)throw Error('Layout changed');
   return dataURLBlob(output.toDataURL('image/png'))
- }finally{for(const p of pages)p.canvas.width=0;if(output)output.width=0}
+ }finally{if(output)output.width=0}
 }
 function exportMessage(ru,en){$('exportStatus').textContent=lang==='ru'?ru:en}
 async function exportReport(kind){
  if(exporting||!ready||busy||!uid)return;const s=makeReport();if(!s)return;const owner=uid,base=reportFileBase(s);
  exporting=true;lock();$('exportStatus').textContent='…';
  try{
+  if(document.fonts?.ready)await document.fonts.ready;
   if(kind==='pdf'){
    const images=[];for(const canvas of monthlyCanvases(s)){const blob=await canvasBlob(canvas,'image/jpeg',0.92);images.push(new Uint8Array(await blob.arrayBuffer()));canvas.width=0}
    if(ready&&uid===owner)download(base+'.pdf',pdfFromImages(images),'application/pdf')
   }else{
    let png;try{png=compactReportImage(s)}catch{}
    if(png){if(ready&&uid===owner)download(base+'.png',png,'image/png')}
-   else{const files=[];let n=0;for(const canvas of monthlyCanvases(s)){const blob=await canvasBlob(canvas);files.push({name:base+'-'+String(++n).padStart(3,'0')+'.png',bytes:new Uint8Array(await blob.arrayBuffer())});canvas.width=0}if(ready&&uid===owner)download(base+'-PNG.zip',zipStored(files),'application/zip')}
+   else{const files=[];let n=0;for(const canvas of monthlyCanvases(s,1.5)){const blob=await canvasBlob(canvas);files.push({name:base+'-'+String(++n).padStart(3,'0')+'.png',bytes:new Uint8Array(await blob.arrayBuffer())});canvas.width=0}if(ready&&uid===owner)download(base+'-PNG.zip',zipStored(files),'application/zip')}
   }
   if(ready&&uid===owner)$('exportStatus').textContent='✓ '+kind.toUpperCase()
  }catch{if(ready&&uid===owner)exportMessage('Не удалось скачать файл. Попробуйте печать или CSV.','Could not download the file. Try print or CSV.')}
@@ -282,6 +294,7 @@ async function copyReportImage(){
  if(exporting||!ready||busy||!uid)return;const s=makeReport();if(!s)return;const owner=uid;
  exporting=true;lock();let blob;
  try{
+  if(document.fonts?.ready)await document.fonts.ready;
   blob=compactReportImage(s);
   if(!navigator.clipboard?.write||typeof ClipboardItem!=='function')throw Error('Clipboard image unavailable');
   await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
@@ -296,6 +309,7 @@ async function copyReportImage(){
 async function shareMonthlyReport(){
  if(exporting||!ready||busy||!uid)return;const s=makeReport();if(!s)return;const owner=uid;exporting=true;lock();let blob;
  try{
+  if(document.fonts?.ready)await document.fonts.ready;
   blob=compactReportImage(s);const filename=reportFileBase(s)+'.png';
   if(typeof navigator.share!=='function'||typeof File!=='function')throw Error('Share unavailable');
   const file=new File([blob],filename,{type:'image/png'}),data={files:[file],title:'Light of the Sun · '+monthName(s.m)+' '+s.y};
