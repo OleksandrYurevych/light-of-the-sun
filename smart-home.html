@@ -124,7 +124,8 @@ function renderConceptCanvas(code,words,photo,when=new Date()){
  function segments(s,granularity){try{return Array.from(new Intl.Segmenter(code,{granularity}).segment(s),x=>x.segment)}catch{return granularity==='word'?(s.match(/\s+|\S+/g)||[]):Array.from(s)}}
  function wrap(value,maxWidth,size,weight=400){
   font(size,weight);const out=[];let line='';
-  for(let part of segments(String(value).replace(/[\r\n]+/g,' '),'word')){
+  const parts=[];for(const part of segments(String(value).replace(/[\r\n]+/g,' '),'word')){if(/^[\p{Pe}\p{Pf}\p{Po}]+$/u.test(part)&&parts.length&&!/\s$/u.test(parts[parts.length-1]))parts[parts.length-1]+=part;else parts.push(part)}
+  for(let part of parts){
     if(!line)part=part.trimStart();if(!part)continue;
     if(line&&ctx.measureText(line+part).width>maxWidth){out.push(line.trimEnd());line='';part=part.trimStart()}
     if(ctx.measureText(part).width<=maxWidth){line+=part;continue}
@@ -139,6 +140,8 @@ function renderConceptCanvas(code,words,photo,when=new Date()){
  let date;try{date=new Intl.DateTimeFormat(code,{dateStyle:'long'}).format(when)}catch{date=when.toLocaleDateString()}
  const headDate=lines(words[43]+': '+date,heroWidth,21,400,29);
  const heroH=Math.max(370,155+headStatus.height+headTitle.height+headLead.height+headNotice.height+headDate.height);
+ const scenarios=window.SLSmartHomeSunText?.locales?.[code]?.scenarios;
+ if(!Array.isArray(scenarios)||scenarios.length<4||!scenarios.slice(0,4).every(v=>typeof v==='string'&&v.trim()))throw Error('Concept scenario translations unavailable');
  const sections=[
  [words[9],[words[10]]],
  [words[24],[words[25]]],
@@ -151,7 +154,9 @@ function renderConceptCanvas(code,words,photo,when=new Date()){
  [words[20],[words[21]]],
  [words[15],[words[16]]],
  [words[26],[words[27]]],
- [words[17],[words[18]]]
+ [words[17],[words[18]]],
+ [scenarios[0],[scenarios[1]]],
+ [scenarios[2],[scenarios[3]]]
  ];
  const cards=sections.map(([heading,paragraphs])=>{const title=lines(heading,CW-58,30,700,40),body=paragraphs.map(v=>lines(v,CW-58,24,400,34));return {title,body,h:58+title.height+12+body.reduce((n,p)=>n+p.height,0)+Math.max(0,body.length-1)*12}});
  let H=heroH+M;for(let i=0;i<cards.length;i+=2)H+=Math.max(cards[i].h,cards[i+1]?.h||0)+G;H+=80;
