@@ -1,0 +1,31 @@
+/* Isolated local alarm list – gold/dark mechanical clock aesthetic. */
+#smart-home-time-alarm-panel .sun-time-alarm-icon[hidden],#sl-local-alarm-list [hidden]{display:none!important}
+#sl-local-alarm-list{display:grid;min-width:0;gap:9px;text-align:start;border:1px solid #cda56870;border-radius:13px;background:linear-gradient(145deg,#252016,#19160f);padding:9px;color:#f9e6b7}
+#sl-local-alarm-list .sla-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:5px;padding:0 0 6px;border-bottom:1px solid #b9935259}
+#sl-local-alarm-list .sla-head h4{margin:0;text-align:center;color:#f7d99a;font-size:clamp(14px,1.3vw,17px);overflow-wrap:anywhere}
+#sl-local-alarm-list button{min-height:44px;max-width:100%;margin:0;padding:6px 9px;white-space:normal;overflow-wrap:anywhere;font-size:13px}
+#sl-local-alarm-list .sla-add{width:44px;padding:0;font-size:29px;line-height:1}
+#sl-local-alarm-list .sla-list{max-height:min(45vh,380px);overflow:auto;min-width:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bc9759 #231c14}
+#sl-local-alarm-list .sla-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;border-bottom:1px solid #d9bb8140;padding:13px 3px}
+#sl-local-alarm-list .sla-row:last-child{border-bottom:0}
+#sl-local-alarm-list .sla-row-summary{min-width:0;display:grid;gap:2px}
+#sl-local-alarm-list .sla-time{font-family:system-ui,sans-serif;font-size:clamp(31px,3.3vw,46px);font-weight:300;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em;display:block;color:#fff0ca;white-space:nowrap}
+#sl-local-alarm-list .sla-row[data-enabled=false] .sla-time{color:#baac91}
+#sl-local-alarm-list .sla-label{font-size:13px;color:#e3cda4;line-height:1.3;overflow-wrap:anywhere}
+#sl-local-alarm-list .sla-repeat{font-size:11px;color:#bba779}
+#sl-local-alarm-list button.sla-toggle{width:54px;height:44px;padding:0;border:1px solid #957747;border-radius:24px;background:#463a29;display:flex;align-items:center;justify-content:flex-start;box-shadow:inset 0 1px 3px #0005;position:relative}
+#sl-local-alarm-list button.sla-toggle[aria-checked=true]{background:#c8a04f;border-color:#f3cf80;justify-content:flex-end}
+#sl-local-alarm-list .sla-knob{display:block;width:28px;height:28px;border-radius:50%;background:#fff0c9;margin-inline:5px;box-shadow:0 1px 4px #0008;flex:none}
+#sl-local-alarm-list .sla-row-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:5px;flex-wrap:wrap}
+#sl-local-alarm-list .sla-row-actions button{flex:1 1 auto}
+#sl-local-alarm-list .sla-form{display:grid;gap:8px;border:1px solid #ae89548c;border-radius:10px;background:#2b2419;padding:9px}
+#sl-local-alarm-list .sla-form label{display:grid;gap:3px;font-size:13px;overflow-wrap:anywhere;min-width:0}
+#sl-local-alarm-list .sla-form input:not([type=checkbox]){width:100%;min-width:0;max-width:100%;box-sizing:border-box;color:#ffe9ae;background:#17130f;border:1px solid #bb995b;border-radius:8px;min-height:44px;padding:7px;font:inherit;color-scheme:dark}
+#sl-local-alarm-list .sla-form .sla-check{display:flex;align-items:center;gap:7px;min-height:44px}
+#sl-local-alarm-list input[type=checkbox]{width:24px;height:24px;accent-color:#d9ae5d}
+#sl-local-alarm-list .sla-form-actions{display:flex;gap:5px;flex-wrap:wrap}
+#sl-local-alarm-list .sla-form-actions button{flex:1 1 auto}
+#sl-local-alarm-list .sla-empty,#sl-local-alarm-list .sla-note{font-size:12px;color:#d6c49f;line-height:1.4;margin:2px 0;overflow-wrap:anywhere}
+#sl-local-alarm-list .sla-status{display:grid;gap:5px;color:#ffe4a1;border:1px solid #e7bc68;background:#48331d;padding:7px;border-radius:8px;overflow-wrap:anywhere}
+#sl-local-alarm-list button:focus-visible,#sl-local-alarm-list input:focus-visible{outline:2px solid #ffe7ab;outline-offset:2px}
+@media(max-width:420px){#sl-local-alarm-list{padding:6px}#sl-local-alarm-list .sla-time{font-size:36px}#sl-local-alarm-list .sla-row{gap:5px}}
