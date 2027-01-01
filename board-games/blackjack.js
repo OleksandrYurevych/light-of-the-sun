@@ -12,7 +12,7 @@ function mount(container,opts={}){const t=C.text(opts.language),game='blackjack'
 function render(){if(dead)return;root=C.root(container,t[1]);const result=state.phase==='result',player=total(state.player),opponent=total(result?state.opponent:state.opponent.slice(0,1));
 root.append(C.row(t[3]+' · '+opponent.sum+(result?'':' + ?'),state.opponent,i=>!result&&i!==0),C.row(t[2]+' · '+player.sum,state.player,()=>false));
 const status=C.e('p','sl-cg-status',result?t[{win:10,lose:11,tie:12}[state.result]]:t[8]+' / '+t[7]);status.setAttribute('role','status');root.append(status);
-const a=C.e('div','sl-cg-actions');if(!result)for(const [op,k] of [['hit',7],['stand',8]])a.append(C.btn(t[k],()=>{if(dead||state.phase!=='play')return;state=act(state,op);persist();render()}));a.append(C.btn(t[9],reset));root.append(a,C.rules(t,game));opts.onStatus?.(status.textContent)}
-function reset(){if(dead)return;state=create();persist();render()}persist();render();return{reset,destroy(){dead=true;root?.remove()}}}
+const a=C.e('div','sl-cg-actions');if(!result)for(const [op,k] of [['hit',7],['stand',8]])a.append(C.btn(t[k],()=>{if(dead||state.phase!=='play')return;state=act(state,op);persist();if(state.phase==='result'&&state.result==='win')try{opts.onResult?.({winner:'human'})}catch(_){}render()}));a.append(C.btn(t[9],reset));root.append(a,C.rules(t,game));opts.onStatus?.(status.textContent)}
+function reset(){if(dead)return;try{opts.onNewRound?.()}catch(_){}state=create();persist();if(state.phase==='result'&&state.result==='win')try{opts.onResult?.({winner:'human'})}catch(_){}render()}persist();render();return{reset,destroy(){dead=true;root?.remove()}}}
 w.SLBlackjackPractice={total,outcome,create,validate,act};(w.SLBoardGames=w.SLBoardGames||{}).blackjack={mount};
 })(window);
