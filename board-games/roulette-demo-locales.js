@@ -31,7 +31,12 @@ window.SLRouletteLabels={
     "Choose a prediction or free spin.",
     "Recent results",
     "Secure randomness unavailable.",
-    "Sound"
+    "Sound",
+    "Green",
+    "Dozen {n}",
+    "Column {n}",
+    "Zero",
+    "Sector"
   ],
   "uk": [
     "Європейська рулетка — демо",
@@ -65,7 +70,12 @@ window.SLRouletteLabels={
     "Виберіть прогноз або вільне обертання.",
     "Останні результати",
     "Безпечний генератор випадкових чисел недоступний.",
-    "Звук"
+    "Звук",
+    "Зелене",
+    "Дюжина {n}",
+    "Колонка {n}",
+    "Зеро",
+    "Сектор"
   ],
   "ru": [
     "Европейская рулетка — демо",
@@ -99,7 +109,12 @@ window.SLRouletteLabels={
     "Выберите прогноз или свободное вращение.",
     "Последние результаты",
     "Безопасный генератор случайных чисел недоступен.",
-    "Звук"
+    "Звук",
+    "Зелёное",
+    "Дюжина {n}",
+    "Колонка {n}",
+    "Зеро",
+    "Сектор"
   ],
   "pl": [
     "Ruletka europejska — demo",
@@ -133,7 +148,12 @@ window.SLRouletteLabels={
     "Wybierz przewidywanie lub swobodny obrót.",
     "Ostatnie wyniki",
     "Bezpieczny generator losowy niedostępny.",
-    "Dźwięk"
+    "Dźwięk",
+    "Zielone",
+    "Tuzin {n}",
+    "Kolumna {n}",
+    "Zero",
+    "Sektor"
   ],
   "de": [
     "Europäisches Roulette — Demo",
@@ -167,7 +187,12 @@ window.SLRouletteLabels={
     "Vorhersage wählen oder frei drehen.",
     "Letzte Ergebnisse",
     "Sicherer Zufallsgenerator nicht verfügbar.",
-    "Ton"
+    "Ton",
+    "Grün",
+    "Dutzend {n}",
+    "Kolonne {n}",
+    "Zero",
+    "Sektor"
   ],
   "fr": [
     "Roulette européenne — démo",
@@ -201,7 +226,12 @@ window.SLRouletteLabels={
     "Choisissez une prédiction ou un tour libre.",
     "Résultats récents",
     "Générateur aléatoire sécurisé indisponible.",
-    "Son"
+    "Son",
+    "Vert",
+    "Douzaine {n}",
+    "Colonne {n}",
+    "Zéro",
+    "Secteur"
   ],
   "es": [
     "Ruleta europea — demo",
@@ -235,7 +265,12 @@ window.SLRouletteLabels={
     "Elige una predicción o giro libre.",
     "Resultados recientes",
     "Generador aleatorio seguro no disponible.",
-    "Sonido"
+    "Sonido",
+    "Verde",
+    "Docena {n}",
+    "Columna {n}",
+    "Cero",
+    "Sector"
   ],
   "it": [
     "Roulette europea — demo",
@@ -269,7 +304,12 @@ window.SLRouletteLabels={
     "Scegli una previsione o un giro libero.",
     "Risultati recenti",
     "Generatore casuale sicuro non disponibile.",
-    "Suono"
+    "Suono",
+    "Verde",
+    "Dozzina {n}",
+    "Colonna {n}",
+    "Zero",
+    "Settore"
   ],
   "pt": [
     "Roleta europeia — demo",
@@ -303,7 +343,12 @@ window.SLRouletteLabels={
     "Escolha uma previsão ou giro livre.",
     "Resultados recentes",
     "Gerador aleatório seguro indisponível.",
-    "Som"
+    "Som",
+    "Verde",
+    "Dúzia {n}",
+    "Coluna {n}",
+    "Zero",
+    "Setor"
   ],
   "nl": [
     "Europese roulette — demo",
@@ -337,7 +382,12 @@ window.SLRouletteLabels={
     "Kies een voorspelling of vrije draai.",
     "Recente resultaten",
     "Veilige toevalsgenerator niet beschikbaar.",
-    "Geluid"
+    "Geluid",
+    "Groen",
+    "Dozijn {n}",
+    "Kolom {n}",
+    "Nul",
+    "Sector"
   ],
   "ro": [
     "Ruletă europeană — demo",
@@ -371,7 +421,12 @@ window.SLRouletteLabels={
     "Alege o predicție sau o rotire liberă.",
     "Rezultate recente",
     "Generator aleatoriu sigur indisponibil.",
-    "Sunet"
+    "Sunet",
+    "Verde",
+    "Duzina {n}",
+    "Coloana {n}",
+    "Zero",
+    "Sector"
   ],
   "cs": [
     "Evropská ruleta — demo",
@@ -405,7 +460,12 @@ window.SLRouletteLabels={
     "Zvolte předpověď nebo volné otočení.",
     "Poslední výsledky",
     "Bezpečný generátor náhodných čísel není dostupný.",
-    "Zvuk"
+    "Zvuk",
+    "Zelená",
+    "Tucet {n}",
+    "Sloupec {n}",
+    "Nula",
+    "Sektor"
   ],
   "sk": [
     "Európska ruleta — demo",
@@ -439,7 +499,12 @@ window.SLRouletteLabels={
     "Vyber predpoveď alebo voľné otočenie.",
     "Posledné výsledky",
     "Bezpečný generátor náhodných čísel nie je dostupný.",
-    "Zvuk"
+    "Zvuk",
+    "Zelená",
+    "Tucet {n}",
+    "Stĺpec {n}",
+    "Nula",
+    "Sektor"
   ],
   "sv": [
     "Europeisk roulette — demo",
@@ -473,7 +538,12 @@ window.SLRouletteLabels={
     "Välj förutsägelse eller fritt snurr.",
     "Senaste resultat",
     "Säker slumpgenerator saknas.",
-    "Ljud"
+    "Ljud",
+    "Grönt",
+    "Dussin {n}",
+    "Kolumn {n}",
+    "Noll",
+    "Sektor"
   ],
   "no": [
     "Europeisk rulett — demo",
@@ -507,7 +577,12 @@ window.SLRouletteLabels={
     "Velg en forutsigelse eller fritt spinn.",
     "Siste resultater",
     "Sikker tilfeldighetsgenerator utilgjengelig.",
-    "Lyd"
+    "Lyd",
+    "Grønt",
+    "Dusin {n}",
+    "Kolonne {n}",
+    "Null",
+    "Sektor"
   ],
   "da": [
     "Europæisk roulette — demo",
@@ -541,7 +616,12 @@ window.SLRouletteLabels={
     "Vælg forudsigelse eller frit spin.",
     "Seneste resultater",
     "Sikker tilfældighedsgenerator utilgængelig.",
-    "Lyd"
+    "Lyd",
+    "Grøn",
+    "Dusin {n}",
+    "Kolonne {n}",
+    "Nul",
+    "Sektor"
   ],
   "fi": [
     "Eurooppalainen ruletti — demo",
@@ -575,7 +655,12 @@ window.SLRouletteLabels={
     "Valitse ennustus tai vapaa pyöräytys.",
     "Viime tulokset",
     "Turvallinen satunnaislukugeneraattori ei ole käytettävissä.",
-    "Ääni"
+    "Ääni",
+    "Vihreä",
+    "Tusina {n}",
+    "Sarake {n}",
+    "Nolla",
+    "Sektori"
   ],
   "hu": [
     "Európai rulett — demó",
@@ -609,7 +694,12 @@ window.SLRouletteLabels={
     "Válassz tippet vagy szabad pörgetést.",
     "Legutóbbi eredmények",
     "Biztonságos véletlenszám-generátor nem érhető el.",
-    "Hang"
+    "Hang",
+    "Zöld",
+    "{n}. tucat",
+    "{n}. oszlop",
+    "Nulla",
+    "Szektor"
   ],
   "bg": [
     "Европейска рулетка — демо",
@@ -643,7 +733,12 @@ window.SLRouletteLabels={
     "Изберете прогноза или свободно завъртане.",
     "Последни резултати",
     "Защитен генератор на случайни числа не е наличен.",
-    "Звук"
+    "Звук",
+    "Зелено",
+    "Дузина {n}",
+    "Колона {n}",
+    "Зеро",
+    "Сектор"
   ],
   "el": [
     "Ευρωπαϊκή ρουλέτα — επίδειξη",
@@ -677,7 +772,12 @@ window.SLRouletteLabels={
     "Διάλεξε πρόβλεψη ή ελεύθερη περιστροφή.",
     "Πρόσφατα αποτελέσματα",
     "Μη διαθέσιμη ασφαλής γεννήτρια τυχαιότητας.",
-    "Ήχος"
+    "Ήχος",
+    "Πράσινο",
+    "Δωδεκάδα {n}",
+    "Στήλη {n}",
+    "Μηδέν",
+    "Τομέας"
   ],
   "tr": [
     "Avrupa ruleti — demo",
@@ -711,7 +811,12 @@ window.SLRouletteLabels={
     "Tahmin veya serbest çevirme seçin.",
     "Son sonuçlar",
     "Güvenli rastgele sayı üreticisi kullanılamıyor.",
-    "Ses"
+    "Ses",
+    "Yeşil",
+    "Düzine {n}",
+    "Sütun {n}",
+    "Sıfır",
+    "Sektör"
   ],
   "sr": [
     "Европски рулет — демо",
@@ -745,7 +850,12 @@ window.SLRouletteLabels={
     "Изабери предвиђање или слободно окретање.",
     "Последњи резултати",
     "Безбедан генератор случајних бројева није доступан.",
-    "Звук"
+    "Звук",
+    "Зелено",
+    "Туцет {n}",
+    "Колона {n}",
+    "Нула",
+    "Сектор"
   ],
   "az": [
     "Avropa ruleti — demo",
@@ -779,7 +889,12 @@ window.SLRouletteLabels={
     "Proqnoz və ya sərbəst fırlatma seçin.",
     "Son nəticələr",
     "Təhlükəsiz təsadüfi ədəd generatoru əlçatan deyil.",
-    "Səs"
+    "Səs",
+    "Yaşıl",
+    "Düjün {n}",
+    "Sütun {n}",
+    "Sıfır",
+    "Sektor"
   ],
   "kk": [
     "Еуропалық рулетка — демо",
@@ -813,7 +928,12 @@ window.SLRouletteLabels={
     "Болжамды немесе еркін айналдыруды таңдаңыз.",
     "Соңғы нәтижелер",
     "Қауіпсіз кездейсоқ сандар генераторы қолжетімсіз.",
-    "Дыбыс"
+    "Дыбыс",
+    "Жасыл",
+    "{n}-дюжина",
+    "{n}-баған",
+    "Зеро",
+    "Сектор"
   ],
   "ka": [
     "ევროპული რულეტი — დემო",
@@ -847,7 +967,12 @@ window.SLRouletteLabels={
     "აირჩიეთ პროგნოზი ან თავისუფალი დატრიალება.",
     "ბოლო შედეგები",
     "უსაფრთხო შემთხვევითი გენერატორი მიუწვდომელია.",
-    "ხმა"
+    "ხმა",
+    "მწვანე",
+    "თორმეტეულის ჯგუფი {n}",
+    "სვეტი {n}",
+    "ნული",
+    "სექტორი"
   ],
   "hy": [
     "Եվրոպական ռուլետկա — ցուցադրական",
@@ -881,7 +1006,12 @@ window.SLRouletteLabels={
     "Ընտրեք կանխատեսում կամ ազատ պտույտ։",
     "Վերջին արդյունքները",
     "Անվտանգ պատահական թվերի գեներատորն անհասանելի է։",
-    "Ձայն"
+    "Ձայն",
+    "Կանաչ",
+    "Տասներկուսյակ {n}",
+    "Սյունակ {n}",
+    "Զրո",
+    "Հատված"
   ],
   "ar": [
     "الروليت الأوروبية — تجريبية",
@@ -915,7 +1045,12 @@ window.SLRouletteLabels={
     "اختر توقعاً أو دوراناً حراً.",
     "النتائج الأخيرة",
     "مولد الأرقام العشوائية الآمن غير متاح.",
-    "الصوت"
+    "الصوت",
+    "أخضر",
+    "المجموعة الاثنا عشرية {n}",
+    "العمود {n}",
+    "صفر",
+    "القطاع"
   ],
   "he": [
     "רולטה אירופית — הדגמה",
@@ -949,7 +1084,12 @@ window.SLRouletteLabels={
     "בחרו ניחוש או סיבוב חופשי.",
     "תוצאות אחרונות",
     "מחולל אקראי מאובטח אינו זמין.",
-    "צליל"
+    "צליל",
+    "ירוק",
+    "תריסר {n}",
+    "טור {n}",
+    "אפס",
+    "מקטע"
   ],
   "fa": [
     "رولت اروپایی — نمایشی",
@@ -983,7 +1123,12 @@ window.SLRouletteLabels={
     "پیش‌بینی یا چرخش آزاد را انتخاب کنید.",
     "نتایج اخیر",
     "مولد اعداد تصادفی امن در دسترس نیست.",
-    "صدا"
+    "صدا",
+    "سبز",
+    "دسته دوازده‌تایی {n}",
+    "ستون {n}",
+    "صفر",
+    "بخش"
   ],
   "zh": [
     "欧洲轮盘——演示",
@@ -1017,7 +1162,12 @@ window.SLRouletteLabels={
     "选择预测或自由转动。",
     "最近结果",
     "安全随机数生成器不可用。",
-    "声音"
+    "声音",
+    "绿色",
+    "第{n}组十二数",
+    "第{n}列",
+    "零",
+    "轮盘区段"
   ],
   "ja": [
     "ヨーロピアン・ルーレット — デモ",
@@ -1051,7 +1201,12 @@ window.SLRouletteLabels={
     "予想または無料回転を選択。",
     "最近の結果",
     "安全な乱数生成器を利用できません。",
-    "音"
+    "音",
+    "緑",
+    "第{n}ダズン",
+    "第{n}列",
+    "ゼロ",
+    "セクター"
   ],
   "ko": [
     "유럽식 룰렛 — 데모",
@@ -1085,7 +1240,12 @@ window.SLRouletteLabels={
     "예측 또는 자유 회전을 선택하세요.",
     "최근 결과",
     "안전한 난수 생성기를 사용할 수 없습니다.",
-    "소리"
+    "소리",
+    "초록색",
+    "{n}번째 더즌",
+    "{n}열",
+    "제로",
+    "휠 구역"
   ],
   "hi": [
     "यूरोपीय रूलेट — डेमो",
@@ -1119,7 +1279,12 @@ window.SLRouletteLabels={
     "अनुमान या मुफ़्त घुमाव चुनें।",
     "हाल के परिणाम",
     "सुरक्षित यादृच्छिक संख्या जनक अनुपलब्ध है।",
-    "ध्वनि"
+    "ध्वनि",
+    "हरा",
+    "दर्जन {n}",
+    "स्तंभ {n}",
+    "शून्य",
+    "चक्र खंड"
   ],
   "bn": [
     "ইউরোপীয় রুলেট — ডেমো",
@@ -1153,7 +1318,12 @@ window.SLRouletteLabels={
     "অনুমান বা মুক্ত ঘূর্ণন বেছে নিন।",
     "সাম্প্রতিক ফলাফল",
     "নিরাপদ এলোমেলো সংখ্যা জেনারেটর অনুপলব্ধ।",
-    "শব্দ"
+    "শব্দ",
+    "সবুজ",
+    "ডজন {n}",
+    "কলাম {n}",
+    "শূন্য",
+    "চাকার খণ্ড"
   ],
   "ur": [
     "یورپی رولیٹ — ڈیمو",
@@ -1187,7 +1357,12 @@ window.SLRouletteLabels={
     "پیش گوئی یا آزاد گردش منتخب کریں۔",
     "حالیہ نتائج",
     "محفوظ بے ترتیب عدد جنریٹر دستیاب نہیں۔",
-    "آواز"
+    "آواز",
+    "سبز",
+    "درجن {n}",
+    "کالم {n}",
+    "صفر",
+    "پہیے کا حصہ"
   ],
   "id": [
     "Roulette Eropa — demo",
@@ -1221,7 +1396,12 @@ window.SLRouletteLabels={
     "Pilih prediksi atau putaran bebas.",
     "Hasil terbaru",
     "Pembangkit angka acak aman tidak tersedia.",
-    "Suara"
+    "Suara",
+    "Hijau",
+    "Lusin {n}",
+    "Kolom {n}",
+    "Nol",
+    "Sektor"
   ],
   "vi": [
     "Roulette châu Âu — bản thử",
@@ -1255,7 +1435,12 @@ window.SLRouletteLabels={
     "Chọn dự đoán hoặc quay tự do.",
     "Kết quả gần đây",
     "Không có bộ tạo số ngẫu nhiên an toàn.",
-    "Âm thanh"
+    "Âm thanh",
+    "Xanh lục",
+    "Nhóm 12 số thứ {n}",
+    "Cột {n}",
+    "Số không",
+    "Khu vực"
   ],
   "th": [
     "รูเล็ตยุโรป — สาธิต",
@@ -1289,7 +1474,12 @@ window.SLRouletteLabels={
     "เลือกการคาดเดาหรือหมุนฟรี",
     "ผลล่าสุด",
     "ตัวสร้างเลขสุ่มที่ปลอดภัยไม่พร้อมใช้งาน",
-    "เสียง"
+    "เสียง",
+    "สีเขียว",
+    "กลุ่มสิบสองที่ {n}",
+    "คอลัมน์ {n}",
+    "ศูนย์",
+    "ส่วนวงล้อ"
   ],
   "fil": [
     "European roulette — demo",
@@ -1323,7 +1513,12 @@ window.SLRouletteLabels={
     "Pumili ng hula o malayang ikot.",
     "Mga kamakailang resulta",
     "Hindi available ang ligtas na random generator.",
-    "Tunog"
+    "Tunog",
+    "Berde",
+    "Dosena {n}",
+    "Hanay {n}",
+    "Sero",
+    "Sektor"
   ],
   "sw": [
     "Ruleti ya Ulaya — demo",
@@ -1357,6 +1552,11 @@ window.SLRouletteLabels={
     "Chagua utabiri au mzunguko huru.",
     "Matokeo ya karibuni",
     "Jenereta salama ya namba nasibu haipatikani.",
-    "Sauti"
+    "Sauti",
+    "Kijani",
+    "Dazeni {n}",
+    "Safu wima {n}",
+    "Sifuri",
+    "Sehemu"
   ]
 };
