@@ -27,7 +27,7 @@ test(!E.validateSnapshot({...corrupt,state:{...E.initial(),phase:'bust',dice:[1,
 test(!E.validateSnapshot({...corrupt,state:E.initial(),pending:[1,2,3]},'strong'),'invalid pending rejected');
 disk.set(E.storageKey('strong'),'{broken');test(!E.loadSnapshot(storage,'strong'),'invalid JSON handled');
 test(!E.loadSnapshot({getItem(){throw Error('unavailable')}},'strong'),'storage denial handled');
-let nextTimer=0,timers=new Map(),draws=0,mockSeq=[0,1,2,3,5,0,0,0,0,0],statuses=[];
+let nextTimer=0,timers=new Map(),draws=0,mockSeq=[0,1,2,3,5,0,0,0,0,0],statuses=[],rounds=0,wins=0;
 class MockNode{
  constructor(tag){this.tagName=tag;this.children=[];this.attrs={};this.listeners={};this.className='';this.classList={toggle:(name,v)=>{if(v&&!this.className.includes(name))this.className+=' '+name},add:name=>this.className+=' '+name};this.disabled=false;this.ownerDocument=doc}
  append(...nodes){this.children.push(...nodes);nodes.forEach(v=>v.parent=this)}
@@ -39,7 +39,7 @@ class MockNode{
 const doc={createElement:t=>new MockNode(t)},win={localStorage:storage,crypto:{getRandomValues(a){draws++;a[0]=mockSeq.shift()??0}},matchMedia:()=>({matches:false})};
 vm.runInNewContext(fs.readFileSync(__dirname+'/dice-thousand.js','utf8'),{window:win,Uint32Array,setTimeout:fn=>{timers.set(++nextTimer,fn);return nextTimer},clearTimeout:id=>timers.delete(id)});
 vm.runInNewContext(fs.readFileSync(__dirname+'/dice-thousand-locales.js','utf8'),{window:win});
-const api=win.SLBoardGames.diceThousand,engine=win.SLThousandEngine,container=new MockNode('main'),mount=language=>api.mount(container,{language,difficulty:'strong',onStatus:v=>statuses.push(v)}),find=(root,fn)=>fn(root)?root:root.children.map(c=>find(c,fn)).find(Boolean),action=t=>find(container,e=>e.textContent===t&&e.className==='th-action'),die=i=>find(container,e=>e.className==='th-dice').children[i],tick=()=>{const kv=timers.entries().next().value;assert.ok(kv,'pending timer');timers.delete(kv[0]);kv[1]()};
+const api=win.SLBoardGames.diceThousand,engine=win.SLThousandEngine,container=new MockNode('main'),mount=language=>api.mount(container,{language,difficulty:'strong',onStatus:v=>statuses.push(v),onNewRound:()=>rounds++,onResult:r=>{test(r.winner==='human'&&engine.loadSnapshot(storage,'strong').state.winner===0,'callback after saved human win');wins++}}),find=(root,fn)=>fn(root)?root:root.children.map(c=>find(c,fn)).find(Boolean),action=t=>find(container,e=>e.textContent===t&&e.className==='th-action'),die=i=>find(container,e=>e.className==='th-dice').children[i],tick=()=>{const kv=timers.entries().next().value;assert.ok(kv,'pending timer');timers.delete(kv[0]);kv[1]()};
 let h=mount('en');action('Roll').click();test(draws===5&&engine.loadSnapshot(storage,'strong').pending.join(',')==='1,2,3,4,6','human roll saves outcome before animation');
 h.destroy();h=mount('en');test(draws===5&&engine.loadSnapshot(storage,'strong').state.dice.join(',')==='1,2,3,4,6'&&timers.size===0,'human refresh settles same dice');
 die(0).click();h.destroy();h=mount('uk');test(die(0).attrs['aria-pressed']==='true'&&engine.loadSnapshot(storage,'strong').selected[0]===0,'language remount restores selection');h.destroy();h=mount('en');
@@ -49,6 +49,7 @@ h.destroy();test(timers.size===0,'destroy cancels bot');h=mount('en');test(timer
 h.destroy();h=mount('en');test(draws===10&&engine.loadSnapshot(storage,'strong').state.dice.join(',')==='1,1,1,1,1'&&timers.size===1,'bot refresh consumes no RNG');tick();test(engine.loadSnapshot(storage,'strong').state.phase==='decision'&&engine.loadSnapshot(storage,'strong').state.turn===1000,'bot scored');
 h.destroy();h=mount('en');tick();test(engine.loadSnapshot(storage,'strong').state.winner===1&&timers.size===0,'bot won');
 h.destroy();h=mount('en');test(statuses.at(-1)==='Opponent won'&&engine.loadSnapshot(storage,'strong').state.totals[1]===1000&&draws===10,'finished outcome restored');
-h.reset();test(!engine.loadSnapshot(storage,'strong')&&!!engine.loadSnapshot(storage,'easy')&&statuses.at(-1)==='Your turn','new game only clears current difficulty');h.destroy();
+h.reset();test(!engine.loadSnapshot(storage,'strong')&&!!engine.loadSnapshot(storage,'easy')&&statuses.at(-1)==='Your turn','new game only clears current difficulty');h.destroy();test(rounds===1&&wins===0,'bot loss / restore no human win');
+let human=engine.roll(engine.initial(),[1,1,1,1,1]);human=engine.take(human,[0,1,2,3,4]);test(engine.saveSnapshot(storage,'strong',human,[],null),'seed human decision');h=mount('en');test(wins===0&&rounds===1,'mount no event');action('Bank points').click();test(wins===1&&rounds===1,'actual human win once');h.destroy();h=mount('en');test(wins===1&&rounds===1,'terminal refresh no duplicate');h.reset();test(rounds===2&&wins===1,'explicit reset only');h.destroy();
 console.log(checks+' checks passed');
 
