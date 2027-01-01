@@ -36,7 +36,9 @@ window.SLRouletteLabels={
     "Dozen {n}",
     "Column {n}",
     "Zero",
-    "Sector"
+    "Sector",
+    "Wheel sectors",
+    "The diagram separates 0 from Voisins du Zéro (the standard sector includes 0). Jeu Zéro is a different group of seven numbers. Colors show groups, not outcome likelihood."
   ],
   "uk": [
     "Європейська рулетка — демо",
@@ -75,7 +77,9 @@ window.SLRouletteLabels={
     "Дюжина {n}",
     "Колонка {n}",
     "Зеро",
-    "Сектор"
+    "Сектор",
+    "Сектори колеса",
+    "На схемі 0 відокремлено від Voisins du Zéro (стандартний сектор включає 0). Jeu Zéro — інша група із семи чисел. Кольори позначають групи, а не ймовірність результату."
   ],
   "ru": [
     "Европейская рулетка — демо",
@@ -114,7 +118,9 @@ window.SLRouletteLabels={
     "Дюжина {n}",
     "Колонка {n}",
     "Зеро",
-    "Сектор"
+    "Сектор",
+    "Секторы колеса",
+    "На схеме 0 отделён от Voisins du Zéro (стандартный сектор включает 0). Jeu Zéro — другая группа из семи чисел. Цвета обозначают группы, а не вероятность результата."
   ],
   "pl": [
     "Ruletka europejska — demo",
@@ -153,7 +159,9 @@ window.SLRouletteLabels={
     "Tuzin {n}",
     "Kolumna {n}",
     "Zero",
-    "Sektor"
+    "Sektor",
+    "Sektory koła",
+    "Na schemacie 0 oddzielono od Voisins du Zéro (standardowy sektor obejmuje 0). Jeu Zéro to inna grupa siedmiu liczb. Kolory oznaczają grupy, a nie prawdopodobieństwo wyniku."
   ],
   "de": [
     "Europäisches Roulette — Demo",
@@ -192,7 +200,9 @@ window.SLRouletteLabels={
     "Dutzend {n}",
     "Kolonne {n}",
     "Zero",
-    "Sektor"
+    "Sektor",
+    "Kesselsektoren",
+    "Die Grafik trennt 0 von Voisins du Zéro (der Standardsektor enthält 0). Jeu Zéro ist eine andere Gruppe von sieben Zahlen. Farben zeigen Gruppen, keine Ergebniswahrscheinlichkeiten."
   ],
   "fr": [
     "Roulette européenne — démo",
@@ -231,7 +241,9 @@ window.SLRouletteLabels={
     "Douzaine {n}",
     "Colonne {n}",
     "Zéro",
-    "Secteur"
+    "Secteur",
+    "Secteurs de la roue",
+    "Le schéma sépare 0 de Voisins du Zéro (le secteur standard comprend 0). Jeu Zéro est un autre groupe de sept nombres. Les couleurs indiquent les groupes, pas la probabilité du résultat."
   ],
   "es": [
     "Ruleta europea — demo",
@@ -270,7 +282,9 @@ window.SLRouletteLabels={
     "Docena {n}",
     "Columna {n}",
     "Cero",
-    "Sector"
+    "Sector",
+    "Sectores de la rueda",
+    "El diagrama separa el 0 de Voisins du Zéro (el sector estándar incluye el 0). Jeu Zéro es otro grupo de siete números. Los colores indican los grupos, no la probabilidad del resultado."
   ],
   "it": [
     "Roulette europea — demo",
@@ -309,7 +323,9 @@ window.SLRouletteLabels={
     "Dozzina {n}",
     "Colonna {n}",
     "Zero",
-    "Settore"
+    "Settore",
+    "Settori della ruota",
+    "Il diagramma separa lo 0 da Voisins du Zéro (il settore standard include lo 0). Jeu Zéro è un diverso gruppo di sette numeri. I colori indicano i gruppi, non la probabilità dell'esito."
   ],
   "pt": [
     "Roleta europeia — demo",
@@ -348,7 +364,9 @@ window.SLRouletteLabels={
     "Dúzia {n}",
     "Coluna {n}",
     "Zero",
-    "Setor"
+    "Setor",
+    "Setores da roda",
+    "O diagrama separa o 0 de Voisins du Zéro (o setor padrão inclui o 0). Jeu Zéro é outro grupo de sete números. As cores indicam grupos, não a probabilidade do resultado."
   ],
   "nl": [
     "Europese roulette — demo",
@@ -387,7 +405,9 @@ window.SLRouletteLabels={
     "Dozijn {n}",
     "Kolom {n}",
     "Nul",
-    "Sector"
+    "Sector",
+    "Wielsectoren",
+    "Het diagram scheidt 0 van Voisins du Zéro (de standaardsector bevat 0). Jeu Zéro is een andere groep van zeven getallen. Kleuren tonen groepen, geen uitkomstkansen."
   ],
   "ro": [
     "Ruletă europeană — demo",
@@ -426,7 +446,9 @@ window.SLRouletteLabels={
     "Duzina {n}",
     "Coloana {n}",
     "Zero",
-    "Sector"
+    "Sector",
+    "Sectoarele roții",
+    "Diagrama separă 0 de Voisins du Zéro (sectorul standard include 0). Jeu Zéro este un alt grup de șapte numere. Culorile indică grupurile, nu probabilitatea rezultatului."
   ],
   "cs": [
     "Evropská ruleta — demo",
@@ -465,7 +487,9 @@ window.SLRouletteLabels={
     "Tucet {n}",
     "Sloupec {n}",
     "Nula",
-    "Sektor"
+    "Sektor",
+    "Sektory kola",
+    "Schéma odděluje 0 od Voisins du Zéro (standardní sektor zahrnuje 0). Jeu Zéro je jiná skupina sedmi čísel. Barvy označují skupiny, nikoli pravděpodobnost výsledku."
   ],
   "sk": [
     "Európska ruleta — demo",
@@ -504,7 +528,9 @@ window.SLRouletteLabels={
     "Tucet {n}",
     "Stĺpec {n}",
     "Nula",
-    "Sektor"
+    "Sektor",
+    "Sektory kolesa",
+    "Schéma oddeľuje 0 od Voisins du Zéro (štandardný sektor zahŕňa 0). Jeu Zéro je iná skupina siedmich čísel. Farby označujú skupiny, nie pravdepodobnosť výsledku."
   ],
   "sv": [
     "Europeisk roulette — demo",
@@ -543,7 +569,9 @@ window.SLRouletteLabels={
     "Dussin {n}",
     "Kolumn {n}",
     "Noll",
-    "Sektor"
+    "Sektor",
+    "Hjulets sektorer",
+    "Diagrammet skiljer 0 från Voisins du Zéro (standardsektorn innefattar 0). Jeu Zéro är en annan grupp med sju nummer. Färgerna visar grupper, inte utfallssannolikhet."
   ],
   "no": [
     "Europeisk rulett — demo",
@@ -582,7 +610,9 @@ window.SLRouletteLabels={
     "Dusin {n}",
     "Kolonne {n}",
     "Null",
-    "Sektor"
+    "Sektor",
+    "Hjulets sektorer",
+    "Diagrammet skiller 0 fra Voisins du Zéro (standardsektoren omfatter 0). Jeu Zéro er en annen gruppe på sju tall. Fargene viser grupper, ikke sannsynlighet for utfall."
   ],
   "da": [
     "Europæisk roulette — demo",
@@ -621,7 +651,9 @@ window.SLRouletteLabels={
     "Dusin {n}",
     "Kolonne {n}",
     "Nul",
-    "Sektor"
+    "Sektor",
+    "Hjulets sektorer",
+    "Diagrammet adskiller 0 fra Voisins du Zéro (standardsektoren omfatter 0). Jeu Zéro er en anden gruppe med syv tal. Farverne viser grupper, ikke sandsynligheden for udfaldet."
   ],
   "fi": [
     "Eurooppalainen ruletti — demo",
@@ -660,7 +692,9 @@ window.SLRouletteLabels={
     "Tusina {n}",
     "Sarake {n}",
     "Nolla",
-    "Sektori"
+    "Sektori",
+    "Pyörän sektorit",
+    "Kaaviossa 0 on erotettu Voisins du Zérosta (vakiosektori sisältää 0:n). Jeu Zéro on toinen seitsemän luvun ryhmä. Värit kuvaavat ryhmiä, eivät tulosten todennäköisyyttä."
   ],
   "hu": [
     "Európai rulett — demó",
@@ -699,7 +733,9 @@ window.SLRouletteLabels={
     "{n}. tucat",
     "{n}. oszlop",
     "Nulla",
-    "Szektor"
+    "Szektor",
+    "A kerék szektorai",
+    "Az ábra elválasztja a 0-t a Voisins du Zérótól (a szokásos szektor tartalmazza a 0-t). A Jeu Zéro másik, hét számból álló csoport. A színek csoportokat, nem eredményvalószínűségeket jelölnek."
   ],
   "bg": [
     "Европейска рулетка — демо",
@@ -738,7 +774,9 @@ window.SLRouletteLabels={
     "Дузина {n}",
     "Колона {n}",
     "Зеро",
-    "Сектор"
+    "Сектор",
+    "Сектори на колелото",
+    "Схемата отделя 0 от Voisins du Zéro (стандартният сектор включва 0). Jeu Zéro е друга група от седем числа. Цветовете показват групи, а не вероятността за резултата."
   ],
   "el": [
     "Ευρωπαϊκή ρουλέτα — επίδειξη",
@@ -777,7 +815,9 @@ window.SLRouletteLabels={
     "Δωδεκάδα {n}",
     "Στήλη {n}",
     "Μηδέν",
-    "Τομέας"
+    "Τομέας",
+    "Τομείς του τροχού",
+    "Το διάγραμμα διαχωρίζει το 0 από το Voisins du Zéro (ο τυπικός τομέας περιλαμβάνει το 0). Το Jeu Zéro είναι άλλη ομάδα επτά αριθμών. Τα χρώματα δείχνουν ομάδες, όχι πιθανότητες αποτελέσματος."
   ],
   "tr": [
     "Avrupa ruleti — demo",
@@ -816,7 +856,9 @@ window.SLRouletteLabels={
     "Düzine {n}",
     "Sütun {n}",
     "Sıfır",
-    "Sektör"
+    "Sektör",
+    "Çark bölgeleri",
+    "Şema 0'ı Voisins du Zéro'dan ayırır (standart bölge 0'ı içerir). Jeu Zéro, yedi sayıdan oluşan farklı bir gruptur. Renkler sonuç olasılığını değil, grupları gösterir."
   ],
   "sr": [
     "Европски рулет — демо",
@@ -855,7 +897,9 @@ window.SLRouletteLabels={
     "Туцет {n}",
     "Колона {n}",
     "Нула",
-    "Сектор"
+    "Сектор",
+    "Сектори точка",
+    "На шеми је 0 одвојена од Voisins du Zéro (стандардни сектор укључује 0). Jeu Zéro је друга група од седам бројева. Боје означавају групе, а не вероватноћу исхода."
   ],
   "az": [
     "Avropa ruleti — demo",
@@ -894,7 +938,9 @@ window.SLRouletteLabels={
     "Düjün {n}",
     "Sütun {n}",
     "Sıfır",
-    "Sektor"
+    "Sektor",
+    "Çarxın sektorları",
+    "Sxem 0-ı Voisins du Zéro-dan ayırır (standart sektora 0 daxildir). Jeu Zéro yeddi rəqəmdən ibarət başqa qrupdur. Rənglər nəticə ehtimalını deyil, qrupları göstərir."
   ],
   "kk": [
     "Еуропалық рулетка — демо",
@@ -933,7 +979,9 @@ window.SLRouletteLabels={
     "{n}-дюжина",
     "{n}-баған",
     "Зеро",
-    "Сектор"
+    "Сектор",
+    "Дөңгелек секторлары",
+    "Сызбада 0 Voisins du Zéro-дан бөлек көрсетілген (стандартты секторға 0 кіреді). Jeu Zéro — жеті саннан тұратын басқа топ. Түстер нәтиженің ықтималдығын емес, топтарды көрсетеді."
   ],
   "ka": [
     "ევროპული რულეტი — დემო",
@@ -972,7 +1020,9 @@ window.SLRouletteLabels={
     "თორმეტეულის ჯგუფი {n}",
     "სვეტი {n}",
     "ნული",
-    "სექტორი"
+    "სექტორი",
+    "ბორბლის სექტორები",
+    "სქემაზე 0 გამოყოფილია Voisins du Zéro-სგან (სტანდარტული სექტორი მოიცავს 0-ს). Jeu Zéro შვიდი რიცხვის სხვა ჯგუფია. ფერები ჯგუფებს აჩვენებს და არა შედეგის ალბათობას."
   ],
   "hy": [
     "Եվրոպական ռուլետկա — ցուցադրական",
@@ -1011,7 +1061,9 @@ window.SLRouletteLabels={
     "Տասներկուսյակ {n}",
     "Սյունակ {n}",
     "Զրո",
-    "Հատված"
+    "Հատված",
+    "Անիվի հատվածները",
+    "Գծապատկերում 0-ն առանձնացված է Voisins du Zéro-ից (ստանդարտ հատվածը ներառում է 0-ն)։ Jeu Zéro-ն յոթ թվից բաղկացած այլ խումբ է։ Գույները ցույց են տալիս խմբերը, ոչ թե արդյունքի հավանականությունը։"
   ],
   "ar": [
     "الروليت الأوروبية — تجريبية",
@@ -1050,7 +1102,9 @@ window.SLRouletteLabels={
     "المجموعة الاثنا عشرية {n}",
     "العمود {n}",
     "صفر",
-    "القطاع"
+    "القطاع",
+    "قطاعات العجلة",
+    "يفصل المخطط 0 عن Voisins du Zéro (القطاع القياسي يتضمن 0). Jeu Zéro مجموعة أخرى من سبعة أرقام. الألوان تبيّن المجموعات لا احتمال النتيجة."
   ],
   "he": [
     "רולטה אירופית — הדגמה",
@@ -1089,7 +1143,9 @@ window.SLRouletteLabels={
     "תריסר {n}",
     "טור {n}",
     "אפס",
-    "מקטע"
+    "מקטע",
+    "מקטעי הגלגל",
+    "התרשים מפריד את 0 מ־Voisins du Zéro (המקטע התקני כולל 0). Jeu Zéro היא קבוצה אחרת של שבעה מספרים. הצבעים מציינים קבוצות, לא את הסתברות התוצאה."
   ],
   "fa": [
     "رولت اروپایی — نمایشی",
@@ -1128,7 +1184,9 @@ window.SLRouletteLabels={
     "دسته دوازده‌تایی {n}",
     "ستون {n}",
     "صفر",
-    "بخش"
+    "بخش",
+    "بخش‌های چرخ",
+    "در نمودار 0 از Voisins du Zéro جدا شده است (بخش استاندارد شامل 0 است). Jeu Zéro گروه دیگری از هفت عدد است. رنگ‌ها گروه‌ها را نشان می‌دهند، نه احتمال نتیجه را."
   ],
   "zh": [
     "欧洲轮盘——演示",
@@ -1167,7 +1225,9 @@ window.SLRouletteLabels={
     "第{n}组十二数",
     "第{n}列",
     "零",
-    "轮盘区段"
+    "轮盘区段",
+    "轮盘区段",
+    "图中将 0 与 Voisins du Zéro 分开（标准区段包含 0）。Jeu Zéro 是另一组七个数字。颜色表示分组，不代表结果概率。"
   ],
   "ja": [
     "ヨーロピアン・ルーレット — デモ",
@@ -1206,7 +1266,9 @@ window.SLRouletteLabels={
     "第{n}ダズン",
     "第{n}列",
     "ゼロ",
-    "セクター"
+    "セクター",
+    "ホイールの区画",
+    "図では0をVoisins du Zéroから分離しています（標準区画には0が含まれます）。Jeu Zéroは別の7つの数字のグループです。色はグループを示し、結果の確率ではありません。"
   ],
   "ko": [
     "유럽식 룰렛 — 데모",
@@ -1245,7 +1307,9 @@ window.SLRouletteLabels={
     "{n}번째 더즌",
     "{n}열",
     "제로",
-    "휠 구역"
+    "휠 구역",
+    "휠 구역",
+    "이 도표는 0을 Voisins du Zéro와 분리합니다(표준 구역에는 0이 포함됨). Jeu Zéro는 다른 일곱 숫자의 그룹입니다. 색은 그룹을 나타낼 뿐 결과 확률이 아닙니다."
   ],
   "hi": [
     "यूरोपीय रूलेट — डेमो",
@@ -1284,7 +1348,9 @@ window.SLRouletteLabels={
     "दर्जन {n}",
     "स्तंभ {n}",
     "शून्य",
-    "चक्र खंड"
+    "चक्र खंड",
+    "चक्र के क्षेत्र",
+    "चित्र में 0 को Voisins du Zéro से अलग किया गया है (मानक क्षेत्र में 0 शामिल है)। Jeu Zéro सात संख्याओं का अलग समूह है। रंग समूह दिखाते हैं, परिणाम की संभावना नहीं।"
   ],
   "bn": [
     "ইউরোপীয় রুলেট — ডেমো",
@@ -1323,7 +1389,9 @@ window.SLRouletteLabels={
     "ডজন {n}",
     "কলাম {n}",
     "শূন্য",
-    "চাকার খণ্ড"
+    "চাকার খণ্ড",
+    "চাকার অঞ্চল",
+    "চিত্রে 0-কে Voisins du Zéro থেকে আলাদা দেখানো হয়েছে (মানক অঞ্চলে 0 রয়েছে)। Jeu Zéro সাতটি সংখ্যার আলাদা দল। রং দল দেখায়, ফলাফলের সম্ভাবনা নয়।"
   ],
   "ur": [
     "یورپی رولیٹ — ڈیمو",
@@ -1362,7 +1430,9 @@ window.SLRouletteLabels={
     "درجن {n}",
     "کالم {n}",
     "صفر",
-    "پہیے کا حصہ"
+    "پہیے کا حصہ",
+    "پہیے کے حصے",
+    "خاکے میں 0 کو Voisins du Zéro سے الگ دکھایا گیا ہے (معیاری حصے میں 0 شامل ہے)۔ Jeu Zéro سات اعداد کا الگ گروہ ہے۔ رنگ گروہ ظاہر کرتے ہیں، نتیجے کا امکان نہیں۔"
   ],
   "id": [
     "Roulette Eropa — demo",
@@ -1401,7 +1471,9 @@ window.SLRouletteLabels={
     "Lusin {n}",
     "Kolom {n}",
     "Nol",
-    "Sektor"
+    "Sektor",
+    "Sektor roda",
+    "Diagram memisahkan 0 dari Voisins du Zéro (sektor standar mencakup 0). Jeu Zéro adalah kelompok lain yang terdiri dari tujuh angka. Warna menunjukkan kelompok, bukan peluang hasil."
   ],
   "vi": [
     "Roulette châu Âu — bản thử",
@@ -1440,7 +1512,9 @@ window.SLRouletteLabels={
     "Nhóm 12 số thứ {n}",
     "Cột {n}",
     "Số không",
-    "Khu vực"
+    "Khu vực",
+    "Các khu vực vòng quay",
+    "Sơ đồ tách 0 khỏi Voisins du Zéro (khu vực chuẩn bao gồm 0). Jeu Zéro là một nhóm bảy số khác. Màu sắc biểu thị nhóm, không biểu thị xác suất kết quả."
   ],
   "th": [
     "รูเล็ตยุโรป — สาธิต",
@@ -1479,7 +1553,9 @@ window.SLRouletteLabels={
     "กลุ่มสิบสองที่ {n}",
     "คอลัมน์ {n}",
     "ศูนย์",
-    "ส่วนวงล้อ"
+    "ส่วนวงล้อ",
+    "ส่วนต่าง ๆ ของวงล้อ",
+    "แผนภาพแยก 0 ออกจาก Voisins du Zéro (ส่วนมาตรฐานรวม 0) Jeu Zéro เป็นอีกกลุ่มที่มีเจ็ดตัวเลข สีแสดงกลุ่ม ไม่ใช่ความน่าจะเป็นของผลลัพธ์"
   ],
   "fil": [
     "European roulette — demo",
@@ -1518,7 +1594,9 @@ window.SLRouletteLabels={
     "Dosena {n}",
     "Hanay {n}",
     "Sero",
-    "Sektor"
+    "Sektor",
+    "Mga sektor ng gulong",
+    "Inihihiwalay ng diagram ang 0 sa Voisins du Zéro (kasama ang 0 sa karaniwang sektor). Ang Jeu Zéro ay ibang pangkat ng pitong numero. Ang kulay ay tumutukoy sa pangkat, hindi sa posibilidad ng resulta."
   ],
   "sw": [
     "Ruleti ya Ulaya — demo",
@@ -1557,6 +1635,8 @@ window.SLRouletteLabels={
     "Dazeni {n}",
     "Safu wima {n}",
     "Sifuri",
-    "Sehemu"
+    "Sehemu",
+    "Sehemu za gurudumu",
+    "Mchoro unatenganisha 0 na Voisins du Zéro (sehemu ya kawaida inajumuisha 0). Jeu Zéro ni kundi jingine la namba saba. Rangi zinaonyesha makundi, si uwezekano wa matokeo."
   ]
 };
