@@ -22,13 +22,26 @@ if(g.phase==='attack'&&un!==0||g.phase==='defend'&&(un!==1||g.table.at(-1)[1]!==
 return actions(g).length>0}catch(_){return false}}
 /* Only public view, own hand, publicly picked-up cards. No concealed opponent or deck contents. */
 function view(g,i){return {own:g.h[i].slice(),otherCount:g.h[1-i].length,known:g.known[1-i].slice(),deckCount:g.deck.length,faceTrump:g.deck.length?g.trump:null,t:g.t,table:copy(g.table),discard:g.discard.slice(),phase:g.phase,cap:g.cap}}
-function choose(v,legal){const cards=legal.filter(a=>a.type==='card'),pass=legal.find(a=>a.type==='pass'),take=legal.find(a=>a.type==='take');if(!cards.length)return pass||take;
+function heuristic(v,legal){const cards=legal.filter(a=>a.type==='card'),pass=legal.find(a=>a.type==='pass'),take=legal.find(a=>a.type==='take');if(!cards.length)return pass||take;
 const shown=new Set([...v.own,...v.known,...v.discard,...v.table.flatMap(p=>p.filter(c=>c!==null)),...(v.faceTrump===null?[]:[v.faceTrump])]),unknown=ALL.filter(c=>!shown.has(c)),cost=c=>R(c)+1+(S(c)===v.t?12:0);
 function risk(c){let possible=unknown.filter(x=>beats(c,x,v.t)).length,known=v.known.some(x=>beats(c,x,v.t));if(known)return 1;let n=Math.min(unknown.length,Math.max(0,v.otherCount-v.known.length)),p=1;for(let j=0;j<n;j++){p*=Math.max(0,unknown.length-possible-j)/(unknown.length-j)}return 1-p}
 if(v.phase==='defend'){cards.sort((a,b)=>cost(a.c)-cost(b.c)||v.own.filter(c=>R(c)===R(b.c)).length-v.own.filter(c=>R(c)===R(a.c)).length);let best=cards[0];const remaining=v.own.length,attackCount=v.table.length;if(v.deckCount>8&&S(best.c)===v.t&&R(best.c)>=6&&attackCount===1&&remaining>=4&&v.otherCount>=4&&!v.table.some(p=>S(p[0])===v.t))return take;return best}
 if(v.phase==='take'){cards.sort((a,b)=>cost(a.c)-cost(b.c));return cards[0]}
 const opening=!v.table.length;const score=c=>{let pair=v.own.filter(x=>R(x)===R(c)).length-1;let r=risk(c);return -cost(c)*.57+(1-r)*(v.deckCount?7:18)+pair*2.8+(v.own.length===1?20:0)+(v.otherCount===1?(1-r)*8:0)};
 cards.sort((a,b)=>score(b.c)-score(a.c));const best=cards[0];if(!opening&&pass&&v.deckCount>0&&cost(best.c)>=12&&risk(best.c)>.65&&v.own.length>2)return pass;return best}
+/* Once the draw pile is empty, all remaining cards can be deduced from
+   the public discard/table and one's own cards. Bounded minimax searches
+   that inferred endgame, not the concealed hand. Earlier play uses risk. */
+function choose(v,legal){
+ const base=heuristic(v,legal);if(v.deckCount||!base||legal.length<2)return base;
+ const occupied=new Set([...v.own,...v.discard,...v.table.flatMap(p=>p.filter(c=>c!==null))]),opp=ALL.filter(c=>!occupied.has(c));
+ if(opp.length!==v.otherCount)return base;
+ const g={v:1,h:[v.own.slice(),opp],deck:[],trump:v.t*9,t:v.t,att:v.phase==='defend'?1:0,cap:v.cap,table:copy(v.table),discard:v.discard.slice(),known:[[],[]],phase:v.phase,result:null,bouts:0};
+ const value=s=>s.result==='win'?1000:s.result==='loss'?-1000:s.result==='draw'?0:(s.h[1].length-s.h[0].length)*6+(s.h[0].filter(c=>S(c)===s.t).length-s.h[1].filter(c=>S(c)===s.t).length)*2+(actor(s)===0?1:-1);
+ let nodes=0,limit=3500;
+ function search(s,depth,alpha,beta){nodes++;if(s.result||!depth||nodes>=limit)return value(s);const maxi=actor(s)===0,list=actions(s);if(!list.length)return value(s);let best=maxi?-Infinity:Infinity;const preferred=heuristic(view(s,actor(s)),list);list.sort((a,b)=>Number(b.type===preferred?.type&&b.c===preferred?.c)-Number(a.type===preferred?.type&&a.c===preferred?.c));for(const a of list){const n=step(s,a),q=search(n,depth-1,alpha,beta);best=maxi?Math.max(best,q):Math.min(best,q);if(maxi)alpha=Math.max(alpha,best);else beta=Math.min(beta,best);if(beta<=alpha||nodes>=limit)break}return best}
+ let best=base;for(let depth=2;depth<=9;depth++){let iteration=best,bestValue=-Infinity;const order=legal.slice().sort((a,b)=>Number(b.type===best.type&&b.c===best.c)-Number(a.type===best.type&&a.c===best.c));for(const a of order){let q=search(step(g,a),depth-1,bestValue,Infinity);if(q>bestValue){bestValue=q;iteration=a}if(nodes>=limit)break}if(nodes>=limit)break;best=iteration;if(bestValue>=1000)break}return best
+}
 const bot=g=>choose(view(g,1),actions(g));
 const E={start,actions,step,valid,actor,beats,view,choose,bot};w.SLDurakEngine=E;
 const SU=['♠','♥','♦','♣'],RA=['6','7','8','9','10','J','Q','K','A'];
