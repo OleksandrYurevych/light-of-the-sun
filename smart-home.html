@@ -51,6 +51,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .smart-lang-flag{display:inline-grid;place-items:center;width:25px;height:19px;flex:none;overflow:hidden;border-radius:4px;border:1px solid #ddc19970;background:#3a3026;font:700 10px/1 Arial;color:#ffe4a2;position:relative}.smart-lang-flag img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
 @media(max-width:560px){.lang{gap:5px;max-width:65%;font-size:12px}.smart-lang-picker summary{max-width:148px;gap:5px;padding:6px 8px;min-height:40px}.smart-lang-list{max-height:48vh}.smart-lang-flag{width:23px;height:17px}.tile{background:linear-gradient(150deg,rgba(42,33,24,.91),rgba(23,20,17,.94))}}
 </style>
+
+<link rel="stylesheet" href="smart-home-info.css?v=20270101-1">
 </head>
 <body>
 <header class="shell top"><a id="back" class="back" href="index.html">← <span id="homeLabel">Home</span></a><div class="brand">LIGHT OF THE SUN</div><div class="lang"><span id="langLabel">Language</span><details id="lang" class="smart-lang-picker"><summary id="langSummary" aria-label="Language: English"><span class="smart-lang-name">English</span><span class="smart-lang-arrow" aria-hidden="true">⌄</span></summary><div class="smart-lang-list" id="langList" role="group" aria-label="Language" dir="ltr"></div></details></div></header>
@@ -202,4 +204,5 @@ apply(lang,Boolean(choose(new URLSearchParams(location.search).get('lang'))));
 <script defer src="../sunlight/globe-alarm-parser.js?v=20261231-alarm1"></script>
 <script defer src="smart-home-assistant.js?v=20270101-cataloguev5-nav2"></script>
 <script defer src="smart-home-sun.js?v=20270101-assistant1"></script>
-<script defer src="smart-home-cursor.js?v=20261230-1"></script></body></html>
+<script defer src="smart-home-cursor.js?v=20261230-1"></script>
+<script defer src="smart-home-info.js?v=20270101-1"></script></body></html>
