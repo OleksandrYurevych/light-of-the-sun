@@ -45,8 +45,8 @@
    }
   }
   // A bare room phrase may refer to one of several floors. Resolve only included, uniquely named locations.
-  const byToken=new Map();for(const f of floors)for(const r of rooms){const item=z[f].rooms[r];if(!item.included||(r==='custom'&&!item.name))continue;
-   for(const token of new Set([roomAt(p,z,f,r),roomName(p,z,f,r)])){const key=norm(token);if(!key)continue;if(!byToken.has(key))byToken.set(key,{token,items:[]});const a=byToken.get(key).items;if(!a.some(x=>x[0]===f&&x[1]===r))a.push([f,r])}}
+  const byToken=new Map();for(const f of floors)for(const r of rooms){const item=z[f].rooms[r];if(r==='custom'&&!item.name)continue;
+   for(const token of new Set([roomAt(p,z,f,r),roomName(p,z,f,r)])){const key=norm(token);if(!key)continue;if(!byToken.has(key))byToken.set(key,{token,items:[]});const a=byToken.get(key).items;if(item.included&&!a.some(x=>x[0]===f&&x[1]===r))a.push([f,r])}}
   for(const {token,items} of byToken.values()){const one=items.length===1;for(const k of ['heat','light','accent','brightness'])test(k,token,one?items[0][0]:null,one?items[0][1]:null,one?'room':'ambiguous')}
   if(hits.size===1)return [...hits.values()][0];if(hits.size>1)return clarify();return null;
  }
