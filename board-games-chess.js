@@ -14,7 +14,7 @@ window.SLBoardGames.chess={mount(container,options={}){
  const make=(tag,cls,tx)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(tx!==undefined)e.textContent=tx;return e};
  const layout=make('div','ch-layout'),board=make('div','ch-board'),side=make('div','ch-side'),statusEl=make('p','ch-status',t[2]);board.setAttribute('role','group');board.setAttribute('aria-label',t[0]);statusEl.setAttribute('role','status');statusEl.setAttribute('aria-live','polite');
  const promo=make('div','ch-promo');promo.hidden=true;const reset=make('button','ch-ctrl',t[7]),retry=make('button','ch-ctrl',t[11]);reset.type=retry.type='button';retry.hidden=true;
- const historyTitle=make('strong','',t[9]),history=make('div','ch-history');const credit=make('p','ch-cite'),label=make('span','','Stockfish 10 · chess.js 1.4.0 · '),link=make('a','','GPL / BSD · source');link.href=new URL('board-games/vendor/README.md',base);link.target='_blank';link.rel='noopener noreferrer';credit.append(label,link);side.append(statusEl,reset,retry,promo,historyTitle,history,credit);layout.append(board,side);root.append(layout);
+ const historyTitle=make('strong','',t[9]),history=make('div','ch-history');side.append(statusEl,reset,retry,promo,historyTitle,history);layout.append(board,side);root.append(layout);
  let game=null,selected=null,choices=[],pending=false,stopped=false,epoch=0,last=null,failed=false,picking=null,botTimer=0;
  const difficulty=String(options.difficulty||'strong'),saveKey='sl-board-games:chess:v1:'+difficulty;
  let queuedBot=null;
@@ -52,7 +52,7 @@ window.SLBoardGames.chess={mount(container,options={}){
  if(!m||m.error){pending=false;failed=true;render();return;}
  queuedBot=m;persist();
  try{options.onBotMove?.({from:cells.get(m.from),to:cells.get(m.to),fromSquare:m.from,toSquare:m.to,game:'chess',engine:m.engine,duration:850})}catch{}
- botTimer=setTimeout(()=>{if(stopped||local!==epoch)return;const a=game.move({from:m.from,to:m.to,promotion:m.promotion});pending=false;queuedBot=null;if(!a)failed=true;else {last=a;label.textContent=(m.engine==='Stockfish 10'?'Stockfish 10':'JS · minimax')+' · chess.js 1.4.0 · '}persist();render()},850);
+ botTimer=setTimeout(()=>{if(stopped||local!==epoch)return;const a=game.move({from:m.from,to:m.to,promotion:m.promotion});pending=false;queuedBot=null;if(!a)failed=true;else {last=a}persist();render()},850);
  }
  const drag=window.SLBoardDrag?.(board,{source:e=>e.closest('.ch-square.bg-draggable'),piece:b=>b.querySelector('.ch-piece'),select:b=>{selected=b.dataset.square;choices=game.moves(selected);render()},drop:e=>{const b=e?.closest('.ch-square');if(b&&board.contains(b))choose(b.dataset.square);else{selected=null;choices=[];render()}},cancel:()=>{selected=null;choices=[];render()}});
  function resetGame(){drag?.cancel();if(!game)return;epoch++;clearTimeout(botTimer);game.reset();failed=pending=false;selected=null;choices=[];last=null;queuedBot=null;clearPromo();discard();try{options.onNewRound?.()}catch{}render()}

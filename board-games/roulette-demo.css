@@ -30,7 +30,7 @@
 .rd-host-scene::after{content:"";position:absolute;inset:67% 0 0;background:linear-gradient(transparent,#111914 95%);pointer-events:none}
 .rd-workspace{grid-template-areas:"host host" "wheel history" "table table";position:relative;isolation:isolate}
 .rd-left-pane,.rd-right-pane,.rd-history{position:relative;z-index:1}
-@container (min-width:690px){.rd-workspace{grid-template-areas:"host host host" "wheel table history"}.rd-host-scene{height:clamp(188px,25vh,236px);margin-bottom:-23px}.rd-host-photo{width:clamp(190px,23cqw,235px);top:0}}
+@container (min-width:690px){.rd-workspace{grid-template-areas:"host host host" "wheel table history"}.rd-host-scene{height:clamp(138px,16.6vh,166px);margin-bottom:-29px}.rd-host-photo{width:clamp(144px,18cqw,170px);top:0}.rd-host-scene::after{inset:79% 0 0}}
 @container (max-width:290px){.rd-workspace{grid-template-areas:"host" "wheel" "history" "table"}.rd-host-scene{height:176px}.rd-host-photo{width:180px}}
 
 /* Sector names are also printed within the ring, separate from the number rim. */
