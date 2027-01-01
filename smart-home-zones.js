@@ -82,7 +82,7 @@
   const title=make('h3'),note=make('p','sh-zone-note'),scale=make('p','sh-zone-example');title.id='sh-zones-title';root.append(title,note,scale);
   const tools=make('div','sh-zone-tools'),targetLabel=make('label'),target=make('select'),brightLabel=make('label'),bright=make('input'),brightOut=make('output'),nLabel=make('label'),rename=make('input'),applyName=make('button');
   target.id='sh-zone-target';targetLabel.htmlFor=target.id;bright.id='sh-zone-brightness';brightLabel.htmlFor=bright.id;bright.type='range';bright.min='0';bright.max='100';bright.step='1';brightOut.setAttribute('for',bright.id);rename.id='sh-zone-name';rename.type='text';rename.maxLength=40;rename.autocomplete='off';nLabel.htmlFor=rename.id;applyName.type='button';
-  const field=(...ns)=>{const a=make('div','sh-zone-field');a.append(...ns);return a};tools.append(field(targetLabel,target),field(brightLabel,bright,brightOut),field(nLabel,rename,applyName));root.append(tools);
+  const field=(...ns)=>{const a=make('div','sh-zone-field');a.append(...ns);return a};const selectedPhrases=make('div','sh-zone-phrases sh-zone-selected-phrases');tools.append(field(targetLabel,target),field(brightLabel,bright,brightOut),field(nLabel,rename,applyName),selectedPhrases);root.append(tools);
   const grid=make('div','sh-zone-grid');root.append(grid);results.after(root);
   let current=initial();const refs={};
   const dispatch=(cmd,spoken='')=>onCommand(spoken,cmd);
@@ -95,6 +95,7 @@
   function syncTools(){const l=getLocale(),p=pack(l),b=labels(l),[f,r]=choose(),z=current;let included=r?z[f].rooms[r].included:activeRooms(z,f).length>0,val=r?z[f].rooms[r].brightness:aggregate(z,f,'brightness');
    bright.disabled=!included;bright.value=String(typeof val==='number'?val:100);brightOut.textContent=typeof val==='number'?val+'%':val==='none'?p.none:p.mixed;
    bright.setAttribute('aria-valuetext',brightOut.textContent);rename.disabled=!r;applyName.disabled=!r;rename.value=r?z[f].rooms[r].name:'';rename.placeholder=r?roomName(p,z,f,r):p.rename;
+   selectedPhrases.replaceChildren(...['heat','light','accent',...(r?[]:['extract']),'brightness'].map(k=>make('small','','“'+phrase(l,z,k,f,r,k==='brightness'?50:true)+'”')));
   }
   target.addEventListener('change',syncTools);bright.addEventListener('input',()=>brightOut.textContent=bright.value+'%');bright.addEventListener('change',()=>{const [f,r]=choose(),v=Number(bright.value),l=getLocale();dispatch(command('brightness',f,r,v),phrase(l,current,'brightness',f,r,v))});
   applyName.addEventListener('click',()=>{const [f,r]=choose();if(!r)return;dispatch({type:'dashboard',key:'zoneConfig',value:{floor:f,room:r,name:cleanName(rename.value)}})});
