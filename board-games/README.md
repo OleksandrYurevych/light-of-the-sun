@@ -1,0 +1,7 @@
+# Light of the Sun · Board game hall
+The game hall is a standalone local browser application with a virtual opponent represented by the founder’s supplied portrait. It does not simulate the real person’s identity, record play, award points or accept stakes. The animated hand is stylized and follows the legal bot move, not a recording.
+
+## Offline use
+Keep the repository files and relative paths together, including `board-games.html`, this folder, the chess engine and vendor files, short/long backgammon scripts and any local engine resources. On a downloaded copy, run a local web server from the repository root, e.g. `python -m http.server 8000` and open `http://localhost:8000/board-games.html?lang=uk`. This avoids browser restrictions on modules and workers opened with file:/// URLs. No external AI service or sign-in is required; game logic runs locally. The Smart Home page itself has other features that may require internet, but this hall is standalone.
+The default strong setting is the more demanding local search; Easy is a less demanding opponent. Strength depends on device and available engine, and no particular rating is asserted.
+The hall supports 40 interface languages and clearly notes English fallback for game text that is not yet translated. Each game is a separate rules implementation and has its own fresh state when opened; the game hall does not maintain online rankings.
