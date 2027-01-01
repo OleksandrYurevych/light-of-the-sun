@@ -1,4 +1,4 @@
-/* Dashboard demo locale strings and exact imperative phrases. */
+/* Dashboard virtual device locale strings and exact imperative phrases. */
 window.SLSmartHomeDashboardText = Object.freeze({
   "en": {
     "title": "Home control dashboard",
@@ -74,8 +74,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Bedroom lighting",
         "Turn on bedroom lights",
         "Turn off bedroom lights"
+      ],
+      "pool": [
+        "Pool heating",
+        "Heat the pool",
+        "Turn off pool heating"
+      ],
+      "fountain": [
+        "Decorative fountain",
+        "Turn on the fountain",
+        "Turn off the fountain"
+      ],
+      "yardLight": [
+        "Courtyard ambient lighting",
+        "Turn on courtyard ambient lighting",
+        "Turn off courtyard ambient lighting"
+      ],
+      "fountainLight": [
+        "Fountain lighting",
+        "Turn on fountain lighting",
+        "Turn off fountain lighting"
       ]
-    }
+    },
+    "poolTemp": "Set pool temperature to",
+    "fountainNote": "Real pumps require suitable certified dry-run protection and professional installation. Demo only.",
+    "fountainColorLabel": "Fountain light color",
+    "fountainColors": {
+      "warm": "Warm gold",
+      "blue": "Blue",
+      "green": "Green",
+      "purple": "Purple",
+      "white": "White"
+    },
+    "fountainColorCommand": "Set fountain light to {color}"
   },
   "uk": {
     "title": "Панель керування оселею",
@@ -151,8 +182,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Освітлення спальні",
         "Увімкни світло у спальні",
         "Вимкни світло у спальні"
+      ],
+      "pool": [
+        "Підігрів басейну",
+        "Підігрій басейн",
+        "Вимкни підігрів басейну"
+      ],
+      "fountain": [
+        "Декоративний фонтан",
+        "Увімкни фонтан",
+        "Вимкни фонтан"
+      ],
+      "yardLight": [
+        "Декоративне освітлення подвір’я",
+        "Увімкни декоративне освітлення подвір’я",
+        "Вимкни декоративне освітлення подвір’я"
+      ],
+      "fountainLight": [
+        "Підсвітка фонтана",
+        "Увімкни підсвітку фонтана",
+        "Вимкни підсвітку фонтана"
       ]
-    }
+    },
+    "poolTemp": "Встанови температуру басейну",
+    "fountainNote": "Реальні насоси потребують відповідного сертифікованого захисту від сухого ходу та кваліфікованого монтажу. Лише демо.",
+    "fountainColorLabel": "Колір підсвітки фонтана",
+    "fountainColors": {
+      "warm": "Теплий золотий",
+      "blue": "Синій",
+      "green": "Зелений",
+      "purple": "Фіолетовий",
+      "white": "Білий"
+    },
+    "fountainColorCommand": "Встанови колір підсвітки фонтана {color}"
   },
   "ru": {
     "title": "Панель управления домом",
@@ -228,8 +290,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Освещение спальни",
         "Включи свет в спальне",
         "Выключи свет в спальне"
+      ],
+      "pool": [
+        "Подогрев бассейна",
+        "Подогрей бассейн",
+        "Выключи подогрев бассейна"
+      ],
+      "fountain": [
+        "Декоративный фонтан",
+        "Включи фонтан",
+        "Выключи фонтан"
+      ],
+      "yardLight": [
+        "Декоративное освещение двора",
+        "Включи декоративное освещение двора",
+        "Выключи декоративное освещение двора"
+      ],
+      "fountainLight": [
+        "Подсветка фонтана",
+        "Включи подсветку фонтана",
+        "Выключи подсветку фонтана"
       ]
-    }
+    },
+    "poolTemp": "Установи температуру бассейна",
+    "fountainNote": "Реальным насосам необходима сертифицированная защита от сухого хода и квалифицированный монтаж. Только демо.",
+    "fountainColorLabel": "Цвет подсветки фонтана",
+    "fountainColors": {
+      "warm": "Тёплый золотой",
+      "blue": "Синий",
+      "green": "Зелёный",
+      "purple": "Фиолетовый",
+      "white": "Белый"
+    },
+    "fountainColorCommand": "Установи цвет подсветки фонтана {color}"
   },
   "pl": {
     "title": "Panel sterowania domem",
@@ -305,8 +398,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Oświetlenie sypialni",
         "Włącz światło w sypialni",
         "Wyłącz światło w sypialni"
+      ],
+      "pool": [
+        "Ogrzewanie basenu",
+        "Podgrzej basen",
+        "Wyłącz ogrzewanie basenu"
+      ],
+      "fountain": [
+        "Fontanna dekoracyjna",
+        "Włącz fontannę",
+        "Wyłącz fontannę"
+      ],
+      "yardLight": [
+        "Oświetlenie dekoracyjne podwórza",
+        "Włącz oświetlenie dekoracyjne podwórza",
+        "Wyłącz oświetlenie dekoracyjne podwórza"
+      ],
+      "fountainLight": [
+        "Podświetlenie fontanny",
+        "Włącz podświetlenie fontanny",
+        "Wyłącz podświetlenie fontanny"
       ]
-    }
+    },
+    "poolTemp": "Ustaw temperaturę basenu na",
+    "fountainNote": "Prawdziwe pompy wymagają odpowiedniego certyfikowanego zabezpieczenia przed suchobiegiem i fachowego montażu. Tylko demo.",
+    "fountainColorLabel": "Kolor podświetlenia fontanny",
+    "fountainColors": {
+      "warm": "Ciepłe złoto",
+      "blue": "Niebieski",
+      "green": "Zielony",
+      "purple": "Fioletowy",
+      "white": "Biały"
+    },
+    "fountainColorCommand": "Ustaw kolor podświetlenia fontanny na {color}"
   },
   "ro": {
     "title": "Panou de control al locuinței",
@@ -382,8 +506,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Lumina dormitorului",
         "Aprinde lumina în dormitor",
         "Stinge lumina în dormitor"
+      ],
+      "pool": [
+        "Încălzirea piscinei",
+        "Încălzește piscina",
+        "Oprește încălzirea piscinei"
+      ],
+      "fountain": [
+        "Fântână decorativă",
+        "Pornește fântâna",
+        "Oprește fântâna"
+      ],
+      "yardLight": [
+        "Iluminare ambientală a curții",
+        "Pornește iluminarea ambientală a curții",
+        "Oprește iluminarea ambientală a curții"
+      ],
+      "fountainLight": [
+        "Iluminarea fântânii",
+        "Pornește iluminarea fântânii",
+        "Oprește iluminarea fântânii"
       ]
-    }
+    },
+    "poolTemp": "Setează temperatura piscinei la",
+    "fountainNote": "Pompele reale necesită protecție certificată adecvată împotriva funcționării pe uscat și instalare calificată. Doar demonstrație.",
+    "fountainColorLabel": "Culoarea iluminării fântânii",
+    "fountainColors": {
+      "warm": "Auriu cald",
+      "blue": "Albastru",
+      "green": "Verde",
+      "purple": "Violet",
+      "white": "Alb"
+    },
+    "fountainColorCommand": "Setează culoarea fântânii la {color}"
   },
   "de": {
     "title": "Haussteuerung",
@@ -459,8 +614,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Schlafzimmerlicht",
         "Schalte das Schlafzimmerlicht ein",
         "Schalte das Schlafzimmerlicht aus"
+      ],
+      "pool": [
+        "Poolheizung",
+        "Heize den Pool",
+        "Schalte die Poolheizung aus"
+      ],
+      "fountain": [
+        "Zierbrunnen",
+        "Schalte den Brunnen ein",
+        "Schalte den Brunnen aus"
+      ],
+      "yardLight": [
+        "Hof-Ambientebeleuchtung",
+        "Schalte die Hof-Ambientebeleuchtung ein",
+        "Schalte die Hof-Ambientebeleuchtung aus"
+      ],
+      "fountainLight": [
+        "Brunnenbeleuchtung",
+        "Schalte die Brunnenbeleuchtung ein",
+        "Schalte die Brunnenbeleuchtung aus"
       ]
-    }
+    },
+    "poolTemp": "Stelle die Pooltemperatur auf",
+    "fountainNote": "Echte Pumpen brauchen geeigneten zertifizierten Trockenlaufschutz und fachgerechte Installation. Nur Demo.",
+    "fountainColorLabel": "Farbe der Brunnenbeleuchtung",
+    "fountainColors": {
+      "warm": "Warmes Gold",
+      "blue": "Blau",
+      "green": "Grün",
+      "purple": "Violett",
+      "white": "Weiß"
+    },
+    "fountainColorCommand": "Stelle die Brunnenbeleuchtung auf {color}"
   },
   "fr": {
     "title": "Tableau de commande de la maison",
@@ -536,8 +722,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Éclairage de la chambre",
         "Allume la lumière de la chambre",
         "Éteins la lumière de la chambre"
+      ],
+      "pool": [
+        "Chauffage de piscine",
+        "Chauffe la piscine",
+        "Arrête le chauffage de la piscine"
+      ],
+      "fountain": [
+        "Fontaine décorative",
+        "Allume la fontaine",
+        "Éteins la fontaine"
+      ],
+      "yardLight": [
+        "Éclairage d’ambiance de la cour",
+        "Allume l’éclairage d’ambiance de la cour",
+        "Éteins l’éclairage d’ambiance de la cour"
+      ],
+      "fountainLight": [
+        "Éclairage de fontaine",
+        "Allume l’éclairage de la fontaine",
+        "Éteins l’éclairage de la fontaine"
       ]
-    }
+    },
+    "poolTemp": "Règle la température de la piscine à",
+    "fountainNote": "Les pompes réelles nécessitent une protection certifiée adaptée contre la marche à sec et une installation professionnelle. Démonstration uniquement.",
+    "fountainColorLabel": "Couleur de l’éclairage de fontaine",
+    "fountainColors": {
+      "warm": "Or chaud",
+      "blue": "Bleu",
+      "green": "Vert",
+      "purple": "Violet",
+      "white": "Blanc"
+    },
+    "fountainColorCommand": "Règle la couleur de la fontaine sur {color}"
   },
   "es": {
     "title": "Panel de control del hogar",
@@ -613,8 +830,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Luz del dormitorio",
         "Enciende la luz del dormitorio",
         "Apaga la luz del dormitorio"
+      ],
+      "pool": [
+        "Calefacción de piscina",
+        "Calienta la piscina",
+        "Apaga la calefacción de la piscina"
+      ],
+      "fountain": [
+        "Fuente decorativa",
+        "Enciende la fuente",
+        "Apaga la fuente"
+      ],
+      "yardLight": [
+        "Iluminación ambiental del patio",
+        "Enciende la iluminación ambiental del patio",
+        "Apaga la iluminación ambiental del patio"
+      ],
+      "fountainLight": [
+        "Iluminación de la fuente",
+        "Enciende la iluminación de la fuente",
+        "Apaga la iluminación de la fuente"
       ]
-    }
+    },
+    "poolTemp": "Ajusta la temperatura de la piscina a",
+    "fountainNote": "Las bombas reales requieren protección certificada adecuada contra funcionamiento en seco e instalación profesional. Solo demostración.",
+    "fountainColorLabel": "Color de la iluminación de la fuente",
+    "fountainColors": {
+      "warm": "Dorado cálido",
+      "blue": "Azul",
+      "green": "Verde",
+      "purple": "Morado",
+      "white": "Blanco"
+    },
+    "fountainColorCommand": "Ajusta el color de la fuente a {color}"
   },
   "it": {
     "title": "Pannello di controllo della casa",
@@ -690,8 +938,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Luce della camera da letto",
         "Accendi la luce della camera da letto",
         "Spegni la luce della camera da letto"
+      ],
+      "pool": [
+        "Riscaldamento piscina",
+        "Riscalda la piscina",
+        "Spegni il riscaldamento della piscina"
+      ],
+      "fountain": [
+        "Fontana decorativa",
+        "Accendi la fontana",
+        "Spegni la fontana"
+      ],
+      "yardLight": [
+        "Illuminazione d’ambiente del cortile",
+        "Accendi l’illuminazione d’ambiente del cortile",
+        "Spegni l’illuminazione d’ambiente del cortile"
+      ],
+      "fountainLight": [
+        "Illuminazione della fontana",
+        "Accendi l’illuminazione della fontana",
+        "Spegni l’illuminazione della fontana"
       ]
-    }
+    },
+    "poolTemp": "Imposta la temperatura della piscina a",
+    "fountainNote": "Le pompe reali richiedono una protezione certificata adeguata contro il funzionamento a secco e installazione professionale. Solo demo.",
+    "fountainColorLabel": "Colore dell’illuminazione della fontana",
+    "fountainColors": {
+      "warm": "Oro caldo",
+      "blue": "Blu",
+      "green": "Verde",
+      "purple": "Viola",
+      "white": "Bianco"
+    },
+    "fountainColorCommand": "Imposta il colore della fontana su {color}"
   },
   "pt": {
     "title": "Painel de controlo da casa",
@@ -767,8 +1046,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Luz do quarto",
         "Liga a luz do quarto",
         "Desliga a luz do quarto"
+      ],
+      "pool": [
+        "Aquecimento da piscina",
+        "Aquece a piscina",
+        "Desliga o aquecimento da piscina"
+      ],
+      "fountain": [
+        "Fonte decorativa",
+        "Liga a fonte",
+        "Desliga a fonte"
+      ],
+      "yardLight": [
+        "Iluminação de ambiente do pátio",
+        "Liga a iluminação de ambiente do pátio",
+        "Desliga a iluminação de ambiente do pátio"
+      ],
+      "fountainLight": [
+        "Iluminação da fonte",
+        "Liga a iluminação da fonte",
+        "Desliga a iluminação da fonte"
       ]
-    }
+    },
+    "poolTemp": "Define a temperatura da piscina para",
+    "fountainNote": "As bombas reais exigem proteção certificada adequada contra funcionamento a seco e instalação profissional. Apenas demonstração.",
+    "fountainColorLabel": "Cor da iluminação da fonte",
+    "fountainColors": {
+      "warm": "Dourado quente",
+      "blue": "Azul",
+      "green": "Verde",
+      "purple": "Roxo",
+      "white": "Branco"
+    },
+    "fountainColorCommand": "Define a cor da fonte para {color}"
   },
   "nl": {
     "title": "Bedieningspaneel voor het huis",
@@ -844,8 +1154,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Slaapkamerverlichting",
         "Zet de slaapkamerverlichting aan",
         "Zet de slaapkamerverlichting uit"
+      ],
+      "pool": [
+        "Zwembadverwarming",
+        "Verwarm het zwembad",
+        "Schakel de zwembadverwarming uit"
+      ],
+      "fountain": [
+        "Decoratieve fontein",
+        "Zet de fontein aan",
+        "Zet de fontein uit"
+      ],
+      "yardLight": [
+        "Sfeerverlichting van de binnenplaats",
+        "Zet de sfeerverlichting van de binnenplaats aan",
+        "Zet de sfeerverlichting van de binnenplaats uit"
+      ],
+      "fountainLight": [
+        "Fonteinverlichting",
+        "Zet de fonteinverlichting aan",
+        "Zet de fonteinverlichting uit"
       ]
-    }
+    },
+    "poolTemp": "Stel de zwembadtemperatuur in op",
+    "fountainNote": "Echte pompen vereisen geschikte gecertificeerde droogloopbeveiliging en vakkundige installatie. Alleen demo.",
+    "fountainColorLabel": "Kleur van de fonteinverlichting",
+    "fountainColors": {
+      "warm": "Warm goud",
+      "blue": "Blauw",
+      "green": "Groen",
+      "purple": "Paars",
+      "white": "Wit"
+    },
+    "fountainColorCommand": "Zet de fonteinverlichting op {color}"
   },
   "sv": {
     "title": "Kontrollpanel för hemmet",
@@ -921,8 +1262,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Sovrumsbelysning",
         "Tänd ljuset i sovrummet",
         "Släck ljuset i sovrummet"
+      ],
+      "pool": [
+        "Poolvärme",
+        "Värm poolen",
+        "Stäng av poolvärmen"
+      ],
+      "fountain": [
+        "Dekorativ fontän",
+        "Slå på fontänen",
+        "Slå av fontänen"
+      ],
+      "yardLight": [
+        "Stämningsbelysning på gården",
+        "Tänd stämningsbelysningen på gården",
+        "Släck stämningsbelysningen på gården"
+      ],
+      "fountainLight": [
+        "Fontänbelysning",
+        "Tänd fontänbelysningen",
+        "Släck fontänbelysningen"
       ]
-    }
+    },
+    "poolTemp": "Ställ in pooltemperaturen på",
+    "fountainNote": "Verkliga pumpar kräver lämpligt certifierat torrkörningsskydd och fackmässig installation. Endast demo.",
+    "fountainColorLabel": "Fontänbelysningens färg",
+    "fountainColors": {
+      "warm": "Varmt guld",
+      "blue": "Blå",
+      "green": "Grön",
+      "purple": "Lila",
+      "white": "Vit"
+    },
+    "fountainColorCommand": "Ställ in fontänens färg på {color}"
   },
   "no": {
     "title": "Kontrollpanel for hjemmet",
@@ -998,8 +1370,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Soveromsbelysning",
         "Slå på lyset på soverommet",
         "Slå av lyset på soverommet"
+      ],
+      "pool": [
+        "Bassengoppvarming",
+        "Varm opp bassenget",
+        "Slå av bassengoppvarmingen"
+      ],
+      "fountain": [
+        "Dekorativ fontene",
+        "Slå på fontenen",
+        "Slå av fontenen"
+      ],
+      "yardLight": [
+        "Stemningsbelysning på gårdsplassen",
+        "Slå på stemningsbelysningen på gårdsplassen",
+        "Slå av stemningsbelysningen på gårdsplassen"
+      ],
+      "fountainLight": [
+        "Fontenebelysning",
+        "Slå på fontenebelysningen",
+        "Slå av fontenebelysningen"
       ]
-    }
+    },
+    "poolTemp": "Still bassengtemperaturen til",
+    "fountainNote": "Virkelige pumper krever egnet sertifisert tørrkjøringsvern og fagmessig montering. Bare demo.",
+    "fountainColorLabel": "Farge på fontenebelysningen",
+    "fountainColors": {
+      "warm": "Varmt gull",
+      "blue": "Blå",
+      "green": "Grønn",
+      "purple": "Lilla",
+      "white": "Hvit"
+    },
+    "fountainColorCommand": "Still fontenefargen til {color}"
   },
   "da": {
     "title": "Hjemmets kontrolpanel",
@@ -1075,8 +1478,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Soveværelseslys",
         "Tænd lyset i soveværelset",
         "Sluk lyset i soveværelset"
+      ],
+      "pool": [
+        "Poolopvarmning",
+        "Opvarm poolen",
+        "Sluk poolopvarmningen"
+      ],
+      "fountain": [
+        "Dekorativ springvand",
+        "Tænd springvandet",
+        "Sluk springvandet"
+      ],
+      "yardLight": [
+        "Stemningsbelysning i gården",
+        "Tænd stemningsbelysningen i gården",
+        "Sluk stemningsbelysningen i gården"
+      ],
+      "fountainLight": [
+        "Springvandsbelysning",
+        "Tænd springvandsbelysningen",
+        "Sluk springvandsbelysningen"
       ]
-    }
+    },
+    "poolTemp": "Indstil pooltemperaturen til",
+    "fountainNote": "Virkelige pumper kræver egnet certificeret tørløbssikring og faglig installation. Kun demo.",
+    "fountainColorLabel": "Farve på springvandsbelysningen",
+    "fountainColors": {
+      "warm": "Varmt guld",
+      "blue": "Blå",
+      "green": "Grøn",
+      "purple": "Lilla",
+      "white": "Hvid"
+    },
+    "fountainColorCommand": "Indstil springvandets farve til {color}"
   },
   "fi": {
     "title": "Kodin ohjauspaneeli",
@@ -1152,8 +1586,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Makuuhuoneen valaistus",
         "Sytytä makuuhuoneen valot",
         "Sammuta makuuhuoneen valot"
+      ],
+      "pool": [
+        "Altaan lämmitys",
+        "Lämmitä allas",
+        "Sammuta altaan lämmitys"
+      ],
+      "fountain": [
+        "Koristeellinen suihkulähde",
+        "Käynnistä suihkulähde",
+        "Sammuta suihkulähde"
+      ],
+      "yardLight": [
+        "Pihan tunnelmavalaistus",
+        "Sytytä pihan tunnelmavalaistus",
+        "Sammuta pihan tunnelmavalaistus"
+      ],
+      "fountainLight": [
+        "Suihkulähteen valaistus",
+        "Sytytä suihkulähteen valaistus",
+        "Sammuta suihkulähteen valaistus"
       ]
-    }
+    },
+    "poolTemp": "Aseta altaan lämpötilaksi",
+    "fountainNote": "Todelliset pumput vaativat asianmukaisen sertifioidun kuivakäyntisuojan ja ammattiasennuksen. Vain demo.",
+    "fountainColorLabel": "Suihkulähteen valaistuksen väri",
+    "fountainColors": {
+      "warm": "Lämmin kulta",
+      "blue": "Sininen",
+      "green": "Vihreä",
+      "purple": "Violetti",
+      "white": "Valkoinen"
+    },
+    "fountainColorCommand": "Aseta suihkulähteen valon väriksi {color}"
   },
   "cs": {
     "title": "Ovládací panel domácnosti",
@@ -1229,8 +1694,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Osvětlení ložnice",
         "Zapni světlo v ložnici",
         "Vypni světlo v ložnici"
+      ],
+      "pool": [
+        "Ohřev bazénu",
+        "Ohřej bazén",
+        "Vypni ohřev bazénu"
+      ],
+      "fountain": [
+        "Dekorativní fontána",
+        "Zapni fontánu",
+        "Vypni fontánu"
+      ],
+      "yardLight": [
+        "Dekorativní osvětlení dvora",
+        "Zapni dekorativní osvětlení dvora",
+        "Vypni dekorativní osvětlení dvora"
+      ],
+      "fountainLight": [
+        "Osvětlení fontány",
+        "Zapni osvětlení fontány",
+        "Vypni osvětlení fontány"
       ]
-    }
+    },
+    "poolTemp": "Nastav teplotu bazénu na",
+    "fountainNote": "Skutečná čerpadla vyžadují vhodnou certifikovanou ochranu proti chodu nasucho a odbornou montáž. Pouze demo.",
+    "fountainColorLabel": "Barva osvětlení fontány",
+    "fountainColors": {
+      "warm": "Teplá zlatá",
+      "blue": "Modrá",
+      "green": "Zelená",
+      "purple": "Fialová",
+      "white": "Bílá"
+    },
+    "fountainColorCommand": "Nastav barvu fontány na {color}"
   },
   "sk": {
     "title": "Ovládací panel domácnosti",
@@ -1306,8 +1802,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Osvetlenie spálne",
         "Zapni svetlo v spálni",
         "Vypni svetlo v spálni"
+      ],
+      "pool": [
+        "Ohrev bazéna",
+        "Zohrej bazén",
+        "Vypni ohrev bazéna"
+      ],
+      "fountain": [
+        "Dekoratívna fontána",
+        "Zapni fontánu",
+        "Vypni fontánu"
+      ],
+      "yardLight": [
+        "Dekoratívne osvetlenie dvora",
+        "Zapni dekoratívne osvetlenie dvora",
+        "Vypni dekoratívne osvetlenie dvora"
+      ],
+      "fountainLight": [
+        "Osvetlenie fontány",
+        "Zapni osvetlenie fontány",
+        "Vypni osvetlenie fontány"
       ]
-    }
+    },
+    "poolTemp": "Nastav teplotu bazéna na",
+    "fountainNote": "Skutočné čerpadlá vyžadujú vhodnú certifikovanú ochranu proti chodu nasucho a odbornú montáž. Iba demo.",
+    "fountainColorLabel": "Farba osvetlenia fontány",
+    "fountainColors": {
+      "warm": "Teplá zlatá",
+      "blue": "Modrá",
+      "green": "Zelená",
+      "purple": "Fialová",
+      "white": "Biela"
+    },
+    "fountainColorCommand": "Nastav farbu fontány na {color}"
   },
   "hu": {
     "title": "Otthoni vezérlőpult",
@@ -1383,8 +1910,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Hálószobai világítás",
         "Kapcsold fel a hálószobai világítást",
         "Kapcsold le a hálószobai világítást"
+      ],
+      "pool": [
+        "Medencefűtés",
+        "Melegítsd fel a medencét",
+        "Kapcsold ki a medencefűtést"
+      ],
+      "fountain": [
+        "Díszszökőkút",
+        "Kapcsold be a szökőkutat",
+        "Kapcsold ki a szökőkutat"
+      ],
+      "yardLight": [
+        "Udvari hangulatvilágítás",
+        "Kapcsold be az udvari hangulatvilágítást",
+        "Kapcsold ki az udvari hangulatvilágítást"
+      ],
+      "fountainLight": [
+        "Szökőkút-világítás",
+        "Kapcsold be a szökőkút-világítást",
+        "Kapcsold ki a szökőkút-világítást"
       ]
-    }
+    },
+    "poolTemp": "Állítsd a medence hőmérsékletét",
+    "fountainNote": "A valódi szivattyúkhoz megfelelő tanúsított szárazonfutás-védelem és szakszerű telepítés szükséges. Csak demo.",
+    "fountainColorLabel": "A szökőkút világításának színe",
+    "fountainColors": {
+      "warm": "Meleg arany",
+      "blue": "Kék",
+      "green": "Zöld",
+      "purple": "Lila",
+      "white": "Fehér"
+    },
+    "fountainColorCommand": "Állítsd a szökőkút színét erre: {color}"
   },
   "bg": {
     "title": "Табло за управление на дома",
@@ -1460,8 +2018,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Осветление в спалнята",
         "Включи светлината в спалнята",
         "Изключи светлината в спалнята"
+      ],
+      "pool": [
+        "Отопление на басейна",
+        "Загрей басейна",
+        "Изключи отоплението на басейна"
+      ],
+      "fountain": [
+        "Декоративен фонтан",
+        "Включи фонтана",
+        "Изключи фонтана"
+      ],
+      "yardLight": [
+        "Декоративно осветление на двора",
+        "Включи декоративното осветление на двора",
+        "Изключи декоративното осветление на двора"
+      ],
+      "fountainLight": [
+        "Осветление на фонтана",
+        "Включи осветлението на фонтана",
+        "Изключи осветлението на фонтана"
       ]
-    }
+    },
+    "poolTemp": "Задай температурата на басейна на",
+    "fountainNote": "Реалните помпи изискват подходяща сертифицирана защита срещу работа на сухо и квалифициран монтаж. Само демо.",
+    "fountainColorLabel": "Цвят на осветлението на фонтана",
+    "fountainColors": {
+      "warm": "Топло златисто",
+      "blue": "Синьо",
+      "green": "Зелено",
+      "purple": "Лилаво",
+      "white": "Бяло"
+    },
+    "fountainColorCommand": "Задай цвета на фонтана на {color}"
   },
   "el": {
     "title": "Πίνακας ελέγχου σπιτιού",
@@ -1537,8 +2126,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Φωτισμός υπνοδωματίου",
         "Άναψε το φως στο υπνοδωμάτιο",
         "Σβήσε το φως στο υπνοδωμάτιο"
+      ],
+      "pool": [
+        "Θέρμανση πισίνας",
+        "Ζέστανε την πισίνα",
+        "Κλείσε τη θέρμανση της πισίνας"
+      ],
+      "fountain": [
+        "Διακοσμητικό σιντριβάνι",
+        "Άνοιξε το σιντριβάνι",
+        "Κλείσε το σιντριβάνι"
+      ],
+      "yardLight": [
+        "Φωτισμός ατμόσφαιρας στην αυλή",
+        "Άναψε τον φωτισμό ατμόσφαιρας στην αυλή",
+        "Σβήσε τον φωτισμό ατμόσφαιρας στην αυλή"
+      ],
+      "fountainLight": [
+        "Φωτισμός σιντριβανιού",
+        "Άναψε τον φωτισμό του σιντριβανιού",
+        "Σβήσε τον φωτισμό του σιντριβανιού"
       ]
-    }
+    },
+    "poolTemp": "Ρύθμισε τη θερμοκρασία της πισίνας στους",
+    "fountainNote": "Οι πραγματικές αντλίες απαιτούν κατάλληλη πιστοποιημένη προστασία ξηρής λειτουργίας και επαγγελματική εγκατάσταση. Μόνο επίδειξη.",
+    "fountainColorLabel": "Χρώμα φωτισμού σιντριβανιού",
+    "fountainColors": {
+      "warm": "Ζεστό χρυσό",
+      "blue": "Μπλε",
+      "green": "Πράσινο",
+      "purple": "Μωβ",
+      "white": "Λευκό"
+    },
+    "fountainColorCommand": "Ρύθμισε το χρώμα του σιντριβανιού σε {color}"
   },
   "tr": {
     "title": "Ev kontrol paneli",
@@ -1614,8 +2234,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Yatak odası ışığı",
         "Yatak odasının ışığını aç",
         "Yatak odasının ışığını kapat"
+      ],
+      "pool": [
+        "Havuz ısıtması",
+        "Havuzu ısıt",
+        "Havuz ısıtmasını kapat"
+      ],
+      "fountain": [
+        "Dekoratif fıskiye",
+        "Fıskiyeyi aç",
+        "Fıskiyeyi kapat"
+      ],
+      "yardLight": [
+        "Avlu ortam aydınlatması",
+        "Avlu ortam aydınlatmasını aç",
+        "Avlu ortam aydınlatmasını kapat"
+      ],
+      "fountainLight": [
+        "Fıskiye aydınlatması",
+        "Fıskiye aydınlatmasını aç",
+        "Fıskiye aydınlatmasını kapat"
       ]
-    }
+    },
+    "poolTemp": "Havuz sıcaklığını ayarla",
+    "fountainNote": "Gerçek pompalar uygun sertifikalı kuru çalışma koruması ve uzman kurulumu gerektirir. Yalnız demo.",
+    "fountainColorLabel": "Fıskiye aydınlatma rengi",
+    "fountainColors": {
+      "warm": "Sıcak altın",
+      "blue": "Mavi",
+      "green": "Yeşil",
+      "purple": "Mor",
+      "white": "Beyaz"
+    },
+    "fountainColorCommand": "Fıskiye ışığını {color} yap"
   },
   "sr": {
     "title": "Kontrolna tabla doma",
@@ -1691,8 +2342,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Svetlo u spavaćoj sobi",
         "Uključi svetlo u spavaćoj sobi",
         "Isključi svetlo u spavaćoj sobi"
+      ],
+      "pool": [
+        "Grejanje bazena",
+        "Zagrej bazen",
+        "Isključi grejanje bazena"
+      ],
+      "fountain": [
+        "Dekorativna fontana",
+        "Uključi fontanu",
+        "Isključi fontanu"
+      ],
+      "yardLight": [
+        "Ambijentalno osvetljenje dvorišta",
+        "Uključi ambijentalno osvetljenje dvorišta",
+        "Isključi ambijentalno osvetljenje dvorišta"
+      ],
+      "fountainLight": [
+        "Osvetljenje fontane",
+        "Uključi osvetljenje fontane",
+        "Isključi osvetljenje fontane"
       ]
-    }
+    },
+    "poolTemp": "Podesi temperaturu bazena na",
+    "fountainNote": "Stvarne pumpe zahtevaju odgovarajuću sertifikovanu zaštitu od rada na suvo i stručnu montažu. Samo demo.",
+    "fountainColorLabel": "Boja osvetljenja fontane",
+    "fountainColors": {
+      "warm": "Topla zlatna",
+      "blue": "Plava",
+      "green": "Zelena",
+      "purple": "Ljubičasta",
+      "white": "Bela"
+    },
+    "fountainColorCommand": "Podesi boju fontane na {color}"
   },
   "ka": {
     "title": "სახლის მართვის პანელი",
@@ -1768,8 +2450,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "საძინებლის განათება",
         "ჩართე საძინებლის შუქი",
         "გამორთე საძინებლის შუქი"
+      ],
+      "pool": [
+        "აუზის გათბობა",
+        "გაათბე აუზი",
+        "გამორთე აუზის გათბობა"
+      ],
+      "fountain": [
+        "დეკორატიული შადრევანი",
+        "ჩართე შადრევანი",
+        "გამორთე შადრევანი"
+      ],
+      "yardLight": [
+        "ეზოს დეკორატიული განათება",
+        "ჩართე ეზოს დეკორატიული განათება",
+        "გამორთე ეზოს დეკორატიული განათება"
+      ],
+      "fountainLight": [
+        "შადრევნის განათება",
+        "ჩართე შადრევნის განათება",
+        "გამორთე შადრევნის განათება"
       ]
-    }
+    },
+    "poolTemp": "დააყენე აუზის ტემპერატურა",
+    "fountainNote": "რეალურ ტუმბოებს სჭირდებათ სერტიფიცირებული დაცვა მშრალი მუშაობისგან და კვალიფიციური მონტაჟი. მხოლოდ დემო.",
+    "fountainColorLabel": "შადრევნის განათების ფერი",
+    "fountainColors": {
+      "warm": "თბილი ოქროსფერი",
+      "blue": "ლურჯი",
+      "green": "მწვანე",
+      "purple": "იისფერი",
+      "white": "თეთრი"
+    },
+    "fountainColorCommand": "დააყენე შადრევნის განათების ფერი {color}"
   },
   "hy": {
     "title": "Տան կառավարման վահանակ",
@@ -1845,8 +2558,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Ննջարանի լուսավորություն",
         "Միացրու ննջարանի լույսը",
         "Անջատիր ննջարանի լույսը"
+      ],
+      "pool": [
+        "Լողավազանի ջեռուցում",
+        "Տաքացրու լողավազանը",
+        "Անջատիր լողավազանի ջեռուցումը"
+      ],
+      "fountain": [
+        "Դեկորատիվ շատրվան",
+        "Միացրու շատրվանը",
+        "Անջատիր շատրվանը"
+      ],
+      "yardLight": [
+        "Բակի դեկորատիվ լուսավորություն",
+        "Միացրու բակի դեկորատիվ լուսավորությունը",
+        "Անջատիր բակի դեկորատիվ լուսավորությունը"
+      ],
+      "fountainLight": [
+        "Շատրվանի լուսավորություն",
+        "Միացրու շատրվանի լուսավորությունը",
+        "Անջատիր շատրվանի լուսավորությունը"
       ]
-    }
+    },
+    "poolTemp": "Սահմանիր լողավազանի ջերմաստիճանը",
+    "fountainNote": "Իրական պոմպերին անհրաժեշտ է հավաստագրված պաշտպանություն չոր աշխատանքի դեմ և մասնագիտական տեղադրում։ Միայն ցուցադրում։",
+    "fountainColorLabel": "Շատրվանի լուսավորության գույն",
+    "fountainColors": {
+      "warm": "Տաք ոսկեգույն",
+      "blue": "Կապույտ",
+      "green": "Կանաչ",
+      "purple": "Մանուշակագույն",
+      "white": "Սպիտակ"
+    },
+    "fountainColorCommand": "Սահմանիր շատրվանի լուսավորության գույնը {color}"
   },
   "ar": {
     "title": "لوحة التحكم بالمنزل",
@@ -1922,8 +2666,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "إضاءة غرفة النوم",
         "شغّل إضاءة غرفة النوم",
         "أطفئ إضاءة غرفة النوم"
+      ],
+      "pool": [
+        "تدفئة المسبح",
+        "سخّن المسبح",
+        "أوقف تدفئة المسبح"
+      ],
+      "fountain": [
+        "نافورة زينة",
+        "شغّل النافورة",
+        "أوقف النافورة"
+      ],
+      "yardLight": [
+        "إضاءة الفناء الزخرفية",
+        "شغّل إضاءة الفناء الزخرفية",
+        "أطفئ إضاءة الفناء الزخرفية"
+      ],
+      "fountainLight": [
+        "إضاءة النافورة",
+        "شغّل إضاءة النافورة",
+        "أطفئ إضاءة النافورة"
       ]
-    }
+    },
+    "poolTemp": "اضبط درجة حرارة المسبح على",
+    "fountainNote": "تحتاج المضخات الحقيقية حماية معتمدة مناسبة من التشغيل الجاف وتركيبًا مهنيًا. عرض تجريبي فقط.",
+    "fountainColorLabel": "لون إضاءة النافورة",
+    "fountainColors": {
+      "warm": "ذهبي دافئ",
+      "blue": "أزرق",
+      "green": "أخضر",
+      "purple": "بنفسجي",
+      "white": "أبيض"
+    },
+    "fountainColorCommand": "اضبط لون إضاءة النافورة على {color}"
   },
   "he": {
     "title": "לוח בקרה ביתי",
@@ -1999,8 +2774,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "תאורת חדר השינה",
         "הדלק את האור בחדר השינה",
         "כבה את האור בחדר השינה"
+      ],
+      "pool": [
+        "חימום הבריכה",
+        "חמם את הבריכה",
+        "כבה את חימום הבריכה"
+      ],
+      "fountain": [
+        "מזרקה דקורטיבית",
+        "הפעל את המזרקה",
+        "כבה את המזרקה"
+      ],
+      "yardLight": [
+        "תאורת אווירה בחצר",
+        "הדלק את תאורת האווירה בחצר",
+        "כבה את תאורת האווירה בחצר"
+      ],
+      "fountainLight": [
+        "תאורת המזרקה",
+        "הדלק את תאורת המזרקה",
+        "כבה את תאורת המזרקה"
       ]
-    }
+    },
+    "poolTemp": "הגדר את טמפרטורת הבריכה ל",
+    "fountainNote": "משאבות אמיתיות דורשות הגנה מתאימה מוסמכת מפני פעולה יבשה והתקנה מקצועית. הדגמה בלבד.",
+    "fountainColorLabel": "צבע תאורת המזרקה",
+    "fountainColors": {
+      "warm": "זהב חם",
+      "blue": "כחול",
+      "green": "ירוק",
+      "purple": "סגול",
+      "white": "לבן"
+    },
+    "fountainColorCommand": "הגדר את צבע המזרקה ל {color}"
   },
   "fa": {
     "title": "پنل کنترل خانه",
@@ -2076,8 +2882,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "روشنایی اتاق خواب",
         "چراغ اتاق خواب را روشن کن",
         "چراغ اتاق خواب را خاموش کن"
+      ],
+      "pool": [
+        "گرمایش استخر",
+        "استخر را گرم کن",
+        "گرمایش استخر را خاموش کن"
+      ],
+      "fountain": [
+        "آبنمای تزئینی",
+        "آب‌نما را روشن کن",
+        "آب‌نما را خاموش کن"
+      ],
+      "yardLight": [
+        "نورپردازی تزئینی حیاط",
+        "نورپردازی تزئینی حیاط را روشن کن",
+        "نورپردازی تزئینی حیاط را خاموش کن"
+      ],
+      "fountainLight": [
+        "نورپردازی آب‌نما",
+        "نورپردازی آب‌نما را روشن کن",
+        "نورپردازی آب‌نما را خاموش کن"
       ]
-    }
+    },
+    "poolTemp": "دمای استخر را تنظیم کن روی",
+    "fountainNote": "پمپ‌های واقعی به حفاظت تأییدشده مناسب از کارکرد خشک و نصب حرفه‌ای نیاز دارند. فقط نمایش.",
+    "fountainColorLabel": "رنگ نورپردازی آب‌نما",
+    "fountainColors": {
+      "warm": "طلایی گرم",
+      "blue": "آبی",
+      "green": "سبز",
+      "purple": "بنفش",
+      "white": "سفید"
+    },
+    "fountainColorCommand": "رنگ نور آب‌نما را {color} کن"
   },
   "az": {
     "title": "Ev idarəetmə paneli",
@@ -2153,8 +2990,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Yataq otağının işığı",
         "Yataq otağının işığını aç",
         "Yataq otağının işığını söndür"
+      ],
+      "pool": [
+        "Hovuzun isidilməsi",
+        "Hovuzu qızdır",
+        "Hovuzun isidilməsini söndür"
+      ],
+      "fountain": [
+        "Dekorativ fəvvarə",
+        "Fəvvarəni aç",
+        "Fəvvarəni söndür"
+      ],
+      "yardLight": [
+        "Həyətin dekorativ işıqlandırması",
+        "Həyətin dekorativ işıqlandırmasını aç",
+        "Həyətin dekorativ işıqlandırmasını söndür"
+      ],
+      "fountainLight": [
+        "Fəvvarə işıqlandırması",
+        "Fəvvarə işığını aç",
+        "Fəvvarə işığını söndür"
       ]
-    }
+    },
+    "poolTemp": "Hovuzun temperaturunu təyin et",
+    "fountainNote": "Real nasoslar üçün uyğun sertifikatlı quru işləmə mühafizəsi və peşəkar quraşdırma tələb olunur. Yalnız demo.",
+    "fountainColorLabel": "Fəvvarə işığının rəngi",
+    "fountainColors": {
+      "warm": "İsti qızılı",
+      "blue": "Mavi",
+      "green": "Yaşıl",
+      "purple": "Bənövşəyi",
+      "white": "Ağ"
+    },
+    "fountainColorCommand": "Fəvvarə işığının rəngini {color} et"
   },
   "kk": {
     "title": "Үйді басқару тақтасы",
@@ -2230,8 +3098,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Жатын бөлме жарығы",
         "Жатын бөлменің жарығын қос",
         "Жатын бөлменің жарығын өшір"
+      ],
+      "pool": [
+        "Бассейнді жылыту",
+        "Бассейнді жылыт",
+        "Бассейнді жылытуды өшір"
+      ],
+      "fountain": [
+        "Сәндік субұрқақ",
+        "Субұрқақты қос",
+        "Субұрқақты өшір"
+      ],
+      "yardLight": [
+        "Ауланың сәндік жарығы",
+        "Ауланың сәндік жарығын қос",
+        "Ауланың сәндік жарығын өшір"
+      ],
+      "fountainLight": [
+        "Субұрқақ жарығы",
+        "Субұрқақ жарығын қос",
+        "Субұрқақ жарығын өшір"
       ]
-    }
+    },
+    "poolTemp": "Бассейннің температурасын орнат",
+    "fountainNote": "Нақты сорғыларға құрғақ жүрістен сәйкес сертификатталған қорғаныс және кәсіби орнату қажет. Тек демо.",
+    "fountainColorLabel": "Субұрқақ жарығының түсі",
+    "fountainColors": {
+      "warm": "Жылы алтын",
+      "blue": "Көк",
+      "green": "Жасыл",
+      "purple": "Күлгін",
+      "white": "Ақ"
+    },
+    "fountainColorCommand": "Субұрқақ жарығының түсін {color} етіп қой"
   },
   "zh": {
     "title": "家庭控制面板",
@@ -2307,8 +3206,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "卧室照明",
         "打开卧室灯",
         "关闭卧室灯"
+      ],
+      "pool": [
+        "泳池加热",
+        "加热泳池",
+        "关闭泳池加热"
+      ],
+      "fountain": [
+        "装饰喷泉",
+        "打开喷泉",
+        "关闭喷泉"
+      ],
+      "yardLight": [
+        "庭院氛围照明",
+        "打开庭院氛围灯",
+        "关闭庭院氛围灯"
+      ],
+      "fountainLight": [
+        "喷泉照明",
+        "打开喷泉照明",
+        "关闭喷泉照明"
       ]
-    }
+    },
+    "poolTemp": "将泳池温度设置为",
+    "fountainNote": "真实水泵需要合适的经认证防干转保护和专业安装。仅为演示。",
+    "fountainColorLabel": "喷泉灯光颜色",
+    "fountainColors": {
+      "warm": "暖金色",
+      "blue": "蓝色",
+      "green": "绿色",
+      "purple": "紫色",
+      "white": "白色"
+    },
+    "fountainColorCommand": "将喷泉灯光设为{color}"
   },
   "ja": {
     "title": "ホームコントロールパネル",
@@ -2384,8 +3314,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "寝室の照明",
         "寝室の電気をつけて",
         "寝室の電気を消して"
+      ],
+      "pool": [
+        "プールの加熱",
+        "プールを温めて",
+        "プールの加熱を止めて"
+      ],
+      "fountain": [
+        "装飾用噴水",
+        "噴水をつけて",
+        "噴水を消して"
+      ],
+      "yardLight": [
+        "中庭の間接照明",
+        "中庭の間接照明をつけて",
+        "中庭の間接照明を消して"
+      ],
+      "fountainLight": [
+        "噴水照明",
+        "噴水の照明をつけて",
+        "噴水の照明を消して"
       ]
-    }
+    },
+    "poolTemp": "プールの温度を設定",
+    "fountainNote": "実際のポンプには認証済みの適切な空運転防止装置と専門家による設置が必要です。デモのみ。",
+    "fountainColorLabel": "噴水照明の色",
+    "fountainColors": {
+      "warm": "暖かい金色",
+      "blue": "青",
+      "green": "緑",
+      "purple": "紫",
+      "white": "白"
+    },
+    "fountainColorCommand": "噴水照明を{color}にして"
   },
   "ko": {
     "title": "가정 제어 대시보드",
@@ -2461,8 +3422,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "침실 조명",
         "침실 불을 켜 줘",
         "침실 불을 꺼 줘"
+      ],
+      "pool": [
+        "수영장 가열",
+        "수영장을 데워 줘",
+        "수영장 가열을 꺼 줘"
+      ],
+      "fountain": [
+        "장식용 분수",
+        "분수를 켜 줘",
+        "분수를 꺼 줘"
+      ],
+      "yardLight": [
+        "마당 분위기 조명",
+        "마당 분위기 조명을 켜 줘",
+        "마당 분위기 조명을 꺼 줘"
+      ],
+      "fountainLight": [
+        "분수 조명",
+        "분수 조명을 켜 줘",
+        "분수 조명을 꺼 줘"
       ]
-    }
+    },
+    "poolTemp": "수영장 온도를 설정해",
+    "fountainNote": "실제 펌프에는 인증된 적절한 공회전 방지 장치와 전문 설치가 필요합니다. 데모 전용.",
+    "fountainColorLabel": "분수 조명 색상",
+    "fountainColors": {
+      "warm": "따뜻한 금색",
+      "blue": "파란색",
+      "green": "초록색",
+      "purple": "보라색",
+      "white": "흰색"
+    },
+    "fountainColorCommand": "분수 조명 색상을 {color}으로 설정해 줘"
   },
   "hi": {
     "title": "घर का नियंत्रण पैनल",
@@ -2538,8 +3530,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "शयनकक्ष की रोशनी",
         "शयनकक्ष की बत्ती चालू करो",
         "शयनकक्ष की बत्ती बंद करो"
+      ],
+      "pool": [
+        "स्विमिंग पूल हीटिंग",
+        "पूल गर्म करो",
+        "पूल की हीटिंग बंद करो"
+      ],
+      "fountain": [
+        "सजावटी फव्वारा",
+        "फव्वारा चालू करो",
+        "फव्वारा बंद करो"
+      ],
+      "yardLight": [
+        "आँगन की सजावटी रोशनी",
+        "आँगन की सजावटी रोशनी चालू करो",
+        "आँगन की सजावटी रोशनी बंद करो"
+      ],
+      "fountainLight": [
+        "फव्वारे की रोशनी",
+        "फव्वारे की रोशनी चालू करो",
+        "फव्वारे की रोशनी बंद करो"
       ]
-    }
+    },
+    "poolTemp": "पूल का तापमान सेट करो",
+    "fountainNote": "वास्तविक पंपों को प्रमाणित उपयुक्त सूखा-चलन सुरक्षा और पेशेवर स्थापना चाहिए। केवल डेमो।",
+    "fountainColorLabel": "फव्वारे की रोशनी का रंग",
+    "fountainColors": {
+      "warm": "गर्म सुनहरा",
+      "blue": "नीला",
+      "green": "हरा",
+      "purple": "बैंगनी",
+      "white": "सफेद"
+    },
+    "fountainColorCommand": "फव्वारे की रोशनी का रंग {color} सेट करो"
   },
   "bn": {
     "title": "বাড়ির নিয়ন্ত্রণ প্যানেল",
@@ -2615,8 +3638,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "শোবার ঘরের আলো",
         "শোবার ঘরের আলো জ্বালাও",
         "শোবার ঘরের আলো নেভাও"
+      ],
+      "pool": [
+        "সুইমিং পুল গরম করা",
+        "পুল গরম করো",
+        "পুল গরম করা বন্ধ করো"
+      ],
+      "fountain": [
+        "সজ্জার ঝরনা",
+        "ঝরনা চালু করো",
+        "ঝরনা বন্ধ করো"
+      ],
+      "yardLight": [
+        "উঠানের সজ্জার আলো",
+        "উঠানের সজ্জার আলো জ্বালাও",
+        "উঠানের সজ্জার আলো নেভাও"
+      ],
+      "fountainLight": [
+        "ঝরনার আলো",
+        "ঝরনার আলো জ্বালাও",
+        "ঝরনার আলো নেভাও"
       ]
-    }
+    },
+    "poolTemp": "পুলের তাপমাত্রা নির্ধারণ করো",
+    "fountainNote": "বাস্তব পাম্পে উপযুক্ত প্রত্যয়িত শুকনো অবস্থায় চলা প্রতিরোধ ও পেশাদার ইনস্টলেশন দরকার। শুধু ডেমো।",
+    "fountainColorLabel": "ঝরনার আলোর রং",
+    "fountainColors": {
+      "warm": "উষ্ণ সোনালি",
+      "blue": "নীল",
+      "green": "সবুজ",
+      "purple": "বেগুনি",
+      "white": "সাদা"
+    },
+    "fountainColorCommand": "ঝরনার আলোর রং {color} নির্ধারণ করো"
   },
   "ur": {
     "title": "گھر کا کنٹرول پینل",
@@ -2692,8 +3746,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "خواب گاہ کی روشنی",
         "خواب گاہ کی روشنی جلاؤ",
         "خواب گاہ کی روشنی بجھاؤ"
+      ],
+      "pool": [
+        "سوئمنگ پول کی گرمایش",
+        "پول گرم کرو",
+        "پول کی گرمایش بند کرو"
+      ],
+      "fountain": [
+        "آرائشی فوارہ",
+        "فوارہ چلاؤ",
+        "فوارہ بند کرو"
+      ],
+      "yardLight": [
+        "صحن کی آرائشی روشنی",
+        "صحن کی آرائشی روشنی جلاؤ",
+        "صحن کی آرائشی روشنی بجھاؤ"
+      ],
+      "fountainLight": [
+        "فوارے کی روشنی",
+        "فوارے کی روشنی جلاؤ",
+        "فوارے کی روشنی بجھاؤ"
       ]
-    }
+    },
+    "poolTemp": "پول کا درجہ حرارت مقرر کرو",
+    "fountainNote": "حقیقی پمپ کے لیے مناسب تصدیق شدہ خشک چلنے سے حفاظتی نظام اور پیشہ ورانہ تنصیب ضروری ہے۔ صرف ڈیمو۔",
+    "fountainColorLabel": "فوارے کی روشنی کا رنگ",
+    "fountainColors": {
+      "warm": "گرم سنہری",
+      "blue": "نیلا",
+      "green": "سبز",
+      "purple": "جامنی",
+      "white": "سفید"
+    },
+    "fountainColorCommand": "فوارے کی روشنی کا رنگ {color} مقرر کرو"
   },
   "id": {
     "title": "Panel kontrol rumah",
@@ -2769,8 +3854,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Lampu kamar tidur",
         "Nyalakan lampu kamar tidur",
         "Matikan lampu kamar tidur"
+      ],
+      "pool": [
+        "Pemanas kolam",
+        "Panaskan kolam",
+        "Matikan pemanas kolam"
+      ],
+      "fountain": [
+        "Air mancur dekoratif",
+        "Nyalakan air mancur",
+        "Matikan air mancur"
+      ],
+      "yardLight": [
+        "Pencahayaan suasana halaman",
+        "Nyalakan pencahayaan suasana halaman",
+        "Matikan pencahayaan suasana halaman"
+      ],
+      "fountainLight": [
+        "Lampu air mancur",
+        "Nyalakan lampu air mancur",
+        "Matikan lampu air mancur"
       ]
-    }
+    },
+    "poolTemp": "Atur suhu kolam ke",
+    "fountainNote": "Pompa nyata memerlukan perlindungan bersertifikat yang sesuai terhadap operasi kering dan pemasangan profesional. Hanya demo.",
+    "fountainColorLabel": "Warna lampu air mancur",
+    "fountainColors": {
+      "warm": "Emas hangat",
+      "blue": "Biru",
+      "green": "Hijau",
+      "purple": "Ungu",
+      "white": "Putih"
+    },
+    "fountainColorCommand": "Atur warna lampu air mancur ke {color}"
   },
   "vi": {
     "title": "Bảng điều khiển ngôi nhà",
@@ -2846,8 +3962,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Đèn phòng ngủ",
         "Bật đèn phòng ngủ",
         "Tắt đèn phòng ngủ"
+      ],
+      "pool": [
+        "Sưởi hồ bơi",
+        "Làm ấm hồ bơi",
+        "Tắt sưởi hồ bơi"
+      ],
+      "fountain": [
+        "Đài phun nước trang trí",
+        "Bật đài phun nước",
+        "Tắt đài phun nước"
+      ],
+      "yardLight": [
+        "Đèn trang trí sân",
+        "Bật đèn trang trí sân",
+        "Tắt đèn trang trí sân"
+      ],
+      "fountainLight": [
+        "Đèn đài phun nước",
+        "Bật đèn đài phun nước",
+        "Tắt đèn đài phun nước"
       ]
-    }
+    },
+    "poolTemp": "Đặt nhiệt độ hồ bơi thành",
+    "fountainNote": "Máy bơm thật cần bảo vệ chống chạy khô được chứng nhận phù hợp và lắp đặt chuyên nghiệp. Chỉ mô phỏng.",
+    "fountainColorLabel": "Màu đèn đài phun nước",
+    "fountainColors": {
+      "warm": "Vàng ấm",
+      "blue": "Xanh lam",
+      "green": "Xanh lục",
+      "purple": "Tím",
+      "white": "Trắng"
+    },
+    "fountainColorCommand": "Đặt màu đèn đài phun nước thành {color}"
   },
   "th": {
     "title": "แผงควบคุมบ้าน",
@@ -2923,8 +4070,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "ไฟห้องนอน",
         "เปิดไฟห้องนอน",
         "ปิดไฟห้องนอน"
+      ],
+      "pool": [
+        "เครื่องทำความร้อนสระว่ายน้ำ",
+        "อุ่นสระว่ายน้ำ",
+        "ปิดการทำความร้อนสระว่ายน้ำ"
+      ],
+      "fountain": [
+        "น้ำพุตกแต่ง",
+        "เปิดน้ำพุ",
+        "ปิดน้ำพุ"
+      ],
+      "yardLight": [
+        "ไฟตกแต่งลานบ้าน",
+        "เปิดไฟตกแต่งลานบ้าน",
+        "ปิดไฟตกแต่งลานบ้าน"
+      ],
+      "fountainLight": [
+        "ไฟน้ำพุ",
+        "เปิดไฟน้ำพุ",
+        "ปิดไฟน้ำพุ"
       ]
-    }
+    },
+    "poolTemp": "ตั้งอุณหภูมิสระว่ายน้ำเป็น",
+    "fountainNote": "ปั๊มจริงต้องมีอุปกรณ์ป้องกันการทำงานโดยไม่มีน้ำที่ได้รับการรับรองและติดตั้งโดยผู้เชี่ยวชาญ เฉพาะการจำลอง",
+    "fountainColorLabel": "สีไฟน้ำพุ",
+    "fountainColors": {
+      "warm": "ทองอุ่น",
+      "blue": "น้ำเงิน",
+      "green": "เขียว",
+      "purple": "ม่วง",
+      "white": "ขาว"
+    },
+    "fountainColorCommand": "ตั้งสีไฟน้ำพุเป็น{color}"
   },
   "fil": {
     "title": "Panel ng pagkontrol sa bahay",
@@ -3000,8 +4178,39 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Ilaw sa kuwarto",
         "Buksan ang ilaw sa kuwarto",
         "Patayin ang ilaw sa kuwarto"
+      ],
+      "pool": [
+        "Pampainit ng pool",
+        "Painitin ang pool",
+        "Patayin ang pampainit ng pool"
+      ],
+      "fountain": [
+        "Pandekorasyong fountain",
+        "Buksan ang fountain",
+        "Patayin ang fountain"
+      ],
+      "yardLight": [
+        "Pandekorasyong ilaw sa bakuran",
+        "Buksan ang pandekorasyong ilaw sa bakuran",
+        "Patayin ang pandekorasyong ilaw sa bakuran"
+      ],
+      "fountainLight": [
+        "Ilaw ng fountain",
+        "Buksan ang ilaw ng fountain",
+        "Patayin ang ilaw ng fountain"
       ]
-    }
+    },
+    "poolTemp": "Itakda ang temperatura ng pool sa",
+    "fountainNote": "Ang totoong bomba ay nangangailangan ng angkop na sertipikadong proteksiyon laban sa tuyong pagtakbo at propesyonal na pagkakabit. Demo lamang.",
+    "fountainColorLabel": "Kulay ng ilaw ng fountain",
+    "fountainColors": {
+      "warm": "Mainit na ginto",
+      "blue": "Asul",
+      "green": "Berde",
+      "purple": "Lila",
+      "white": "Puti"
+    },
+    "fountainColorCommand": "Itakda ang kulay ng ilaw ng fountain sa {color}"
   },
   "sw": {
     "title": "Paneli ya udhibiti wa nyumba",
@@ -3077,7 +4286,38 @@ window.SLSmartHomeDashboardText = Object.freeze({
         "Taa za chumba cha kulala",
         "Washa taa za chumba cha kulala",
         "Zima taa za chumba cha kulala"
+      ],
+      "pool": [
+        "Kupasha bwawa la kuogelea joto",
+        "Pasha bwawa la kuogelea joto",
+        "Zima upashaji joto wa bwawa"
+      ],
+      "fountain": [
+        "Chemchemi ya mapambo",
+        "Washa chemchemi",
+        "Zima chemchemi"
+      ],
+      "yardLight": [
+        "Taa za mapambo ya ua",
+        "Washa taa za mapambo ya ua",
+        "Zima taa za mapambo ya ua"
+      ],
+      "fountainLight": [
+        "Taa za chemchemi",
+        "Washa taa za chemchemi",
+        "Zima taa za chemchemi"
       ]
-    }
+    },
+    "poolTemp": "Weka halijoto ya bwawa kuwa",
+    "fountainNote": "Pampu halisi zinahitaji kinga inayofaa iliyoidhinishwa dhidi ya kufanya kazi bila maji na usakinishaji wa kitaalamu. Demo pekee.",
+    "fountainColorLabel": "Rangi ya taa za chemchemi",
+    "fountainColors": {
+      "warm": "Dhahabu yenye joto",
+      "blue": "Bluu",
+      "green": "Kijani",
+      "purple": "Zambarau",
+      "white": "Nyeupe"
+    },
+    "fountainColorCommand": "Weka rangi ya taa ya chemchemi kuwa {color}"
   }
 });
