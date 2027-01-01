@@ -125,8 +125,8 @@ function mount(container,opts={},variant){
    let path=await A.bot(state,opts.difficulty||'strong');if(!alive||token!==epoch)return;
    for(const m of path){
     if(!alive||token!==epoch||state.winner!==null||state.turn!==1||state.phase!=='move')break;
-    if(typeof opts.onBotMove==='function')opts.onBotMove({from:cell(m.from,1),to:cell(m.to,1),duration:500});
-    await wait(500);if(!alive||token!==epoch)return;
+    if(typeof opts.onBotMove==='function')opts.onBotMove({from:cell(m.from,1),to:cell(m.to,1),duration:850});
+    await wait(850);if(!alive||token!==epoch)return;
     const next=A.move(state,m.from,m.to,m.die);if(next===state)break;state=next;render();
    }
   }
