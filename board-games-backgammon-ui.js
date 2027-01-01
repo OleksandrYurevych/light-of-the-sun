@@ -164,7 +164,7 @@ function mount(container,opts={},variant){
   const lm=activeMoves();if(selected===null)return false;
   let choices=lm.filter(m=>m.from===selected&&m.to===to&&(chosen==null||m.die===chosen));if(!choices.length){invalid=true;render();return false;}
   if(choices.length>1&&chosen===null){chosen=Math.max(...choices.map(m=>m.die));choices=choices.filter(m=>m.die===chosen);}
-  const m=choices[0];state=A.move(state,m.from,m.to,m.die);selected=chosen=null;render();queueBot();return true;
+  const m=choices[0],previous=state;state=A.move(state,m.from,m.to,m.die);selected=chosen=null;save();if(previous.winner===null&&state.winner===0)try{opts.onResult?.({winner:'human'})}catch(_){}render();queueBot();return true;
  }
  const drag=w.SLBoardDrag?.(board,{source:e=>{const b=e.closest('.bg-draggable');return b&&board.contains(b)?b:null},piece:b=>b.querySelector('.bg-checker:last-child'),select:b=>{selected=b===bars[0]?A.BAR:Number(b.dataset.bgNav);if(chosen!==null&&!activeMoves().some(m=>m.from===selected&&m.die===chosen))chosen=null;render()},drop:(e,b)=>{const target=e?.closest('.bg-point,.bg-off');if(target===off[0])return chooseDestination(A.OFF);else if(target&&board.contains(target)&&target.dataset.bgNav!==undefined)return chooseDestination(Number(target.dataset.bgNav));else{invalid=true;render();return false}},cancel:()=>{selected=null;render()}});
  function playerRoll(){if(rollBtn.disabled)return;state=A.roll(state);if(state.passed!==null)passNotice=state.passed;selected=chosen=null;render();if(activeMoves().length)setFocus(focusPoint,true);queueBot();}
@@ -188,7 +188,7 @@ function mount(container,opts={},variant){
   busy=false;selected=chosen=null;render();
   if(state.turn===1&&state.phase!=='won')queueBot();
  }
- function reset(){drag?.cancel();epoch++;state=A.create(variant);busy=false;selected=chosen=null;passNotice=null;render();}
+ function reset(){drag?.cancel();epoch++;try{opts.onNewRound?.()}catch(_){}state=A.create(variant);busy=false;selected=chosen=null;passNotice=null;render();}
  render();queueBot();
  return {destroy(){save();alive=false;epoch++;drag?.destroy();wrap.remove();},reset,getState:()=>state};
 }

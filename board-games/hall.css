@@ -215,3 +215,54 @@ html[data-bg-game="durak"] .bg-opponent-board,html[data-bg-game="poker"] .bg-opp
 @media(pointer:coarse){
  .bg-game-select:has([data-game="battleship"]) .bg-game-button,.bg-level,.bg-reset,.bg-tip{min-height:44px}
 }
+
+/* Desktop single-row selector: abbreviated visible names retain the full accessible title.
+   If the stage is narrow, only this strip scrolls horizontally (never the whole page).
+   Touch layouts keep the larger multi-row buttons and icon labels. */
+@media(min-width:1000px){
+ .bg-game-select:has([data-game="battleship"]){
+  grid-template-columns:repeat(10,minmax(78px,1fr));grid-auto-flow:column;
+  gap:4px;min-width:0;max-width:100%;overflow-x:auto;overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:#aa8d50 #101720;padding:2px 1px;
+ }
+ .bg-game-select:has([data-game="battleship"]) .bg-game-button{
+  grid-template-columns:minmax(0,1fr);place-items:center;min-height:38px;height:auto;
+  gap:0;padding:5px 3px;border-radius:8px;min-width:0;
+ }
+ .bg-game-select:has([data-game="battleship"]) .bg-game-button>.bg-icon{display:none}
+ .bg-game-select:has([data-game="battleship"]) .bg-game-button>span:last-child{
+  font-size:.8rem;line-height:1.15;white-space:normal;overflow-wrap:anywhere;
+ }
+ .bg-game-select:has([data-game="battleship"]) .bg-game-button:focus-visible{outline-offset:-3px}
+}
+@media(min-width:1000px) and (pointer:coarse){
+ .bg-game-select:has([data-game="battleship"]) .bg-game-button{min-height:44px}
+}
+
+/* Explicit selection and only engine-approved legal points in both narde variants. */
+#bg-board .sl-bg .bg-point .bg-checker.bg-white{border-color:#817253;box-shadow:inset 0 0 0 2px #fff9,inset 0 0 0 4px #9e865d80,0 2px 0 #b8a382,0 4px 4px #0008}
+#bg-board .sl-bg .bg-point .bg-checker.bg-black{border-color:#c19860;box-shadow:inset 0 0 0 2px #eac78644,inset 0 0 0 4px #150e0b66,0 2px 0 #6e5137,0 4px 5px #000b}
+#bg-board .sl-bg .bg-point.bg-selected,#bg-board .sl-bg .bg-bar button.bg-selected{outline:3px solid #ffe17a;outline-offset:-3px;box-shadow:inset 0 0 0 3px #fff0a4,inset 0 0 24px #ffc05d64;z-index:5}
+#bg-board .sl-bg .bg-selected .bg-checker:last-child{outline:3px solid #ffde51;outline-offset:-1px;box-shadow:0 0 0 2px #fff0aa,0 0 15px 5px #ffd34fb3,inset 0 0 0 4px #fff8;z-index:5}
+#bg-board .sl-bg .bg-point.bg-target{outline:3px solid #a8ffce;outline-offset:-4px;box-shadow:inset 0 0 0 4px #d7ffe2c7,inset 0 0 24px #8be5a766;z-index:3}
+#bg-board .sl-bg .bg-point.bg-target:before{background:linear-gradient(90deg,#74c493,#e4ffbe,#74c493);filter:none}
+#bg-board .sl-bg .bg-point.bg-target:after{color:#fff8c8;font-size:1.5rem;font-weight:800;text-shadow:0 1px 4px #193d24}
+#bg-board .sl-bg .bg-off.bg-target{outline:3px solid #a8ffce;outline-offset:1px;box-shadow:0 0 10px #a8ffce80}
+
+/* Compact local wins disclosure. The breakdown floats below controls;
+   it does not add height to the board or expose losses/rewards. */
+.bg-control-panel{position:relative}
+.bg-wins{min-width:0}
+.bg-wins>summary{display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;min-height:31px;padding:4px 9px;border:1px solid #ad9558;border-radius:999px;color:#ffe7a8;font-weight:750;font-size:.81rem;line-height:1.2;background:#241f15;list-style:none}
+.bg-wins>summary::-webkit-details-marker{display:none}
+.bg-wins>summary:focus-visible{outline:2px solid #ffe1a0;outline-offset:2px}
+.bg-wins-number{min-width:1.4em;text-align:center;background:#6b5228;border-radius:999px;padding:2px 5px;font-variant-numeric:tabular-nums;color:#fff0cb}
+.bg-wins-popup{position:absolute;z-index:20;top:calc(100% + 5px);inset-inline-end:6px;width:min(320px,calc(100% - 12px));max-height:min(62dvh,430px);overflow:auto;padding:10px;border:1px solid #bda36a;border-radius:12px;background:linear-gradient(145deg,#27251e,#141923);color:#f7efd9;box-shadow:0 18px 35px #0009}
+.bg-wins-popup h2{margin:0 0 6px;font-size:.96rem;display:flex;justify-content:space-between;gap:8px}
+.bg-wins-list{display:grid;gap:2px;margin:0;font-size:.82rem}
+.bg-wins-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 3px;border-bottom:1px solid #ccb46a2b}
+.bg-wins-row dt,.bg-wins-row dd{margin:0}.bg-wins-row dt{overflow-wrap:anywhere}.bg-wins-row dd{font-weight:750;font-variant-numeric:tabular-nums;color:#ffe1a0}
+.bg-wins-predictions{margin:7px 0 4px;padding-top:5px;border-top:1px solid #ccb46a6b;font-size:.78rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.bg-wins-predictions strong{font-variant-numeric:tabular-nums}
+.bg-wins-note{color:#c2b9a1;font-size:.68rem;margin:0}
+@media(max-width:999px),(pointer:coarse){.bg-wins>summary{min-height:44px}}
