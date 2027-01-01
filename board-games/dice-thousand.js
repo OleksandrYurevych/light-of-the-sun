@@ -68,12 +68,12 @@ function mount(container,options={}){
  if(rolling||s.player===1||s.phase==='won'){if(s.phase==='won')button(L[19],reset);return}
  if(s.phase==='roll')button(L[7],startRoll);
  if(s.phase==='select'){button(L[8],()=>{const ns=take(s,selected);if(ns){s=ns;selected=[];render();}},!picked)}
- if(s.phase==='decision'){button(L[20],()=>{s=bank(s);selected=[];render();scheduleBot()});button(L[21],()=>{s=again(s);render();startRoll()})}
+ if(s.phase==='decision'){button(L[20],()=>{s=bank(s);selected=[];render();if(s.phase==='won'&&s.winner===0)options.onResult?.({winner:'human'});scheduleBot()});button(L[21],()=>{s=again(s);render();startRoll()})}
  if(s.phase==='bust')button(L[22],()=>{s=bust(s);selected=[];render();scheduleBot()});
  }
  function startRoll(){if(!alive||rolling||s.phase!=='roll')return;let result;try{result=Array.from({length:s.remaining},()=>randomDie())}catch(e){options.onStatus?.(L[23]);selection.textContent=L[23];return}rolling=true;selected=[];pending=result;render();const reduced=w.matchMedia?.('(prefers-reduced-motion: reduce)').matches;delayed(()=>{rolling=false;s=roll(s,pending);pending=null;render();scheduleBot();},reduced?0:680);}
  function scheduleBot(){if(!alive||rolling||s.player!==1||s.phase==='won')return;delayed(()=>{if(s.phase==='roll'){startRoll();return}if(s.phase==='select'){const c=choices(s.dice)[0];s=take(s,c.indices)}else if(s.phase==='bust')s=bust(s);else if(s.phase==='decision')s=botAgain(s,options.difficulty)?again(s):bank(s);render();scheduleBot()},s.phase==='bust'?1100:600)}
- function reset(){clearTimeout(timer);s=initial();selected=[];pending=null;rolling=false;clearSnapshot(storage,level);render(false)}
+ function reset(){options.onNewRound?.();clearTimeout(timer);s=initial();selected=[];pending=null;rolling=false;clearSnapshot(storage,level);render(false)}
  render(Boolean(restored));scheduleBot();return{reset,destroy(){alive=false;clearTimeout(timer);root.remove()}};
 }
 w.SLBoardGames=w.SLBoardGames||{};w.SLBoardGames.diceThousand={mount};
