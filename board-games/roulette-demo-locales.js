@@ -30,7 +30,8 @@ window.SLRouletteLabels={
     "No match: −{n} demo counters",
     "Choose a prediction or free spin.",
     "Recent results",
-    "Secure randomness unavailable."
+    "Secure randomness unavailable.",
+    "Sound"
   ],
   "uk": [
     "Європейська рулетка — демо",
@@ -63,7 +64,8 @@ window.SLRouletteLabels={
     "Незбіг: −{n} демо-фішок",
     "Виберіть прогноз або вільне обертання.",
     "Останні результати",
-    "Безпечний генератор випадкових чисел недоступний."
+    "Безпечний генератор випадкових чисел недоступний.",
+    "Звук"
   ],
   "ru": [
     "Европейская рулетка — демо",
@@ -96,7 +98,8 @@ window.SLRouletteLabels={
     "Несовпадение: −{n} демо-фишек",
     "Выберите прогноз или свободное вращение.",
     "Последние результаты",
-    "Безопасный генератор случайных чисел недоступен."
+    "Безопасный генератор случайных чисел недоступен.",
+    "Звук"
   ],
   "pl": [
     "Ruletka europejska — demo",
@@ -129,7 +132,8 @@ window.SLRouletteLabels={
     "Nietrafienie: −{n} żetonów demo",
     "Wybierz przewidywanie lub swobodny obrót.",
     "Ostatnie wyniki",
-    "Bezpieczny generator losowy niedostępny."
+    "Bezpieczny generator losowy niedostępny.",
+    "Dźwięk"
   ],
   "de": [
     "Europäisches Roulette — Demo",
@@ -162,7 +166,8 @@ window.SLRouletteLabels={
     "Kein Treffer: −{n} Demo-Chips",
     "Vorhersage wählen oder frei drehen.",
     "Letzte Ergebnisse",
-    "Sicherer Zufallsgenerator nicht verfügbar."
+    "Sicherer Zufallsgenerator nicht verfügbar.",
+    "Ton"
   ],
   "fr": [
     "Roulette européenne — démo",
@@ -195,7 +200,8 @@ window.SLRouletteLabels={
     "Pas de correspondance : −{n} jetons démo",
     "Choisissez une prédiction ou un tour libre.",
     "Résultats récents",
-    "Générateur aléatoire sécurisé indisponible."
+    "Générateur aléatoire sécurisé indisponible.",
+    "Son"
   ],
   "es": [
     "Ruleta europea — demo",
@@ -228,7 +234,8 @@ window.SLRouletteLabels={
     "Sin acierto: −{n} fichas demo",
     "Elige una predicción o giro libre.",
     "Resultados recientes",
-    "Generador aleatorio seguro no disponible."
+    "Generador aleatorio seguro no disponible.",
+    "Sonido"
   ],
   "it": [
     "Roulette europea — demo",
@@ -261,7 +268,8 @@ window.SLRouletteLabels={
     "Nessuna corrispondenza: −{n} gettoni demo",
     "Scegli una previsione o un giro libero.",
     "Risultati recenti",
-    "Generatore casuale sicuro non disponibile."
+    "Generatore casuale sicuro non disponibile.",
+    "Suono"
   ],
   "pt": [
     "Roleta europeia — demo",
@@ -294,7 +302,8 @@ window.SLRouletteLabels={
     "Sem acerto: −{n} fichas demo",
     "Escolha uma previsão ou giro livre.",
     "Resultados recentes",
-    "Gerador aleatório seguro indisponível."
+    "Gerador aleatório seguro indisponível.",
+    "Som"
   ],
   "nl": [
     "Europese roulette — demo",
@@ -327,7 +336,8 @@ window.SLRouletteLabels={
     "Geen treffer: −{n} demo-fiches",
     "Kies een voorspelling of vrije draai.",
     "Recente resultaten",
-    "Veilige toevalsgenerator niet beschikbaar."
+    "Veilige toevalsgenerator niet beschikbaar.",
+    "Geluid"
   ],
   "ro": [
     "Ruletă europeană — demo",
@@ -360,7 +370,8 @@ window.SLRouletteLabels={
     "Nepotrivire: −{n} jetoane demo",
     "Alege o predicție sau o rotire liberă.",
     "Rezultate recente",
-    "Generator aleatoriu sigur indisponibil."
+    "Generator aleatoriu sigur indisponibil.",
+    "Sunet"
   ],
   "cs": [
     "Evropská ruleta — demo",
@@ -393,7 +404,8 @@ window.SLRouletteLabels={
     "Neshoda: −{n} demo žetonů",
     "Zvolte předpověď nebo volné otočení.",
     "Poslední výsledky",
-    "Bezpečný generátor náhodných čísel není dostupný."
+    "Bezpečný generátor náhodných čísel není dostupný.",
+    "Zvuk"
   ],
   "sk": [
     "Európska ruleta — demo",
@@ -426,7 +438,8 @@ window.SLRouletteLabels={
     "Nezhoda: −{n} demo žetónov",
     "Vyber predpoveď alebo voľné otočenie.",
     "Posledné výsledky",
-    "Bezpečný generátor náhodných čísel nie je dostupný."
+    "Bezpečný generátor náhodných čísel nie je dostupný.",
+    "Zvuk"
   ],
   "sv": [
     "Europeisk roulette — demo",
@@ -459,7 +472,8 @@ window.SLRouletteLabels={
     "Miss: −{n} demomarker",
     "Välj förutsägelse eller fritt snurr.",
     "Senaste resultat",
-    "Säker slumpgenerator saknas."
+    "Säker slumpgenerator saknas.",
+    "Ljud"
   ],
   "no": [
     "Europeisk rulett — demo",
@@ -492,7 +506,8 @@ window.SLRouletteLabels={
     "Bom: −{n} demosjetonger",
     "Velg en forutsigelse eller fritt spinn.",
     "Siste resultater",
-    "Sikker tilfeldighetsgenerator utilgjengelig."
+    "Sikker tilfeldighetsgenerator utilgjengelig.",
+    "Lyd"
   ],
   "da": [
     "Europæisk roulette — demo",
@@ -525,7 +540,8 @@ window.SLRouletteLabels={
     "Fejl: −{n} demojetoner",
     "Vælg forudsigelse eller frit spin.",
     "Seneste resultater",
-    "Sikker tilfældighedsgenerator utilgængelig."
+    "Sikker tilfældighedsgenerator utilgængelig.",
+    "Lyd"
   ],
   "fi": [
     "Eurooppalainen ruletti — demo",
@@ -558,7 +574,8 @@ window.SLRouletteLabels={
     "Ei osumaa: −{n} demomerkkiä",
     "Valitse ennustus tai vapaa pyöräytys.",
     "Viime tulokset",
-    "Turvallinen satunnaislukugeneraattori ei ole käytettävissä."
+    "Turvallinen satunnaislukugeneraattori ei ole käytettävissä.",
+    "Ääni"
   ],
   "hu": [
     "Európai rulett — demó",
@@ -591,7 +608,8 @@ window.SLRouletteLabels={
     "Nincs találat: −{n} demózseton",
     "Válassz tippet vagy szabad pörgetést.",
     "Legutóbbi eredmények",
-    "Biztonságos véletlenszám-generátor nem érhető el."
+    "Biztonságos véletlenszám-generátor nem érhető el.",
+    "Hang"
   ],
   "bg": [
     "Европейска рулетка — демо",
@@ -624,7 +642,8 @@ window.SLRouletteLabels={
     "Несъвпадение: −{n} демо жетона",
     "Изберете прогноза или свободно завъртане.",
     "Последни резултати",
-    "Защитен генератор на случайни числа не е наличен."
+    "Защитен генератор на случайни числа не е наличен.",
+    "Звук"
   ],
   "el": [
     "Ευρωπαϊκή ρουλέτα — επίδειξη",
@@ -657,7 +676,8 @@ window.SLRouletteLabels={
     "Αστοχία: −{n} εικονικές μάρκες",
     "Διάλεξε πρόβλεψη ή ελεύθερη περιστροφή.",
     "Πρόσφατα αποτελέσματα",
-    "Μη διαθέσιμη ασφαλής γεννήτρια τυχαιότητας."
+    "Μη διαθέσιμη ασφαλής γεννήτρια τυχαιότητας.",
+    "Ήχος"
   ],
   "tr": [
     "Avrupa ruleti — demo",
@@ -690,7 +710,8 @@ window.SLRouletteLabels={
     "Eşleşme yok: −{n} demo jetonu",
     "Tahmin veya serbest çevirme seçin.",
     "Son sonuçlar",
-    "Güvenli rastgele sayı üreticisi kullanılamıyor."
+    "Güvenli rastgele sayı üreticisi kullanılamıyor.",
+    "Ses"
   ],
   "sr": [
     "Европски рулет — демо",
@@ -723,7 +744,8 @@ window.SLRouletteLabels={
     "Промашај: −{n} демо жетона",
     "Изабери предвиђање или слободно окретање.",
     "Последњи резултати",
-    "Безбедан генератор случајних бројева није доступан."
+    "Безбедан генератор случајних бројева није доступан.",
+    "Звук"
   ],
   "az": [
     "Avropa ruleti — demo",
@@ -756,7 +778,8 @@ window.SLRouletteLabels={
     "Uyğunsuzluq: −{n} demo jetonu",
     "Proqnoz və ya sərbəst fırlatma seçin.",
     "Son nəticələr",
-    "Təhlükəsiz təsadüfi ədəd generatoru əlçatan deyil."
+    "Təhlükəsiz təsadüfi ədəd generatoru əlçatan deyil.",
+    "Səs"
   ],
   "kk": [
     "Еуропалық рулетка — демо",
@@ -789,7 +812,8 @@ window.SLRouletteLabels={
     "Сәйкессіздік: −{n} демо-фишка",
     "Болжамды немесе еркін айналдыруды таңдаңыз.",
     "Соңғы нәтижелер",
-    "Қауіпсіз кездейсоқ сандар генераторы қолжетімсіз."
+    "Қауіпсіз кездейсоқ сандар генераторы қолжетімсіз.",
+    "Дыбыс"
   ],
   "ka": [
     "ევროპული რულეტი — დემო",
@@ -822,7 +846,8 @@ window.SLRouletteLabels={
     "აცდენა: −{n} დემო ჟეტონი",
     "აირჩიეთ პროგნოზი ან თავისუფალი დატრიალება.",
     "ბოლო შედეგები",
-    "უსაფრთხო შემთხვევითი გენერატორი მიუწვდომელია."
+    "უსაფრთხო შემთხვევითი გენერატორი მიუწვდომელია.",
+    "ხმა"
   ],
   "hy": [
     "Եվրոպական ռուլետկա — ցուցադրական",
@@ -855,7 +880,8 @@ window.SLRouletteLabels={
     "Չհամընկնում՝ −{n} դեմո ֆիշկա",
     "Ընտրեք կանխատեսում կամ ազատ պտույտ։",
     "Վերջին արդյունքները",
-    "Անվտանգ պատահական թվերի գեներատորն անհասանելի է։"
+    "Անվտանգ պատահական թվերի գեներատորն անհասանելի է։",
+    "Ձայն"
   ],
   "ar": [
     "الروليت الأوروبية — تجريبية",
@@ -888,7 +914,8 @@ window.SLRouletteLabels={
     "عدم تطابق: −{n} شرائح تجريبية",
     "اختر توقعاً أو دوراناً حراً.",
     "النتائج الأخيرة",
-    "مولد الأرقام العشوائية الآمن غير متاح."
+    "مولد الأرقام العشوائية الآمن غير متاح.",
+    "الصوت"
   ],
   "he": [
     "רולטה אירופית — הדגמה",
@@ -921,7 +948,8 @@ window.SLRouletteLabels={
     "ללא התאמה: −{n} דיסקיות",
     "בחרו ניחוש או סיבוב חופשי.",
     "תוצאות אחרונות",
-    "מחולל אקראי מאובטח אינו זמין."
+    "מחולל אקראי מאובטח אינו זמין.",
+    "צליל"
   ],
   "fa": [
     "رولت اروپایی — نمایشی",
@@ -954,7 +982,8 @@ window.SLRouletteLabels={
     "عدم تطابق: −{n} ژتون نمایشی",
     "پیش‌بینی یا چرخش آزاد را انتخاب کنید.",
     "نتایج اخیر",
-    "مولد اعداد تصادفی امن در دسترس نیست."
+    "مولد اعداد تصادفی امن در دسترس نیست.",
+    "صدا"
   ],
   "zh": [
     "欧洲轮盘——演示",
@@ -987,7 +1016,8 @@ window.SLRouletteLabels={
     "未命中：−{n} 演示筹码",
     "选择预测或自由转动。",
     "最近结果",
-    "安全随机数生成器不可用。"
+    "安全随机数生成器不可用。",
+    "声音"
   ],
   "ja": [
     "ヨーロピアン・ルーレット — デモ",
@@ -1020,7 +1050,8 @@ window.SLRouletteLabels={
     "不的中：−{n} デモチップ",
     "予想または無料回転を選択。",
     "最近の結果",
-    "安全な乱数生成器を利用できません。"
+    "安全な乱数生成器を利用できません。",
+    "音"
   ],
   "ko": [
     "유럽식 룰렛 — 데모",
@@ -1053,7 +1084,8 @@ window.SLRouletteLabels={
     "불일치: −{n} 데모 칩",
     "예측 또는 자유 회전을 선택하세요.",
     "최근 결과",
-    "안전한 난수 생성기를 사용할 수 없습니다."
+    "안전한 난수 생성기를 사용할 수 없습니다.",
+    "소리"
   ],
   "hi": [
     "यूरोपीय रूलेट — डेमो",
@@ -1086,7 +1118,8 @@ window.SLRouletteLabels={
     "मेल नहीं: −{n} डेमो चिप",
     "अनुमान या मुफ़्त घुमाव चुनें।",
     "हाल के परिणाम",
-    "सुरक्षित यादृच्छिक संख्या जनक अनुपलब्ध है।"
+    "सुरक्षित यादृच्छिक संख्या जनक अनुपलब्ध है।",
+    "ध्वनि"
   ],
   "bn": [
     "ইউরোপীয় রুলেট — ডেমো",
@@ -1119,7 +1152,8 @@ window.SLRouletteLabels={
     "মেলেনি: −{n} ডেমো চিপ",
     "অনুমান বা মুক্ত ঘূর্ণন বেছে নিন।",
     "সাম্প্রতিক ফলাফল",
-    "নিরাপদ এলোমেলো সংখ্যা জেনারেটর অনুপলব্ধ।"
+    "নিরাপদ এলোমেলো সংখ্যা জেনারেটর অনুপলব্ধ।",
+    "শব্দ"
   ],
   "ur": [
     "یورپی رولیٹ — ڈیمو",
@@ -1152,7 +1186,8 @@ window.SLRouletteLabels={
     "عدم مطابقت: −{n} ڈیمو چپس",
     "پیش گوئی یا آزاد گردش منتخب کریں۔",
     "حالیہ نتائج",
-    "محفوظ بے ترتیب عدد جنریٹر دستیاب نہیں۔"
+    "محفوظ بے ترتیب عدد جنریٹر دستیاب نہیں۔",
+    "آواز"
   ],
   "id": [
     "Roulette Eropa — demo",
@@ -1185,7 +1220,8 @@ window.SLRouletteLabels={
     "Tidak cocok: −{n} chip demo",
     "Pilih prediksi atau putaran bebas.",
     "Hasil terbaru",
-    "Pembangkit angka acak aman tidak tersedia."
+    "Pembangkit angka acak aman tidak tersedia.",
+    "Suara"
   ],
   "vi": [
     "Roulette châu Âu — bản thử",
@@ -1218,7 +1254,8 @@ window.SLRouletteLabels={
     "Không khớp: −{n} phỉnh thử",
     "Chọn dự đoán hoặc quay tự do.",
     "Kết quả gần đây",
-    "Không có bộ tạo số ngẫu nhiên an toàn."
+    "Không có bộ tạo số ngẫu nhiên an toàn.",
+    "Âm thanh"
   ],
   "th": [
     "รูเล็ตยุโรป — สาธิต",
@@ -1251,7 +1288,8 @@ window.SLRouletteLabels={
     "ไม่ตรง: −{n} ชิปสาธิต",
     "เลือกการคาดเดาหรือหมุนฟรี",
     "ผลล่าสุด",
-    "ตัวสร้างเลขสุ่มที่ปลอดภัยไม่พร้อมใช้งาน"
+    "ตัวสร้างเลขสุ่มที่ปลอดภัยไม่พร้อมใช้งาน",
+    "เสียง"
   ],
   "fil": [
     "European roulette — demo",
@@ -1284,7 +1322,8 @@ window.SLRouletteLabels={
     "Hindi tumugma: −{n} demo chip",
     "Pumili ng hula o malayang ikot.",
     "Mga kamakailang resulta",
-    "Hindi available ang ligtas na random generator."
+    "Hindi available ang ligtas na random generator.",
+    "Tunog"
   ],
   "sw": [
     "Ruleti ya Ulaya — demo",
@@ -1317,6 +1356,7 @@ window.SLRouletteLabels={
     "Haijalingana: −{n} chipu za demo",
     "Chagua utabiri au mzunguko huru.",
     "Matokeo ya karibuni",
-    "Jenereta salama ya namba nasibu haipatikani."
+    "Jenereta salama ya namba nasibu haipatikani.",
+    "Sauti"
   ]
 };
