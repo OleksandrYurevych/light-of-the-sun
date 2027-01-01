@@ -169,3 +169,5 @@ html[data-bg-game="diceThousand"] .bg-opponent-board{display:none}
 html[data-bg-game="durak"] .bg-opponent-board,html[data-bg-game="poker"] .bg-opponent-board,html[data-bg-game="blackjack"] .bg-opponent-board,html[data-bg-game="roulette"] .bg-opponent-board,html[data-bg-game="battleship"] .bg-opponent-board{display:none}
 @media(min-width:951px){.bg-game-select:has([data-game="durak"]){grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:690px){.bg-game-select:has([data-game="durak"]) [data-game="diceThousand"]{grid-column:auto}}
+
+@media(min-width:951px){.bg-game-select:has([data-game="blackjack"]){grid-template-columns:repeat(4,minmax(0,1fr))}}
