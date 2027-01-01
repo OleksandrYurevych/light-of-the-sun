@@ -61,3 +61,29 @@
 @media(max-width:950px){.bg-opponent{height:clamp(440px,70vh,650px)}.bg-opponent .bg-opponent-copy{max-width:49%}.bg-opponent .bg-photo-label{font-size:.72rem}}
 @media(max-width:690px){.bg-opponent{display:block;height:clamp(390px,66svh,560px);max-width:100%;width:100%;justify-self:center}.bg-opponent .bg-opponent-board{left:5%;right:5%;bottom:4%;width:90%;max-width:none;padding:0;justify-self:auto}.bg-opponent .bg-opponent-board .bg-mirror-wrap{max-width:400px;margin:0 auto;transform:perspective(680px) rotateX(46deg)}.bg-opponent .bg-opponent-copy{top:11px;right:9px;padding:5px;max-width:48%}.bg-opponent .bg-photo-label{font-size:.73rem;top:10px;left:9px}.bg-opponent .bg-opponent-board .ch-board .ch-piece{font-size:clamp(20px,5.5vw,35px)}}
 @media(prefers-reduced-motion:reduce){.bg-opponent .bg-hand.bg-articulated,.bg-opponent .bg-move-piece.bg-articulated-piece{display:none!important}}
+
+/* Original walnut tabletop theme, independent of portrait and game rules. */
+.bg-grid{grid-template-columns:minmax(225px,.52fr) minmax(0,1.48fr);gap:clamp(12px,2vw,24px)}
+.bg-stage,.bg-engine{min-width:0}
+#bg-board .sl-bg{max-width:100%;width:100%}
+#bg-board .sl-bg .bg-board{max-height:none!important;width:100%;margin:auto}
+#bg-board .sl-chess{max-width:none}
+#bg-board .sl-chess .ch-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+#bg-board .sl-chess .ch-board,#bg-board .sun-draughts__board{width:min(100%,750px);max-width:none!important;margin:auto}
+#bg-board .sun-draughts{max-width:none}
+#bg-board .ch-board,#bg-board .sun-draughts__board{border:clamp(6px,1.1vw,13px) ridge #8e5b38;border-radius:11px;box-shadow:0 8px 0 #3f2618,0 15px 22px #0009;container-type:inline-size}
+#bg-board .ch-square,#bg-board .sun-draughts__cell{background:repeating-linear-gradient(98deg,#e8c087,#ecc68e 13px,#dfb77e 16px,#e5bb83 26px)}
+#bg-board .ch-square.dark,#bg-board .sun-draughts__cell.dark{background:repeating-linear-gradient(101deg,#7e442b,#88482d 12px,#773e28 18px,#81442c 28px)}
+#bg-board .ch-square{font-size:clamp(24px,10cqw,78px)}
+#bg-board .ch-square .ch-piece.white{color:#fff6db;-webkit-text-stroke:1.5px #51391f;filter:drop-shadow(0 3px 2px #0006)}
+#bg-board .ch-square .ch-piece.black{color:#211b18;-webkit-text-stroke:1px #b5a48e;filter:drop-shadow(0 3px 2px #0007)}
+#bg-board .sun-draughts__piece{background:radial-gradient(circle at 32% 22%,#fff,#eee8d9 30%,#b7aa92 78%);border:3px double #95816a;box-shadow:inset 0 0 0 3px #fff8,inset 0 0 0 6px #9e8b7166,0 3px 4px #0009}
+#bg-board .sun-draughts__piece.black{background:radial-gradient(circle at 30% 20%,#66554c,#2b2320 48%,#100e0e 88%);border-color:#856751;box-shadow:inset 0 0 0 3px #fff2,inset 0 0 0 6px #0005,0 3px 4px #0009}
+.bg-draught-coordinate{position:absolute;left:2px;bottom:1px;font:700 clamp(7px,1.3vw,11px)/1 sans-serif;color:#2b1d13;pointer-events:none;z-index:2}
+.dark .bg-draught-coordinate{color:#fff0c9}
+#bg-board .ch-square.bg-draggable,#bg-board .sun-draughts__cell.bg-draggable{touch-action:none;cursor:grab}
+#bg-board .bg-drag-source :is(.ch-piece,.sun-draughts__piece){opacity:.22}
+.bg-drag-ghost{user-select:none;touch-action:none;filter:drop-shadow(0 6px 5px #0009);box-sizing:border-box}
+@media(min-width:1000px){main{max-width:1440px}.bg-opponent{height:clamp(445px,66vh,630px)}}
+@media(max-width:850px){.bg-grid{grid-template-columns:minmax(170px,.5fr) minmax(0,1.5fr)}}
+@media(max-width:690px){.bg-grid{grid-template-columns:minmax(0,1fr)}.bg-opponent{height:clamp(250px,40svh,370px)}.bg-opponent .bg-opponent-board .bg-mirror-wrap{max-width:270px}.bg-game-panel{padding:5px}}

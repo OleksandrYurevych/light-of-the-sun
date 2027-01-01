@@ -68,9 +68,9 @@ function mount(container,options={}){
  function render(b=state.board,taken=[]){
  cells.forEach((el,i)=>{
  el.classList.toggle('selected',selection[selection.length-1]===i);el.replaceChildren();
- const p=b[i];let label=String.fromCharCode(97+i%10)+(10-Math.floor(i/10));
+ const p=b[i];el.classList.toggle('bg-draggable',!!p&&p.toLowerCase()==='w'&&!busy&&state.turn==='white'&&!dead);let label=String.fromCharCode(97+i%10)+(10-Math.floor(i/10));
  if(p){const d=document.createElement('span');d.className='sun-draughts__piece'+(p.toLowerCase()==='b'?' black':'')+(taken.includes(i)?' taken':'');const k=p===p.toUpperCase();d.textContent=k?'♛':'';el.append(d);label+=' · '+(p.toLowerCase()==='w'?w[8]:w[9])+' · '+(k?w[10]:spoken[0]);}else label+=' · '+spoken[1];
- el.setAttribute('aria-label',label);el.setAttribute('aria-pressed',String(selection[selection.length-1]===i));
+ if(i%10===0||Math.floor(i/10)===9){const c=document.createElement('small');c.className='bg-draught-coordinate';c.textContent=(i%10===0?String(10-Math.floor(i/10)):'')+(Math.floor(i/10)===9?String.fromCharCode(65+i%10):'');c.setAttribute('aria-hidden','true');el.append(c);}el.setAttribute('aria-label',label);el.setAttribute('aria-pressed',String(selection[selection.length-1]===i));
  });
  counts.textContent=w[8]+': '+b.filter(p=>p&&p.toLowerCase()==='w').length+'  •  '+w[9]+': '+b.filter(p=>p&&p.toLowerCase()==='b').length;
  }
@@ -111,9 +111,10 @@ function mount(container,options={}){
  if(dead||version!==token)return;
  if(move)await play(move,true);else{busy=false;update();}
  }
- function reset(){version++;if(controller)controller.abort();state=E.initial();busy=false;selection=[];update();}
+ const drag=root.SLBoardDrag?.(board,{source:e=>e.closest('.sun-draughts__cell.bg-draggable'),piece:b=>b.querySelector('.sun-draughts__piece'),select:b=>{const i=Number(b.dataset.cellIndex);if(selection[0]!==i){selection=[];click(i)}},drop:e=>{const b=e?.closest('.sun-draughts__cell');if(b&&board.contains(b)&&!b.disabled&&selection.length)click(Number(b.dataset.cellIndex));else{selection=[];render()}},cancel:()=>{selection=[];render()}});
+ function reset(){drag?.cancel();version++;if(controller)controller.abort();state=E.initial();busy=false;selection=[];update();}
  resetBtn.addEventListener('click',reset);update();
- return {reset,destroy(){dead=true;version++;if(controller)controller.abort();wrap.remove();}};
+ return {reset,destroy(){dead=true;drag?.destroy();version++;if(controller)controller.abort();wrap.remove();}};
 }
 root.SLBoardGames=root.SLBoardGames||{};root.SLBoardGames.checkers={mount};
 })(typeof window!=='undefined'?window:globalThis);

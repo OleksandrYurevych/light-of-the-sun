@@ -20,11 +20,11 @@ window.SLBoardGames.chess={mount(container,options={}){
  function setFocus(sq,focus=false){if(!cells.has(sq))return;const prev=cells.get(focusSquare);if(prev)prev.tabIndex=-1;focusSquare=sq;const next=cells.get(sq);next.tabIndex=0;if(focus)next.focus();}
  board.addEventListener('focusin',e=>{let sq=e.target?.dataset?.square;if(sq)setFocus(sq);});
  board.addEventListener('keydown',e=>{let sq=e.target?.dataset?.square;if(!sq)return;let f=sq.charCodeAt(0)-97,r=Number(sq[1]);switch(e.key){case 'ArrowLeft':f--;break;case 'ArrowRight':f++;break;case 'ArrowUp':r++;break;case 'ArrowDown':r--;break;case 'Home':f=0;if(e.ctrlKey)r=8;break;case 'End':f=7;if(e.ctrlKey)r=1;break;default:return;}e.preventDefault();setFocus(String.fromCharCode(97+Math.max(0,Math.min(7,f)))+Math.max(1,Math.min(8,r)),true);});
- for(let r=8;r>=1;r--)for(let f=0;f<8;f++){const sq='abcdefgh'[f]+r,b=make('button','ch-square'+(((f+r)%2===1)?' dark':''));b.type='button';b.dataset.square=sq;b.tabIndex=sq===focusSquare?0:-1;const coord=make('span','ch-coord',r===1?sq:'');coord.setAttribute('aria-hidden','true');b.append(coord);b.onclick=()=>{setFocus(sq);choose(sq)};board.append(b);cells.set(sq,b);}
+ for(let r=8;r>=1;r--)for(let f=0;f<8;f++){const sq='abcdefgh'[f]+r,b=make('button','ch-square'+(((f+r)%2===1)?' dark':''));b.type='button';b.dataset.square=sq;b.tabIndex=sq===focusSquare?0:-1;const coord=make('span','ch-coord',r===1||f===0?sq:'');coord.setAttribute('aria-hidden','true');b.append(coord);b.onclick=()=>{setFocus(sq);choose(sq)};board.append(b);cells.set(sq,b);}
  function say(msg){statusEl.textContent=msg;try{options.onStatus?.(msg)}catch{}}
  function render(){if(!game||stopped)return;const s=game.status(),grid=game.board();
  const map=new Map(grid.flat().filter(Boolean).map(x=>[x.square,x]));
- for(const [sq,b] of cells){const p=map.get(sq);b.querySelector('.ch-piece')?.remove();if(p){const span=make('span','ch-piece '+(p.color==='w'?'white':'black'),P[p.color][p.type]);span.setAttribute('aria-hidden','true');b.append(span)}b.setAttribute('aria-label',sq+' · '+(p?acc[p.color==='w'?1:2]+' · '+acc[pieceIndex[p.type]]:acc[9]));b.setAttribute('aria-pressed',String(selected===sq));b.classList.toggle('selected',selected===sq);b.classList.toggle('last',!!last&&(last.from===sq||last.to===sq));}
+ for(const [sq,b] of cells){const p=map.get(sq);b.querySelector('.ch-piece')?.remove();if(p){const span=make('span','ch-piece '+(p.color==='w'?'white':'black'),P[p.color][p.type]);span.setAttribute('aria-hidden','true');b.append(span)}b.setAttribute('aria-label',sq+' · '+(p?acc[p.color==='w'?1:2]+' · '+acc[pieceIndex[p.type]]:acc[9]));b.setAttribute('aria-pressed',String(selected===sq));b.classList.toggle('bg-draggable',!!p&&p.color==='w'&&!pending&&!failed&&!picking&&!s.over&&s.turn==='w');b.classList.toggle('selected',selected===sq);b.classList.toggle('last',!!last&&(last.from===sq||last.to===sq));}
  history.textContent=game.history().map((m,i)=>(i%2===0?Math.floor(i/2)+1+'. ':'')+m.san).join(' ');history.scrollTop=history.scrollHeight;
  retry.hidden=!failed;
  if(s.over){say(s.kind==='checkmate'?t[4]+' · '+(s.winner==='w'?t[12]:t[13]):s.kind==='stalemate'?t[5]+' · '+t[6]:t[6]+' · '+(s.kind==='repetition'?'3×':s.kind==='fifty'?'50': '♔'));return}
@@ -40,11 +40,12 @@ window.SLBoardGames.chess={mount(container,options={}){
  try{options.onBotMove?.({from:cells.get(m.from),to:cells.get(m.to),fromSquare:m.from,toSquare:m.to,game:'chess',engine:m.engine,duration:850})}catch{}
  botTimer=setTimeout(()=>{if(stopped||local!==epoch)return;const a=game.move({from:m.from,to:m.to,promotion:m.promotion});pending=false;if(!a)failed=true;else {last=a;label.textContent=(m.engine==='Stockfish 10'?'Stockfish 10':'JS · minimax')+' · chess.js 1.4.0 · '}render()},850);
  }
- function resetGame(){if(!game)return;epoch++;clearTimeout(botTimer);game.reset();failed=pending=false;selected=null;choices=[];last=null;clearPromo();render()}
+ const drag=window.SLBoardDrag?.(board,{source:e=>e.closest('.ch-square.bg-draggable'),piece:b=>b.querySelector('.ch-piece'),select:b=>{selected=b.dataset.square;choices=game.moves(selected);render()},drop:e=>{const b=e?.closest('.ch-square');if(b&&board.contains(b))choose(b.dataset.square);else{selected=null;choices=[];render()}},cancel:()=>{selected=null;choices=[];render()}});
+ function resetGame(){drag?.cancel();if(!game)return;epoch++;clearTimeout(botTimer);game.reset();failed=pending=false;selected=null;choices=[];last=null;clearPromo();render()}
  reset.onclick=resetGame;retry.onclick=computer;reset.disabled=true;
  enginePromise=enginePromise||import(new URL('board-games-chess-engine.js',base));
  enginePromise.then(mod=>{if(stopped)return;game=mod.createChessGame();reset.disabled=false;render()}).catch(()=>{if(!stopped)say(t[10])});
- return{destroy(){stopped=true;epoch++;clearTimeout(botTimer);game?.destroy();root.remove()},reset:resetGame};
+ return{destroy(){stopped=true;drag?.destroy();epoch++;clearTimeout(botTimer);game?.destroy();root.remove()},reset:resetGame};
 }};
 window.dispatchEvent(new CustomEvent('sl-board-game-ready',{detail:{game:'chess'}}));
 })();
