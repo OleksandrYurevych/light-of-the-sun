@@ -57,8 +57,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <link rel="stylesheet" href="smart-home-architecture.css?v=20270101-1">
 <link rel="stylesheet" href="smart-home-fire-safety.css?v=20270101-1">
 <link rel="stylesheet" href="smart-home-zones.css?v=20270101-zones3">
-<link rel="stylesheet" href="smart-home-farm.css?v=20270101-farm3"><link rel="stylesheet" href="smart-home-scenes.css?v=20270101-scenes1">
-<link rel="stylesheet" href="smart-home-quick-nav.css?v=20270101-nav3">
+<link rel="stylesheet" href="smart-home-farm.css?v=20270102-sources4"><link rel="stylesheet" href="smart-home-scenes.css?v=20270101-scenes1">
+<link rel="stylesheet" href="smart-home-quick-nav.css?v=20270102-rubrics4">
+<link rel="stylesheet" href="smart-home-wallpaper-rotation.css?v=20270102-1">
 </head>
 <body>
 <header class="shell top"><a id="back" class="back" href="index.html">← <span id="homeLabel">Home</span></a><div class="brand">LIGHT OF THE SUN</div><div class="lang"><span id="langLabel">Language</span><details id="lang" class="smart-lang-picker"><summary id="langSummary" aria-label="Language: English"><span class="smart-lang-name">English</span><span class="smart-lang-arrow" aria-hidden="true">⌄</span></summary><div class="smart-lang-list" id="langList" role="group" aria-label="Language" dir="ltr"></div></details></div></header>
@@ -115,7 +116,7 @@ document.addEventListener('click',e=>{if(select.open&&!select.contains(e.target)
 select.addEventListener('keydown',e=>{if(e.key==='Escape'&&select.open){e.preventDefault();select.open=false;langSummary.focus()}});
 
 function text(i){return translations[lang].text[i]}
-function drawTiles(){const root=el('tiles');root.replaceChildren();for(const [icon,i] of tileDefs){const card=document.createElement('article');card.className='tile';const visual=document.createElement('div');visual.className='icon';visual.textContent=icon;visual.setAttribute('aria-hidden','true');const h=document.createElement('h2');h.textContent=text(i);const p=document.createElement('p');p.textContent=text(i+1);card.append(visual,h,p);root.append(card)}}
+function drawTiles(){const root=el('tiles');root.replaceChildren();for(const [icon,i] of tileDefs){const card=document.createElement('article');card.className='tile';card.dataset.smartHomeTopic=String(i);const visual=document.createElement('div');visual.className='icon';visual.textContent=icon;visual.setAttribute('aria-hidden','true');const h=document.createElement('h2');h.textContent=text(i);const p=document.createElement('p');p.textContent=text(i+1);card.append(visual,h,p);root.append(card)}}
 function saveRooms(){try{localStorage.setItem(roomKey,JSON.stringify(rooms))}catch{}}
 function drawRooms(){container.replaceChildren();add.disabled=rooms.length>=24;input.disabled=add.disabled;if(!rooms.length){const p=document.createElement('p');p.className='empty';p.textContent=text(32);container.append(p);return}rooms.forEach((name,i)=>{const tile=document.createElement('article');tile.className='room';const h=document.createElement('strong');h.dir='auto';h.textContent=name;const p=document.createElement('small');p.textContent=text(33);const b=document.createElement('button');b.type='button';b.textContent=text(31);b.setAttribute('aria-label',text(31)+': '+name);b.addEventListener('click',()=>{rooms.splice(i,1);saveRooms();drawRooms();input.focus()});tile.append(h,p,b);container.append(tile)})}
 function apply(next,persist){lang=choose(next)||'en';const root=document.documentElement;root.lang=lang;root.dir=['ar','he','fa','ur'].includes(lang)?'rtl':'ltr';const t=translations[lang];document.title=text(0)+' · Light of the Sun';document.querySelectorAll('[data-key]').forEach(n=>n.textContent=text(Number(n.dataset.key)));document.querySelectorAll('[data-funding]').forEach(n=>n.textContent=(fundingTranslations[lang]||fundingTranslations.en)[Number(n.dataset.funding)]);el('homeLabel').textContent=t.home;el('back').href='index.html?lang='+encodeURIComponent(lang);el('langLabel').textContent=t.language;syncPicker(t);input.placeholder=text(29);input.setAttribute('aria-label',text(29));drawTiles();drawRooms();if(persist){try{localStorage.setItem(key,lang)}catch{}try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch{}}}
@@ -227,10 +228,11 @@ apply(lang,Boolean(choose(new URLSearchParams(location.search).get('lang'))));
 <script defer src="smart-home-integration/owner-locales-a.js?v=20270101-locales1"></script>
 <script defer src="smart-home-integration/owner-locales-b.js?v=20270101-locales1"></script>
 <script defer src="smart-home-integration/owner-ui.js?v=20270101-foundation3-binding-locales"></script>
-<script defer src="smart-home-farm-locales-core.js?v=20270101-demand1"></script><script defer src="smart-home-farm.js?v=20270101-demand1"></script>
+<script defer src="smart-home-farm-locales-core.js?v=20270101-demand1"></script><script defer src="smart-home-farm.js?v=20270102-sources2"></script>
 <script defer src="smart-home-transport.js?v=20270101-transport-position3"></script>
 <script defer src="board-games/hall-locales.js?v=1"></script>
 <script defer src="board-games/smart-home-card.js?v=1"></script>
-<script defer src="smart-home-quick-nav.js?v=20270101-nav3"></script>
+<script defer src="smart-home-quick-nav.js?v=20270102-rubrics4"></script>
 <script defer src="smart-home-architecture-loader.js?v=20270101-demand1"></script>
+<script defer src="smart-home-wallpaper-rotation.js?v=20270102-1"></script>
 </body></html>

@@ -1,0 +1,5 @@
+/* Existing body::before stays the fallback, this local image fades above it. */
+.sl-home-bg-layer{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;background-position:center;background-size:cover;background-repeat:no-repeat;transition:opacity 1s ease;contain:strict}
+.sl-home-bg-layer.sl-home-bg-visible{opacity:1}
+@media(max-width:560px){.sl-home-bg-layer{background-position:center center}}
+@media(prefers-reduced-motion:reduce){.sl-home-bg-layer{display:none;transition:none}}

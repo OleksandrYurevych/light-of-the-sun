@@ -1,38 +1,39 @@
 /* Smart Home: accessible section shortcuts without changing module state or devices. */
 (function(d,w){'use strict';
 const labels={"en":["Quick sections","Horoscope","Assistant","Home controls","Rooms","Transport","Games","Connection","Equipment","Farm"],"uk":["Швидкі розділи","Гороскоп","Помічник","Керування","Кімнати","Транспорт","Ігри","Підключення","Обладнання","Господарство"],"ru":["Быстрые разделы","Гороскоп","Помощник","Управление","Комнаты","Транспорт","Игры","Подключение","Оборудование","Хозяйство"],"ka":["სწრაფი სექციები","ჰოროსკოპი","ასისტენტი","მართვა","ოთახები","ტრანსპორტი","თამაშები","დაკავშირება","აღჭურვილობა","მეურნეობა"],"ar":["أقسام سريعة","الأبراج","المساعد","التحكم بالمنزل","الغرف","النقل","الألعاب","الاتصال","المعدات","المزرعة"],"hy":["Արագ բաժիններ","Աստղագուշակ","Օգնական","Տան կառավարում","Սենյակներ","Տրանսպորտ","Խաղեր","Միացում","Սարքավորումներ","Տնտեսություն"],"pl":["Szybkie sekcje","Horoskop","Asystent","Sterowanie domem","Pokoje","Transport","Gry","Połączenie","Sprzęt","Gospodarstwo"],"ro":["Secțiuni rapide","Horoscop","Asistent","Controlul casei","Camere","Transport","Jocuri","Conectare","Echipamente","Gospodărie"],"de":["Schnellzugriff","Horoskop","Assistent","Haussteuerung","Räume","Transport","Spiele","Verbindung","Ausrüstung","Garten & Hof"],"fr":["Accès rapide","Horoscope","Assistant","Commandes maison","Pièces","Transport","Jeux","Connexion","Équipement","Ferme"],"es":["Acceso rápido","Horóscopo","Asistente","Control del hogar","Habitaciones","Transporte","Juegos","Conexión","Equipamiento","Granja"],"it":["Accesso rapido","Oroscopo","Assistente","Controllo casa","Stanze","Trasporti","Giochi","Connessione","Attrezzatura","Fattoria"],"pt":["Acesso rápido","Horóscopo","Assistente","Controlo da casa","Divisões","Transporte","Jogos","Ligação","Equipamento","Quinta"],"nl":["Snelmenu","Horoscoop","Assistent","Huisbediening","Kamers","Vervoer","Spellen","Verbinding","Apparatuur","Boerderij"],"sv":["Snabbmeny","Horoskop","Assistent","Hemstyrning","Rum","Transport","Spel","Anslutning","Utrustning","Gård"],"no":["Hurtigmeny","Horoskop","Assistent","Hjemmestyring","Rom","Transport","Spill","Tilkobling","Utstyr","Gård"],"da":["Hurtigmenu","Horoskop","Assistent","Husstyring","Rum","Transport","Spil","Forbindelse","Udstyr","Gård"],"fi":["Pikavalikko","Horoskooppi","Avustaja","Kodin ohjaus","Huoneet","Liikenne","Pelit","Yhteys","Laitteet","Maatila"],"cs":["Rychlé sekce","Horoskop","Asistent","Ovládání domu","Místnosti","Doprava","Hry","Připojení","Vybavení","Hospodářství"],"sk":["Rýchle sekcie","Horoskop","Asistent","Ovládanie domu","Miestnosti","Doprava","Hry","Pripojenie","Vybavenie","Hospodárstvo"],"hu":["Gyorsmenü","Horoszkóp","Asszisztens","Otthonvezérlés","Szobák","Közlekedés","Játékok","Kapcsolódás","Felszerelés","Gazdaság"],"bg":["Бързи раздели","Хороскоп","Асистент","Управление на дома","Стаи","Транспорт","Игри","Свързване","Оборудване","Стопанство"],"el":["Γρήγορη πρόσβαση","Ωροσκόπιο","Βοηθός","Έλεγχος σπιτιού","Δωμάτια","Μεταφορές","Παιχνίδια","Σύνδεση","Εξοπλισμός","Αγρόκτημα"],"tr":["Hızlı bölümler","Burç yorumları","Asistan","Ev kontrolü","Odalar","Ulaşım","Oyunlar","Bağlantı","Ekipman","Çiftlik"],"he":["גישה מהירה","הורוסקופ","עוזר","שליטה בבית","חדרים","תחבורה","משחקים","חיבור","ציוד","משק"],"fa":["بخش‌های سریع","طالع‌بینی","دستیار","کنترل خانه","اتاق‌ها","حمل‌ونقل","بازی‌ها","اتصال","تجهیزات","مزرعه"],"az":["Sürətli bölmələr","Bürclər","Köməkçi","Evə nəzarət","Otaqlar","Nəqliyyat","Oyunlar","Bağlantı","Avadanlıq","Təsərrüfat"],"kk":["Жылдам бөлімдер","Жұлдыз жорамал","Көмекші","Үйді басқару","Бөлмелер","Көлік","Ойындар","Қосу","Жабдық","Шаруашылық"],"zh":["快捷栏目","星座运势","助手","家居控制","房间","交通","游戏","连接","设备","农场"],"ja":["クイックメニュー","星占い","アシスタント","住宅操作","部屋","交通","ゲーム","接続","機器","農園"],"ko":["빠른 메뉴","별자리 운세","도우미","가정 제어","방","교통","게임","연결","장비","농장"],"hi":["त्वरित अनुभाग","राशिफल","सहायक","घर का नियंत्रण","कमरे","परिवहन","खेल","कनेक्शन","उपकरण","खेती"],"bn":["দ্রুত বিভাগ","রাশিফল","সহকারী","বাড়ি নিয়ন্ত্রণ","কক্ষ","পরিবহন","খেলা","সংযোগ","সরঞ্জাম","খামার"],"ur":["فوری حصے","زائچہ","معاون","گھر کا کنٹرول","کمرے","نقل و حمل","کھیل","اتصال","آلات","کھیت"],"id":["Bagian cepat","Horoskop","Asisten","Kontrol rumah","Ruangan","Transportasi","Permainan","Koneksi","Peralatan","Pertanian"],"vi":["Mục truy cập nhanh","Tử vi","Trợ lý","Điều khiển nhà","Phòng","Giao thông","Trò chơi","Kết nối","Thiết bị","Nông trại"],"th":["เมนูด่วน","ดวงชะตา","ผู้ช่วย","ควบคุมบ้าน","ห้อง","การเดินทาง","เกม","การเชื่อมต่อ","อุปกรณ์","ฟาร์ม"],"fil":["Mabilis na menu","Horoscope","Katulong","Kontrol ng bahay","Mga kuwarto","Transportasyon","Mga laro","Koneksyon","Kagamitan","Sakahan"],"sw":["Sehemu za haraka","Nyota","Msaidizi","Udhibiti wa nyumba","Vyumba","Usafiri","Michezo","Muunganisho","Vifaa","Shamba"],"sr":["Brze sekcije","Horoskop","Pomoćnik","Upravljanje domom","Sobe","Prevoz","Igre","Povezivanje","Oprema","Gazdinstvo"]};
-const targets=[['sl-home-horoscope','♈'],['smart-home-sun','☀'],['smart-home-dashboard-title','⌂'],['smart-home-zones','▦'],['sl-home-transport','🚗'],['sl-home-board-games','♞'],['sl-smart-home-integration','🔗'],['smart-home-sun-concepts','⚙'],['sl-farm','🌱']];
+const targets=[['sl-home-horoscope','♈',null],['smart-home-sun','☀','11'],['smart-home-dashboard-title','⌂','3'],['smart-home-zones','▦','20'],['sl-home-transport','🚗',null],['sl-home-board-games','♞',null],['sl-smart-home-integration','🔗','24'],['smart-home-sun-concepts','⚙','9'],['sl-farm','🌱','13']];
 const q=id=>d.getElementById(id), el=(tag,cls)=>{const x=d.createElement(tag);if(cls)x.className=cls;return x;};
 function init(){
- if(q('sl-home-quick-nav'))return;
- const header=d.querySelector('header.top'),main=d.querySelector('main.shell');if(!header||!main)return;
- const nav=el('nav','shell sl-home-quick-nav'),scroll=el('div','sl-home-quick-scroll'),list=el('ul','sl-home-quick-list');
- nav.id='sl-home-quick-nav';nav.append(scroll);scroll.append(list);header.after(nav);
- let links=[], folded=[];
+ const tiles=q('tiles'),main=d.querySelector('main.shell');if(!tiles||!main)return;
+ if(tiles.dataset.slRubricLinks==='1')return;tiles.dataset.slRubricLinks='1';
+ let folded=[],scheduled=false;
  function language(){let k=(d.documentElement.lang||'en').toLowerCase().split('-')[0];return labels[k==='nb'?'no':k==='tl'?'fil':k]||labels.en;}
  function titleFor(target,fallback){const h=target.matches('h1,h2,h3,h4')?target:target.querySelector('h1,h2,h3,h4');return h?.textContent.trim()||fallback;}
- function update(){
-  let l=language();nav.setAttribute('aria-label',l[0]);
-  targets.forEach(([id,icon],i)=>{let target=q(id);if(!target)return;
-    if(!links[i]){let li=el('li'),a=el('a','sl-home-quick-link'),symbol=el('span'),label=el('span','sl-home-quick-label');symbol.textContent=icon;symbol.setAttribute('aria-hidden','true');a.href='#'+id;a.append(symbol,label);li.append(a);list.append(li);links[i]={a,label};target.classList.add('sl-home-jump-target');}
-    let {a,label}=links[i];label.textContent=l[i+1];a.title=titleFor(target,l[i+1]);
-  });
-  folded.forEach(({summary,target,index})=>summary.textContent=titleFor(target,l[index+1]));
- }
  function wrap(id,index,open){const target=q(id);if(!target||target.closest('.sl-home-fold'))return;const fold=el('details','sl-home-fold'),summary=el('summary','sl-home-fold-title');fold.open=open;fold.append(summary);target.before(fold);fold.append(target);folded.push({summary,target,index});}
- // Preserve the user's first-view main controls and horoscope. Large room and farm
- // modules can be compacted manually; reference material starts collapsed.
- wrap('smart-home-zones',3,true);wrap('smart-home-sun-concepts',7,false);wrap('sl-farm',8,true);
+ function update(){
+  scheduled=false;const l=language();
+  wrap('smart-home-zones',3,true);wrap('smart-home-sun-concepts',7,false);wrap('sl-farm',8,true);
+  targets.forEach(([id,icon,key],i)=>{let target=q(id);if(!target)return;let a=tiles.querySelector('[data-sl-quick-target="'+id+'"]');
+   if(!a){let host=key?tiles.querySelector('[data-smart-home-topic="'+key+'"]'):null;
+    if(host){a=el('a','sl-home-quick-link sl-home-rubric-link');const symbol=el('span');symbol.textContent=icon;symbol.setAttribute('aria-hidden','true');a.append(symbol,el('span','sl-home-quick-label'));host.append(a);}
+    else {let group=tiles.querySelector('.sl-home-rubric-more');if(!group){group=el('div','sl-home-rubric-more');tiles.append(group);}a=el('a','tile sl-home-rubric-card');const visual=el('div','icon');visual.textContent=icon;visual.setAttribute('aria-hidden','true');const heading=el('h2','sl-home-quick-label'),arrow=el('span','sl-home-rubric-arrow');arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');a.append(visual,heading,arrow);group.append(a);}
+    a.dataset.slQuickTarget=id;a.href='#'+id;target.classList.add('sl-home-jump-target');
+   }
+   const label=a.querySelector('.sl-home-quick-label');if(label&&label.textContent!==l[i+1])label.textContent=l[i+1];
+   a.title=titleFor(target,l[i+1]);a.setAttribute('aria-label',l[i+1]);
+  });
+  folded.forEach(({summary,target,index})=>{let title=titleFor(target,l[index+1]);if(summary.textContent!==title)summary.textContent=title;});
+ }
+ function schedule(){if(!scheduled){scheduled=true;w.requestAnimationFrame(update);}}
  function reveal(target){for(let node=target;node;node=node.parentElement){if(node.tagName==='DETAILS')node.open=true;}}
  function hashTarget(){let id;try{id=decodeURIComponent(w.location.hash.slice(1));}catch(_){return null;}return id?q(id):null;}
- nav.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;let t=q(a.hash.slice(1));if(t)reveal(t);});
  d.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;let t=q(a.hash.slice(1));if(t)reveal(t);});
  w.addEventListener('hashchange',()=>{const target=hashTarget();if(target)reveal(target);});
- // Existing local farm text/voice commands may scroll to its controls; unfold first.
  w.addEventListener('sl-farm-demo-command',e=>{if(['sensors','irrigation-start','irrigation-stop'].includes(e.detail?.action)){let target=q('sl-farm');if(target)reveal(target);}},true);
  update();let target=hashTarget();if(target){reveal(target);w.requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}
- new MutationObserver(()=>w.requestAnimationFrame(update)).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
- w.addEventListener('sl-farm-locales-ready',()=>w.requestAnimationFrame(update));
+ new MutationObserver(schedule).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
+ new MutationObserver(schedule).observe(tiles,{childList:true});new MutationObserver(schedule).observe(main,{childList:true});
+ w.addEventListener('sl-farm-locales-ready',schedule);
 }
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })(document,window);

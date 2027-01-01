@@ -1,15 +1,14 @@
-/* Scoped compact section navigation and collapsible information panels */
-.sl-home-quick-nav{position:sticky;z-index:4;top:0;margin-block-start:8px;padding:5px 6px;border:1px solid #bf965d94;border-radius:13px;background:#221b14f7;box-shadow:0 5px 14px #0005}
-.sl-home-quick-scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#b68a4f #30271c}
-.sl-home-quick-list{display:flex;align-items:center;gap:5px;list-style:none;margin:0;padding:2px 3px;min-width:max-content}
-.sl-home-quick-list li{flex:none}
-.sl-home-quick-link{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-height:44px;padding:6px 10px;border:1px solid #b8935768;border-radius:8px;color:#ffe3a8;background:#31271b;font:600 13px/1.2 system-ui;text-decoration:none}
-.sl-home-quick-link:hover{background:#513a22;text-decoration:none}
-.sl-home-quick-link:focus-visible,.sl-home-fold-title:focus-visible{outline:2px solid #ffe5a1;outline-offset:2px}
-.sl-home-jump-target,.sl-home-fold [id]{scroll-margin-block-start:80px}
+/* Scoped shortcuts inside the existing Smart Home rubric cards, never a sticky ribbon. */
+.sl-home-rubric-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;margin-top:auto;border:1px solid #b893578c;border-radius:9px;color:#ffe3a8;background:#31271b;font:650 14px/1.3 system-ui;text-decoration:none;white-space:normal;overflow-wrap:anywhere;text-align:center;align-self:stretch}
+.sl-home-rubric-link:hover{background:#513a22;text-decoration:none}
+.sl-home-rubric-more{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sl-home-rubric-card{position:relative;min-height:118px!important;justify-content:center;text-decoration:none;color:#f4d6a0;overflow-wrap:anywhere}
+.sl-home-rubric-card:hover{background:linear-gradient(150deg,#3a2e1d,#282117);text-decoration:none;border-color:#e3ba74}
+.sl-home-rubric-arrow{position:absolute;inset-inline-end:15px;top:14px;color:#f1d391;font-size:18px}
+.sl-home-rubric-link:focus-visible,.sl-home-rubric-card:focus-visible,.sl-home-fold-title:focus-visible{outline:2px solid #ffe5a1;outline-offset:2px}
+.sl-home-jump-target,.sl-home-fold [id]{scroll-margin-block-start:16px}
 .sl-home-fold{display:block;margin-block:12px;border:1px solid #b68d545c;border-radius:14px;background:#241f19d9;padding:7px}
 .sl-home-fold-title{cursor:pointer;padding:8px 10px;color:#f5d598;font:650 14px/1.4 system-ui;min-height:44px;overflow-wrap:anywhere}
 .sl-home-fold> :not(summary){margin-block-start:4px}
-@media(max-width:560px){.sl-home-quick-nav{padding:3px;margin-block-start:5px;top:0}.sl-home-quick-list{gap:4px}.sl-home-quick-link{padding-inline:8px;font-size:12px;min-height:42px}.sl-home-fold{padding:3px}.sl-home-jump-target,.sl-home-fold [id]{scroll-margin-block-start:68px}}
-@media(max-height:350px){.sl-home-quick-nav{position:static}}
-@media(prefers-reduced-motion:reduce){.sl-home-quick-nav *{scroll-behavior:auto}}
+@media(max-width:560px){.sl-home-rubric-more{grid-template-columns:1fr;gap:9px}.sl-home-rubric-card{min-height:78px!important;display:grid!important;grid-template-columns:40px minmax(0,1fr);align-items:center;padding:12px 36px 12px 12px}.sl-home-rubric-card .icon{width:38px;height:38px;font-size:20px}.sl-home-rubric-link{font-size:13px;padding-inline:8px}.sl-home-fold{padding:3px}}
+@media(prefers-reduced-motion:reduce){.sl-home-rubric-more *,.sl-home-rubric-link{scroll-behavior:auto}}
