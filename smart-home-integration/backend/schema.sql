@@ -133,7 +133,7 @@ begin
       'online',coalesce(x.last_seen_at>clock_timestamp()-interval '40 seconds' and x.token_expires_at>clock_timestamp(),false),'credential_expires_at',x.token_expires_at,
       'last_seen_at',x.last_seen_at,'remote_enabled',x.remote_enabled,
       'voice_enabled',x.voice_enabled,'local_processing',x.local_processing,
-      'capabilities',(select coalesce(jsonb_agg(jsonb_build_object('id',y.id,'kind',y.kind,'label',y.label,
+      'capabilities',(select coalesce(jsonb_agg(jsonb_build_object('id',y.id,'kind',y.kind,'label',y.label,'binding_hash',y.binding_hash,
         'room',y.room,'floor',y.floor,'present',y.present,'enabled',y.enabled,'notify',y.notify,'state',case when y.present and x.last_seen_at>clock_timestamp()-interval '40 seconds' then y.state else 'unknown' end)
         order by y.kind,y.label), '[]'::jsonb)
         from sl_smart_home.capabilities y where y.controller_id=x.id)
@@ -173,7 +173,7 @@ begin
     if jsonb_typeof(p_body->'remote_enabled') is distinct from 'boolean' or jsonb_typeof(p_body->'voice_enabled') is distinct from 'boolean'
        or jsonb_typeof(p_body->'local_processing') is distinct from 'boolean' then raise exception 'invalid_settings' using errcode='22023'; end if;
     want:=(p_body->>'remote_enabled')::boolean;
-    if want and (c.token_expires_at<=clock_timestamp() or c.last_seen_at is null or c.last_seen_at<=clock_timestamp()-interval '40 seconds') then
+    if want and (c.adapter<>'simulator' or c.token_expires_at<=clock_timestamp() or c.last_seen_at is null or c.last_seen_at<=clock_timestamp()-interval '40 seconds') then
       raise exception 'controller_offline' using errcode='22023';
     end if;
     update sl_smart_home.controllers set remote_enabled=want,voice_enabled=(p_body->>'voice_enabled')::boolean,
@@ -185,10 +185,11 @@ begin
   cap:=(p_body->>'capability_id')::uuid;
   select * into k from sl_smart_home.capabilities y where y.controller_id=c.id and y.id=cap for update;
   if not found then raise exception 'not_found' using errcode='42501'; end if;
+  if coalesce(p_body->>'expected_binding_hash','')<>k.binding_hash then raise exception 'binding_changed_refresh' using errcode='22023'; end if;
   if p_action='capability' then
     if jsonb_typeof(p_body->'enabled') is distinct from 'boolean' or jsonb_typeof(p_body->'notify') is distinct from 'boolean' then raise exception 'invalid_settings' using errcode='22023'; end if;
     want:=(p_body->>'enabled')::boolean;
-    if want and (not k.present or c.token_expires_at<=clock_timestamp() or c.last_seen_at is null or c.last_seen_at<=clock_timestamp()-interval '40 seconds') then
+    if want and (c.adapter<>'simulator' or k.kind<>'test' or not k.present or c.token_expires_at<=clock_timestamp() or c.last_seen_at is null or c.last_seen_at<=clock_timestamp()-interval '40 seconds') then
       raise exception 'capability_unverified' using errcode='22023';
     end if;
     update sl_smart_home.capabilities set enabled=want,notify=(p_body->>'notify')::boolean where controller_id=c.id and id=cap;
@@ -199,7 +200,7 @@ begin
     if p_body ? 'source' and p_body->>'source'<>'manual' then raise exception 'voice_command_not_enabled_in_v1' using errcode='22023'; end if;
     select * into cmd from sl_smart_home.commands a where a.owner_id=p_owner and a.request_id=req;
     if found then
-      if cmd.controller_id<>c.id or cmd.capability_id<>cap or cmd.operation<>op then raise exception 'request_conflict' using errcode='22023'; end if;
+      if cmd.controller_id<>c.id or cmd.capability_id<>cap or cmd.binding_hash<>k.binding_hash or cmd.operation<>op then raise exception 'request_conflict' using errcode='22023'; end if;
       return jsonb_build_object('id',cmd.id,'status',cmd.status,'expires_at',cmd.expires_at);
     end if;
     if not c.remote_enabled or not k.enabled or not k.present or c.token_expires_at<=clock_timestamp() or c.last_seen_at is null or c.last_seen_at<=clock_timestamp()-interval '40 seconds'
@@ -230,6 +231,7 @@ declare
 begin
   if coalesce(p_token_hash,'') !~ '^[0-9a-f]{64}$' then raise exception 'unauthorized' using errcode='42501'; end if;
   if p_action='claim' then
+    if p_body->>'adapter' is distinct from 'simulator' then raise exception 'physical_adapter_disabled' using errcode='22023'; end if;
     -- Lock the code before consumption so parallel claims cannot both succeed.
     select * into pairing from sl_smart_home.pairings x where x.code_hash=p_body->>'code_hash'
       and x.claimed_at is null and x.expires_at>clock_timestamp() for update;
@@ -248,12 +250,13 @@ begin
   if not found or c.token_expires_at<=clock_timestamp() then raise exception 'unauthorized' using errcode='42501'; end if;
 
   if p_action='heartbeat' then
+    if c.adapter<>'simulator' then raise exception 'physical_adapter_disabled' using errcode='42501'; end if;
     if jsonb_typeof(p_body->'capabilities') is distinct from 'array' or jsonb_array_length(p_body->'capabilities')>50 then raise exception 'invalid_capabilities' using errcode='22023'; end if;
     for item in select value from jsonb_array_elements(p_body->'capabilities') loop
       capability:=(item->>'id')::uuid;kind_value:=item->>'kind';binding:=item->>'binding_hash';
       if coalesce(binding,'') !~ '^[0-9a-f]{64}$' then raise exception 'invalid_binding' using errcode='22023'; end if;
       if capability=any(ids) or jsonb_typeof(item->'verified') is distinct from 'boolean' or item->>'verified'<>'true'
-       or not ((c.adapter='simulator' and kind_value='test') or (c.adapter='home_assistant' and kind_value in ('light','fan','media'))) then raise exception 'invalid_capabilities' using errcode='22023'; end if;
+       or kind_value is distinct from 'test' then raise exception 'invalid_capabilities' using errcode='22023'; end if;
       ids:=array_append(ids,capability);
       select * into k from sl_smart_home.capabilities where controller_id=c.id and id=capability;
       if found and (k.kind<>kind_value or k.binding_hash<>binding) then

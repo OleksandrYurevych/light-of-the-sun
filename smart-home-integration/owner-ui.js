@@ -71,11 +71,13 @@
      for(const cap of Array.isArray(c.capabilities)?c.capabilities:[]){
        if(!Object.hasOwn(allowed,cap.kind))continue;
        const row=create('div','',{class:'sl-sh-capability'});row.append(create('h4',String(cap.label||w.capability)),create('p',w.state+': '+String(cap.state||'unknown')+(cap.room?' · '+w.room+': '+String(cap.room):'')+(cap.floor?' · '+w.floor+': '+String(cap.floor):'')));
-       const enabled=checkbox(w.enable,cap.enabled,!c.online&&!cap.enabled||!cap.present&&!cap.enabled),notify=checkbox(w.notify,cap.notify);
-       row.append(enabled.label,notify.label,action(w.apply,()=>change('capability',{controller_id:c.id,capability_id:cap.id,enabled:enabled.control.checked,notify:notify.control.checked},w.saved)));
-       const canAct=c.online===true&&c.remote_enabled===true&&cap.enabled===true&&cap.present===true&&
+       const bindingKnown=typeof cap.binding_hash==='string'&&/^[0-9a-f]{64}$/.test(cap.binding_hash);
+       const enabled=checkbox(w.enable,cap.enabled,!bindingKnown||!c.online&&!cap.enabled||!cap.present&&!cap.enabled),notify=checkbox(w.notify,cap.notify,!bindingKnown);
+       row.append(enabled.label,notify.label,action(w.apply,()=>change('capability',{controller_id:c.id,capability_id:cap.id,expected_binding_hash:cap.binding_hash,enabled:enabled.control.checked,notify:notify.control.checked},w.saved),!bindingKnown));
+       const bindingValid=typeof cap.binding_hash==='string'&&/^[0-9a-f]{64}$/.test(cap.binding_hash);
+       const canAct=bindingValid&&c.online===true&&c.remote_enabled===true&&cap.enabled===true&&cap.present===true&&
          (c.adapter==='simulator'&&cap.kind==='test');
-       for(const op of allowed[cap.kind])row.append(action(w[op],()=>{if(!canAct)return;if(c.adapter!=='simulator'&&!window.confirm(w.confirm))return;change('command',{controller_id:c.id,capability_id:cap.id,operation:op,request_id:crypto.randomUUID(),source:'manual'},w.sent)},!canAct));
+       for(const op of allowed[cap.kind])row.append(action(w[op],()=>{if(!canAct)return;if(c.adapter!=='simulator'&&!window.confirm(w.confirm))return;change('command',{controller_id:c.id,capability_id:cap.id,expected_binding_hash:cap.binding_hash,operation:op,request_id:crypto.randomUUID(),source:'manual'},w.sent)},!canAct));
        card.append(row);
      }
      results.append(card);

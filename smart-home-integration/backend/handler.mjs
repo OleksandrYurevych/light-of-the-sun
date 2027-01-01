@@ -19,6 +19,7 @@ function fields(b,required=[],optional=[]){
 function uuid(x){if(typeof x!=='string'||!UUID.test(x))fail(400,'invalid_request');return x.toLowerCase()}
 function name(x){if(typeof x!=='string'||x.trim().length<1||x.trim().length>80||/[\u0000-\u001f\u007f]/u.test(x))fail(400,'invalid_request');return x.trim()}
 function bool(x){if(typeof x!=='boolean')fail(400,'invalid_request');return x}
+function binding(x){if(typeof x!=='string'||!BINDING.test(x))fail(400,'invalid_request');return x}
 function enumValue(x,values){if(typeof x!=='string'||!values.has(x))fail(400,'invalid_request');return x}
 async function boundedJson(req){
   if(!/^application\/json(?:\s*;|$)/i.test(req.headers.get('content-type')||''))fail(415,'json_required');
@@ -48,22 +49,22 @@ function ownerArgs(action,b){
     case 'pair':fields(b,['name']);return {name:name(b.name)};
     case 'revoke':fields(b,['controller_id']);return {controller_id:uuid(b.controller_id)};
     case 'settings':fields(b,['controller_id','remote_enabled','voice_enabled','local_processing']);return {controller_id:uuid(b.controller_id),remote_enabled:bool(b.remote_enabled),voice_enabled:bool(b.voice_enabled),local_processing:bool(b.local_processing)};
-    case 'capability':fields(b,['controller_id','capability_id','enabled','notify']);return {controller_id:uuid(b.controller_id),capability_id:uuid(b.capability_id),enabled:bool(b.enabled),notify:bool(b.notify)};
-    case 'command':fields(b,['controller_id','capability_id','operation','request_id'],['source']);
+    case 'capability':fields(b,['controller_id','capability_id','expected_binding_hash','enabled','notify']);return {controller_id:uuid(b.controller_id),capability_id:uuid(b.capability_id),expected_binding_hash:binding(b.expected_binding_hash),enabled:bool(b.enabled),notify:bool(b.notify)};
+    case 'command':fields(b,['controller_id','capability_id','expected_binding_hash','operation','request_id'],['source']);
       if(b.source!==undefined&&b.source!=='manual')fail(403,'command_denied');
-      return {controller_id:uuid(b.controller_id),capability_id:uuid(b.capability_id),operation:enumValue(b.operation,OPS),request_id:uuid(b.request_id),source:'manual'};
+      return {controller_id:uuid(b.controller_id),capability_id:uuid(b.capability_id),expected_binding_hash:binding(b.expected_binding_hash),operation:enumValue(b.operation,OPS),request_id:uuid(b.request_id),source:'manual'};
     default:fail(400,'invalid_action');
   }
 }
 function bridgeArgs(action,b){
   switch(action){
-    case 'claim':fields(b,['pair_code','adapter']);if(typeof b.pair_code!=='string'||!CODE.test(b.pair_code))fail(401,'bridge_unauthorized');return {pair_code:b.pair_code,adapter:enumValue(b.adapter,new Set(['simulator','home_assistant']))};
+    case 'claim':fields(b,['pair_code','adapter']);if(typeof b.pair_code!=='string'||!CODE.test(b.pair_code))fail(401,'bridge_unauthorized');return {pair_code:b.pair_code,adapter:enumValue(b.adapter,new Set(['simulator']))};
     case 'heartbeat':{
       fields(b,['controller_id','capabilities']);if(!Array.isArray(b.capabilities)||b.capabilities.length>50)fail(400,'invalid_request');
       const seen=new Set();
       const capabilities=b.capabilities.map(c=>{if(!plain(c)||Object.keys(c).some(k=>!['id','kind','label','verified','state','room','floor','binding_hash'].includes(k))||c.verified!==true)fail(400,'invalid_capability');
         const id=uuid(c.id);if(seen.has(id)||typeof c.binding_hash!=='string'||!BINDING.test(c.binding_hash))fail(400,'invalid_capability');seen.add(id);
-        return {id,kind:enumValue(c.kind,KINDS),label:name(c.label),binding_hash:c.binding_hash,verified:true,state:enumValue(c.state||'unknown',STATES),room:c.room==null?null:name(c.room),floor:c.floor==null?null:name(c.floor)}});
+        return {id,kind:enumValue(c.kind,new Set(['test'])),label:name(c.label),binding_hash:c.binding_hash,verified:true,state:enumValue(c.state||'unknown',STATES),room:c.room==null?null:name(c.room),floor:c.floor==null?null:name(c.floor)}});
       return {controller_id:uuid(b.controller_id),capabilities};
     }
     case 'poll':fields(b,['controller_id']);return {controller_id:uuid(b.controller_id)};

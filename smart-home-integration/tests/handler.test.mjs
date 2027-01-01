@@ -34,10 +34,10 @@ function fixture(){
      const c=assertController(b.controller_id,owner);
      if(action==="revoke"){c.revoked=true;c.remote_enabled=false;for(const cmd of commands.values())if(cmd.controller===c.id&&["queued","leased"].includes(cmd.status))cmd.status="cancelled";return{revoked:true};}
      if(action==="settings"){if(b.remote_enabled&&!c.online)bad("22023");Object.assign(c,{remote_enabled:b.remote_enabled,voice_enabled:b.voice_enabled,local_processing:b.local_processing});if(!c.remote_enabled)for(const cmd of commands.values())if(cmd.controller===c.id&&["queued","leased"].includes(cmd.status))cmd.status="cancelled";return{updated:true};}
-     const k=c.caps.get(b.capability_id);if(!k)bad();
+     const k=c.caps.get(b.capability_id);if(!k)bad();if(b.expected_binding_hash!==k.binding_hash)bad("22023");
      if(action==="capability"){if(b.enabled&&!k.present)bad();Object.assign(k,{enabled:b.enabled,notify:b.notify});return{updated:true};}
      if(action==="command"){const existing=[...commands.values()].find(x=>x.owner===owner&&x.request_id===b.request_id);
-       if(existing){if(existing.controller!==c.id||existing.capability!==k.id||existing.op!==b.operation)bad("22023");return{id:existing.id,status:existing.status,expires_at:existing.expires};}
+       if(existing){if(existing.controller!==c.id||existing.capability!==k.id||existing.binding_hash!==k.binding_hash||existing.op!==b.operation)bad("22023");return{id:existing.id,status:existing.status,expires_at:existing.expires};}
        if(!ready(c,k,b.operation))bad();const cmd={id:UUID(),owner,controller:c.id,capability:k.id,request_id:b.request_id,binding_hash:k.binding_hash,op:b.operation,status:"queued",expires:new Date(Date.now()+30000).toISOString()};commands.set(cmd.id,cmd);return{id:cmd.id,status:"queued",expires_at:cmd.expires};}
    }
    if(name==="sl_sh_bridge_v1"){
@@ -89,12 +89,12 @@ test("controller ownership, token binding, capabilities and explicit enable",asy
    assert.equal((await f.local("heartbeat",{controller_id:id,capabilities:[{id:cap,kind,label:"Blocked",binding_hash:bind1,verified:true}]})).status,400);
  }
  assert.equal((await f.local("heartbeat",{controller_id:id,capabilities:[{id:cap,kind:"test",label:"Simulator",binding_hash:bind1,verified:true,state:"ready",room:"Office",floor:"1"}]})).status,200);
- const request_id=UUID(),body={controller_id:id,capability_id:cap,operation:"test",request_id};
+ const request_id=UUID(),body={controller_id:id,capability_id:cap,expected_binding_hash:bind1,operation:"test",request_id};
  assert.equal((await f.owner("command",body)).status,403);
  assert.equal((await f.owner("settings",{controller_id:id,remote_enabled:true,voice_enabled:false,local_processing:true},tb)).status,403);
  assert.equal((await f.owner("settings",{controller_id:id,remote_enabled:true,voice_enabled:true,local_processing:true})).status,200);
  assert.equal((await f.owner("command",body)).status,403);
- assert.equal((await f.owner("capability",{controller_id:id,capability_id:cap,enabled:true,notify:false})).status,200);
+ assert.equal((await f.owner("capability",{controller_id:id,capability_id:cap,expected_binding_hash:bind1,enabled:true,notify:false})).status,200);
  assert.equal((await f.owner("command",{...body,source:"voice"})).status,403);
  assert.equal((await f.owner("command",{...body,operation:"unlock"})).status,400);
  const queued=await f.owner("command",body);assert.equal(queued.status,200);assert.equal(queued.data.status,"queued");
@@ -112,8 +112,8 @@ test("revocation cancels queued and leased commands; no cross-account override",
  const f=fixture(),{id}=await f.pair(),cap=UUID();
  await f.local("heartbeat",{controller_id:id,capabilities:[{id:cap,kind:"test",label:"Simulator",binding_hash:bind1,state:"ready",verified:true}]});
  await f.owner("settings",{controller_id:id,remote_enabled:true,voice_enabled:false,local_processing:true});
- await f.owner("capability",{controller_id:id,capability_id:cap,enabled:true,notify:false});
- await f.owner("command",{controller_id:id,capability_id:cap,operation:"test",request_id:UUID()});
+ await f.owner("capability",{controller_id:id,capability_id:cap,expected_binding_hash:bind1,enabled:true,notify:false});
+ await f.owner("command",{controller_id:id,capability_id:cap,expected_binding_hash:bind1,operation:"test",request_id:UUID()});
  const cmd=(await f.local("poll",{controller_id:id})).data.command;
  assert.equal((await f.owner("revoke",{controller_id:id})).status,200);
  assert.equal((await f.local("authorize",{controller_id:id,command_id:cmd.id,lease_id:cmd.lease_id})).status,401);
@@ -125,25 +125,26 @@ test("remapped binding invalidates approval and pending lease; reapproval requir
  const f=fixture(),{id}=await f.pair(),cap=UUID();
  const beat=binding_hash=>f.local("heartbeat",{controller_id:id,capabilities:[{id:cap,kind:"test",label:"Sim",state:"ready",verified:true,binding_hash}]});
  await beat(bind1);await f.owner("settings",{controller_id:id,remote_enabled:true,voice_enabled:false,local_processing:true});
- await f.owner("capability",{controller_id:id,capability_id:cap,enabled:true,notify:false});
- const queued=await f.owner("command",{controller_id:id,capability_id:cap,operation:"test",request_id:UUID()});
+ await f.owner("capability",{controller_id:id,capability_id:cap,expected_binding_hash:bind1,enabled:true,notify:false});
+ const queued=await f.owner("command",{controller_id:id,capability_id:cap,expected_binding_hash:bind1,operation:"test",request_id:UUID()});
  const old=(await f.local("poll",{controller_id:id})).data.command;
  assert.equal(old.binding_hash,bind1);
  await beat(bind2);assert.equal(f.controllers.get(id).caps.get(cap).enabled,false);assert.equal(f.commands.get(queued.data.id).status,"cancelled");
  assert.equal((await f.local("authorize",{controller_id:id,command_id:old.id,lease_id:old.lease_id})).status,401);
- assert.equal((await f.owner("command",{controller_id:id,capability_id:cap,operation:"test",request_id:UUID()})).status,403);
- await f.owner("capability",{controller_id:id,capability_id:cap,enabled:true,notify:false});
- await f.owner("command",{controller_id:id,capability_id:cap,operation:"test",request_id:UUID()});
+ assert.equal((await f.owner("command",{controller_id:id,capability_id:cap,expected_binding_hash:bind1,operation:"test",request_id:UUID()})).status,409);
+ assert.equal((await f.owner("capability",{controller_id:id,capability_id:cap,expected_binding_hash:bind1,enabled:true,notify:false})).status,409);
+ assert.equal(f.controllers.get(id).caps.get(cap).enabled,false);
+ assert.equal((await f.owner("capability",{controller_id:id,capability_id:cap,expected_binding_hash:bind2,enabled:true,notify:false})).status,200);
+ assert.equal((await f.owner("command",{controller_id:id,capability_id:cap,expected_binding_hash:bind1,operation:"test",request_id:UUID()})).status,409);
+ await f.owner("command",{controller_id:id,capability_id:cap,expected_binding_hash:bind2,operation:"test",request_id:UUID()});
  assert.equal((await f.local("poll",{controller_id:id})).data.command.binding_hash,bind2);
 });
 test("issuing session logout invalidates pairing; expired bridge and real HA commands denied",async()=>{
  const f=fixture();const p=await f.owner("pair",{name:"Pending"});
  f.sessions.delete(SA);assert.equal((await f.local("claim",{pair_code:p.data.pair_code,adapter:"simulator"})).status,401);f.sessions.set(SA,A);
- const {id}=await f.pair("home_assistant"),cap=UUID();
- await f.local("heartbeat",{controller_id:id,capabilities:[{id:cap,kind:"light",label:"Candidate",state:"off",verified:true,binding_hash:bind1}]});
- await f.owner("settings",{controller_id:id,remote_enabled:true,voice_enabled:false,local_processing:true});
- await f.owner("capability",{controller_id:id,capability_id:cap,enabled:true,notify:false});
- assert.equal((await f.owner("command",{controller_id:id,capability_id:cap,operation:"on",request_id:UUID()})).status,403);
+ const hp=await f.owner("pair",{name:"Never physical"});assert.equal((await f.local("claim",{pair_code:hp.data.pair_code,adapter:"home_assistant"})).status,400);
+ const {id}=await f.pair(),cap=UUID();
+ assert.equal((await f.local("heartbeat",{controller_id:id,capabilities:[{id:cap,kind:"light",label:"Candidate",state:"off",verified:true,binding_hash:bind1}]})).status,400);
  f.controllers.get(id).token_expires=Date.now()-1;assert.equal((await f.local("poll",{controller_id:id})).status,401);
 });
 test("exact disposable test origin and global pair claim budget",async()=>{
