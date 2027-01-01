@@ -32,3 +32,5 @@
 #smart-home-sun .sun-results.sh-dashboard-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:920px){#smart-home-sun .sun-results.sh-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){#smart-home-sun .sun-results.sh-dashboard-grid{grid-template-columns:minmax(0,1fr)}}
+
+#smart-home-sun .sh-zone-selected-phrases{grid-column:1/-1;margin:3px 0 0;border-top:1px solid #b8955c45;padding-top:10px}
