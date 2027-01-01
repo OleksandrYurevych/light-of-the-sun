@@ -1,0 +1,12 @@
+/* Run: node board-games/dice-thousand.test.js */
+const {strict:assert}=require('node:assert'),fs=require('node:fs'),vm=require('node:vm');
+const w={};vm.runInNewContext(fs.readFileSync(__dirname+'/dice-thousand.js','utf8'),{window:w,Uint32Array});vm.runInNewContext(fs.readFileSync(__dirname+'/dice-thousand-locales.js','utf8'),{window:w});
+const E=w.SLThousandEngine;let checks=0;function test(v,m){assert.ok(v,m);checks++}
+for(let n=1;n<=6;n++)for(let k=3;k<=5;k++)test(E.score(Array(k).fill(n))===(n===1?100:n*10)*({3:1,4:2,5:10}[k]),'sets');
+for(const [dice,score] of [[[1],10],[[5,5],10],[[1,2],0],[[1,2,3,4,5],150],[[2,3,4,5,6],250],[[2,2,2,1,5],35],[[2,2,2,3],0],[[1,1,1,1,1],1000],[[7],0],[[],0]])test(E.score(dice)===score,'scoring');
+let s=E.initial();test(!E.roll(s,[1]),'wrong count');s=E.roll(s,[1,2,3,4,6]);test(!E.take(s,[0,0]),'duplicate rejected');test(!E.take(s,[1]),'non-scoring rejected');test(!E.take(s,[-1]),'invalid index rejected');s=E.take(s,[0]);test(s.turn===10&&s.remaining===4,'take');s=E.again(s);s=E.roll(s,[2,3,4,6]);test(s.phase==='bust','bust');s=E.bust(s);test(s.player===1&&s.turn===0&&s.totals[0]===0,'bust only loses turn');
+s=E.roll(s,[1,2,3,4,5]);s=E.take(s,[0,1,2,3,4]);test(s.remaining===5&&s.turn===150,'all scoring refreshes five dice');s=E.bank(s);test(s.player===0&&s.totals[1]===150,'bank passes turn');s=E.roll(s,[1,1,1,1,1]);s=E.take(s,[0,1,2,3,4]);s=E.bank(s);test(s.winner===0&&s.phase==='won'&&s.totals[0]===1000,'winning bank');test(!E.again(s)&&!E.bank(s),'terminal');test(E.botAgain({totals:[990,0],player:0,turn:10,remaining:5},'strong')===false,'bot banks win');
+let seq=[4294967295,4294967292,5],rng={getRandomValues(a){a[0]=seq.shift()}};test(E.randomDie(rng)===6&&seq.length===0,'rejection sampling');
+for(let x=0;x<7776;x++){let a=x,dice=[];for(let j=0;j<5;j++){dice.push(a%6+1);a=Math.floor(a/6)}const c=E.choices(dice);test(c.every(y=>E.score(y.indices.map(i=>dice[i]))===y.points),'legal choice');test((c.length>0)===([1,5].some(n=>dice.includes(n))||[2,3,4,6].some(n=>dice.filter(v=>v===n).length>=3)),'bust detection')}
+const keys='en uk ru ka ar hy pl ro de fr es it pt nl sv no da fi cs sk hu bg el tr he fa az kk zh ja ko hi bn ur id vi th fil sw sr'.split(' ');test(Object.keys(w.SLThousandLabels).length===40,'40 locales');for(const k of keys){const l=w.SLThousandLabels[k];test(l.length===24&&l.every(v=>typeof v==='string'&&v.length>0),'24 native fields '+k);for(const i of [5,6,16,18])test(l[i].includes('{n}'),'numeric placeholder '+k)}
+console.log(checks+' checks passed');
