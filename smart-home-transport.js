@@ -16,7 +16,7 @@ if(typeof module==="object"&&module.exports)module.exports={T,V,sanitize,relativ
 if(!d)return;
 function mount(){
 if(d.getElementById("sl-home-transport"))return;
-const anchor=d.getElementById("sl-home-horoscope")||d.getElementById("smart-home-sun")||d.querySelector("main .hero");if(!anchor)return;
+const anchor=d.getElementById("smart-home-sun")||d.getElementById("sl-home-horoscope")||d.querySelector("main .hero");if(!anchor)return;
 let state;try{state=sanitize(JSON.parse(w.localStorage.getItem(KEY)||"null"))}catch{state=sanitize(null)}
 const mk=(tag,cls,txt)=>{const e=d.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
 const section=mk("section","panel");section.id="sl-home-transport";section.setAttribute("aria-labelledby","sl-transport-title");
