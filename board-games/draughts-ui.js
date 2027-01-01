@@ -81,9 +81,10 @@ function mount(container,options={}){
  }
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  async function play(move,isBot){
- const token=version;busy=true;selection=[];render();if(isBot&&options.onBotMove){try{options.onBotMove({from:cells[move.from],to:cells[move.to]});}catch(e){}}
- let visual=state.board.slice(),piece=visual[move.from],captured=[];
+ const token=version;busy=true;selection=[];render();
  const reduced=root.matchMedia&&root.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(isBot&&options.onBotMove){try{options.onBotMove({from:cells[move.from],to:cells[move.to],path:move.path.map(i=>cells[i]),duration:reduced?0:285*(move.path.length-1),stepDuration:reduced?0:285,moveDuration:reduced?0:240});}catch(e){}}
+ let visual=state.board.slice(),piece=visual[move.from],captured=[];
  for(let n=1;n<move.path.length;n++){
   if(dead||version!==token)return;
   const a=move.path[n-1],z=move.path[n],from=cells[a],to=cells[z],d=from.querySelector('.sun-draughts__piece');
