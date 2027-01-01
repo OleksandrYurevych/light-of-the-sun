@@ -174,3 +174,44 @@ html[data-bg-game="durak"] .bg-opponent-board,html[data-bg-game="poker"] .bg-opp
 
 @media(min-width:951px){.bg-game-select:has([data-game="battleship"]){grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(min-width:550px) and (max-width:690px){.bg-game-select:has([data-game="battleship"]){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Two compact game rows, with the icon alongside the full wrapping name. */
+.bg-game-select:has([data-game="battleship"]) .bg-game-button{
+ display:grid;grid-template-columns:1.15rem minmax(0,1fr);align-items:center;
+ justify-items:center;justify-content:center;gap:4px;min-width:0;
+ min-height:44px;height:auto;padding:5px 6px;line-height:1.13;border-radius:9px;
+}
+.bg-game-select:has([data-game="battleship"]) .bg-game-button>.bg-icon{
+ font-size:1.15rem;line-height:1;align-self:center;
+}
+.bg-game-select:has([data-game="battleship"]) .bg-game-button>span:last-child{
+ min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;
+ line-height:1.13;font-size:.84rem;text-align:center;
+}
+@media(min-width:1000px){
+ header{padding-block:4px}
+ .bg-heading{margin:2px 0 6px;gap:8px}
+ .bg-heading h1{line-height:1.05}
+ .bg-heading-side{gap:6px}
+ .bg-tip-support{gap:2px}
+ .bg-control-panel{padding:5px;gap:4px}
+ .bg-game-select:has([data-game="battleship"]){grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ .bg-game-select:has([data-game="battleship"]) .bg-game-button{
+  min-height:35px;padding:4px 5px;gap:5px;border-radius:8px;
+ }
+ .bg-game-select:has([data-game="battleship"]) .bg-game-button>span:last-child{font-size:.82rem}
+ .bg-toolbar,.bg-difficulty{gap:4px}
+}
+@media(min-width:691px) and (max-width:999px){
+ .bg-game-select:has([data-game="battleship"]){grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .bg-control-panel{padding:7px;gap:6px}
+}
+@media(max-width:690px){
+ .bg-game-select:has([data-game="battleship"]){gap:5px}
+ .bg-game-select:has([data-game="battleship"]) .bg-game-button{min-height:48px;padding:5px}
+ .bg-control-panel{padding:7px;gap:6px}
+ .bg-level,.bg-reset,.bg-tip{min-height:44px}
+}
+@media(pointer:coarse){
+ .bg-game-select:has([data-game="battleship"]) .bg-game-button,.bg-level,.bg-reset,.bg-tip{min-height:44px}
+}
