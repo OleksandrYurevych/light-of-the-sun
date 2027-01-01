@@ -57,7 +57,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <link rel="stylesheet" href="smart-home-architecture.css?v=20270101-1">
 <link rel="stylesheet" href="smart-home-fire-safety.css?v=20270101-1">
 <link rel="stylesheet" href="smart-home-zones.css?v=20270101-zones3">
-<link rel="stylesheet" href="smart-home-farm.css?v=20270101-farm3"></head>
+<link rel="stylesheet" href="smart-home-farm.css?v=20270101-farm3"><link rel="stylesheet" href="smart-home-scenes.css?v=20270101-scenes1">
+</head>
 <body>
 <header class="shell top"><a id="back" class="back" href="index.html">← <span id="homeLabel">Home</span></a><div class="brand">LIGHT OF THE SUN</div><div class="lang"><span id="langLabel">Language</span><details id="lang" class="smart-lang-picker"><summary id="langSummary" aria-label="Language: English"><span class="smart-lang-name">English</span><span class="smart-lang-arrow" aria-hidden="true">⌄</span></summary><div class="smart-lang-list" id="langList" role="group" aria-label="Language" dir="ltr"></div></details></div></header>
 <main class="shell">
@@ -207,11 +208,13 @@ apply(lang,Boolean(choose(new URLSearchParams(location.search).get('lang'))));
 <script defer src="smart-home-sun-text.js?v=20261231-sun-home1"></script>
 <script defer src="../sunlight/globe-alarm-parser.js?v=20261231-alarm1"></script>
 <script defer src="smart-home-assistant.js?v=20270101-timing-workspace4"></script>
-<script defer src="smart-home-dashboard-locales.js?v=20270101-dashboard1"></script>
+<script defer src="smart-home-dashboard-locales.js?v=20270101-scenes1"></script>
 <script defer src="smart-home-zones-locales.js?v=20270101-zones1"></script>
 <script defer src="smart-home-zones.js?v=20270101-zones3"></script>
-<script defer src="smart-home-dashboard.js?v=20270101-zones1"></script>
-<script defer src="smart-home-sun.js?v=20270101-zones1"></script>
+<script defer src="smart-home-scenes-locales.js?v=20270101-scenes1"></script>
+<script defer src="smart-home-scenes.js?v=20270101-scenes1"></script>
+<script defer src="smart-home-dashboard.js?v=20270101-scenes1"></script>
+<script defer src="smart-home-sun.js?v=20270101-scenes1"></script>
 <script defer src="smart-home-cursor.js?v=20261230-1"></script>
 <script defer src="smart-home-info.js?v=20270101-1"></script><script defer src="smart-home-architecture-locales-a.js?v=20270101-1"></script>
 <script defer src="smart-home-architecture-locales-b.js?v=20270101-1"></script>
