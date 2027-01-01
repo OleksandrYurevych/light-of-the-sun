@@ -93,3 +93,16 @@
 @media(min-width:691px) and (max-width:950px){.bg-game-select{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:690px){.bg-game-select [data-game="diceThousand"]{grid-column:1/-1}}
 html[data-bg-game="diceThousand"] .bg-opponent-board{display:none}
+
+/* Subtle player-only tabletop perspective; the actual hit targets remain the transformed controls.
+   Original solid silhouette pieces, independent local game engines. */
+#bg-board :is(.ch-board,.sun-draughts__board,.sl-bg .bg-board){transform:perspective(1800px) rotateX(4deg);transform-origin:center center;overflow:hidden;isolation:isolate}
+#bg-board .ch-square .ch-piece{font-family:"DejaVu Sans","Segoe UI Symbol","Noto Sans Symbols 2",serif;line-height:1;transform:translateY(-1px);font-weight:normal}
+#bg-board .ch-square .ch-piece.white{color:#f4e4c3;-webkit-text-stroke:.65px #6a4b27;text-shadow:0 1px #fff7de,0 2px #bd9d69,0 3px #a6814b,0 4px #78562e,0 6px 5px #0007;filter:none}
+#bg-board .ch-square .ch-piece.black{color:#28201d;-webkit-text-stroke:.8px #947a61;text-shadow:0 -1px #a48a70,0 1px #695047,0 2px #352321,0 3px #1c1514,0 5px 5px #000a;filter:none}
+#bg-board .sun-draughts__piece{box-shadow:inset 0 0 0 2px #fff8,inset 0 0 0 5px #a58f7466,0 2px 0 #ad9674,0 4px 0 #806a4d,0 7px 5px #0008}
+#bg-board .sun-draughts__piece.black{box-shadow:inset 0 0 0 2px #b19c7959,inset 0 0 0 5px #0005,0 2px 0 #3e3028,0 4px 0 #211814,0 7px 5px #000a}
+#bg-board .sl-bg .bg-white{box-shadow:inset 0 0 0 3px #fffa,inset 0 0 0 5px #a3917466,0 2px 0 #b8a382,0 3px 0 #856b4b,0 4px 5px #0008}
+#bg-board .sl-bg .bg-black{box-shadow:inset 0 0 0 3px #d8b58b33,inset 0 0 0 5px #160e0b55,0 2px 0 #492f24,0 3px 0 #241510,0 4px 5px #0009}
+@media(max-width:690px){#bg-board :is(.ch-board,.sun-draughts__board,.sl-bg .bg-board){transform:perspective(1600px) rotateX(2deg)}#bg-board .ch-square .ch-piece.white,#bg-board .ch-square .ch-piece.black{-webkit-text-stroke:.5px}}
+@media(prefers-reduced-motion:reduce){#bg-board :is(.ch-board,.sun-draughts__board,.sl-bg .bg-board){transform:none}}
