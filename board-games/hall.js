@@ -21,7 +21,7 @@ const observer=new MutationObserver(scheduleMirror);observer.observe(board,{chil
    grayscale hand/wrist pixels; no raw video, audio, room, face or tracking. */
 const assetBase=new URL('.',d.currentScript.src);
 const loadImage=(name)=>{const im=new Image();im.decoding='async';im.src=new URL(name,assetBase).href;return im};
-const motionAssets={chess:loadImage('hand-chess-recorded.png'),backgammon:loadImage('hand-backgammon-recorded.png'),sleeve:loadImage('portrait-sleeve-textures.webp')};
+const motionAssets={chess:loadImage('hand-chess-recorded.png'),backgammon:loadImage('hand-backgammon-recorded.png'),sleeve:loadImage('portrait-sleeve-textures.webp'),backgammonSleeve:(()=>{const im=new Image();im.decoding='async';if(w.SLBackgammonPhotos?.sleeve)im.src=w.SLBackgammonPhotos.sleeve;return im})()};
 const clamp01=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp01(v);return v*v*(3-2*v)},mix=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
 function unit(a,b){const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1;return{x:dx/l,y:dy/l}}
 function shifted(p,n,v){return{x:p.x+n.x*v,y:p.y+n.y*v}}
@@ -29,8 +29,8 @@ function animateMove(move,id){
  if(id!==mountId||!move)return;
  clearMotion();mirrorRender();
  if(reduced.matches||document.hidden)return;
- const isBack=state.game==='backgammon'||state.game==='longBackgammon',sheet=isBack?motionAssets.backgammon:motionAssets.chess,texture=motionAssets.sleeve;
- if(!sheet.complete||sheet.naturalWidth<176||!texture.complete||texture.naturalWidth<576)return; // no synthetic substitute
+ const isBack=state.game==='backgammon'||state.game==='longBackgammon',sheet=isBack?motionAssets.backgammon:motionAssets.chess,texture=isBack?motionAssets.backgammonSleeve:motionAssets.sleeve;
+ if(!sheet.complete||sheet.naturalWidth<176||!texture.complete||texture.naturalWidth<(isBack?240:576))return; // no synthetic substitute
  const poses=Math.floor(sheet.naturalWidth/176);
  const panel=mirror?.closest('.bg-opponent'),panelBox=box(panel),photo=panel?.querySelector('.bg-photo img'),photoBox=box(photo);
  if(!panelBox||!photoBox)return;
@@ -49,8 +49,8 @@ function animateMove(move,id){
  const last=centers[centers.length-1],s=Math.max(.56,Math.min(1.16,panelBox.width/440)),nw=photo.naturalWidth||943,nh=photo.naturalHeight||1668,imgRatio=Math.min(photoBox.width/nw,photoBox.height/nh),iw=nw*imgRatio,ih=nh*imgRatio,imgLeft=photoBox.left+(photoBox.width-iw)/2,imgTop=photoBox.top+(photoBox.height-ih)/2;
  // The recording shows the subject's right hand (viewer-left), kept anatomically
  // consistent for every destination rather than mirroring to the other arm.
- const baseElbow=local(imgLeft+iw*.16,imgTop+ih*.60),idle=local(imgLeft+iw*.44,imgTop+ih*.45);
- const duration=Math.min(8500,Math.max(350,Number(move.duration)||850)),gripDistance=47*s,handScale=gripDistance/112;
+ const baseElbow=isBack?local(imgLeft+iw*.10,imgTop+ih*.61):local(imgLeft+iw*.16,imgTop+ih*.60),idle=isBack?local(imgLeft+iw*.21,imgTop+ih*.77):local(imgLeft+iw*.44,imgTop+ih*.45);
+ const duration=Math.min(8500,Math.max(350,Number(move.duration)||850)),gripDistance=(isBack?76:47)*s,handScale=gripDistance/112;
  const pieceAt=(p,scale=1)=>'translate('+(p.x-pieceBox.width/2)+'px,'+(p.y-pieceBox.height/2)+'px) scale('+scale+')';
  function track(a){const count=centers.length-1,at=clamp01(a)*count,i=Math.min(count-1,Math.floor(at));return mix(centers[i],centers[i+1],smooth(at-i))}
  // Photo-textured smooth sleeve segments, based on actual white-shirt fabric
@@ -76,12 +76,21 @@ function animateMove(move,id){
    // The original photograph already has a seated upper arm. Blend directly
    // into its real lower sleeve/elbow instead of drawing a second long arm
    // down the chest. The recorded hand is unchanged.
-   sleeve(elbow,cuffStart,21*s,12*s,1,10*s,true);sleeve(cuffStart,wrist,12*s,9.5*s,2,2*s);
+   if(isBack){
+    // A single actual cropped photographic cuff and sleeve from the portrait,
+    // not a stroked/fabric-textured polygon. Wrist and grip are the real pose anchors.
+    const len=Math.hypot(wrist.x-elbow.x,wrist.y-elbow.y);
+    if(len>8){ctx.save();ctx.translate(elbow.x,elbow.y);ctx.rotate(Math.atan2(u.y,u.x));
+      ctx.drawImage(texture,-10*s,-32*s,len+13*s,64*s);ctx.restore()}
+   }else{sleeve(elbow,cuffStart,21*s,12*s,1,10*s,true);sleeve(cuffStart,wrist,12*s,9.5*s,2,2*s);}
    const angle=Math.atan2(u.y,u.x),[i,j,f]=poseFrame(pose);
    ctx.save();ctx.translate(wrist.x,wrist.y);ctx.rotate(angle);ctx.scale(handScale,handScale);ctx.globalAlpha=opacity*(1-f);
-   ctx.drawImage(sheet,i*176,0,176,180,-20,-90,176,180);
-   if(f>0){ctx.globalAlpha=opacity*f;ctx.drawImage(sheet,j*176,0,176,180,-20,-90,176,180)}ctx.restore();ctx.globalAlpha=1;
-   canvas.dataset.pose=String(i);canvas.dataset.graspX=grip.x.toFixed(1);canvas.dataset.graspY=grip.y.toFixed(1);
+   // Never crossfade two backgammon photographs into translucent doubled fingers.
+   // Recorded frames in file order: closed grip, pinch, extended fingers.
+   const visiblePose=isBack?(pose<.20?2:pose<.48?1:pose<.76?0:2):i;
+   if(isBack){ctx.globalAlpha=opacity;ctx.drawImage(sheet,visiblePose*176,0,176,180,-20,-90,176,180)}
+   else{ctx.drawImage(sheet,i*176,0,176,180,-20,-90,176,180);if(f>0){ctx.globalAlpha=opacity*f;ctx.drawImage(sheet,j*176,0,176,180,-20,-90,176,180)}}
+   ctx.restore();ctx.globalAlpha=1;canvas.dataset.pose=String(visiblePose);canvas.dataset.graspX=grip.x.toFixed(1);canvas.dataset.graspY=grip.y.toFixed(1);
  }
  let startTime=0;
  function frame(now){if(sequence!==animationSeq||id!==mountId)return;if(!startTime)startTime=now;const t=clamp01((now-startTime)/duration);let p=p0,grip=idle,lift=0,pose=0,reach=0;
@@ -103,6 +112,8 @@ function updateURL(){try{const url=new URL(location.href);url.searchParams.set('
 const difficultyNames={"en":"Difficulty","uk":"Складність","ru":"Сложность","ka":"სირთულე","ar":"الصعوبة","hy":"Բարդություն","pl":"Trudność","ro":"Dificultate","de":"Schwierigkeit","fr":"Difficulté","es":"Dificultad","it":"Difficoltà","pt":"Dificuldade","nl":"Moeilijkheid","sv":"Svårighetsgrad","no":"Vanskelighetsgrad","da":"Sværhedsgrad","fi":"Vaikeustaso","cs":"Obtížnost","sk":"Obtiažnosť","hu":"Nehézség","bg":"Трудност","el":"Δυσκολία","tr":"Zorluk","he":"רמת קושי","fa":"سختی","az":"Çətinlik","kk":"Қиындық","zh":"难度","ja":"難易度","ko":"난이도","hi":"कठिनाई","bn":"কঠিনতা","ur":"مشکل کی سطح","id":"Kesulitan","vi":"Độ khó","th":"ระดับความยาก","fil":"Hirap","sw":"Ugumu","sr":"Težina"};
 function localize(){const L=I.values[state.lang],i=I.codes.indexOf(state.lang);d.documentElement.lang=state.lang;d.documentElement.dir=I.rtl(state.lang)?'rtl':'ltr';d.title=L[0]+' · Light of the Sun';p.value=state.lang;p.setAttribute('aria-label',I.labels[i]);set('bg-title',L[0]);set('bg-hall-label',L[1]);set('bg-opponent',L[2]);set('bg-no-stakes',L[3]);set('bg-safety',L[3]);set('bg-description',L[15]);set('bg-fallback',L[14]);set('bg-reset','↻ '+L[10]);get('bg-back').textContent='← '+L[11];get('bg-back').href='smart-home.html?lang='+encodeURIComponent(state.lang);get('bg-games').setAttribute('aria-label',L[1]);d.querySelector('.bg-difficulty')?.setAttribute('aria-label',difficultyNames[state.lang]||difficultyNames.en);
  d.querySelectorAll('[data-game]').forEach((e,i)=>{e.lastElementChild.textContent=L[4+i];e.setAttribute('aria-pressed',String(e.dataset.game===state.game))});d.querySelectorAll('[data-difficulty]').forEach((e,i)=>{e.textContent=L[8+i];e.setAttribute('aria-pressed',String(e.dataset.difficulty===state.level))})}
-async function mount(){const id=++mountId;dispose();localize();updateURL();const L=I.values[state.lang];status.textContent=L[12];const target=d.createElement('div');target.className='bg-engine';target.setAttribute('data-engine',state.game);board.append(target);
+const portraitElement=d.querySelector('.bg-photo img'),originalPortrait=portraitElement?.getAttribute('src');
+function choosePortrait(){if(!portraitElement)return;const isBack=state.game==='backgammon'||state.game==='longBackgammon';const src=isBack&&w.SLBackgammonPhotos?.portrait?w.SLBackgammonPhotos.portrait:originalPortrait;if(src&&portraitElement.getAttribute('src')!==src)portraitElement.setAttribute('src',src);}
+async function mount(){const id=++mountId;dispose();choosePortrait();localize();updateURL();const L=I.values[state.lang];status.textContent=L[12];const target=d.createElement('div');target.className='bg-engine';target.setAttribute('data-engine',state.game);board.append(target);
  try{const api=w.SLBoardGames?.[state.game];if(!api||typeof api.mount!=='function')throw Error('Unavailable game');const mounted=await api.mount(target,{language:state.lang,difficulty:state.level,onStatus:v=>{if(id===mountId)status.textContent=String(v??'')},onBotMove:move=>animateMove(move,id)});if(id!==mountId){mounted?.destroy?.();return}handle=mounted||{};if(status.textContent===L[12])status.textContent='';scheduleMirror()}catch(e){if(id===mountId)status.textContent=L[13]}}
 I.codes.forEach((code,i)=>{const o=d.createElement('option');o.value=code;o.textContent=I.flags[i]+' '+I.names[i];p.append(o)});p.addEventListener('change',()=>{const l=I.normalize(p.value);if(l&&l!==state.lang){state.lang=l;void mount()}});d.querySelectorAll('[data-game]').forEach(e=>e.addEventListener('click',()=>{if(state.game!==e.dataset.game){state.game=e.dataset.game;void mount()}}));d.querySelectorAll('[data-difficulty]').forEach(e=>e.addEventListener('click',()=>{if(state.level!==e.dataset.difficulty){state.level=e.dataset.difficulty;void mount()}}));get('bg-reset').addEventListener('click',()=>{void mount()});d.addEventListener('visibilitychange',()=>{if(document.hidden){clearMotion();mirrorRender()}else scheduleMirror()});w.addEventListener('pagehide',()=>{mountId++;dispose()});w.addEventListener('pageshow',e=>{if(e.persisted)void mount()});void mount();})(window,document);
