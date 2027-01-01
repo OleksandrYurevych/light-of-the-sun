@@ -1,0 +1,26 @@
+/* Planned local-first architecture diagram, scoped to the equipment section. */
+#sl-home-architecture{margin:18px 0 22px;padding:clamp(13px,3vw,24px);border:1px solid #c9a45d99;border-radius:18px;background:linear-gradient(145deg,#32291be8,#1b1711f2);box-shadow:0 9px 30px #0004;min-width:0;overflow-wrap:anywhere;isolation:isolate}
+#sl-home-architecture .sh-arch-heading{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+#sl-home-architecture h3{font:700 clamp(21px,3.6vw,27px)/1.22 Georgia,serif;margin:0;color:#f7d998;min-width:0;overflow-wrap:anywhere}
+#sl-home-architecture .sh-arch-symbol{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #f5d38a8c;background:radial-gradient(circle at 35% 25%,#f9d79542,#85612b32);font-size:23px;box-shadow:0 0 18px #e8ab3330}
+#sl-home-architecture .sh-arch-disclaimer{color:#ffdc9e;font-size:14px;line-height:1.48;background:#49371f70;border-inline-start:3px solid #e7bf71;border-radius:8px;padding:11px 13px;margin:9px 0 19px}
+#sl-home-architecture .sh-arch-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"phones phones" "local remote" "power power";gap:16px 12px;list-style:none;margin:0;padding:0}
+#sl-home-architecture .sh-arch-card{position:relative;min-width:0;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;gap:12px;padding:15px 14px;border:1px solid #b9904d85;border-radius:13px;background:linear-gradient(155deg,#3a2e1beb,#231c13);box-shadow:inset 0 1px #fff0b515}
+#sl-home-architecture .sh-arch-phones{grid-area:phones}
+#sl-home-architecture .sh-arch-local{grid-area:local}
+#sl-home-architecture .sh-arch-remote{grid-area:remote}
+#sl-home-architecture .sh-arch-power{grid-area:power}
+#sl-home-architecture .sh-arch-card .sh-arch-symbol{width:44px;height:44px;font-size:21px}
+#sl-home-architecture .sh-arch-card h4{margin:1px 0 7px;font:750 17px/1.3 system-ui,sans-serif;color:#f6d78f;overflow-wrap:anywhere}
+#sl-home-architecture .sh-arch-card p{margin:0;font-size:14px;line-height:1.62;color:#f1e4cc;overflow-wrap:anywhere}
+#sl-home-architecture .sh-arch-local::before,#sl-home-architecture .sh-arch-remote::before{content:"";position:absolute;top:-17px;inset-inline-start:50%;height:16px;width:2px;background:#d6ad67;opacity:.8}
+#sl-home-architecture .sh-arch-local::after,#sl-home-architecture .sh-arch-remote::after{content:"";position:absolute;top:-5px;inset-inline-start:calc(50% - 4px);width:7px;height:7px;border-right:2px solid #d6ad67;border-bottom:2px solid #d6ad67;transform:rotate(45deg)}
+#sl-home-architecture .sh-arch-local{border-color:#c3a365b8;background:linear-gradient(150deg,#4a3c20bb,#241e14)}
+#sl-home-architecture .sh-arch-power{border-color:#d3ac58aa;background:linear-gradient(135deg,#59411fbb,#261e13)}
+#sl-home-architecture .sh-arch-refs{border-top:1px solid #b8945955;margin-top:17px;padding-top:14px}
+#sl-home-architecture .sh-arch-refs h4{font:700 14px/1.4 system-ui,sans-serif;color:#f6d89b;margin:0 0 8px}
+#sl-home-architecture .sh-arch-links{display:flex;flex-wrap:wrap;gap:7px}
+#sl-home-architecture .sh-arch-links a{display:inline-flex;align-items:center;padding:7px 10px;min-height:44px;max-width:100%;color:#ffe5ad;text-decoration:none;border:1px solid #b58d50a0;border-radius:9px;background:#392d19;line-height:1.3;font:600 13px/1.35 system-ui,sans-serif;overflow-wrap:anywhere}
+#sl-home-architecture .sh-arch-links a:hover,#sl-home-architecture .sh-arch-links a:focus-visible{background:#594123;border-color:#f2cd7c;outline:2px solid #f8d58c;outline-offset:2px}
+@media(max-width:720px){#sl-home-architecture .sh-arch-flow{grid-template-columns:minmax(0,1fr);grid-template-areas:"phones" "local" "remote" "power"}#sl-home-architecture .sh-arch-card{padding:13px 11px;gap:9px;grid-template-columns:40px minmax(0,1fr)}#sl-home-architecture .sh-arch-card .sh-arch-symbol{width:38px;height:38px;font-size:19px}#sl-home-architecture .sh-arch-local::before,#sl-home-architecture .sh-arch-remote::before,#sl-home-architecture .sh-arch-local::after,#sl-home-architecture .sh-arch-remote::after{display:none}#sl-home-architecture .sh-arch-links a{width:100%}}
+@media(prefers-reduced-motion:reduce){#sl-home-architecture *{transition:none!important;animation:none!important}}
