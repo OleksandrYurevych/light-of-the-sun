@@ -1,0 +1,32 @@
+/* Compact virtual scene choices. One of four is always selected. */
+#smart-home-sun .sh-scenes{border:1px solid #b8955c87;border-radius:16px;padding:clamp(13px,2vw,18px);background:linear-gradient(145deg,#30261b,#202123);margin:12px 0;min-width:0}
+#smart-home-sun .sh-scenes h3{font:750 clamp(19px,2.7vw,24px)/1.3 system-ui;margin:0 0 6px;color:#ffe1a8}
+#smart-home-sun .sh-scene-note{font:500 13px/1.55 system-ui;color:#eddec2;margin:0 0 11px}
+#smart-home-sun .sh-scene-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#smart-home-sun .sh-scene-choice{display:flex;align-items:center;gap:9px;min-width:0;padding:10px 8px;min-height:64px;border:1px solid #c8a66b78;border-radius:12px;background:#201d17;color:#ffe2aa;font:700 13px/1.35 system-ui;cursor:pointer;white-space:normal;text-align:start;overflow-wrap:anywhere}
+#smart-home-sun .sh-scene-choice[aria-pressed=true]{border-color:#ffde9a;background:linear-gradient(145deg,#f3d69c,#d8ab63);color:#241909;box-shadow:0 6px 16px #0004}
+#smart-home-sun .sh-scene-icon{font:400 26px/1 system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;display:inline-grid;place-items:center;flex:0 0 33px;width:33px;height:33px;border-radius:10px;background:#8b692c30}
+#smart-home-sun .sh-scene-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+#smart-home-sun .sh-scene-meter,#smart-home-sun .sh-scene-sensor,#smart-home-sun .sh-scene-alert{border:1px solid #b8955c60;background:#191a1d;border-radius:10px;padding:10px;min-width:0;color:#f1dcc0;font:600 13px/1.4 system-ui;overflow-wrap:anywhere}
+#smart-home-sun .sh-scene-meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center}
+#smart-home-sun .sh-scene-meter meter{grid-column:1/-1;width:100%;height:12px;accent-color:#e7bc76}
+#smart-home-sun .sh-scene-meter strong,#smart-home-sun .sh-scene-sensor strong,#smart-home-sun .sh-scene-alert strong{color:#ffe0a5;font-weight:750}
+#smart-home-sun .sh-scene-sensor{display:flex;flex-direction:column;gap:3px}
+#smart-home-sun .sh-scene-alert{grid-column:1/3}
+#smart-home-sun .sh-scene-alert p{font:400 13px/1.45 system-ui;margin:3px 0 0;color:#e4d6b9}
+#smart-home-sun .sh-scene-lullaby,#smart-home-sun .sh-scene-farm{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px;border-radius:10px;border:1px solid #c8a66b78;background:#262018;color:#f9d8a1;font:700 13px/1.35 system-ui;cursor:pointer;text-align:center;overflow-wrap:anywhere;text-decoration:none}
+#smart-home-sun .sh-scene-lullaby[aria-pressed=true]{border-color:#ffde9a;background:#dfbc78;color:#262019}
+@media(max-width:800px){#smart-home-sun .sh-scene-options{grid-template-columns:repeat(2,minmax(0,1fr))}#smart-home-sun .sh-scene-info{grid-template-columns:repeat(2,minmax(0,1fr))}#smart-home-sun .sh-scene-alert{grid-column:1/-1}#smart-home-sun .sh-scene-farm{grid-column:1/-1}}
+@media(max-width:440px){#smart-home-sun .sh-scene-options,#smart-home-sun .sh-scene-info{grid-template-columns:minmax(0,1fr)}#smart-home-sun .sh-scene-choice{min-height:47px}}
+
+#smart-home-sun .sh-dash-card .sh-dash-note{grid-column:1/-1;color:#e9d3b0;font:500 12px/1.5 system-ui;overflow-wrap:anywhere}
+#smart-home-sun .sh-dash-card .sh-dash-color{grid-template-columns:1fr auto;align-items:center}
+#smart-home-sun .sh-dash-color label{grid-column:1/-1;color:#f6d9a2;font:650 12px/1.3 system-ui}
+#smart-home-sun .sh-dash-color select{width:100%;min-width:0;min-height:44px;max-width:none;background:#211f1a;color:#ffe7b2;border:1px solid #cbab717a;border-radius:8px;font:600 13px/1.3 system-ui}
+#smart-home-sun .sh-dash-swatch{display:block;width:34px;height:34px;border:1px solid #eee2cb;border-radius:50%;background:#dfb665;opacity:.55}
+#smart-home-sun .sh-dash-swatch[data-on=true]{opacity:1;box-shadow:0 0 14px currentColor}
+#smart-home-sun .sh-dash-swatch[data-color=warm]{background:#dfb665;color:#dfb665}
+#smart-home-sun .sh-dash-swatch[data-color=blue]{background:#5ba6ff;color:#5ba6ff}
+#smart-home-sun .sh-dash-swatch[data-color=green]{background:#69cc8d;color:#69cc8d}
+#smart-home-sun .sh-dash-swatch[data-color=purple]{background:#b08df6;color:#b08df6}
+#smart-home-sun .sh-dash-swatch[data-color=white]{background:#f7f5ee;color:#f7f5ee}
