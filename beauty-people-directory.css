@@ -1,0 +1,35 @@
+/* Scoped Beauty People directory; independent of courses and brand links. */
+.beauty-people-jump{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.65rem 1rem;margin:.4rem 0;border:1px solid #d9ad637d;border-radius:999px;background:linear-gradient(135deg,#5c315b,#31243d);color:#fff1d5!important;text-decoration:none;font-weight:700;max-width:100%;white-space:normal;text-align:center}
+.beauty-people-directory{margin:1.1rem 0;padding:0;border:1px solid #d9ad6370;border-radius:20px;background:linear-gradient(140deg,#251b30,#35213e);color:#fff3e5;box-shadow:0 8px 25px #160c2226;overflow:hidden;scroll-margin-top:7rem;min-width:0}
+.beauty-people-directory>summary{display:flex;align-items:center;gap:.7rem;cursor:pointer;font-size:clamp(1.1rem,2.8vw,1.45rem);font-weight:750;min-height:56px;padding:1rem 1.2rem;list-style:none;overflow-wrap:anywhere}
+.beauty-people-directory>summary::-webkit-details-marker{display:none}
+.beauty-people-directory>summary::after{content:"⌄";margin-inline-start:auto;font-size:1.6rem;line-height:1;color:#ffdc96;flex:none}
+.beauty-people-directory[open]>summary::after{content:"⌃"}
+.beauty-people-directory .bpd-badge{font-size:.85rem;font-weight:700;padding:.3rem .7rem;border-radius:999px;background:#e9b963;color:#32213a;flex:none}
+.beauty-people-directory .bpd-body{padding:0 1.15rem 1.2rem;min-width:0}
+.beauty-people-directory #bpd-intro{color:#f4e4f2;line-height:1.55;margin:.2rem 0 .8rem}
+.beauty-people-directory .bpd-warning{background:#231c29;border-inline-start:3px solid #efc97d;border-radius:8px;padding:.8rem .9rem;margin:0 0 1rem;color:#fff0d6;font-size:.9rem;line-height:1.55}
+.beauty-people-directory .bpd-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:.65rem;align-items:end}
+.beauty-people-directory .bpd-filters label{display:flex;flex-direction:column;gap:.3rem;font-size:.9rem;font-weight:650;min-width:0;overflow-wrap:anywhere}
+.beauty-people-directory .bpd-filters input,.beauty-people-directory .bpd-filters select,.beauty-people-directory button{width:100%;min-width:0;min-height:44px;border-radius:10px;border:1px solid #c49baa;color:#fff8ed;background:#221729;padding:.45rem .6rem;font:inherit}
+.beauty-people-directory input::placeholder{color:#e0c8e3}
+.beauty-people-directory option{background:#221729;color:#fff8ed}
+.beauty-people-directory button{cursor:pointer;background:#573454;font-weight:650}
+.beauty-people-directory #bpd-status{color:#f7d899;font-size:.92rem;font-weight:600;margin:.9rem 0}
+.beauty-people-directory .bpd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:.75rem}
+.beauty-people-directory .bpd-card{display:flex;flex-direction:column;gap:.65rem;min-width:0;min-height:190px;padding:1rem;border-radius:14px;background:#211829;border:1px solid #9d739357;box-shadow:0 4px 12px #14091820}
+.beauty-people-directory .bpd-patient-safety{border-color:#e7ba75a3}
+.beauty-people-directory .bpd-card-head{display:flex;align-items:center;gap:.55rem;min-width:0}
+.beauty-people-directory .bpd-icon{display:grid;place-items:center;background:#583b58;border-radius:12px;width:40px;height:40px;flex:none;font-size:1.3rem}
+.beauty-people-directory .bpd-name{font-size:1.03rem;line-height:1.3;margin:0!important;color:#fff4e0;overflow-wrap:anywhere;min-width:0}
+.beauty-people-directory .bpd-tags{display:flex;flex-wrap:wrap;gap:.3rem}
+.beauty-people-directory .bpd-type,.beauty-people-directory .bpd-format{font-size:.75rem;padding:.22rem .45rem;border:1px solid #c59eb454;border-radius:999px;line-height:1.3;color:#f6deeb}
+.beauty-people-directory .bpd-format{background:#573c2d;color:#ffe6b0}
+.beauty-people-directory .bpd-meta,.beauty-people-directory .bpd-categories{font-size:.85rem;line-height:1.4;margin:0!important;color:#e9d6ed;overflow-wrap:anywhere}
+.beauty-people-directory .bpd-categories{color:#f6d79b}
+.beauty-people-directory .bpd-link{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem .65rem;border-radius:9px;background:#ebbd73;color:#2d1833!important;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere}
+.beauty-people-directory #bpd-more{margin:1rem auto 0;display:block;max-width:20rem}
+.beauty-people-directory #bpd-more[hidden]{display:none!important}
+.beauty-people-directory .bpd-empty{grid-column:1/-1;text-align:center;padding:1rem}
+.beauty-people-jump:focus-visible,.beauty-people-directory :focus-visible{outline:3px solid #f5dd94!important;outline-offset:3px}
+@media(max-width:480px){.beauty-people-directory>summary{padding:.8rem}.beauty-people-directory .bpd-body{padding:0 .7rem .7rem}.beauty-people-directory .bpd-card{min-height:auto}}
