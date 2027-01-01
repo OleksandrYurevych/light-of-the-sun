@@ -7,6 +7,7 @@
     "room": "Optional room",
     "floor": "Optional floor",
     "purpose": "ordinary_household_light",
-    "verified_by_owner": false
+    "verified_by_owner": false,
+    "binding_id": "22222222-2222-4222-8222-222222222222"
   }
 ]
