@@ -21,3 +21,19 @@
 @media(max-width:950px){.bg-grid{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:12px}.bg-photo{aspect-ratio:1.6}.bg-opponent-board{padding:0 6px 9px}.bg-game-panel{padding:9px}}
 @media(max-width:690px){.bg-grid{grid-template-columns:minmax(0,1fr)}.bg-opponent{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center}.bg-photo{height:98px;max-height:none;aspect-ratio:auto}.bg-opponent-copy{padding:8px}.bg-opponent-board{grid-column:1/-1;width:min(100%,340px);justify-self:center;padding:2px 7px 10px}.bg-opponent-board .ch-board .ch-piece{font-size:clamp(21px,6vw,33px)}.bg-opponent-board .bg-board{aspect-ratio:1.5!important}.bg-stage{margin-top:1px}}
 @media(prefers-reduced-motion:reduce){.bg-move-piece{display:none!important}}
+
+/* Keep both boards visible in ordinary desktop windows; preserve phone stacking. */
+@media(min-width:1000px) and (min-height:700px){
+ header{padding-top:10px;padding-bottom:10px}
+ .bg-heading{margin:8px 0 12px}
+ .bg-heading h1{font-size:clamp(1.9rem,3.8vw,2.75rem);margin-bottom:4px}
+ .bg-control-panel{padding:10px;gap:8px}
+ .bg-game-button{min-height:62px;gap:4px;padding:6px 5px}
+ .bg-game-button .bg-icon{font-size:1.45rem}
+ .bg-stage{gap:9px}
+ .bg-game-panel{padding:12px}
+ .bg-game-panel:has(.bg-engine :is(.sl-bg,.sl-chess,.sun-draughts))>#bg-status{position:absolute;width:1px;height:1px;min-height:0;margin:0;overflow:hidden;clip-path:inset(50%)}
+ #bg-board .sl-bg .bg-board{max-height:min(510px,43vh)}
+ #bg-board .sun-draughts__board{max-width:min(100%,57vh,660px);margin-inline:auto}
+ #bg-board .ch-board{max-width:min(100%,57vh);margin-inline:auto}
+}
