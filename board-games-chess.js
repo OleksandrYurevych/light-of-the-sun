@@ -46,7 +46,7 @@ window.SLBoardGames.chess={mount(container,options={}){
  function choose(sq){if(!game||pending||failed||game.status().over||game.status().turn!=='w'||picking)return;
  const matches=choices.filter(x=>x.to===sq);if(selected&&matches.length){if(matches.length>1){showPromo(matches);persist();render();return}commit(matches[0]);return;}
  const own=game.board().flat().find(x=>x?.square===sq&&x.color==='w');selected=own?sq:null;choices=own?game.moves(sq):[];render();}
- function commit(m){const applied=game.move({from:m.from,to:m.to,promotion:m.promotion});if(!applied)return;last=applied;selected=null;choices=[];persist();render();if(!game.status().over)computer()}
+ function commit(m){const applied=game.move({from:m.from,to:m.to,promotion:m.promotion});if(!applied)return;last=applied;selected=null;choices=[];persist();render();const result=game.status();if(result.over&&result.winner==='w'){try{options.onResult?.({winner:'human'})}catch{}}else if(!result.over)computer()}
  async function computer(){if(!game||stopped||pending||game.status().over||game.status().turn!=='b')return;
  const local=++epoch;pending=true;failed=false;render();const m=queuedBot||await game.botMove({level:difficulty});if(stopped||local!==epoch)return;
  if(!m||m.error){pending=false;failed=true;render();return;}
@@ -55,7 +55,7 @@ window.SLBoardGames.chess={mount(container,options={}){
  botTimer=setTimeout(()=>{if(stopped||local!==epoch)return;const a=game.move({from:m.from,to:m.to,promotion:m.promotion});pending=false;queuedBot=null;if(!a)failed=true;else {last=a;label.textContent=(m.engine==='Stockfish 10'?'Stockfish 10':'JS · minimax')+' · chess.js 1.4.0 · '}persist();render()},850);
  }
  const drag=window.SLBoardDrag?.(board,{source:e=>e.closest('.ch-square.bg-draggable'),piece:b=>b.querySelector('.ch-piece'),select:b=>{selected=b.dataset.square;choices=game.moves(selected);render()},drop:e=>{const b=e?.closest('.ch-square');if(b&&board.contains(b))choose(b.dataset.square);else{selected=null;choices=[];render()}},cancel:()=>{selected=null;choices=[];render()}});
- function resetGame(){drag?.cancel();if(!game)return;epoch++;clearTimeout(botTimer);game.reset();failed=pending=false;selected=null;choices=[];last=null;queuedBot=null;clearPromo();discard();render()}
+ function resetGame(){drag?.cancel();if(!game)return;epoch++;clearTimeout(botTimer);game.reset();failed=pending=false;selected=null;choices=[];last=null;queuedBot=null;clearPromo();discard();try{options.onNewRound?.()}catch{}render()}
  reset.onclick=resetGame;retry.onclick=computer;reset.disabled=true;
  enginePromise=enginePromise||import(new URL('board-games-chess-engine.js',base));
  enginePromise.then(mod=>{if(stopped)return;game=mod.createChessGame();restore();reset.disabled=false;render();if(!game.status().over&&game.status().turn==='b')computer()}).catch(()=>{if(!stopped)say(t[10])});
