@@ -162,3 +162,10 @@ html[data-bg-game="diceThousand"] .bg-opponent-board{display:none}
 .bg-tip:hover{border-color:#ffe7ad;box-shadow:0 0 12px #efc56a44}
 .bg-tip-support small{max-width:220px;line-height:1.13;font-size:.64rem;color:#d6c8aa}
 @media(max-width:690px){.bg-heading-side{justify-content:flex-start;max-width:100%;gap:6px}.bg-tip-support{justify-items:start}.bg-tip-support small{text-align:start}}
+
+/* Compact multi-game rows; card games own their visible play surfaces. */
+.bg-difficulty[hidden]{display:none!important}
+.bg-training:empty{display:none}
+html[data-bg-game="durak"] .bg-opponent-board,html[data-bg-game="poker"] .bg-opponent-board,html[data-bg-game="blackjack"] .bg-opponent-board,html[data-bg-game="roulette"] .bg-opponent-board,html[data-bg-game="battleship"] .bg-opponent-board{display:none}
+@media(min-width:951px){.bg-game-select:has([data-game="durak"]){grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:690px){.bg-game-select:has([data-game="durak"]) [data-game="diceThousand"]{grid-column:auto}}
