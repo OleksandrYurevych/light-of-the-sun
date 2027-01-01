@@ -2,6 +2,7 @@
 (function(w){
 'use strict';
 const A=w.SLBackgammon;if(!A)return;
+const stackLabels={"en":["White","Black","Checker","Empty"],"uk":["Білі","Чорні","Шашка","Порожньо"],"ru":["Белые","Чёрные","Шашка","Пусто"],"ka":["თეთრი","შავი","ქვა","ცარიელი"],"ar":["أبيض","أسود","قطعة","فارغ"],"hy":["Սպիտակ","Սև","Խաղաքար","Դատարկ"],"pl":["Białe","Czarne","Pionek","Puste"],"ro":["Alb","Negru","Piesă","Liber"],"de":["Weiß","Schwarz","Spielstein","Leer"],"fr":["Blanc","Noir","Pion","Vide"],"es":["Blancas","Negras","Ficha","Vacía"],"it":["Bianco","Nero","Pedina","Vuoto"],"pt":["Brancas","Pretas","Peça","Vazio"],"nl":["Wit","Zwart","Schijf","Leeg"],"sv":["Vit","Svart","Bricka","Tom"],"no":["Hvit","Svart","Brikke","Tom"],"da":["Hvid","Sort","Brik","Tom"],"fi":["Valkea","Musta","Nappula","Tyhjä"],"cs":["Bílá","Černá","Kámen","Prázdné"],"sk":["Biela","Čierna","Kameň","Prázdne"],"hu":["Világos","Sötét","Korong","Üres"],"bg":["Бели","Черни","Пул","Празно"],"el":["Λευκά","Μαύρα","Πούλι","Κενό"],"tr":["Beyaz","Siyah","Pul","Boş"],"he":["לבן","שחור","כלי","ריק"],"fa":["سفید","سیاه","مهره","خالی"],"az":["Ağ","Qara","Daş","Boş"],"kk":["Ақ","Қара","Тас","Бос"],"zh":["白方","黑方","棋子","空位"],"ja":["白","黒","駒","空き"],"ko":["백","흑","말","빈 칸"],"hi":["सफेद","काला","गोटी","खाली"],"bn":["সাদা","কালো","গুটি","খালি"],"ur":["سفید","سیاہ","مہرہ","خالی"],"id":["Putih","Hitam","Bidak","Kosong"],"vi":["Trắng","Đen","Quân","Trống"],"th":["ขาว","ดำ","หมาก","ว่าง"],"fil":["Puti","Itim","Piyesa","Walang piyesa"],"sw":["Nyeupe","Nyeusi","Kete","Tupu"],"sr":["Beli","Crni","Figura","Prazno"]};
 const words={
 en:'Roll dice|New game|Your turn|Bot turn|Thinking…|You won!|Bot won|No legal move; turn passed.|Select a highlighted checker, then its destination.|Borne off|Bar|Opening roll|Choose die|Rules|Point',
 uk:'Кинути кубики|Нова гра|Ваш хід|Хід бота|Обмірковує…|Ви перемогли!|Бот переміг|Немає дозволеного ходу; хід передано.|Оберіть підсвічену шашку, потім пункт призначення.|Знято|Бар|Початковий кидок|Оберіть кубик|Правила|Пункт',
@@ -62,7 +63,7 @@ const css=`
 `;
 function install(){if(document.getElementById('sl-bg-style'))return;let st=document.createElement('style');st.id='sl-bg-style';st.textContent=css;document.head.append(st);}
 function mount(container,opts={},variant){
- install();const l=String(opts.language||'en').split('-')[0],t=(words[l]||words.en).split('|'),r=rules[l]||rules.en;
+ install();const l=String(opts.language||'en').split('-')[0],t=(words[l]||words.en).split('|'),r=rules[l]||rules.en,spoken=stackLabels[l==='tl'?'fil':l==='nb'?'no':l]||stackLabels.en;
  let state=A.create(variant),selected=null,chosen=null,alive=true,epoch=0,busy=false,passNotice=null;
  const wrap=document.createElement('section');wrap.className='sl-bg';container.append(wrap);
  const make=(tag,cls,parent,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(parent)parent.append(e);return e;};
@@ -70,13 +71,24 @@ function mount(container,opts={},variant){
  const counters=make('div','bg-counters',wrap),off=[button(counters,'bg-off','',()=>chooseDestination(A.OFF)),button(counters,'bg-off','',null)];
  const status=make('div','bg-status',wrap);status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  const controls=make('div','bg-controls',wrap),rollBtn=button(controls,'',t[0],playerRoll),diceBox=make('div','bg-dice',controls),resetBtn=button(controls,'',t[1],reset);
- const board=make('div','bg-board'+(variant==='long'?' bg-long':''),wrap),cells=[];
+ const board=make('div','bg-board'+(variant==='long'?' bg-long':''),wrap),cells=[];let focusPoint=0;
+ board.setAttribute('role','group');board.setAttribute('aria-label',w.SLBoardGameText?.values?.[l]?.[variant==='long'?7:6]||(variant==='long'?'Long backgammon':'Short backgammon'));
  for(let i=0;i<24;i++){
   const top=i>=12,col=top?i-11:12-i;
-  const b=button(board,'bg-point '+(top?'top':'bottom'),null,()=>cellClick(i));
-  b.style.gridColumn=String(col>6?col+1:col);b.style.gridRow=top?'1':'2';cells[i]=b;
+  const b=button(board,'bg-point '+(top?'top':'bottom'),null,()=>{setFocus(i);cellClick(i)});
+  b.dataset.bgNav=String(i);b.tabIndex=i===focusPoint?0:-1;b.style.gridColumn=String(col>6?col+1:col);b.style.gridRow=top?'1':'2';cells[i]=b;
  }
- const bar=make('div','bg-bar',board),bars=[button(bar,'','',()=>cellClick(A.BAR)),button(bar,'','',null)];
+ const bar=make('div','bg-bar',board),bars=[button(bar,'','',()=>{setFocus('bar');cellClick(A.BAR)}),button(bar,'','',null)];
+ bars[0].dataset.bgNav='bar';bars[0].tabIndex=-1;bars[0].disabled=variant==='long';bars[1].disabled=true;bars[1].tabIndex=-1;if(variant==='long')bar.setAttribute('aria-hidden','true');
+ const rows=[[12,13,14,15,16,17,variant==='short'?'bar':null,18,19,20,21,22,23],[11,10,9,8,7,6,null,5,4,3,2,1,0]];
+ const pointEl=i=>i==='bar'?bars[0]:cells[i];
+ function setFocus(i,focus=false){const next=pointEl(i),prev=pointEl(focusPoint);if(!next||next.disabled)return;if(prev)prev.tabIndex=-1;focusPoint=i;next.tabIndex=0;if(focus)next.focus();}
+ board.addEventListener('focusin',e=>{const key=e.target.dataset.bgNav;if(key!==undefined)setFocus(key==='bar'?'bar':Number(key));});
+ board.addEventListener('keydown',e=>{const key=e.target.dataset.bgNav;if(key===undefined)return;const i=key==='bar'?'bar':Number(key);let r=rows[0].includes(i)?0:1,c=rows[r].indexOf(i),target=null;
+ switch(e.key){case 'ArrowLeft':case 'ArrowRight':{const step=e.key==='ArrowLeft'?-1:1;for(c+=step;c>=0&&c<13;c+=step){if(rows[r][c]!==null){target=rows[r][c];break}}break;}
+ case 'ArrowUp':case 'ArrowDown':{const nr=r+(e.key==='ArrowUp'?-1:1);if(nr>=0&&nr<2){target=rows[nr][c];if(target===null)target=rows[nr][c-1]??rows[nr][c+1];}break;}
+ case 'Home':target=rows[e.ctrlKey?0:r][0];break;case 'End':target=rows[e.ctrlKey?1:r][12];break;default:return;}
+ e.preventDefault();if(target!==null&&target!==undefined)setFocus(target,true);});
  const help=make('div','bg-turn',wrap,instructions[l]||instructions.en),details=make('details','bg-rules',wrap),summary=make('summary','',details,t[13]),body=make('div','bg-rule-body',details);
  body.textContent=r[variant==='long'?1:0]+' ';
  const link=make('a','',body,variant==='long'?'Federation · Art. 20':'USBGF');link.href=variant==='long'?'https://sportnardy.ru/images/NARDI/Pravila_Nardy_30.04.2025.pdf':'https://usbgf.org/backgammon-basics-how-to-play/';link.target='_blank';link.rel='noopener noreferrer';
@@ -88,17 +100,18 @@ function mount(container,opts={},variant){
   const lm=activeMoves();
   for(let i=0;i<24;i++){
    const b=cells[i],n=state.points[i];b.replaceChildren();make('b','',b,String(i+1));stack(b,Math.abs(n),n<0?1:0);
-   b.classList.toggle('bg-selected',selected===i);b.classList.toggle('bg-last',state.lastMove?.to===i);b.setAttribute('aria-label',t[14]+' '+(i+1)+' · '+(n>=0?'○':'●')+' '+Math.abs(n));
+   b.classList.toggle('bg-selected',selected===i);b.classList.toggle('bg-last',state.lastMove?.to===i);b.setAttribute('aria-label',t[14]+' '+(i+1)+' · '+(n===0?spoken[3]:spoken[n<0?1:0]+' · '+spoken[2]+' '+Math.abs(n)));b.setAttribute('aria-pressed',String(selected===i));
   }
   for(let p=0;p<2;p++){
    bars[p].replaceChildren();if(variant==='short'){make('small','',bars[p],(p===0?'○':'●')+' '+state.bar[p]);stack(bars[p],Math.min(1,state.bar[p]),p);}
-   bars[p].classList.toggle('bg-selected',p===0&&selected===A.BAR);bars[p].setAttribute('aria-label',t[10]+' '+(p===0?'○':'●')+' '+state.bar[p]);
-   off[p].textContent=(p===0?'○ ':'● ')+t[9]+' '+state.off[p]+'/15';off[p].disabled=p===1;
+   bars[p].classList.toggle('bg-selected',p===0&&selected===A.BAR);bars[p].setAttribute('aria-label',t[10]+' · '+spoken[p]+' · '+state.bar[p]);if(p===0)bars[p].setAttribute('aria-pressed',String(selected===A.BAR));
+   off[p].textContent=(p===0?'○ ':'● ')+t[9]+' '+state.off[p]+'/15';off[p].disabled=p===1;off[p].setAttribute('aria-label',t[9]+' · '+spoken[p]+' · '+state.off[p]+'/15');
   }
   rollBtn.textContent=state.phase==='opening'?t[11]:t[0];rollBtn.disabled=busy||!(state.phase==='opening'||state.phase==='roll'&&state.turn===0);
   const existing=state.remaining.slice(),display=state.phase==='move'?state.remaining:state.dice;
-  diceBox.replaceChildren();
-  for(const d of display){let e=button(diceBox,'bg-die',String.fromCodePoint(0x2680+d-1)+' '+d,()=>{chosen=chosen===d?null:d;render();});e.disabled=!lm.length;e.setAttribute('aria-pressed',String(chosen===d));e.setAttribute('aria-label',t[12]+' '+d);}
+  const priorDie=document.activeElement?.dataset?.bgDieIndex;diceBox.replaceChildren();
+  for(const [index,d] of display.entries()){let e=button(diceBox,'bg-die',String.fromCodePoint(0x2680+d-1)+' '+d,()=>{chosen=chosen===d?null:d;render();});e.dataset.bgDieIndex=String(index);e.disabled=!lm.length;e.setAttribute('aria-pressed',String(chosen===d));e.setAttribute('aria-label',t[12]+' '+d);}
+  if(priorDie!==undefined){const next=diceBox.querySelector('[data-bg-die-index="'+priorDie+'"]');if(next&&!next.disabled)next.focus();else if(lm.length)setFocus(focusPoint,true);}
   const msg=state.winner===0?t[5]:state.winner===1?t[6]:busy?t[4]:state.phase==='opening'?t[11]:state.turn===0?t[2]:t[3];
   status.textContent=(passNotice!==null?t[7]+' ':'')+msg;passNotice=null;
   if(typeof opts.onStatus==='function')opts.onStatus(status.textContent);
@@ -113,7 +126,7 @@ function mount(container,opts={},variant){
   if(choices.length>1&&chosen===null){chosen=Math.max(...choices.map(m=>m.die));render();return;}
   const m=choices[0];state=A.move(state,m.from,m.to,m.die);selected=chosen=null;render();queueBot();
  }
- function playerRoll(){if(rollBtn.disabled)return;state=A.roll(state);if(state.passed!==null)passNotice=state.passed;selected=chosen=null;render();queueBot();}
+ function playerRoll(){if(rollBtn.disabled)return;state=A.roll(state);if(state.passed!==null)passNotice=state.passed;selected=chosen=null;render();if(activeMoves().length)setFocus(focusPoint,true);queueBot();}
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
  function cell(i,p){return i===A.BAR?bars[p]:i===A.OFF?off[p]:cells[i];}
  async function queueBot(){
