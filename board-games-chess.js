@@ -34,7 +34,7 @@ window.SLBoardGames.chess={mount(container,options={}){
  const local=++epoch;pending=true;failed=false;render();const m=await game.botMove({level:options.difficulty||'strong'});if(stopped||local!==epoch)return;
  if(!m||m.error){pending=false;failed=true;render();return;}
  try{options.onBotMove?.({from:cells.get(m.from),to:cells.get(m.to),fromSquare:m.from,toSquare:m.to,game:'chess',engine:m.engine})}catch{}
- botTimer=setTimeout(()=>{if(stopped||local!==epoch)return;const a=game.move({from:m.from,to:m.to,promotion:m.promotion});pending=false;if(!a)failed=true;else last=a;render()},420);
+ botTimer=setTimeout(()=>{if(stopped||local!==epoch)return;const a=game.move({from:m.from,to:m.to,promotion:m.promotion});pending=false;if(!a)failed=true;else {last=a;label.textContent=(m.engine==='Stockfish 10'?'Stockfish 10':'JS · minimax')+' · chess.js 1.4.0 · '}render()},420);
  }
  function resetGame(){if(!game)return;epoch++;clearTimeout(botTimer);game.reset();failed=pending=false;selected=null;choices=[];last=null;clearPromo();render()}
  reset.onclick=resetGame;retry.onclick=computer;reset.disabled=true;
