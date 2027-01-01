@@ -37,3 +37,27 @@
  #bg-board .sun-draughts__board{max-width:min(100%,57vh,660px);margin-inline:auto}
  #bg-board .ch-board{max-width:min(100%,57vh);margin-inline:auto}
 }
+
+/* Avatar-side stage only: the entire supplied portrait, a projected tabletop,
+   and a grayscale articulated arm. The actual right-hand board is untouched. */
+.bg-opponent{position:relative;display:block;isolation:isolate;height:clamp(510px,73vh,720px);min-width:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#101113,#030405 78%);border-color:#bfa26c77;box-shadow:0 20px 45px #0008}
+.bg-opponent .bg-photo{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;overflow:hidden;background:#020304;z-index:0}
+.bg-opponent .bg-photo img{width:100%;height:100%;object-fit:contain;object-position:center center;image-rendering:auto}
+.bg-opponent .bg-photo::after{inset:0;background:linear-gradient(180deg,#0005,transparent 14%,transparent 70%,#0008);pointer-events:none}
+.bg-opponent .bg-photo-label{top:13px;left:12px;right:auto;bottom:auto;font-size:clamp(.72rem,1.1vw,1.02rem);max-width:45%;padding:5px 8px;border-radius:8px;background:#03040562;letter-spacing:.045em;color:#f8f1df}
+.bg-opponent .bg-opponent-copy{position:absolute;top:12px;right:10px;max-width:47%;z-index:4;padding:5px 8px;background:#03040582;border-radius:8px;text-align:end}
+.bg-opponent .bg-opponent-copy .bg-ai-badge{font-size:.69rem;line-height:1.22;color:#f1eadc}
+.bg-opponent .bg-opponent-copy .bg-ai-badge::before{width:6px;height:6px;box-shadow:0 0 6px #94e8b966}
+.bg-opponent .bg-opponent-board{position:absolute;left:3.5%;right:3.5%;bottom:4%;width:93%;max-width:none;min-height:0;margin:0;padding:0;z-index:2;pointer-events:none;filter:drop-shadow(0 16px 13px #000b)}
+.bg-opponent .bg-opponent-board .bg-mirror-wrap{width:100%;max-width:none;margin:0;transform:perspective(780px) rotateX(48deg);transform-origin:center bottom;filter:saturate(.22) contrast(1.06);position:relative}
+.bg-opponent .bg-opponent-board .bg-mirror-wrap::before{content:"";position:absolute;inset:-5px -7px -11px;z-index:-1;background:linear-gradient(140deg,#2a2928,#0b0b0c);border:1px solid #bdbdbd50;border-radius:11px;box-shadow:0 10px 15px #000b}
+.bg-opponent .bg-opponent-board .ch-board,.bg-opponent .bg-opponent-board .sun-draughts__board{box-shadow:0 4px 0 #272422,0 11px 18px #000b;border-color:#a6a3a0}
+.bg-opponent .bg-opponent-board .bg-board{box-shadow:0 4px 0 #292525,0 11px 18px #000b;border-color:#6e6b66;aspect-ratio:1.45!important;grid-template-rows:repeat(2,minmax(60px,1fr))!important}
+.bg-opponent .bg-opponent-board .bg-counters{margin:0 0 4px;justify-content:space-between;background:#202020;border:1px solid #7776;border-radius:7px;padding:2px}
+.bg-opponent .bg-opponent-board .bg-off{background:#121212;border-color:#c2bdad;font-size:.72rem;min-height:24px;line-height:1.1}
+.bg-opponent .bg-opponent-board .ch-board .ch-piece{font-size:clamp(20px,3vw,42px)}
+.bg-opponent .bg-hand.bg-articulated{position:absolute;inset:0;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none;z-index:7;filter:none;transform:none;pointer-events:none;opacity:0;overflow:visible}
+.bg-opponent .bg-move-piece.bg-articulated-piece{position:absolute;left:0;top:0;z-index:6;pointer-events:none;filter:grayscale(.8) drop-shadow(0 3px 3px #000b);transform-origin:center center}
+@media(max-width:950px){.bg-opponent{height:clamp(440px,70vh,650px)}.bg-opponent .bg-opponent-copy{max-width:49%}.bg-opponent .bg-photo-label{font-size:.72rem}}
+@media(max-width:690px){.bg-opponent{display:block;height:clamp(390px,66svh,560px);max-width:100%;width:100%;justify-self:center}.bg-opponent .bg-opponent-board{left:5%;right:5%;bottom:4%;width:90%;max-width:none;padding:0;justify-self:auto}.bg-opponent .bg-opponent-board .bg-mirror-wrap{max-width:400px;margin:0 auto;transform:perspective(680px) rotateX(46deg)}.bg-opponent .bg-opponent-copy{top:11px;right:9px;padding:5px;max-width:48%}.bg-opponent .bg-photo-label{font-size:.73rem;top:10px;left:9px}.bg-opponent .bg-opponent-board .ch-board .ch-piece{font-size:clamp(20px,5.5vw,35px)}}
+@media(prefers-reduced-motion:reduce){.bg-opponent .bg-hand.bg-articulated,.bg-opponent .bg-move-piece.bg-articulated-piece{display:none!important}}
