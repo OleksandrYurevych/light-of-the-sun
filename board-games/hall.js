@@ -49,13 +49,13 @@ function animateMove(move,id){
  const last=centers[centers.length-1],s=Math.max(.56,Math.min(1.16,panelBox.width/440)),nw=photo.naturalWidth||943,nh=photo.naturalHeight||1668,imgRatio=Math.min(photoBox.width/nw,photoBox.height/nh),iw=nw*imgRatio,ih=nh*imgRatio,imgLeft=photoBox.left+(photoBox.width-iw)/2,imgTop=photoBox.top+(photoBox.height-ih)/2;
  // The recording shows the subject's right hand (viewer-left), kept anatomically
  // consistent for every destination rather than mirroring to the other arm.
- const shoulder=local(imgLeft+iw*.21,imgTop+ih*.405),baseElbow=local(imgLeft+iw*.145,imgTop+ih*.60),idle=local(imgLeft+iw*.44,imgTop+ih*.45);
+ const baseElbow=local(imgLeft+iw*.16,imgTop+ih*.60),idle=local(imgLeft+iw*.44,imgTop+ih*.45);
  const duration=Math.min(8500,Math.max(350,Number(move.duration)||850)),gripDistance=47*s,handScale=gripDistance/112;
  const pieceAt=(p,scale=1)=>'translate('+(p.x-pieceBox.width/2)+'px,'+(p.y-pieceBox.height/2)+'px) scale('+scale+')';
  function track(a){const count=centers.length-1,at=clamp01(a)*count,i=Math.min(count-1,Math.floor(at));return mix(centers[i],centers[i+1],smooth(at-i))}
  // Photo-textured smooth sleeve segments, based on actual white-shirt fabric
  // sampled from the authorized avatar portrait. No polygon/arrow hand drawing.
- function sleeve(a,b,wa,wb,index,overlap=6*s){
+ function sleeve(a,b,wa,wb,index,overlap=6*s,blendOrigin=false){
   const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);if(len<1)return;
   ctx.save();ctx.translate(a.x,a.y);ctx.rotate(Math.atan2(dy,dx));
   const left=-overlap,right=len+overlap,m=Math.max(wa,wb);
@@ -67,14 +67,16 @@ function animateMove(move,id){
   ctx.quadraticCurveTo(left-wa*.25,wa*.72,left,-wa*.72);ctx.closePath();
   ctx.save();ctx.shadowBlur=5*s;ctx.shadowColor='rgba(0,0,0,.44)';ctx.fillStyle='#a3a3a2';ctx.fill();ctx.restore();
   ctx.clip();ctx.drawImage(texture,index*192,0,192,128,left-wa*.5,-m*1.12,right-left+wa,m*2.24);
-  const shade=ctx.createLinearGradient(0,-m,0,m);shade.addColorStop(0,'rgba(0,0,0,.14)');shade.addColorStop(.27,'rgba(255,255,255,.04)');shade.addColorStop(.62,'rgba(0,0,0,0)');shade.addColorStop(1,'rgba(0,0,0,.24)');ctx.fillStyle=shade;ctx.fillRect(left-wa,-m*1.3,right-left+wa*2,m*2.6);ctx.restore();
+  const shade=ctx.createLinearGradient(0,-m,0,m);shade.addColorStop(0,'rgba(0,0,0,.14)');shade.addColorStop(.27,'rgba(255,255,255,.04)');shade.addColorStop(.62,'rgba(0,0,0,0)');shade.addColorStop(1,'rgba(0,0,0,.24)');ctx.fillStyle=shade;ctx.fillRect(left-wa,-m*1.3,right-left+wa*2,m*2.6);if(blendOrigin){const end=left+Math.min(len*.42,37*s),fade=ctx.createLinearGradient(left-wa*.4,0,end,0);fade.addColorStop(0,'rgba(0,0,0,1)');fade.addColorStop(1,'rgba(0,0,0,0)');ctx.globalCompositeOperation='destination-out';ctx.fillStyle=fade;ctx.fillRect(left-wa,-m*1.5,end-left+wa,m*3)}ctx.restore();
  }
  function poseFrame(progress){const x=clamp01(progress)*(poses-1),i=Math.floor(x),f=x-i;return [i,Math.min(poses-1,i+1),f]}
  function drawArm(grip,pose,reach,opacity){
    ctx.clearRect(0,0,panelBox.width,panelBox.height);ctx.globalAlpha=clamp01(opacity);
-   const follow={x:shoulder.x+(grip.x-shoulder.x)*.37-18*s,y:shoulder.y+(grip.y-shoulder.y)*.51+15*s};
-   const elbow=mix(baseElbow,follow,Math.min(.73,.25+reach*.48)),u=unit(elbow,grip),wrist=shifted(grip,u,-gripDistance),cuffStart=shifted(wrist,u,-13*s);
-   sleeve(shoulder,elbow,24*s,19*s,0,10*s);sleeve(elbow,cuffStart,19*s,12*s,1,8*s);sleeve(cuffStart,wrist,12*s,9.5*s,2,2*s);
+   const elbow={x:baseElbow.x+Math.max(-14*s,Math.min(32*s,(grip.x-idle.x)*.12))*reach,y:baseElbow.y+Math.max(-10*s,Math.min(23*s,(grip.y-idle.y)*.075))*reach},u=unit(elbow,grip),wrist=shifted(grip,u,-gripDistance),cuffStart=shifted(wrist,u,-13*s);
+   // The original photograph already has a seated upper arm. Blend directly
+   // into its real lower sleeve/elbow instead of drawing a second long arm
+   // down the chest. The recorded hand is unchanged.
+   sleeve(elbow,cuffStart,21*s,12*s,1,10*s,true);sleeve(cuffStart,wrist,12*s,9.5*s,2,2*s);
    const angle=Math.atan2(u.y,u.x),[i,j,f]=poseFrame(pose);
    ctx.save();ctx.translate(wrist.x,wrist.y);ctx.rotate(angle);ctx.scale(handScale,handScale);ctx.globalAlpha=opacity*(1-f);
    ctx.drawImage(sheet,i*176,0,176,180,-20,-90,176,180);
