@@ -16,53 +16,85 @@ function mirrorRender(){
 }
 function scheduleMirror(){if(animating||mirrorFrame)return;mirrorFrame=requestAnimationFrame(()=>{mirrorFrame=0;mirrorRender()})}
 const observer=new MutationObserver(scheduleMirror);observer.observe(board,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','style','aria-label']});
-const armSvgMarkup='<defs><linearGradient id="bg-sleeve" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f4f3"/><stop offset=".26" stop-color="#dedede"/><stop offset=".66" stop-color="#b5b5b4"/><stop offset="1" stop-color="#777776"/></linearGradient><linearGradient id="bg-cuff" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fafafa"/><stop offset="1" stop-color="#9b9b9a"/></linearGradient><linearGradient id="bg-skin" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#dddddc"/><stop offset=".35" stop-color="#bfbfbd"/><stop offset="1" stop-color="#767675"/></linearGradient><filter id="bg-arm-shadow" x="-50%" y="-40%" width="200%" height="220%"><feDropShadow dx="1.3" dy="3" stdDeviation="2.3" flood-color="#000" flood-opacity=".7"/></filter></defs><g filter="url(#bg-arm-shadow)"><path class="bg-arm-upper" fill="url(#bg-sleeve)" stroke="#555" stroke-width="1.1" stroke-linejoin="round"/><path class="bg-arm-lower" fill="url(#bg-sleeve)" stroke="#666" stroke-width="1" stroke-linejoin="round"/><path class="bg-arm-crease" fill="none" stroke="#777" stroke-width="1.2" stroke-linecap="round" opacity=".6"/><path class="bg-arm-cuff" fill="url(#bg-cuff)" stroke="#777" stroke-width="1.15" stroke-linejoin="round"/><path class="bg-arm-cuff-seam" fill="none" stroke="#777" stroke-width="1.1" stroke-linecap="round"/><circle class="bg-arm-button" r="1.7" fill="#444" stroke="#bbb" stroke-width=".45"/><g class="bg-arm-hand"><path d="M0 -7 C5 -8 8 -10 12 -9 C16 -8 20 -9 24 -7 L31 -4 Q35 -2 33 0 Q32 2 28 0 L24 -2 Q23 0 25 2 L32 4 Q35 6 32 8 Q29 9 24 6 L19 3 Q15 8 10 8 L3 7 L0 6Z" fill="url(#bg-skin)" stroke="#575757" stroke-width=".8" stroke-linejoin="round"/><path d="M11 -7 C15 -3 16 1 19 3 M22 -3 L26 -3 M14 6 L18 3" fill="none" stroke="#797978" stroke-width=".65" stroke-linecap="round"/><path d="M29 -4 L32 -2 M29 5 L32 6" stroke="#e5e5e4" stroke-width=".85" stroke-linecap="round"/></g></g>';
+/* Photographic gesture sprites: five poses from the supplied chess/checkers
+   video, separate poses from the supplied backgammon video. Only masked
+   grayscale hand/wrist pixels; no raw video, audio, room, face or tracking. */
+const assetBase=new URL('.',d.currentScript.src);
+const loadImage=(name)=>{const im=new Image();im.decoding='async';im.src=new URL(name,assetBase).href;return im};
+const motionAssets={chess:loadImage('hand-chess-recorded.png'),backgammon:loadImage('hand-backgammon-recorded.png'),sleeve:loadImage('portrait-sleeve-textures.webp')};
 const clamp01=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp01(v);return v*v*(3-2*v)},mix=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
 function unit(a,b){const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1;return{x:dx/l,y:dy/l}}
-function perpendicular(u){return{x:-u.y,y:u.x}}
 function shifted(p,n,v){return{x:p.x+n.x*v,y:p.y+n.y*v}}
-const xy=p=>p.x.toFixed(2)+' '+p.y.toFixed(2);
-function tube(a,b,wa,wb){const u=unit(a,b),n=perpendicular(u),ap=shifted(a,n,wa),am=shifted(a,n,-wa),bp=shifted(b,n,wb),bm=shifted(b,n,-wb),ahead=shifted(b,u,wb*.32),behind=shifted(a,u,-wa*.32);return 'M'+xy(ap)+' L'+xy(bp)+' Q'+xy(ahead)+' '+xy(bm)+' L'+xy(am)+' Q'+xy(behind)+' '+xy(ap)+' Z'}
 function animateMove(move,id){
  if(id!==mountId||!move)return;
  clearMotion();mirrorRender();
  if(reduced.matches||document.hidden)return;
+ const isBack=state.game==='backgammon'||state.game==='longBackgammon',sheet=isBack?motionAssets.backgammon:motionAssets.chess,texture=motionAssets.sleeve;
+ if(!sheet.complete||sheet.naturalWidth<176||!texture.complete||texture.naturalWidth<576)return; // no synthetic substitute
+ const poses=Math.floor(sheet.naturalWidth/176);
  const panel=mirror?.closest('.bg-opponent'),panelBox=box(panel),photo=panel?.querySelector('.bg-photo img'),photoBox=box(photo);
  if(!panelBox||!photoBox)return;
  const originalPath=Array.isArray(move.path)&&move.path.length>=2?move.path:[move.from,move.to],path=originalPath.map(e=>mirrorMap.get(e));
  if(path.some(x=>!x))return;const boxes=path.map(box);if(boxes.some(x=>!x))return;
  const from=path[0],pieces=Array.from(from.querySelectorAll('.ch-piece,.sun-draughts__piece,.bg-checker')),piece=pieces[pieces.length-1],pieceBox=box(piece);if(!piece||!pieceBox)return;
+ const canvas=d.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
  const local=(x,y)=>({x:x-panelBox.left,y:y-panelBox.top}),sequence=++animationSeq;animating=true;
  const clone=piece.cloneNode(true),computed=w.getComputedStyle(piece);piece.style.visibility='hidden';
  const g=d.createElement('div');ghost=g;g.className='bg-move-piece bg-articulated-piece';g.setAttribute('aria-hidden','true');g.style.width=pieceBox.width+'px';g.style.height=pieceBox.height+'px';
  for(const k of ['background','backgroundColor','backgroundImage','border','borderRadius','boxShadow','color','fontSize','fontFamily','fontWeight','lineHeight','textShadow','display','alignItems','justifyContent','boxSizing','padding'])clone.style[k]=computed[k];
  for(const [k,v] of Object.entries({position:'static',inset:'auto',margin:'0',width:'100%',height:'100%',transform:'none',visibility:'visible',opacity:'1'}))clone.style.setProperty(k,v,'important');
  if(clone.classList.contains('bg-checker'))clone.replaceChildren();if(clone.classList.contains('ch-piece'))clone.style.fontSize=Math.min(parseFloat(computed.fontSize)||pieceBox.height,pieceBox.height*1.08)+'px';g.append(clone);panel.append(g);
- const svg=d.createElementNS('http://www.w3.org/2000/svg','svg');hand=svg;svg.setAttribute('class','bg-hand bg-articulated');svg.setAttribute('viewBox','0 0 '+panelBox.width+' '+panelBox.height);svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');svg.innerHTML=armSvgMarkup;panel.append(svg);
- const q=sel=>svg.querySelector(sel),upper=q('.bg-arm-upper'),lower=q('.bg-arm-lower'),crease=q('.bg-arm-crease'),cuff=q('.bg-arm-cuff'),seam=q('.bg-arm-cuff-seam'),button=q('.bg-arm-button'),handGroup=q('.bg-arm-hand');
+ const dpr=Math.min(2,w.devicePixelRatio||1);canvas.width=Math.round(panelBox.width*dpr);canvas.height=Math.round(panelBox.height*dpr);hand=canvas;canvas.className='bg-hand bg-articulated bg-recorded-hand';canvas.setAttribute('aria-hidden','true');canvas.style.opacity='1';canvas.dataset.motionSource=isBack?'recorded-backgammon':'recorded-chess-checkers';panel.append(canvas);ctx.scale(dpr,dpr);
  const p0=local(pieceBox.left+pieceBox.width/2,pieceBox.top+pieceBox.height/2),centers=boxes.map(b=>local(b.left+b.width/2,b.top+b.height/2));centers[0]=p0;
- const last=centers[centers.length-1],s=Math.max(.58,Math.min(1.2,panelBox.width/440)),nw=photo.naturalWidth||904,nh=photo.naturalHeight||1600,imgRatio=Math.min(photoBox.width/nw,photoBox.height/nh),iw=nw*imgRatio,ih=nh*imgRatio,imgLeft=photoBox.left+(photoBox.width-iw)/2,imgTop=photoBox.top+(photoBox.height-ih)/2;
- const side=p0.x>panelBox.width*.5?1:-1,shoulder=local(imgLeft+iw*(side>0?.73:.27),imgTop+ih*.36),idle=local(imgLeft+iw*(side>0?.57:.43),imgTop+ih*.45);
- const duration=Math.min(8500,Math.max(350,Number(move.duration)||850));
+ const last=centers[centers.length-1],s=Math.max(.56,Math.min(1.16,panelBox.width/440)),nw=photo.naturalWidth||943,nh=photo.naturalHeight||1668,imgRatio=Math.min(photoBox.width/nw,photoBox.height/nh),iw=nw*imgRatio,ih=nh*imgRatio,imgLeft=photoBox.left+(photoBox.width-iw)/2,imgTop=photoBox.top+(photoBox.height-ih)/2;
+ // The recording shows the subject's right hand (viewer-left), kept anatomically
+ // consistent for every destination rather than mirroring to the other arm.
+ const shoulder=local(imgLeft+iw*.21,imgTop+ih*.405),baseElbow=local(imgLeft+iw*.145,imgTop+ih*.60),idle=local(imgLeft+iw*.44,imgTop+ih*.45);
+ const duration=Math.min(8500,Math.max(350,Number(move.duration)||850)),gripDistance=47*s,handScale=gripDistance/112;
  const pieceAt=(p,scale=1)=>'translate('+(p.x-pieceBox.width/2)+'px,'+(p.y-pieceBox.height/2)+'px) scale('+scale+')';
  function track(a){const count=centers.length-1,at=clamp01(a)*count,i=Math.min(count-1,Math.floor(at));return mix(centers[i],centers[i+1],smooth(at-i))}
- function drawArm(grip){
-   const delta={x:grip.x-shoulder.x,y:grip.y-shoulder.y},elbow={x:shoulder.x+delta.x*.38+side*25*s,y:shoulder.y+delta.y*.50+10*s},u=unit(elbow,grip),n=perpendicular(u),wrist=shifted(grip,u,-28*s),cuffStart=shifted(wrist,u,-12*s),angle=Math.atan2(u.y,u.x)*180/Math.PI;
-   upper.setAttribute('d',tube(shoulder,elbow,23*s,18*s));lower.setAttribute('d',tube(elbow,cuffStart,18*s,12*s));
-   const cn=shifted(elbow,n,12*s),wn=shifted(cuffStart,n,8*s);crease.setAttribute('d','M'+xy(cn)+' Q'+xy(shifted(mix(elbow,cuffStart,.48),n,4*s))+' '+xy(wn));
-   cuff.setAttribute('d',tube(cuffStart,wrist,12*s,9*s));seam.setAttribute('d','M'+xy(shifted(cuffStart,n,10*s))+' L'+xy(shifted(cuffStart,n,-10*s)));
-   const cb=shifted(mix(cuffStart,wrist,.55),n,5*s);button.setAttribute('cx',cb.x);button.setAttribute('cy',cb.y);button.setAttribute('r',1.65*s);
-   handGroup.setAttribute('transform','translate('+xy(wrist)+') rotate('+angle.toFixed(2)+') scale('+s+')');
+ // Photo-textured smooth sleeve segments, based on actual white-shirt fabric
+ // sampled from the authorized avatar portrait. No polygon/arrow hand drawing.
+ function sleeve(a,b,wa,wb,index,overlap=6*s){
+  const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);if(len<1)return;
+  ctx.save();ctx.translate(a.x,a.y);ctx.rotate(Math.atan2(dy,dx));
+  const left=-overlap,right=len+overlap,m=Math.max(wa,wb);
+  ctx.beginPath();ctx.moveTo(left,-wa*.72);
+  ctx.quadraticCurveTo(left-wa*.22,-wa,left+wa*.34,-wa);
+  ctx.bezierCurveTo(len*.26,-wa*1.02,len*.74,-wb*1.05,right,-wb*.88);
+  ctx.quadraticCurveTo(right+wb*.34,0,right,wb*.88);
+  ctx.bezierCurveTo(len*.70,wb*1.08,len*.25,wa*.96,left+wa*.30,wa);
+  ctx.quadraticCurveTo(left-wa*.25,wa*.72,left,-wa*.72);ctx.closePath();
+  ctx.save();ctx.shadowBlur=5*s;ctx.shadowColor='rgba(0,0,0,.44)';ctx.fillStyle='#a3a3a2';ctx.fill();ctx.restore();
+  ctx.clip();ctx.drawImage(texture,index*192,0,192,128,left-wa*.5,-m*1.12,right-left+wa,m*2.24);
+  const shade=ctx.createLinearGradient(0,-m,0,m);shade.addColorStop(0,'rgba(0,0,0,.14)');shade.addColorStop(.27,'rgba(255,255,255,.04)');shade.addColorStop(.62,'rgba(0,0,0,0)');shade.addColorStop(1,'rgba(0,0,0,.24)');ctx.fillStyle=shade;ctx.fillRect(left-wa,-m*1.3,right-left+wa*2,m*2.6);ctx.restore();
+ }
+ function poseFrame(progress){const x=clamp01(progress)*(poses-1),i=Math.floor(x),f=x-i;return [i,Math.min(poses-1,i+1),f]}
+ function drawArm(grip,pose,reach,opacity){
+   ctx.clearRect(0,0,panelBox.width,panelBox.height);ctx.globalAlpha=clamp01(opacity);
+   const follow={x:shoulder.x+(grip.x-shoulder.x)*.37-18*s,y:shoulder.y+(grip.y-shoulder.y)*.51+15*s};
+   const elbow=mix(baseElbow,follow,Math.min(.73,.25+reach*.48)),u=unit(elbow,grip),wrist=shifted(grip,u,-gripDistance),cuffStart=shifted(wrist,u,-13*s);
+   sleeve(shoulder,elbow,24*s,19*s,0,10*s);sleeve(elbow,cuffStart,19*s,12*s,1,8*s);sleeve(cuffStart,wrist,12*s,9.5*s,2,2*s);
+   const angle=Math.atan2(u.y,u.x),[i,j,f]=poseFrame(pose);
+   ctx.save();ctx.translate(wrist.x,wrist.y);ctx.rotate(angle);ctx.scale(handScale,handScale);ctx.globalAlpha=opacity*(1-f);
+   ctx.drawImage(sheet,i*176,0,176,180,-20,-90,176,180);
+   if(f>0){ctx.globalAlpha=opacity*f;ctx.drawImage(sheet,j*176,0,176,180,-20,-90,176,180)}ctx.restore();ctx.globalAlpha=1;
+   canvas.dataset.pose=String(i);canvas.dataset.graspX=grip.x.toFixed(1);canvas.dataset.graspY=grip.y.toFixed(1);
  }
  let startTime=0;
- function frame(now){if(sequence!==animationSeq||id!==mountId)return;if(!startTime)startTime=now;const t=clamp01((now-startTime)/duration);let p=p0,grip=idle,lift=0;
-  if(t<.22){grip=mix(idle,p0,smooth(t/.22));}
-  else if(t<.78){const a=(t-.22)/.56;p=track(a);lift=Math.sin(a*Math.PI)*5*s;p={x:p.x,y:p.y-lift};grip=p;}
-  else{p=last;grip=mix(last,idle,smooth((t-.78)/.22))}
-  g.style.transform=pieceAt(p,1+(lift/(5*s||1))*.08);svg.style.opacity=String(Math.min(1,t/.07,(1-t)/.08));drawArm(grip);
+ function frame(now){if(sequence!==animationSeq||id!==mountId)return;if(!startTime)startTime=now;const t=clamp01((now-startTime)/duration);let p=p0,grip=idle,lift=0,pose=0,reach=0;
+  // Timing measured from the supplied reach/pinch/carry/release recordings;
+  // the actual path is retargeted to the real projected legal move.
+  if(t<.22){const a=smooth(t/.22);grip=mix(idle,p0,a);pose=.24*a;reach=a;}
+  else if(t<.33){const a=smooth((t-.22)/.11);grip=p0;pose=.24+.28*a;reach=1;}
+  else if(t<.73){const a=(t-.33)/.40;p=track(a);lift=Math.sin(a*Math.PI)*6*s;p={x:p.x,y:p.y-lift};grip=p;pose=.52+.28*smooth(a);reach=1;}
+  else if(t<.80){p=last;grip=last;pose=.80+.20*smooth((t-.73)/.07);reach=1;}
+  else{const a=smooth((t-.80)/.20);p=last;grip=mix(last,idle,a);pose=1-a;reach=1-a;}
+  g.style.transform=pieceAt(p,1+(lift/(6*s||1))*.06);
+  const opacity=Math.min(1,t/.085,(1-t)/.095);drawArm(grip,pose,reach,opacity);
   if(t<1)motionFrame=requestAnimationFrame(frame);else{motionFrame=0;clearMotion();mirrorRender()}
  }
- g.style.transform=pieceAt(p0);drawArm(idle);motionFrame=requestAnimationFrame(frame);
+ g.style.transform=pieceAt(p0);drawArm(idle,0,0,0);motionFrame=requestAnimationFrame(frame);
 }
 
 function updateURL(){try{const url=new URL(location.href);url.searchParams.set('lang',state.lang);url.searchParams.set('game',state.game);url.searchParams.set('difficulty',state.level);history.replaceState(null,'',url)}catch(_){}}
