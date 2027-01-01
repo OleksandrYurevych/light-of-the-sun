@@ -87,3 +87,9 @@
 @media(min-width:1000px){main{max-width:1440px}.bg-opponent{height:clamp(445px,66vh,630px)}}
 @media(max-width:850px){.bg-grid{grid-template-columns:minmax(170px,.5fr) minmax(0,1.5fr)}}
 @media(max-width:690px){.bg-grid{grid-template-columns:minmax(0,1fr)}.bg-opponent{height:clamp(250px,40svh,370px)}.bg-opponent .bg-opponent-board .bg-mirror-wrap{max-width:270px}.bg-game-panel{padding:5px}}
+
+/* Five local games; independent dice stage needs no mirrored board. */
+@media(min-width:951px){.bg-game-select{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:691px) and (max-width:950px){.bg-game-select{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:690px){.bg-game-select [data-game="diceThousand"]{grid-column:1/-1}}
+html[data-bg-game="diceThousand"] .bg-opponent-board{display:none}
