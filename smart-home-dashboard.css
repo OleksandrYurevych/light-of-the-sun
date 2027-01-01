@@ -1,0 +1,23 @@
+/* Smart Home virtual control cards, separate from global assistant and timers. */
+#smart-home-sun .sh-dash-heading{margin:22px 0 12px;padding:16px 18px;border:1px solid #e8bf7270;border-radius:16px;background:linear-gradient(130deg,#49331eaa,#191c21ed)}
+#smart-home-sun .sh-dash-heading h3{color:#ffe0a4;margin:0 0 5px;font:750 clamp(19px,3vw,25px)/1.25 system-ui,-apple-system,Segoe UI,sans-serif}
+#smart-home-sun .sh-dash-heading p{color:#f5d6a8;font:500 14px/1.5 system-ui;margin:0;overflow-wrap:anywhere}
+#smart-home-sun .sh-dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+#smart-home-sun .sh-dashboard-grid .sh-dash-card{position:relative;isolation:isolate;min-width:0;min-height:179px;padding:16px;display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto 1fr;gap:11px;align-content:start;align-items:start;overflow:hidden;border-radius:17px;border:1px solid #b8955c85;background:linear-gradient(145deg,#292219,#1a1b1d);box-shadow:0 7px 18px #0003}
+#smart-home-sun .sh-dashboard-grid .sh-dash-card::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.1;background-image:radial-gradient(circle at 94% 8%,#dcb36c 0 2px,transparent 2.8px),linear-gradient(115deg,transparent 80%,#c9a06470 80.25%,transparent 80.5%)}
+#smart-home-sun .sh-dashboard-grid .sh-dash-card[data-on=true]{border-color:#d8bd7ab5;background:linear-gradient(145deg,#3a2c18,#22231d)}
+#smart-home-sun .sh-dashboard-grid .sh-dash-card .sun-device-icon{display:grid;place-items:center;width:46px;height:46px;border:1px solid #c5a06183;background:linear-gradient(145deg,#50412a,#2d2923);border-radius:13px;font:400 26px/1 system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;flex:none;box-shadow:inset 0 1px 0 #ffd89225}
+#smart-home-sun .sh-dashboard-grid .sh-dash-card[data-on=true] .sun-device-icon{background:linear-gradient(145deg,#806032,#473821);box-shadow:0 0 19px #d9a84c4f;color:#ffe5a2}
+#smart-home-sun .sh-dashboard-grid .sh-dash-card strong{display:block;color:#ffe4b2;font:700 15px/1.35 system-ui;overflow-wrap:anywhere;margin:0 0 3px}
+#smart-home-sun .sh-dashboard-grid .sh-dash-card output{display:block;color:#f2e5cb;font:700 16px/1.4 system-ui;overflow-wrap:anywhere}
+#smart-home-sun .sh-dashboard-grid .sh-dash-copy{min-width:0}
+#smart-home-sun .sh-dashboard-grid .sh-dash-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-self:end;min-width:0}
+#smart-home-sun .sh-dashboard-grid .sh-dash-setpoint{align-self:start;grid-row:auto}
+#smart-home-sun .sh-dashboard-grid .sh-dash-action,#smart-home-sun .sh-dashboard-grid .sh-dash-step{min-width:0;min-height:44px;padding:8px;border:1px solid #d2ac686c;border-radius:10px;background:#231e18;color:#f5d6a1;font:650 12px/1.35 system-ui;white-space:normal;overflow-wrap:anywhere;cursor:pointer;text-align:center;touch-action:manipulation}
+#smart-home-sun .sh-dashboard-grid .sh-dash-action[aria-pressed=true]{border-color:#f5d994;background:linear-gradient(140deg,#efd090,#d1a150);color:#24190d;font-weight:750}
+#smart-home-sun .sh-dashboard-grid .sh-dash-action:not([aria-pressed=true]):hover,#smart-home-sun .sh-dashboard-grid .sh-dash-step:hover{background:#3c3023}
+#smart-home-sun .sh-dashboard-grid button:disabled{cursor:not-allowed;opacity:.5}
+#smart-home-sun .sh-dashboard-grid button:focus-visible{outline:2px solid #ffe9b8;outline-offset:3px}
+@media(max-width:920px){#smart-home-sun .sh-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#smart-home-sun .sh-dashboard-grid{grid-template-columns:minmax(0,1fr);gap:10px}#smart-home-sun .sh-dashboard-grid .sh-dash-card{padding:13px;grid-template-columns:42px minmax(0,1fr);min-height:0;gap:10px}#smart-home-sun .sh-dashboard-grid .sh-dash-card .sun-device-icon{width:42px;height:42px;font-size:24px}#smart-home-sun .sh-dashboard-grid .sh-dash-action,#smart-home-sun .sh-dashboard-grid .sh-dash-step{font-size:13px}}
+@media(max-width:330px){#smart-home-sun .sh-dashboard-grid .sh-dash-actions{grid-template-columns:minmax(0,1fr)}}
