@@ -28,6 +28,8 @@ function init(){
  nav.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;let t=q(a.hash.slice(1));if(t)reveal(t);});
  d.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;let t=q(a.hash.slice(1));if(t)reveal(t);});
  w.addEventListener('hashchange',()=>{const target=hashTarget();if(target)reveal(target);});
+ // Existing local farm text/voice commands may scroll to its controls; unfold first.
+ w.addEventListener('sl-farm-demo-command',e=>{if(['sensors','irrigation-start','irrigation-stop'].includes(e.detail?.action)){let target=q('sl-farm');if(target)reveal(target);}},true);
  update();let target=hashTarget();if(target){reveal(target);w.requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}
  new MutationObserver(()=>w.requestAnimationFrame(update)).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
 }
