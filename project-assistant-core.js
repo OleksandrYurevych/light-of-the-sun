@@ -107,7 +107,7 @@ function rowLinks(x,k){if(x.k==='animal'){const u=new URL(byId('animals',k).url)
 function resultRow(x,q,k){
  const idx=factIntent(q),facts=x.f||[],fallback=x.l!==k&&x.l==='en'?words[k][5]+':\n':'';
  let body=x.k==='animal'&&idx>=0&&facts[idx]?facts[idx]:x.d;
- if(x.k==='animal'&&/(lifespan|life span|how long.{0,20}live|скільки.{0,20}жив|тривалість життя|сколько.{0,20}жив|продолжительность жизни)/i.test(q)){const no={en:'The indexed project card does not give a precise lifespan. ',uk:'В індексованій картці проєкту не вказано точну тривалість життя. ',ru:'В индексированной карточке проекта не указана точная продолжительность жизни. '};body=(no[k]||no.en)+(body||'');}
+ if(x.k==='animal'&&/(lifespan|life span|how long.{0,20}live|скільки.{0,20}жив|тривалість життя|сколько.{0,20}жив|продолжительность жизни)/i.test(q)){const no={en:'The indexed project card does not give a precise lifespan. ',uk:'В індексованій картці проєкту не вказано точну тривалість життя. ',ru:'В индексированной карточке проекта не указана точная продолжительность жизни. '};Object.assign(no,{hr:'Indeksirana kartica projekta ne navodi točan životni vijek. ',lt:'Indeksuotoje projekto kortelėje tiksli gyvenimo trukmė nenurodyta. ',lv:'Indeksētajā projekta kartītē nav norādīts precīzs dzīves ilgums. ',et:'Indekseeritud projektikaardil pole täpset eluiga märgitud. ',he:'בכרטיס הפרויקט המאונדקס לא מצוין משך חיים מדויק. ',fa:'کارت فهرست‌شده پروژه طول عمر دقیق را ذکر نمی‌کند. ',az:'İndekslənmiş layihə kartında dəqiq ömür müddəti göstərilmir. ',kk:'Индекстелген жоба карточкасында өмір сүру ұзақтығы нақты көрсетілмеген. '});body=(no[k]||words[k][5]+': '+no.en)+(body||'');}
  if(x.k==='animal'&&x.extra&&x.extraLocale===k&&(idx<0||!facts[idx]))body=[body,x.extra].filter(Boolean).join('\n');
  if(x.k==='life'&&x.idea){body=[x.d,x.practical,x.safety].filter(Boolean).join('\n')}
  return {kind:'answer',title:x.n+(x.c?' · '+x.c:''),text:fallback+(body||words[k][1]),links:rowLinks(x,k),locale:x.l||k};
@@ -120,8 +120,7 @@ const social={
 };
 Object.assign(social,{"hr":{"hello":["bok","zdravo","dobar dan","bok sun"],"thanks":["hvala","hvala sun"],"joke":[],"reply":["Bok! Ja sam Sun ☀. Mogu pomoći pronaći materijale projekta i njegove odjeljke.","Rado pomažem!",""]},"lt":{"hello":["labas","sveiki","laba diena","labas sun"],"thanks":["ačiū","ačiū sun","dėkui"],"joke":[],"reply":["Labas! Aš esu Sun ☀. Galiu padėti rasti projekto medžiagą ir skyrius.","Mielai padedu!",""]},"lv":{"hello":["sveiki","čau","labdien","sveiki sun"],"thanks":["paldies","paldies sun"],"joke":[],"reply":["Sveiki! Es esmu Sun ☀. Varu palīdzēt atrast projekta materiālus un sadaļas.","Prieks palīdzēt!",""]},"et":{"hello":["tere","tervist","tere sun"],"thanks":["aitäh","tänan","aitäh sun"],"joke":[],"reply":["Tere! Olen Sun ☀. Aitan leida projekti materjale ja jaotisi.","Aitan hea meelega!",""]}});
 function casual(q,k){const x=social[k];if(!x)return null;const n=norm(q);for(const [i,key] of ['hello','thanks','joke'].entries())if(x[key].map(norm).includes(n))return {kind:'answer',title:'Sun ☀',text:x.reply[i],links:[],locale:k};return null;}
-const knowledgeLocales=new Set(["en","uk","ru","ka","ar","hy","pl","ro","de","fr","es","it","pt","nl","sv","no","da","fi","cs","sk","hu","bg","el","tr","he","fa","az","kk","zh","ja","ko","hi","bn","ur","id","vi","th","fil","sw","sr"]);
-const knowledgePending={"hr":"Katalog životinja i životnih trikova još nije indeksiran na hrvatskom. Izvorni tekst na engleskom označen je izričito; možete otvoriti odjeljak projekta.","lt":"Gyvūnų ir gyvenimo gudrybių katalogas dar neindeksuotas lietuviškai. Anglų kalbos šaltinis pažymimas aiškiai; galite atverti projekto skyrių.","lv":"Dzīvnieku un dzīves triku katalogs latviešu valodā vēl nav indeksēts. Angļu valodas avots ir skaidri norādīts; varat atvērt projekta sadaļu.","et":"Loomade ja elunippide kataloog pole veel eesti keeles indekseeritud. Ingliskeelne allikas on selgelt märgitud; saad avada projekti jaotise."};
+const knowledgeLocales=new Set(Object.keys(words));
 async function answer(query,locale='en'){
  const k=lang(locale),msg=words[k],q=String(query||'').slice(0,300).trim();if(!q)return {kind:'unknown',title:msg[0],text:msg[1],links:[],locale:k};
  const chit=casual(q,k);if(chit)return chit;
@@ -132,9 +131,9 @@ async function answer(query,locale='en'){
  const candidates=[...(data.animals||[]),...(data.life||[])].map(x=>({x,...strength(q,x)})).filter(x=>x.score>=12).sort((a,b)=>b.score-a.score);
  const first=candidates[0],second=candidates[1],links=routeSearch(q,k);
  if(first&&first.strong&&first.score>=17&&(!second||first.score>second.score+5||first.score>=100&&second.score<100))return resultRow(first.x,q,k);
- if(first&&first.score>=15){const chosen=candidates.filter(r=>r.score>=Math.max(13,first.score-13)).slice(0,4);return {kind:'search',title:msg[4],text:chosen.map(({x})=>x.n+(x.c?' · '+x.c:'')+'\n'+(x.l!==k&&x.l==='en'?msg[5]+': ':'')+String(x.d||'').slice(0,260)).join('\n\n'),links:linksUnique(chosen.flatMap(({x})=>rowLinks(x,k))),locale:k};}
+ if(first&&first.score>=15){const chosen=candidates.filter(r=>r.score>=Math.max(13,first.score-13)).slice(0,4);return {kind:'search',title:msg[4],text:chosen.map(({x})=>x.n+(x.c?' · '+x.c:'')+'\n'+(x.l!==k&&x.l==='en'?msg[5]+': ':'')+String(x.d||'').slice(0,260)).join('\n\n'),links:linksUnique(chosen.flatMap(({x})=>rowLinks(x,k))),locale:k!=='en'&&chosen.every(({x})=>x.l==='en')?'en':k};}
  if(links.length)return {kind:'search',title:msg[4],text:msg[3]+' · '+links.map(x=>x.label).join(' · '),links,locale:k};
- return {kind:'unknown',title:msg[0],text:knowledgePending[k]||msg[1],links:knowledgePending[k]?[byId('animals',k),byId('lifehack',k)]:[],locale:k};
+ return {kind:'unknown',title:msg[0],text:msg[1],links:[],locale:k};
 }
-g.SLProjectAssistant=Object.freeze({answer,menu,route,lang,copy:l=>Object.freeze(copy[lang(l)].slice()),revision:REV,coverage:Object.freeze({catalogue:197,lifehack:75,countryRecords:2075,countries:222,languages:40,navigationLanguages:44,knowledgeLanguages:40})});
+g.SLProjectAssistant=Object.freeze({answer,menu,route,lang,copy:l=>Object.freeze(copy[lang(l)].slice()),revision:REV,coverage:Object.freeze({catalogue:197,lifehack:75,countryRecords:2075,countries:222,languages:44,navigationLanguages:44,knowledgeLanguages:44})});
 })(window);
