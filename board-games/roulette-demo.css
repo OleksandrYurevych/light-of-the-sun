@@ -23,3 +23,29 @@
 .rd-sector-panel{border:1px solid #8d7544;border-radius:9px;padding:clamp(8px,2vw,14px);margin-top:.8rem;background:#151c18}.rd-sector-title{font-size:1rem;color:#eac77c;margin:0 0 .7rem;text-align:center}.rd-sector-body{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;align-items:center}.rd-sector-wheel{position:relative;width:min(95%,280px);aspect-ratio:1;margin:auto;border:3px solid #d4bc82;box-sizing:border-box;border-radius:50%;isolation:isolate;box-shadow:0 0 0 3px #101410,0 5px 8px #0009;direction:ltr}.rd-sector-pocket{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;box-sizing:border-box;padding-top:3.7%;pointer-events:none}.rd-sector-number{font-size:clamp(9px,2.7vw,12px);line-height:1;font-weight:700;text-shadow:0 1px 2px #000,0 0 2px #000;color:white;font-variant-numeric:tabular-nums}.rd-sector-center{position:absolute;inset:33%;border-radius:50%;background:#151c18;border:2px solid #ccac6c;display:grid;place-items:center;color:#ead8b0;font-size:clamp(1rem,4vw,1.6rem);font-weight:700}.rd-sector-legend{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}.rd-sector-row{display:grid;grid-template-columns:14px minmax(0,1fr);gap:.15rem .45rem;align-items:center}.rd-sector-swatch{width:13px;height:13px;border:1px solid #e4dbc5;border-radius:3px}.rd-sector-name{font-size:.85rem;color:#fff4d8;font-weight:700;overflow-wrap:anywhere}.rd-sector-members{grid-column:2;font-size:.76rem;color:#dbcfae;line-height:1.3;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}.rd-sector-note{font-size:.78rem;line-height:1.4;color:#dbd3bb;margin:.65rem 0 0;overflow-wrap:anywhere}
 @container (min-width:510px){.rd-sector-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rd-sector-number{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.rd-wheel-frame{transform:none}}
+
+/* The previously approved avatar is cropped to head/upper body; the table and wheel are live UI. */
+.rd-host-scene{position:relative;grid-area:host;display:block;min-width:0;overflow:hidden;display:grid;place-items:center;height:clamp(176px,24vh,224px);margin:0 0 -12px;isolation:isolate;background:radial-gradient(ellipse at 50% 78%,#292720 0%,#111915 59%,#0d1310 90%);border-radius:10px 10px 0 0}
+.rd-host-photo{display:block;align-self:start;justify-self:center;width:min(100%,215px);height:auto;position:absolute;top:0;max-width:none;mask-image:linear-gradient(to right,transparent 0%,#000 15%,#000 85%,transparent 100%);pointer-events:none}
+.rd-host-scene::after{content:"";position:absolute;inset:67% 0 0;background:linear-gradient(transparent,#111914 95%);pointer-events:none}
+.rd-workspace{grid-template-areas:"host host" "wheel history" "table table";position:relative;isolation:isolate}
+.rd-left-pane,.rd-right-pane,.rd-history{position:relative;z-index:1}
+@container (min-width:690px){.rd-workspace{grid-template-areas:"host host host" "wheel table history"}.rd-host-scene{height:clamp(188px,25vh,236px);margin-bottom:-23px}.rd-host-photo{width:clamp(190px,23cqw,235px);top:0}}
+@container (max-width:290px){.rd-workspace{grid-template-areas:"host" "wheel" "history" "table"}.rd-host-scene{height:176px}.rd-host-photo{width:180px}}
+
+/* Sector names are also printed within the ring, separate from the number rim. */
+.rd-sector-marker{position:absolute;z-index:1;font-size:clamp(8px,2vw,11px);font-weight:800;line-height:1;color:#fff;text-shadow:0 1px 2px #000,0 0 2px #000;white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%)}
+.rd-sector-zero-label{left:50%;top:19%;font-size:10px}
+.rd-sector-voisins-left{left:29%;top:25%;transform:translate(-50%,-50%) rotate(-39deg)}
+.rd-sector-voisins-right{left:71%;top:25%;transform:translate(-50%,-50%) rotate(39deg)}
+.rd-sector-tiers-label{left:62%;top:78%;transform:translate(-50%,-50%) rotate(-24deg)}
+.rd-sector-orphans-right{left:80%;top:49%;transform:translate(-50%,-50%) rotate(90deg)}
+.rd-sector-orphans-left{left:22%;top:64%;transform:translate(-50%,-50%) rotate(61deg)}
+@container (max-width:300px){.rd-sector-marker{font-size:8px}.rd-sector-zero-label{font-size:9px}}
+
+/* Only roulette replaces the hall portrait with its in-scene approved backgammon photo. */
+html[data-bg-game="roulette"] .bg-grid:has(.sl-roulette.rd-host-active){grid-template-columns:minmax(0,1fr)}
+html[data-bg-game="roulette"] .bg-grid:has(.sl-roulette.rd-host-active)>.bg-opponent{display:none}
+.rd-no-host{grid-template-areas:"wheel history" "table table"}
+@container (min-width:690px){.rd-no-host{grid-template-areas:"wheel table history"}}
+@container (max-width:290px){.rd-no-host{grid-template-areas:"wheel" "history" "table"}}
