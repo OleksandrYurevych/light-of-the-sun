@@ -49,3 +49,15 @@ html[data-bg-game="roulette"] .bg-grid:has(.sl-roulette.rd-host-active)>.bg-oppo
 .rd-no-host{grid-template-areas:"wheel history" "table table"}
 @container (min-width:690px){.rd-no-host{grid-template-areas:"wheel table history"}}
 @container (max-width:290px){.rd-no-host{grid-template-areas:"wheel" "history" "table"}}
+
+/* Original supplied color portrait, large and alongside the live compact table. */
+.sl-roulette.rd-host-active{max-width:1160px}
+.rd-host-active .rd-workspace{grid-template-columns:minmax(0,1fr) 65px;grid-template-areas:"host host" "wheel history" "table table";gap:.55rem;align-items:start}
+.rd-host-active .rd-host-scene{height:clamp(235px,39vh,330px);margin:0;align-self:start;background:radial-gradient(ellipse at 50% 44%,#5b4319,#171b12 70%,#0d1310);border:1px solid #94764755;border-radius:10px;overflow:hidden}
+.rd-host-active .rd-host-photo{width:min(100%,285px);height:auto;top:0;object-fit:contain;mask-image:linear-gradient(to right,transparent 0%,#000 5%,#000 95%,transparent 100%)}
+.rd-host-active .rd-host-scene::after{inset:82% 0 0;background:linear-gradient(transparent,#111914)}
+.rd-host-active .rd-wheel-zone .rd-wheel-frame{width:min(90%,225px,31vh)}
+.rd-host-active .rd-wheel-zone .rd-options{gap:.35rem}.rd-host-active .rd-spin-zone{flex:0 0 100%}
+@container (min-width:620px){.rd-host-active .rd-workspace{grid-template-columns:minmax(180px,1fr) minmax(180px,1fr) 65px;grid-template-areas:"host wheel history" "host table table";gap:.65rem}.rd-host-active .rd-host-scene{height:clamp(360px,49vh,460px);align-self:stretch}.rd-host-active .rd-host-photo{width:min(100%,340px)}.rd-host-active .rd-right-pane{align-self:start}.rd-host-active .rd-history{align-self:start}}
+@container (min-width:985px){.rd-host-active .rd-workspace{grid-template-columns:minmax(248px,1.1fr) minmax(180px,.78fr) minmax(330px,1.55fr) 70px;grid-template-areas:"host wheel table history";align-items:center;gap:clamp(8px,1vw,13px)}.rd-host-active .rd-host-scene{height:clamp(330px,46vh,430px);align-self:center;margin:0 -12px 0 0}.rd-host-active .rd-host-photo{width:min(100%,350px)}.rd-host-active .rd-left-pane{align-self:center}.rd-host-active .rd-wheel-zone .rd-wheel-frame{width:min(95%,215px,29vh);margin:.5rem auto .65rem}.rd-host-active .rd-right-pane{align-self:center}.rd-host-active .rd-history{align-self:center}.rd-host-active .rd-wheel-zone .rd-mode{min-height:40px;padding:.3rem .4rem}.rd-host-active .rd-spin-zone .rd-spin{min-height:42px}.rd-host-active .rd-result-detail{min-height:0}}
+@container (max-width:290px){.rd-host-active .rd-workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"host" "wheel" "history" "table"}.rd-host-active .rd-host-scene{height:235px}.rd-host-active .rd-host-photo{width:min(100%,220px)}}
