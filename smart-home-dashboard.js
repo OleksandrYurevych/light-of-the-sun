@@ -27,7 +27,8 @@
  };
  const tempSyn={en:['set the water temperature to','set boiler temperature to','set boiler temperature','set water temperature'],uk:['встанови температуру води на','встанови температуру бойлера','встанови температуру бойлера на','задати температуру води'],ru:['установи температуру воды на','установи температуру бойлера','установи температуру бойлера на','задай температуру воды']};
  const suffix=/^(?:\s*(?:c|°c|degrees? celsius|degrees?|градусів цельсія|градусів|градуса|градуси|градусов цельсия|градусов|градус|度|도|درجة))?$/iu;
- function parse(value,l='en'){
+ function parse(value,l='en',zoneState){
+  const zone=g.SLSmartHomeZones?.parse(value,l,zoneState);if(zone)return zone;
   if(typeof value!=='string'||!value.trim()||value.length>160)return null;
   const lang=pick(l),p=pack(lang),q=normal(value).replace(/^sun\s+/u,''),match=compact(q);
   for(const key of keys){const def=p.devices[key];for(const i of [1,2])if([def[i],...(synonyms[lang]?.[key]?.[i-1]||[])].some(x=>compact(x)===match))return {type:'dashboard',key,value:i===1}}
@@ -39,25 +40,26 @@
   }
   return null;
  }
- function initial(){return Object.assign({boilerTarget:45},Object.fromEntries(keys.map(k=>[k,specs[k].initial])))}
- function valid(cmd){return !!cmd&&cmd.type==='dashboard'&&(keys.includes(cmd.key)&&typeof cmd.value==='boolean'||cmd.key==='boilerTarget'&&Number.isInteger(cmd.value)&&cmd.value>=35&&cmd.value<=60)}
+ function initial(){return Object.assign({boilerTarget:45,...(g.SLSmartHomeZones?{zones:g.SLSmartHomeZones.initial()}: {})},Object.fromEntries(keys.map(k=>[k,specs[k].initial])))}
+ function valid(cmd){if(g.SLSmartHomeZones?.valid(cmd))return true;return !!cmd&&cmd.type==='dashboard'&&(keys.includes(cmd.key)&&typeof cmd.value==='boolean'||cmd.key==='boilerTarget'&&Number.isInteger(cmd.value)&&cmd.value>=35&&cmd.value<=60)}
  function reduce(state,cmd){
   if(!valid(cmd))return state;
+  if(g.SLSmartHomeZones?.valid(cmd))return {...state,zones:g.SLSmartHomeZones.reduce(state.zones,cmd)};
   const out={...state,[cmd.key]:cmd.value};
   // The eco scene virtually stops these simulated loads only. Never restores them automatically.
-  if(cmd.key==='eco'&&cmd.value)for(const k of ['light','bedroom','boiler','music','ac','vacuum'])out[k]=false;
+  if(cmd.key==='eco'&&cmd.value){for(const k of ['light','bedroom','boiler','music','ac','vacuum'])out[k]=false;if(g.SLSmartHomeZones)out.zones=g.SLSmartHomeZones.eco(out.zones)}
   return out;
  }
  const storageKey='sl-smart-home-demo-dashboard-v1'; // Demo-only tab session. No account or physical state.
- function sanitize(raw){const out={light:false,temperature:20,...initial()};if(raw&&typeof raw==='object'&&!Array.isArray(raw)){for(const k of ['light',...keys])if(typeof raw[k]==='boolean')out[k]=raw[k];if(Number.isInteger(raw.temperature)&&raw.temperature>=16&&raw.temperature<=28)out.temperature=raw.temperature;if(Number.isInteger(raw.boilerTarget)&&raw.boilerTarget>=35&&raw.boilerTarget<=60)out.boilerTarget=raw.boilerTarget}return out}
+ function sanitize(raw){const out={light:false,temperature:20,...initial()};if(raw&&typeof raw==='object'&&!Array.isArray(raw)){for(const k of ['light',...keys])if(typeof raw[k]==='boolean')out[k]=raw[k];if(Number.isInteger(raw.temperature)&&raw.temperature>=16&&raw.temperature<=28)out.temperature=raw.temperature;if(Number.isInteger(raw.boilerTarget)&&raw.boilerTarget>=35&&raw.boilerTarget<=60)out.boilerTarget=raw.boilerTarget;if(g.SLSmartHomeZones)out.zones=g.SLSmartHomeZones.sanitize(raw.zones)}return out}
  function restore(){try{return sanitize(JSON.parse(g.sessionStorage.getItem(storageKey)||'null'))}catch{return sanitize(null)}}
  function persist(state){try{g.sessionStorage.setItem(storageKey,JSON.stringify(sanitize(state)));return true}catch{return false}}
  function stateLabel(state,l,key){
   const p=pack(l),b=basePack(l),s=specs[key];if(!s)return '';
   const label=s.states?p[s.states[state[key]?0:1]]:b.ui[state[key]?10:11];return key==='boiler'?label+' · '+state.boilerTarget+' °C':label;
  }
- function describe(state,l,key){const p=pack(l);if(key==='boilerTarget')key='boiler';return specs[key]?p.devices[key][0]+' — '+stateLabel(state,l,key):''}
- function summary(state,l){return keys.map(k=>describe(state,l,k)).join(' · ')}
+ function describe(state,l,key,cmd){if(g.SLSmartHomeZones&&['zone','zoneConfig','zoneClarify'].includes(key))return g.SLSmartHomeZones.describe(state.zones,l,cmd);const p=pack(l);if(key==='boilerTarget')key='boiler';return specs[key]?p.devices[key][0]+' — '+stateLabel(state,l,key):''}
+ function summary(state,l){return keys.map(k=>describe(state,l,k)).concat(g.SLSmartHomeZones?.summary(state.zones,l)||[]).join(' · ')}
  // Safe future-adapter metadata, NOT a transport or verified capability. No browser/device mapping is exposed.
  const schema=Object.freeze(Object.fromEntries(keys.map(k=>[k,Object.freeze({kind:specs[k].kind,mode:'simulation',value:'boolean'})])));
  const api={mode:'simulation',schema,parse,initial,valid,reduce,restore,persist,describe,summary,mount};g.SLSmartHomeDashboard=Object.freeze(api);
@@ -75,7 +77,8 @@
    if(k==='boiler'){const row=make('div','sh-dash-actions sh-dash-setpoint'),down=make('button','sh-dash-step','− 5°'),up=make('button','sh-dash-step','+ 5°');down.type=up.type='button';row.append(down,up);n.append(row);setpoint=[down,up]}
    results.append(n);cards[k]={n,name,value,pair,setpoint};
   }
-  const chip=(b,label,phrase,current=false)=>{b.textContent=label;b.title=phrase;b.setAttribute('aria-label',phrase);b.setAttribute('aria-pressed',String(current));b.onclick=()=>onCommand(phrase)};
+  const zones=g.SLSmartHomeZones?.mount({results,getLocale,onCommand})||null;
+  const chip=(b,label,phrase,current=false,forced=null)=>{b.textContent=label;b.title=phrase;b.setAttribute('aria-label',phrase);b.setAttribute('aria-pressed',String(current));b.onclick=()=>onCommand(phrase,forced)};
   const increment=(pair,old,min,max,prefix)=>{const nums=[Math.max(min,old-5),Math.min(max,old+5)]; // boiler step; caller supplies separate temperature increments.
    pair.forEach((b,i)=>{const phrase=prefix+' '+nums[i];b.disabled=nums[i]===old;b.title=phrase;b.setAttribute('aria-label',phrase);b.onclick=()=>onCommand(phrase)})};
   function paint(state){
@@ -83,9 +86,10 @@
    light.dataset.on=String(state.light);temp.dataset.on='true';chip(lightButtons[0],b.commands[0],b.commands[0],state.light);chip(lightButtons[1],b.commands[1],b.commands[1],!state.light);
    for(const [i,step] of [-1,1].entries()){const btn=tempButtons[i],value=Math.max(16,Math.min(28,state.temperature+step));btn.textContent=(step<0?'−':'+')+' 1°';btn.disabled=value===state.temperature;const phrase=b.commands[2]+' '+value;btn.title=phrase;btn.setAttribute('aria-label',phrase);btn.onclick=()=>onCommand(phrase)}
    for(const k of keys){const {n,name,value,pair,setpoint}=cards[k],def=p.devices[k];n.dataset.on=String(state[k]);name.textContent=def[0];value.textContent=stateLabel(state,l,k);
-    chip(pair[0],def[1],def[1],!!state[k]);chip(pair[1],def[2],def[2],!state[k]);
+    chip(pair[0],def[1],def[1],!!state[k],{type:'dashboard',key:k,value:true});chip(pair[1],def[2],def[2],!state[k],{type:'dashboard',key:k,value:false});
     if(setpoint)increment(setpoint,state.boilerTarget,35,60,p.boilerTemp)
    }
+   zones?.paint(state.zones);
   }
   return Object.freeze({paint});
  }
