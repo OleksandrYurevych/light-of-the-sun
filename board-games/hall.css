@@ -171,3 +171,6 @@ html[data-bg-game="durak"] .bg-opponent-board,html[data-bg-game="poker"] .bg-opp
 @media(max-width:690px){.bg-game-select:has([data-game="durak"]) [data-game="diceThousand"]{grid-column:auto}}
 
 @media(min-width:951px){.bg-game-select:has([data-game="blackjack"]){grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+@media(min-width:951px){.bg-game-select:has([data-game="battleship"]){grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:550px) and (max-width:690px){.bg-game-select:has([data-game="battleship"]){grid-template-columns:repeat(3,minmax(0,1fr))}}
