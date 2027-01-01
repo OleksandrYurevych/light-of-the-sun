@@ -115,7 +115,10 @@ function mount(container,options={}){
  try{after=E.apply(before,move);}catch(_){busy=false;update();return;}
  // Commit the complete legal move before the first asynchronous animation frame.
  // A refresh can never replay an already-committed move, even mid-animation.
- state=after;journal.push(move.path.slice());selection=[];busy=true;persist();render(before.board);
+ state=after;journal.push(move.path.slice());selection=[];busy=true;persist();
+ // Only a newly committed legal human victory is reported, never a replay or render.
+ const result=E.status(state);if(!isBot&&result.over&&result.winner==='white'){try{options.onResult?.({winner:'human'});}catch(_){}}
+ render(before.board);
  const reduced=root.matchMedia&&root.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const moveMs=isBot?780:240,pauseMs=isBot?70:45,stepMs=moveMs+pauseMs;
  if(isBot&&options.onBotMove){try{options.onBotMove({from:cells[move.from],to:cells[move.to],path:move.path.map(i=>cells[i]),duration:reduced?0:stepMs*(move.path.length-1),stepDuration:reduced?0:stepMs,moveDuration:reduced?0:moveMs});}catch(e){}}
@@ -140,7 +143,7 @@ function mount(container,options={}){
  if(move)await play(move,true);else{busy=false;update();}
  }
  const drag=root.SLBoardDrag?.(board,{source:e=>e.closest('.sun-draughts__cell.bg-draggable'),piece:b=>b.querySelector('.sun-draughts__piece'),select:b=>{const i=Number(b.dataset.cellIndex);if(selection.length>1&&selection[0]!==i)return;if(selection[0]!==i){selection=[];click(i)}},drop:e=>{const b=e?.closest('.sun-draughts__cell');if(b&&board.contains(b)&&!b.disabled&&selection.length)click(Number(b.dataset.cellIndex));else if(selection.length<2){selection=[];persist();render()}},cancel:()=>{if(dead)return;if(selection.length<2){selection=[];persist();render()}}});
- function reset(){drag?.cancel();version++;if(controller)controller.abort();state=E.initial();journal=[];busy=false;selection=[];try{root.localStorage.removeItem(saveKey)}catch(_){}update();}
+ function reset(){drag?.cancel();version++;if(controller)controller.abort();state=E.initial();journal=[];busy=false;selection=[];try{root.localStorage.removeItem(saveKey)}catch(_){}try{options.onNewRound?.()}catch(_){}update();}
  resetBtn.addEventListener('click',reset);update();if(state.turn==='black'&&!E.status(state).over)void bot();
  return {reset,destroy(){dead=true;drag?.destroy();version++;if(controller)controller.abort();wrap.remove();}};
 }
