@@ -83,14 +83,15 @@ function mount(container,options={}){
  async function play(move,isBot){
  const token=version;busy=true;selection=[];render();
  const reduced=root.matchMedia&&root.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(isBot&&options.onBotMove){try{options.onBotMove({from:cells[move.from],to:cells[move.to],path:move.path.map(i=>cells[i]),duration:reduced?0:285*(move.path.length-1),stepDuration:reduced?0:285,moveDuration:reduced?0:240});}catch(e){}}
+ const moveMs=isBot?780:240,pauseMs=isBot?70:45,stepMs=moveMs+pauseMs;
+ if(isBot&&options.onBotMove){try{options.onBotMove({from:cells[move.from],to:cells[move.to],path:move.path.map(i=>cells[i]),duration:reduced?0:stepMs*(move.path.length-1),stepDuration:reduced?0:stepMs,moveDuration:reduced?0:moveMs});}catch(e){}}
  let visual=state.board.slice(),piece=visual[move.from],captured=[];
  for(let n=1;n<move.path.length;n++){
   if(dead||version!==token)return;
   const a=move.path[n-1],z=move.path[n],from=cells[a],to=cells[z],d=from.querySelector('.sun-draughts__piece');
-  if(d&&d.animate&&!reduced){const ar=from.getBoundingClientRect(),zr=to.getBoundingClientRect();from.style.zIndex='3';const anim=d.animate([{transform:'translate(0,0)'},{transform:'translate('+(zr.left-ar.left)+'px,'+(zr.top-ar.top)+'px)'}],{duration:240,easing:'ease-in-out',fill:'forwards'});try{await anim.finished;}catch(e){}from.style.zIndex='';}
+  if(d&&d.animate&&!reduced){const ar=from.getBoundingClientRect(),zr=to.getBoundingClientRect();from.style.zIndex='3';const anim=d.animate([{transform:'translate(0,0)'},{transform:'translate('+(zr.left-ar.left)+'px,'+(zr.top-ar.top)+'px)'}],{duration:moveMs,easing:'ease-in-out',fill:'forwards'});try{await anim.finished;}catch(e){}from.style.zIndex='';}
   if(dead||version!==token)return;
-  visual[a]=null;visual[z]=piece;if(move.captures[n-1]!=null)captured.push(move.captures[n-1]);render(visual,captured);if(!reduced)await sleep(45);
+  visual[a]=null;visual[z]=piece;if(move.captures[n-1]!=null)captured.push(move.captures[n-1]);render(visual,captured);if(!reduced)await sleep(pauseMs);
  }
  if(dead||version!==token)return;
  state=E.apply(state,move);busy=false;update();
