@@ -1,0 +1,4 @@
+# Review candidate. Copy only this section into the disposable test project's supabase/config.toml.
+# Do not change verify_jwt for existing functions.
+[functions.sl-smart-home-v1]
+verify_jwt = false
