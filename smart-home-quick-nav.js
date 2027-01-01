@@ -4,14 +4,18 @@ const labels={"en":["Quick sections","Horoscope","Assistant","Home controls","Ro
 const targets=[['sl-home-horoscope','♈',null],['smart-home-sun','☀','11'],['smart-home-dashboard-title','⌂','3'],['smart-home-zones','▦','20'],['sl-home-transport','🚗',null],['sl-home-board-games','♞',null],['sl-smart-home-integration','🔗','24'],['smart-home-sun-concepts','⚙','9'],['sl-farm','🌱','13']];
 const q=id=>d.getElementById(id), el=(tag,cls)=>{const x=d.createElement(tag);if(cls)x.className=cls;return x;};
 function init(){
- const tiles=q('tiles'),main=d.querySelector('main.shell');if(!tiles||!main)return;
+ const header=d.querySelector('header.top'),tiles=q('tiles'),main=d.querySelector('main.shell');if(!header||!tiles||!main||q('sl-home-quick-nav'))return;
  if(tiles.dataset.slRubricLinks==='1')return;tiles.dataset.slRubricLinks='1';
+ const nav=el('nav','shell sl-home-quick-nav'),scroll=el('div','sl-home-quick-scroll'),list=el('ul','sl-home-quick-list');
+ nav.id='sl-home-quick-nav';nav.append(scroll);scroll.append(list);header.after(nav);
+ const topLinks=targets.map(([id,icon])=>{const li=el('li'),a=el('a','sl-home-quick-link'),symbol=el('span'),label=el('span','sl-home-quick-label');symbol.textContent=icon;symbol.setAttribute('aria-hidden','true');a.href='#'+id;a.append(symbol,label);li.append(a);list.append(li);return {a,label};});
  let folded=[],scheduled=false;
  function language(){let k=(d.documentElement.lang||'en').toLowerCase().split('-')[0];return labels[k==='nb'?'no':k==='tl'?'fil':k]||labels.en;}
  function titleFor(target,fallback){const h=target.matches('h1,h2,h3,h4')?target:target.querySelector('h1,h2,h3,h4');return h?.textContent.trim()||fallback;}
  function wrap(id,index,open){const target=q(id);if(!target||target.closest('.sl-home-fold'))return;const fold=el('details','sl-home-fold'),summary=el('summary','sl-home-fold-title');fold.open=open;fold.append(summary);target.before(fold);fold.append(target);folded.push({summary,target,index});}
  function update(){
-  scheduled=false;const l=language();
+  scheduled=false;const l=language();nav.setAttribute('aria-label',l[0]);
+  topLinks.forEach(({a,label},i)=>{const target=q(targets[i][0]);if(label.textContent!==l[i+1])label.textContent=l[i+1];a.title=target?titleFor(target,l[i+1]):l[i+1];});
   wrap('smart-home-zones',3,true);wrap('smart-home-sun-concepts',7,false);wrap('sl-farm',8,true);
   targets.forEach(([id,icon,key],i)=>{let target=q(id);if(!target)return;let a=tiles.querySelector('[data-sl-quick-target="'+id+'"]');
    if(!a){let host=key?tiles.querySelector('[data-smart-home-topic="'+key+'"]'):null;
