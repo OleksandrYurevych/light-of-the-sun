@@ -1,0 +1,81 @@
+/* Smart Home explanatory cards only. No controls, timers, or device logic. */
+main #smart-home-sun-concepts.panel{
+  --info-gold:#f8dba3;--info-copy:#eee0c8;--info-edge:#caa36666;
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(19px,3.4vw,35px);background:linear-gradient(145deg,#292019f7,#181a1df2);
+  box-shadow:0 14px 42px #0005;border-color:#caa3668c;
+}
+#smart-home-sun-concepts.panel::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.19;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260' viewBox='0 0 420 260'%3E%3Cg fill='none' stroke='%23a48650' stroke-width='1' opacity='.45'%3E%3Cpath d='M0 42h80l26 26h76l34-34h100l44 44h60M0 174h37l32-32h80l33 33h108l28-28h102M62 0v35m128 34v61l-31 31v99M317 34v78l-47 47v101M0 225h85l28 28h57M334 260v-43l42-42h44'/%3E%3C/g%3E%3Cg stroke='%23cfaa67' fill='%23241e17' stroke-width='1.5' opacity='.8'%3E%3Ccircle cx='106' cy='68' r='3'/%3E%3Ccircle cx='216' cy='34' r='3'/%3E%3Ccircle cx='69' cy='142' r='3'/%3E%3Ccircle cx='182' cy='175' r='3'/%3E%3Ccircle cx='270' cy='159' r='3'/%3E%3Ccircle cx='360' cy='78' r='3'/%3E%3Ccircle cx='376' cy='175' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:420px 260px;mask-image:linear-gradient(115deg,transparent 0%,#0009 35%,#000 100%);
+}
+#smart-home-sun-concepts.panel>h2{
+  display:flex;align-items:center;gap:12px;font:700 clamp(23px,3.3vw,32px)/1.28 system-ui,-apple-system,Segoe UI,sans-serif;
+  color:var(--info-gold);margin:8px 0 10px;overflow-wrap:anywhere;letter-spacing:normal;
+}
+#smart-home-sun-concepts.panel>h2:not(:first-child){margin-top:32px;padding-top:22px;border-top:1px solid #e8bf7240}
+#smart-home-sun-concepts.panel>h2 .sh-info-badge{width:46px;height:46px;font-size:26px;}
+#smart-home-sun-concepts.panel>.status{margin:0 0 4px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#smart-home-sun-concepts.panel .sun-concept-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 20px;list-style:none;padding:0;
+}
+#smart-home-sun-concepts.panel .sun-concept-grid:first-of-type{grid-template-columns:repeat(3,minmax(0,1fr))}
+#smart-home-sun-concepts.panel .sun-concept-grid li,#smart-home-sun-concepts.panel .sun-concept-card{
+  position:relative;min-width:0;padding:clamp(15px,2.1vw,22px);border:1px solid var(--info-edge);
+  border-radius:16px;background:linear-gradient(125deg,#2c261eeb,#1c1b1af5);box-shadow:0 4px 14px #0003;
+  font:400 15px/1.66 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--info-copy);overflow-wrap:anywhere;
+  hyphens:auto;text-align:start;
+}
+#smart-home-sun-concepts.panel .sun-concept-grid li{
+  display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;
+}
+.sh-info-badge{
+  display:inline-grid;place-items:center;flex:none;width:42px;height:42px;
+  border-radius:12px;border:1px solid #d1ae6866;background:linear-gradient(155deg,#51412a,#2d2921);
+  color:#ffdda0;font:400 23px/1 system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  box-shadow:inset 0 1px 0 #ffd6921e;user-select:none;
+}
+#smart-home-sun-concepts.panel .sh-info-copy{display:block;min-width:0;white-space:normal;word-break:normal}
+#smart-home-sun-concepts.panel .sh-info-lead{color:#ffe1a5;font-weight:720}
+#smart-home-sun-concepts.panel .sun-concept-flow{
+  position:relative;margin:18px 0 20px;padding:18px;display:flex;align-items:center;justify-content:center;gap:13px;
+  border:1px solid #d9b67183;border-radius:15px;background:linear-gradient(120deg,#3c3022,#231e18);
+  color:#ffe2ac;font:650 15px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;text-align:start;
+}
+#smart-home-sun-concepts.panel .sun-concept-card{margin:14px 0 20px}
+#smart-home-sun-concepts.panel .sun-concept-card h3{
+  display:flex;gap:12px;align-items:center;color:var(--info-gold);margin:0 0 10px;font:700 20px/1.3 system-ui,-apple-system,Segoe UI,sans-serif
+}
+#smart-home-sun-concepts.panel .sun-concept-card p{color:var(--info-copy);font-size:15px;line-height:1.66;margin:0}
+#smart-home-sun-concepts.panel .sun-concept-card .sh-info-copy{display:inline}
+#smart-home-sun-concepts.panel .sun-order{border-top:1px solid #e8bf7240;padding-top:16px}
+main>.panel:is(:has(>h2[data-key="35"]),:has(>h2[data-key="37"]),:has(>h2[data-key="15"]),:has(>h2[data-key="39"]),:has(>h2[data-key="17"])){
+ border-color:#c6a06484;background:linear-gradient(145deg,#2c241cfa,#191b1cfa);padding:clamp(19px,3vw,29px)
+}
+main>.panel:is(:has(>h2[data-key="35"]),:has(>h2[data-key="37"]),:has(>h2[data-key="15"]),:has(>h2[data-key="39"]),:has(>h2[data-key="17"]))>h2{
+ display:flex;align-items:center;gap:12px;font:700 clamp(22px,3vw,28px)/1.3 system-ui,-apple-system,Segoe UI,sans-serif;color:#f8dba3}
+main>.panel:is(:has(>h2[data-key="35"]),:has(>h2[data-key="37"]),:has(>h2[data-key="15"]),:has(>h2[data-key="39"]),:has(>h2[data-key="17"]))>p,
+main>.panel>p[data-key="34"]{font-size:15px;line-height:1.68;color:#eee0c8;margin:9px 0 0}
+main>.panel>h2:is([data-key="35"],[data-key="37"],[data-key="15"],[data-key="39"],[data-key="17"])::before{
+ display:inline-grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;border:1px solid #d1ae6866;
+ background:linear-gradient(155deg,#51412a,#2d2921);font:400 23px/1 system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif
+}
+main>.panel>h2[data-key="35"]::before{content:"🧩"}main>.panel>h2[data-key="37"]::before{content:"🎓"}
+main>.panel>h2[data-key="15"]::before{content:"🔧"}main>.panel>h2[data-key="39"]::before{content:"🏠"}
+main>.panel>h2[data-key="17"]::before{content:"⚠️"}
+main>.panel>h2[data-key="17"]+p{color:#ffe2b9!important}
+@media(max-width:900px){#smart-home-sun-concepts.panel .sun-concept-grid:first-of-type{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ #smart-home-sun-concepts.panel .sun-concept-grid,#smart-home-sun-concepts.panel .sun-concept-grid:first-of-type{grid-template-columns:minmax(0,1fr);gap:10px;margin:12px 0 16px}
+ #smart-home-sun-concepts.panel .sun-concept-grid li{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:14px;line-height:1.62}
+ #smart-home-sun-concepts.panel .sh-info-badge{width:36px;height:36px;font-size:21px;border-radius:10px}
+ #smart-home-sun-concepts.panel>h2{gap:9px}
+ #smart-home-sun-concepts.panel>h2 .sh-info-badge{width:40px;height:40px;font-size:23px}
+ #smart-home-sun-concepts.panel .sun-concept-flow{align-items:start;justify-content:start;padding:14px;gap:10px}
+ #smart-home-sun-concepts.panel .sun-concept-card{padding:16px}
+}
+@media(max-width:340px){
+ #smart-home-sun-concepts.panel{padding:13px}
+ #smart-home-sun-concepts.panel .sun-concept-grid li{grid-template-columns:minmax(0,1fr);gap:8px}
+}
