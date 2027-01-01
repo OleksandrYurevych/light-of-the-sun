@@ -131,12 +131,12 @@ function mount(container,opts={},variant){
   if(lm.some(m=>m.from===i)){selected=selected===i?null:i;if(selected!==null&&chosen!==null&&!lm.some(m=>m.from===selected&&m.die===chosen))chosen=null;render();}else{invalid=true;render();}
  }
  function chooseDestination(to){
-  const lm=activeMoves();if(selected===null)return;
-  let choices=lm.filter(m=>m.from===selected&&m.to===to&&(chosen==null||m.die===chosen));if(!choices.length){invalid=true;render();return;}
+  const lm=activeMoves();if(selected===null)return false;
+  let choices=lm.filter(m=>m.from===selected&&m.to===to&&(chosen==null||m.die===chosen));if(!choices.length){invalid=true;render();return false;}
   if(choices.length>1&&chosen===null){chosen=Math.max(...choices.map(m=>m.die));choices=choices.filter(m=>m.die===chosen);}
-  const m=choices[0];state=A.move(state,m.from,m.to,m.die);selected=chosen=null;render();queueBot();
+  const m=choices[0];state=A.move(state,m.from,m.to,m.die);selected=chosen=null;render();queueBot();return true;
  }
- const drag=w.SLBoardDrag?.(board,{source:e=>{const b=e.closest('.bg-draggable');return b&&board.contains(b)?b:null},piece:b=>b.querySelector('.bg-checker:last-child'),select:b=>{selected=b===bars[0]?A.BAR:Number(b.dataset.bgNav);if(chosen!==null&&!activeMoves().some(m=>m.from===selected&&m.die===chosen))chosen=null;render()},drop:(e,b)=>{const target=e?.closest('.bg-point,.bg-off');if(target===off[0])chooseDestination(A.OFF);else if(target&&board.contains(target)&&target.dataset.bgNav!==undefined)chooseDestination(Number(target.dataset.bgNav));else{invalid=true;render()}},cancel:()=>{selected=null;render()}});
+ const drag=w.SLBoardDrag?.(board,{source:e=>{const b=e.closest('.bg-draggable');return b&&board.contains(b)?b:null},piece:b=>b.querySelector('.bg-checker:last-child'),select:b=>{selected=b===bars[0]?A.BAR:Number(b.dataset.bgNav);if(chosen!==null&&!activeMoves().some(m=>m.from===selected&&m.die===chosen))chosen=null;render()},drop:(e,b)=>{const target=e?.closest('.bg-point,.bg-off');if(target===off[0])return chooseDestination(A.OFF);else if(target&&board.contains(target)&&target.dataset.bgNav!==undefined)return chooseDestination(Number(target.dataset.bgNav));else{invalid=true;render();return false}},cancel:()=>{selected=null;render()}});
  function playerRoll(){if(rollBtn.disabled)return;state=A.roll(state);if(state.passed!==null)passNotice=state.passed;selected=chosen=null;render();if(activeMoves().length)setFocus(focusPoint,true);queueBot();}
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
  function cell(i,p){return i===A.BAR?bars[p]:i===A.OFF?off[p]:cells[i];}
