@@ -14,7 +14,21 @@ function mirrorRender(){
  wrap.append(c)}
  const counters=root.querySelector('.bg-counters');if(counters)clonePart(counters);clonePart(src);mirror.replaceChildren(wrap)
 }
-function scheduleMirror(){if(animating||mirrorFrame)return;mirrorFrame=requestAnimationFrame(()=>{mirrorFrame=0;mirrorRender()})}
+
+// Size only the interactive board from its true page-top coordinate, not from the
+// guide below, current scroll position, or the scaled mirror. CSS is the fallback.
+let fitFrame=0;const desktopFit=()=>w.innerWidth>=1000&&w.innerHeight>=550;
+function layoutTop(el){let y=0;for(let n=el;n;n=n.offsetParent)y+=n.offsetTop||0;return y}
+function fitTabletop(){if(!desktopFit()){board.style.removeProperty('--bg-fit-height');return}
+ const src=board.querySelector('.ch-board,.sun-draughts__board,.sl-bg .bg-board');if(!src)return;
+ const h=Math.floor(Math.min(w.innerHeight,d.documentElement.clientHeight||w.innerHeight)-layoutTop(src)-16);
+ const next=Math.max(180,h)+'px';if(board.style.getPropertyValue('--bg-fit-height')!==next)board.style.setProperty('--bg-fit-height',next);
+}
+function scheduleFit(){if(fitFrame)return;fitFrame=requestAnimationFrame(()=>{fitFrame=0;fitTabletop()})}
+w.addEventListener('resize',scheduleFit,{passive:true});w.visualViewport?.addEventListener('resize',scheduleFit,{passive:true});
+if(w.ResizeObserver){const fitObserver=new ResizeObserver(scheduleFit);for(const e of d.querySelectorAll('header,.bg-heading,.bg-control-panel,#bg-board'))fitObserver.observe(e)}
+d.fonts?.ready?.then(scheduleFit);
+function scheduleMirror(){scheduleFit();if(animating||mirrorFrame)return;mirrorFrame=requestAnimationFrame(()=>{mirrorFrame=0;mirrorRender()})}
 const observer=new MutationObserver(scheduleMirror);observer.observe(board,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','style','aria-label']});
 /* Photographic gesture sprites: five poses from the supplied chess/checkers
    video, separate poses from the supplied backgammon video. Only masked
@@ -113,7 +127,7 @@ const difficultyNames={"en":"Difficulty","uk":"Складність","ru":"Сл�
 function localize(){const L=I.values[state.lang],i=I.codes.indexOf(state.lang);d.documentElement.lang=state.lang;d.documentElement.dir=I.rtl(state.lang)?'rtl':'ltr';d.title=L[0]+' · Light of the Sun';p.value=state.lang;p.setAttribute('aria-label',I.labels[i]);set('bg-title',L[0]);set('bg-hall-label',L[1]);set('bg-opponent',L[2]);set('bg-no-stakes',L[3]);set('bg-safety',L[3]);set('bg-description',L[15]);set('bg-fallback',L[14]);set('bg-reset','↻ '+L[10]);get('bg-back').textContent='← '+L[11];get('bg-back').href='smart-home.html?lang='+encodeURIComponent(state.lang);get('bg-games').setAttribute('aria-label',L[1]);d.querySelector('.bg-difficulty')?.setAttribute('aria-label',difficultyNames[state.lang]||difficultyNames.en);
  d.querySelectorAll('[data-game]').forEach((e,i)=>{e.lastElementChild.textContent=e.dataset.game==='diceThousand'?(w.SLThousandLabels?.[state.lang]?.[0]||w.SLThousandLabels?.en?.[0]||'Dice · Thousand'):L[4+i];e.setAttribute('aria-pressed',String(e.dataset.game===state.game))});d.querySelectorAll('[data-difficulty]').forEach((e,i)=>{e.textContent=L[8+i];e.setAttribute('aria-pressed',String(e.dataset.difficulty===state.level))})}
 const portraitElement=d.querySelector('.bg-photo img'),originalPortrait=portraitElement?.getAttribute('src');
-function choosePortrait(){d.documentElement.dataset.bgGame=state.game;if(!portraitElement)return;const isBack=state.game==='backgammon'||state.game==='longBackgammon';const src=isBack&&w.SLBackgammonPhotos?.portrait?w.SLBackgammonPhotos.portrait:originalPortrait;if(src&&portraitElement.getAttribute('src')!==src)portraitElement.setAttribute('src',src);}
+function choosePortrait(){board.style.removeProperty('--bg-fit-height');d.documentElement.dataset.bgGame=state.game;if(!portraitElement)return;const isBack=state.game==='backgammon'||state.game==='longBackgammon';const src=isBack&&w.SLBackgammonPhotos?.portrait?w.SLBackgammonPhotos.portrait:originalPortrait;if(src&&portraitElement.getAttribute('src')!==src)portraitElement.setAttribute('src',src);}
 async function mount(){const id=++mountId;dispose();choosePortrait();localize();updateURL();if(guideRoot&&w.SLStrategyGuides?.mount){try{guideHandle=w.SLStrategyGuides.mount(guideRoot,{game:state.game,language:state.lang})}catch(_){guideRoot.replaceChildren()}}const L=I.values[state.lang];status.textContent=L[12];const target=d.createElement('div');target.className='bg-engine';target.setAttribute('data-engine',state.game);board.append(target);
  try{const api=w.SLBoardGames?.[state.game];if(!api||typeof api.mount!=='function')throw Error('Unavailable game');const mounted=await api.mount(target,{language:state.lang,difficulty:state.level,onStatus:v=>{if(id===mountId)status.textContent=String(v??'')},onBotMove:move=>animateMove(move,id)});if(id!==mountId){mounted?.destroy?.();return}handle=mounted||{};if(status.textContent===L[12])status.textContent='';scheduleMirror()}catch(e){if(id===mountId)status.textContent=L[13]}}
 I.codes.forEach((code,i)=>{const o=d.createElement('option');o.value=code;o.textContent=I.flags[i]+' '+I.names[i];p.append(o)});p.addEventListener('change',()=>{const l=I.normalize(p.value);if(l&&l!==state.lang){state.lang=l;void mount()}});d.querySelectorAll('[data-game]').forEach(e=>e.addEventListener('click',()=>{if(state.game!==e.dataset.game){state.game=e.dataset.game;void mount()}}));d.querySelectorAll('[data-difficulty]').forEach(e=>e.addEventListener('click',()=>{if(state.level!==e.dataset.difficulty){state.level=e.dataset.difficulty;void mount()}}));get('bg-reset').addEventListener('click',()=>{void mount()});d.addEventListener('visibilitychange',()=>{if(document.hidden){clearMotion();mirrorRender()}else scheduleMirror()});w.addEventListener('pagehide',()=>{mountId++;dispose()});w.addEventListener('pageshow',e=>{if(e.persisted)void mount()});void mount();})(window,document);
