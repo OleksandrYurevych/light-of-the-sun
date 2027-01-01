@@ -70,9 +70,39 @@ const css=`
 .sl-bg .bg-bar button{position:relative;container-type:inline-size}.sl-bg .bg-bar button small{position:absolute;top:2px}.sl-bg .bg-bar button .bg-checker{--disc:min(95cqw,28px);position:absolute;width:var(--disc);height:var(--disc);top:calc(20px + min(var(--disc)*var(--k)*.85,(100% - var(--disc) - 22px)*var(--slot)));left:50%;transform:translateX(-50%);margin:0!important}
 `;
 function install(){if(document.getElementById('sl-bg-style'))return;let st=document.createElement('style');st.id='sl-bg-style';st.textContent=css;document.head.append(st);}
+
+/* Versioned, local-device-only game snapshots. Invalid records fail safely to a new game. */
+const validInteger=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
+const vector=(v,n,min,max)=>Array.isArray(v)&&v.length===n&&v.every(x=>validInteger(x,min,max));
+const nullablePlayer=x=>x===null||x===0||x===1;
+function validateSnapshot(snapshot,variant){
+ if(!snapshot||snapshot.version!==1||!snapshot.state)return null;
+ const s=snapshot.state;
+ if(s.variant!==variant||!vector(s.points,24,-15,15)||!vector(s.bar,2,0,15)||!vector(s.off,2,0,15)||!vector(s.turns,2,0,1000000)||!validInteger(s.turn,0,1)||!nullablePlayer(s.first)||!nullablePlayer(s.winner)||!nullablePlayer(s.passed)||!['opening','roll','move','won'].includes(s.phase)||!validInteger(s.turnMoved,0,4)||!validInteger(s.headMoves,0,4))return null;
+ if(variant==='long'&&(s.bar[0]||s.bar[1]))return null;
+ for(let p=0;p<2;p++)if(s.points.reduce((sum,n)=>sum+Math.max(0,n*(p===0?1:-1)),0)+s.bar[p]+s.off[p]!==15)return null;
+ if(!Array.isArray(s.dice)||![0,2].includes(s.dice.length)||!s.dice.every(d=>validInteger(d,1,6))||!Array.isArray(s.openingDice)||![0,2].includes(s.openingDice.length)||!s.openingDice.every(d=>validInteger(d,1,6))||!Array.isArray(s.remaining)||s.remaining.length>4||!s.remaining.every(d=>validInteger(d,1,6)))return null;
+ let full=s.dice.length===2&&s.dice[0]===s.dice[1]?Array(4).fill(s.dice[0]):s.dice.slice();
+ for(const d of s.remaining){const i=full.indexOf(d);if(i<0)return null;full.splice(i,1)}
+ if(s.phase==='opening'&&(s.first!==null||s.winner!==null||s.dice.length||s.remaining.length||s.turns.some(Boolean)||s.turnMoved||s.headMoves))return null;
+ if(s.phase!=='opening'&&s.first===null)return null;
+ if(s.phase==='roll'&&s.remaining.length)return null;
+ if(s.phase==='move'&&(!s.remaining.length||s.winner!==null||s.off.some(n=>n===15)))return null;
+ if(s.phase==='won'?(s.winner===null||s.off[s.winner]!==15||s.turn!==s.winner):(s.winner!==null||s.off.some(n=>n===15)))return null;
+ if(s.lastMove!==null&&(!s.lastMove||!validInteger(s.lastMove.from,-1,23)||!validInteger(s.lastMove.to,0,24)||!validInteger(s.lastMove.die,1,6)))return null;
+ // Copy only the known engine fields, never trust arbitrary properties.
+ const state={variant:s.variant,points:s.points.slice(),bar:s.bar.slice(),off:s.off.slice(),turn:s.turn,first:s.first,turns:s.turns.slice(),dice:s.dice.slice(),remaining:s.remaining.slice(),openingDice:s.openingDice.slice(),phase:s.phase,winner:s.winner,turnMoved:s.turnMoved,headMoves:s.headMoves,passed:s.passed,lastMove:s.lastMove===null?null:{from:s.lastMove.from,to:s.lastMove.to,die:s.lastMove.die}};
+ const legal=state.phase==='move'?A.legal(state):[];if(state.phase==='move'&&!legal.length)return null;
+ const chosen=state.turn===0&&state.phase==='move'&&state.remaining.includes(snapshot.chosen)?snapshot.chosen:null;
+ const selected=state.turn===0&&state.phase==='move'&&legal.some(m=>m.from===snapshot.selected&&(chosen===null||m.die===chosen))?snapshot.selected:null;
+ return {state,selected,chosen};
+}
 function mount(container,opts={},variant){
  install();const l=String(opts.language||'en').split('-')[0],t=(words[l]||words.en).split('|'),r=rules[l]||rules.en,spoken=stackLabels[l==='tl'?'fil':l==='nb'?'no':l]||stackLabels.en;
  const x=extra[l]||extra.en;let state=A.create(variant),selected=null,chosen=null,alive=true,epoch=0,busy=false,passNotice=null,invalid=false;
+ const storageKey='sl-board-game:v1:'+(variant==='long'?'longBackgammon':'backgammon')+':'+(opts.difficulty==='easy'?'easy':'strong');
+ try{const raw=w.localStorage?.getItem(storageKey);if(raw&&raw.length<10000){const restored=validateSnapshot(JSON.parse(raw),variant);if(restored){state=restored.state;selected=restored.selected;chosen=restored.chosen;}}}catch(_){}
+ function save(){if(!alive)return;try{w.localStorage?.setItem(storageKey,JSON.stringify({version:1,state,selected,chosen}));}catch(_){}}
  const wrap=document.createElement('section');wrap.className='sl-bg';container.append(wrap);
  const make=(tag,cls,parent,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(parent)parent.append(e);return e;};
  const button=(parent,cls,txt,fn)=>{let e=make('button',cls,parent,txt);e.type='button';if(fn)e.addEventListener('click',fn);return e;};
@@ -107,7 +137,7 @@ function mount(container,opts={},variant){
  }
  function activeMoves(){return alive&&!busy&&state.turn===0&&state.phase==='move'?A.legal(state):[];}
  function render(){
-  const lm=activeMoves(),dest=lm.filter(m=>m.from===selected&&(chosen==null||m.die===chosen));
+  save();const lm=activeMoves(),dest=lm.filter(m=>m.from===selected&&(chosen==null||m.die===chosen));
   for(let i=0;i<24;i++){
    const b=cells[i],n=state.points[i];b.replaceChildren();make('b','',b,String(i+1));stack(b,Math.abs(n),n<0?1:0);
    b.classList.toggle('bg-target',dest.some(m=>m.to===i));b.classList.toggle('bg-draggable',lm.some(m=>m.from===i));b.classList.toggle('bg-selected',selected===i);b.classList.toggle('bg-last',state.lastMove?.to===i);b.setAttribute('aria-label',t[14]+' '+(i+1)+' · '+(n===0?spoken[3]:spoken[n<0?1:0]+' · '+spoken[2]+' '+Math.abs(n))+(dest.some(m=>m.to===i)?' · '+x[3]:''));b.setAttribute('aria-pressed',String(selected===i));
@@ -159,8 +189,8 @@ function mount(container,opts={},variant){
   if(state.turn===1&&state.phase!=='won')queueBot();
  }
  function reset(){drag?.cancel();epoch++;state=A.create(variant);busy=false;selected=chosen=null;passNotice=null;render();}
- render();
- return {destroy(){alive=false;epoch++;drag?.destroy();wrap.remove();},reset,getState:()=>state};
+ render();queueBot();
+ return {destroy(){save();alive=false;epoch++;drag?.destroy();wrap.remove();},reset,getState:()=>state};
 }
 const registry=w.SLBoardGames=w.SLBoardGames||{};
 registry.backgammon={mount:(c,o)=>mount(c,o,'short')};
