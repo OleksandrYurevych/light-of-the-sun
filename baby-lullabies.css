@@ -1,0 +1,21 @@
+/* Scoped styling: respects the existing Baby/Beauty guide visual language. */
+#baby-lullaby-toggle{display:inline-flex;align-items:center;gap:.45rem;min-height:46px;border:1px solid #f4c990;border-radius:999px;padding:8px 17px;line-height:1.2;font-weight:750;color:#fff2cf;background:linear-gradient(140deg,#885065,#6b2f52);box-shadow:0 2px 14px #efc48630;max-width:100%;text-align:start}
+#baby-lullaby-toggle[aria-expanded=true]{background:#63416f;border-color:#ffdbaf}
+#baby-lullaby-panel{position:relative;isolation:isolate;overflow:hidden;margin:0 0 18px;padding:clamp(15px,3vw,25px);border:1px solid #dcb7d5bb;border-radius:22px;background:radial-gradient(ellipse at top right,#715080 0,#4b294e 38%,#351e43 80%);box-shadow:0 12px 36px #2c071e44;color:#fff3ed;scroll-margin:14px;min-width:0}
+#baby-lullaby-panel::before{content:'✦  ·  ✧  ·  ☾';position:absolute;top:14px;inset-inline-end:18px;font-size:clamp(16px,3vw,28px);color:#ffe1a388;pointer-events:none;z-index:-1}
+#baby-lullaby-panel h2{margin:0 0 15px;font:500 clamp(23px,4vw,32px)/1.2 Georgia,serif;color:#ffe0a6;padding-inline-end:65px}
+#baby-lullaby-panel .baby-lullaby-fields{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
+#baby-lullaby-panel label{display:grid;gap:5px;font-weight:650;min-width:0;color:#ffe5d8}
+#baby-lullaby-panel select{width:100%;min-width:0;max-width:100%;padding:9px 10px;min-height:44px;border:1px solid #edc4bf9c;border-radius:10px;background:#42223f;color:#fff2e9;font:inherit}
+#baby-lullaby-panel input[type=range]{width:100%;max-width:100%;min-height:30px;margin:0;accent-color:#ffd191}
+#baby-lullaby-panel output{display:inline-block;min-width:3ch;font-variant-numeric:tabular-nums;color:#ffdeb2;font-weight:650}
+#baby-lullaby-panel .baby-lullaby-controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+#baby-lullaby-panel button{flex:1 1 100px;min-height:44px;min-width:0;border:1px solid #e1b6ccaa;border-radius:10px;padding:7px 12px;color:#ffe8e1;background:#633454;overflow-wrap:anywhere;font:650 .9rem/1.25 system-ui,sans-serif}
+#baby-lullaby-panel button:disabled{opacity:.47;cursor:default}
+#baby-lullaby-panel #baby-lullaby-play{background:#edd0a3;color:#3f243a;border-color:#ffe3bc}
+#baby-lullaby-panel :is(button,select,input):focus-visible,#baby-lullaby-toggle:focus-visible{outline:2px solid #ffe3a0;outline-offset:3px}
+#baby-lullaby-panel .baby-lullaby-meta{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:12px;color:#fce4cb}
+#baby-lullaby-count{font-variant-numeric:tabular-nums;letter-spacing:.06em}
+#baby-lullaby-note{margin:8px 0 0;color:#f5d9de;font:400 14px/1.5 system-ui,sans-serif}
+@media(max-width:650px){#baby-lullaby-panel .baby-lullaby-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#baby-lullaby-panel .baby-lullaby-fields label:first-child{grid-column:1/-1}#baby-lullaby-panel button{flex:1 1 95px}}
+@media(max-width:340px){#baby-lullaby-panel .baby-lullaby-fields{grid-template-columns:minmax(0,1fr)}#baby-lullaby-panel .baby-lullaby-fields label:first-child{grid-column:auto}}
