@@ -350,7 +350,10 @@ const rows=[["en","English","gb","Language","Light of the Sun","International in
 const locales=Object.fromEntries(rows.map(([code,name,flag,language,...values])=>[code,{code,name,flag,language,words:Object.fromEntries(keys.map((k,i)=>[k,values[i]]))}]));
 const rtl=new Set(['ar','he','fa','ur']),storageKey='sl-portal-home-language-v1';
 let code='en',guideMode=null;
-try{const saved=localStorage.getItem(storageKey);if(Object.hasOwn(locales,saved))code=saved}catch(_){}
+const normalizeHomeLocale=value=>{const raw=String(value||'').trim().toLowerCase().split('-')[0];return ({ua:'uk',nb:'no',tl:'fil',iw:'he'})[raw]||raw;};
+try{const saved=normalizeHomeLocale(localStorage.getItem(storageKey));if(Object.hasOwn(locales,saved))code=saved}catch(_){}
+// Valid explicit route language wins only for this visit; unsupported language never overwrites the saved preference.
+try{const requested=normalizeHomeLocale(new URLSearchParams(location.search).get('lang'));if(Object.hasOwn(locales,requested))code=requested}catch(_){} 
 const picker=document.getElementById('home-language'),summary=document.getElementById('home-language-summary'),list=document.getElementById('home-language-list');
 const t=key=>locales[code].words[key]??locales.en.words[key]??key;
 window.slHomeT=t;
