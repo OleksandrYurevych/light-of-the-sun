@@ -32,6 +32,7 @@ function init(){
  w.addEventListener('sl-farm-demo-command',e=>{if(['sensors','irrigation-start','irrigation-stop'].includes(e.detail?.action)){let target=q('sl-farm');if(target)reveal(target);}},true);
  update();let target=hashTarget();if(target){reveal(target);w.requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}
  new MutationObserver(()=>w.requestAnimationFrame(update)).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
+ w.addEventListener('sl-farm-locales-ready',()=>w.requestAnimationFrame(update));
 }
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })(document,window);
