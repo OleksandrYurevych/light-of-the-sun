@@ -70,7 +70,7 @@ const css=`
 .sl-bg .bg-bar button{position:relative;container-type:inline-size}.sl-bg .bg-bar button small{position:absolute;top:2px}.sl-bg .bg-bar button .bg-checker{--disc:min(95cqw,28px);position:absolute;width:var(--disc);height:var(--disc);top:calc(20px + min(var(--disc)*var(--k)*.85,(100% - var(--disc) - 22px)*var(--slot)));left:50%;transform:translateX(-50%);margin:0!important}
 
 /* Real midline grid row. Dice and controls never cover playable points or the bar. */
-.sl-bg .bg-board,#bg-board .sl-bg>.bg-board,.bg-opponent-board .bg-board{grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)!important}
+.sl-bg .bg-board,#bg-board .sl-bg>.bg-board,#bg-opponent-board .bg-board{grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)!important}
 .sl-bg .bg-bar{display:contents!important}.sl-bg .bg-bar:before,.sl-bg .bg-bar:after{content:none!important}
 .sl-bg .bg-bar button{grid-column:7;min-width:0;height:auto;background:linear-gradient(90deg,#4b2d1a,#8f623a,#4b2d1a);box-shadow:inset 0 0 0 1px #4a2e17}
 .sl-bg .bg-bar button:before{content:'';position:absolute;inset:3% 24% auto;height:8%;border-radius:2px;background:linear-gradient(90deg,#65441d,#e7c779,#8a622b);pointer-events:none;opacity:.8}
