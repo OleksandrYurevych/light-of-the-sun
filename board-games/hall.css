@@ -154,3 +154,11 @@ html[data-bg-game="diceThousand"] .bg-opponent-board{display:none}
  .bg-opponent{height:min(65dvh,540px)}
  #bg-board .sl-chess .ch-side .ch-history{max-height:80px}
 }
+
+/* Separate voluntary project support: no connection to game state or score. */
+.bg-heading-side{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;max-width:440px;text-align:center}
+.bg-tip-support{display:grid;justify-items:center;gap:3px;min-width:0}
+.bg-tip{display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:32px;padding:5px 12px;border:1px solid #e2c181;border-radius:999px;background:linear-gradient(135deg,#67451f,#291d17);color:#ffe7ad;text-decoration:none;font-size:.8rem;font-weight:750;line-height:1.2}
+.bg-tip:hover{border-color:#ffe7ad;box-shadow:0 0 12px #efc56a44}
+.bg-tip-support small{max-width:220px;line-height:1.13;font-size:.64rem;color:#d6c8aa}
+@media(max-width:690px){.bg-heading-side{justify-content:flex-start;max-width:100%;gap:6px}.bg-tip-support{justify-items:start}.bg-tip-support small{text-align:start}}
