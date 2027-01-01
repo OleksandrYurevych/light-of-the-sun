@@ -1,0 +1,25 @@
+/* Scoped study panel, never changes board or controls. */
+.sl-strategy-guides{width:100%;min-width:0;color:#f5e7c2;font:inherit;text-align:start;box-sizing:border-box}
+.sl-strategy-guides *{box-sizing:border-box;min-width:0}
+.sl-strategy-guides .sl-guide-panel{border:1px solid #b89448;border-radius:16px;background:linear-gradient(145deg,#202732,#141922);padding:.9rem 1rem;box-shadow:0 15px 32px rgba(0,0,0,.25);overflow:hidden}
+.sl-strategy-guides .sl-guide-heading{font-size:clamp(1.1rem,2vw,1.35rem);font-weight:800;letter-spacing:.025em;color:#ffd76a;cursor:pointer;padding:.55rem .15rem;line-height:1.35;min-height:44px}
+.sl-strategy-guides summary::marker{color:#ffd76a}
+.sl-strategy-guides summary:focus-visible,.sl-strategy-guides a:focus-visible{outline:3px solid #ffdf82;outline-offset:3px;border-radius:4px}
+.sl-strategy-guides .sl-guide-intro,.sl-strategy-guides .sl-guide-fallback{line-height:1.55;margin:.5rem 0 1rem;font-size:.95rem;color:#e3dbca}
+.sl-strategy-guides .sl-guide-fallback{border-inline-start:3px solid #f0bc58;padding:.45rem .65rem;background:rgba(250,191,75,.1);border-radius:4px}
+.sl-strategy-guides .sl-guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:.8rem;align-items:start}
+.sl-strategy-guides .sl-guide-card,.sl-strategy-guides .sl-guide-exercise{background:rgba(255,255,255,.035);border:1px solid rgba(242,204,110,.35);border-radius:12px;padding:.85rem 1rem;margin:0;overflow-wrap:anywhere}
+.sl-strategy-guides h3{font-size:1rem;line-height:1.35;margin:0 0 .5rem;color:#ffe3a0;font-weight:750}
+.sl-strategy-guides .sl-guide-card p,.sl-strategy-guides .sl-guide-exercise p{font-size:.93rem;line-height:1.55;margin:.35rem 0;color:#f3efe3}
+.sl-strategy-guides .sl-guide-moves{display:block;max-width:100%;background:#10141c;border:1px solid rgba(244,204,109,.2);border-radius:6px;color:#fbd782;padding:.5rem .6rem;margin:.5rem 0;white-space:normal;overflow-wrap:anywhere;font-size:.85rem;text-align:left;unicode-bidi:isolate}
+.sl-strategy-guides .sl-guide-practice,.sl-strategy-guides .sl-guide-sources{margin-top:1.3rem}
+.sl-strategy-guides .sl-guide-practice>h3,.sl-strategy-guides .sl-guide-sources>h3{font-size:1.1rem;color:#ffd76a}
+.sl-strategy-guides .sl-guide-exercise{margin:.5rem 0}
+.sl-strategy-guides .sl-guide-question{font-weight:700}
+.sl-strategy-guides .sl-guide-answer summary{cursor:pointer;color:#ffd76a;padding:.6rem .2rem;min-height:42px;font-weight:650;font-size:.92rem}
+.sl-strategy-guides .sl-guide-answer[open]>p{padding:.4rem .65rem;border-inline-start:3px solid #b89448;background:#10141c;border-radius:3px}
+.sl-strategy-guides .sl-guide-sources ul{margin:.4rem 0;padding-inline-start:1.5rem}
+.sl-strategy-guides .sl-guide-sources li{margin:.4rem 0;overflow-wrap:anywhere}
+.sl-strategy-guides a{color:#ffdf82;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:540px){.sl-strategy-guides .sl-guide-panel{padding:.65rem}.sl-strategy-guides .sl-guide-card,.sl-strategy-guides .sl-guide-exercise{padding:.7rem}.sl-strategy-guides .sl-guide-grid{gap:.6rem}}
+@media(prefers-reduced-motion:reduce){.sl-strategy-guides *{scroll-behavior:auto!important}}
