@@ -1,0 +1,34 @@
+/* Virtual floor/room zoning only; no actual hardware or emergency controls. */
+#smart-home-sun .sh-zones{margin-top:18px;padding:clamp(14px,2.7vw,23px);border-radius:18px;border:1px solid #d2ad707e;background:linear-gradient(145deg,#35271bee,#1a1e21ee);color:#f7e9cc;min-width:0}
+#smart-home-sun .sh-zones h3{margin:0 0 7px;color:#ffe1a8;font:750 clamp(20px,2.8vw,26px)/1.3 system-ui;overflow-wrap:anywhere}
+#smart-home-sun .sh-zones .sh-zone-note{font:500 14px/1.55 system-ui;color:#f0d8b0;margin:0 0 8px}
+#smart-home-sun .sh-zones .sh-zone-example{display:inline-block;margin:0 0 12px;padding:6px 10px;border-radius:9px;border:1px solid #d2ad7070;color:#ffe1a8;background:#2d2a24;font-weight:650;font-size:13px}
+#smart-home-sun .sh-zone-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:13px;border:1px solid #b8955c70;border-radius:14px;background:#191a1d}
+#smart-home-sun .sh-zone-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+#smart-home-sun .sh-zone-field label{font:650 13px/1.3 system-ui;color:#f7dba5;overflow-wrap:anywhere}
+#smart-home-sun .sh-zone-field select,#smart-home-sun .sh-zone-field input:not([type=range]){width:100%;max-width:none;min-width:0;min-height:44px;padding:8px 9px;background:#28231c;color:#ffebc8;border:1px solid #c9a66585;border-radius:8px;font:600 13px/1.3 system-ui}
+#smart-home-sun .sh-zone-field input[type=range]{width:100%;min-height:38px;accent-color:#e6c47b}
+#smart-home-sun .sh-zone-field output{font:700 15px/1.3 system-ui;color:#ffdf9f;text-align:center}
+#smart-home-sun .sh-zone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+#smart-home-sun .sh-zone-floor{border:1px solid #c9a66576;border-radius:15px;padding:13px;min-width:0;background:#211f1bee;box-shadow:0 7px 17px #0003}
+#smart-home-sun .sh-zone-floor h4{font:750 18px/1.35 system-ui;color:#ffe0a5;margin:0 0 10px;overflow-wrap:anywhere}
+#smart-home-sun .sh-zone-groups{display:grid;gap:6px}
+#smart-home-sun .sh-zone-group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;border-radius:10px;background:#15191b;padding:9px 7px;align-items:center;min-width:0}
+#smart-home-sun .sh-zone-group>span{font:650 13px/1.3 system-ui;color:#f7e0ba;overflow-wrap:anywhere}
+#smart-home-sun .sh-zone-group>output{font:650 12px/1.35 system-ui;color:#ffe4a0;text-align:end;overflow-wrap:anywhere}
+#smart-home-sun .sh-zone-rooms{display:grid;gap:8px;border-top:1px solid #d5b46b65;margin-top:12px;padding-top:12px}
+#smart-home-sun .sh-zone-room{padding:9px 6px;background:#2d2720;border:1px solid #ab8d525a;border-radius:11px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0}
+#smart-home-sun .sh-zone-room-label{grid-column:1/-1;display:flex;align-items:center;min-height:36px;gap:6px;color:#f5d9a7;min-width:0;overflow-wrap:anywhere}
+#smart-home-sun .sh-zone-room-label input{flex:0 0 20px;height:20px;width:20px;accent-color:#d8ad62;margin:0}
+#smart-home-sun .sh-zone-room-label strong{font:700 14px/1.3 system-ui;min-width:0;overflow-wrap:anywhere}
+#smart-home-sun .sh-zones button{min-width:0;min-height:44px;padding:6px 4px;border:1px solid #bd995a7b;border-radius:8px;background:#27231c;color:#f7dbad;font:650 12px/1.35 system-ui;overflow-wrap:anywhere;white-space:normal;cursor:pointer}
+#smart-home-sun .sh-zones button[aria-pressed=true]{background:linear-gradient(145deg,#f0d39a,#d2a357);border-color:#f9dc99;color:#211509}
+#smart-home-sun .sh-zones button:disabled{opacity:.45;cursor:not-allowed}
+#smart-home-sun .sh-zone-phrases{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+#smart-home-sun .sh-zone-phrases small{font:500 12px/1.5 system-ui;color:#dbc798;overflow-wrap:anywhere;background:#171816;border-radius:6px;padding:5px 7px;max-width:100%}
+@media(max-width:980px){#smart-home-sun .sh-zone-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){#smart-home-sun .sh-zone-grid,#smart-home-sun .sh-zone-tools{grid-template-columns:minmax(0,1fr)}#smart-home-sun .sh-zone-floor{padding:11px}#smart-home-sun .sh-zones button{font-size:13px}}
+/* Override generated base results style with stronger scoped selector so desktop can show three columns. */
+#smart-home-sun .sun-results.sh-dashboard-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:920px){#smart-home-sun .sun-results.sh-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#smart-home-sun .sun-results.sh-dashboard-grid{grid-template-columns:minmax(0,1fr)}}
