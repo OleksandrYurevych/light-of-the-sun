@@ -266,3 +266,17 @@ html[data-bg-game="durak"] .bg-opponent-board,html[data-bg-game="poker"] .bg-opp
 .bg-wins-predictions strong{font-variant-numeric:tabular-nums}
 .bg-wins-note{color:#c2b9a1;font-size:.68rem;margin:0}
 @media(max-width:999px),(pointer:coarse){.bg-wins>summary{min-height:44px}}
+
+/* Coarse-pointer tablets: use the full stage width for 24 backgammon points.
+   Keep desktop mouse/trackpad and phone arrangements unchanged. */
+@media (pointer:coarse) and (min-width:691px) and (max-width:1024px){
+ html:is([data-bg-game="backgammon"],[data-bg-game="longBackgammon"]) .bg-grid{grid-template-columns:minmax(0,1fr)}
+ html:is([data-bg-game="backgammon"],[data-bg-game="longBackgammon"]) .bg-opponent{height:clamp(250px,35svh,310px);max-height:none;width:min(100%,550px);justify-self:center}
+ html:is([data-bg-game="backgammon"],[data-bg-game="longBackgammon"]) .bg-opponent .bg-opponent-board{left:5%;right:5%;bottom:4%;width:90%;max-width:none}
+ html:is([data-bg-game="backgammon"],[data-bg-game="longBackgammon"]) .bg-opponent .bg-mirror-wrap{max-width:280px;margin:auto}
+ html:is([data-bg-game="backgammon"],[data-bg-game="longBackgammon"]) #bg-board .sl-bg>.bg-board{width:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:1.3;transform:perspective(1600px) rotateX(2deg)}
+ html:is([data-bg-game="backgammon"],[data-bg-game="longBackgammon"]) .bg-game-select:has([data-game="battleship"]){grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-flow:row;overflow:visible}
+ html:is([data-bg-game="backgammon"],[data-bg-game="longBackgammon"]) .bg-game-select:has([data-game="battleship"]) .bg-game-button,
+ html:is([data-bg-game="backgammon"],[data-bg-game="longBackgammon"]) #bg-board .sl-bg .bg-off,
+ html:is([data-bg-game="backgammon"],[data-bg-game="longBackgammon"]) #bg-board .sl-bg .bg-midline .bg-die{min-height:44px}
+}
